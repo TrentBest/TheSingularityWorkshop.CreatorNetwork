@@ -44,6 +44,37 @@
     foot.textContent = data.foot;
   }
   buttons.forEach(button => button.addEventListener("click", () => selectNode(button.dataset.node)));
+
+  const sampleItems = [
+    {id:"a",domain:"workshop",name:"Workshop Dispatch",title:"Why your creative home should have an origin",description:"A practical look at canonical sources, portable publication references, and keeping a direct route to your work.",time:1764453600,icon:"⌂",reason:"You selected this domain"},
+    {id:"b",domain:"fieldnotes",name:"Field Notes",title:"The hidden cost of opaque discovery",description:"An essay about feeds that explain their sources and let readers choose the rules.",time:1764446400,icon:"⌕",reason:"You selected this domain"},
+    {id:"c",domain:"playground",name:"Open Playground",title:"A tiny physics experiment you can change",description:"A playable experiment with adjustable inputs and visible outcomes.",time:1764439200,icon:"∿",reason:"You selected this domain"},
+    {id:"d",domain:"workshop",name:"Workshop Dispatch",title:"A portable link is more than a URL",description:"How a stable reference can resolve to an exact publication revision at its canonical origin.",time:1764432000,icon:"↗",reason:"You selected this domain"},
+    {id:"e",domain:"studio",name:"Studio Window",title:"Making the first cut: process notes",description:"A creator shares the decisions behind a work in progress.",time:1764424800,icon:"✳",reason:"You selected this domain"}
+  ];
+  const stream=document.getElementById("feed-stream");
+  const count=document.getElementById("feed-count");
+  const mode=document.getElementById("stream-mode");
+  const rule=document.getElementById("feed-rule-note");
+  const domainInputs=[...document.querySelectorAll("[data-domain]")];
+  const orderButtons=[...document.querySelectorAll("[data-order]")];
+  let order="time";
+  function renderFeed(){
+    const selected=domainInputs.filter(x=>x.checked).map(x=>x.dataset.domain);
+    let items=sampleItems.filter(x=>selected.includes(x.domain));
+    if(order==="time") items.sort((a,b)=>b.time-a.time);
+    if(order==="domain") items.sort((a,b)=>a.name.localeCompare(b.name)||b.time-a.time);
+    if(order==="shuffle") items=[...items].sort((a,b)=>((a.id.charCodeAt(0)*17)%11)-((b.id.charCodeAt(0)*17)%11));
+    count.textContent=selected.length+" domains · "+items.length+" items";
+    mode.textContent="ORDER: "+({time:"CHRONOLOGICAL",domain:"BY DOMAIN",shuffle:"MIXED DEMO"}[order]);
+    rule.textContent=({time:"Newest first. No hidden relevance score.",domain:"Grouped by the domain you chose. Source is always visible.",shuffle:"A repeatable mixed order for this demo—not a personalized ranking."}[order]);
+    stream.innerHTML=items.length?items.map(x=>'<article class="feed-item"><div class="feed-item-icon" aria-hidden="true">'+x.icon+'</div><div class="feed-item-copy"><span class="feed-item-meta">'+x.name.toUpperCase()+' · SAMPLE PUBLICATION</span><h3>'+x.title+'</h3><p>'+x.description+'</p></div><div class="feed-why"><b>WHY IT APPEARS</b>'+x.reason+'</div></article>').join(''):'<div class="feed-empty">Your stream is empty. Select a domain to let its publications into this view.</div>';
+  }
+  domainInputs.forEach(x=>x.addEventListener("change",renderFeed));
+  orderButtons.forEach(x=>x.addEventListener("click",()=>{order=x.dataset.order;orderButtons.forEach(b=>{const active=b===x;b.classList.toggle("is-active",active);b.setAttribute("aria-pressed",String(active));});renderFeed();}));
+  document.getElementById("reset-feed")?.addEventListener("click",()=>{domainInputs.forEach(x=>x.checked=x.dataset.domain!=="studio");order="time";orderButtons.forEach(b=>{const active=b.dataset.order===order;b.classList.toggle("is-active",active);b.setAttribute("aria-pressed",String(active));});renderFeed();});
+  renderFeed();
+  document.querySelectorAll(".encounter").forEach((tile,i)=>{tile.setAttribute("tabindex","0");tile.setAttribute("role","button");tile.setAttribute("aria-label","Explore "+tile.querySelector("b").textContent);const activate=()=>{const target=document.getElementById("feed-lab");target?.scrollIntoView({behavior:reduceMotion?"auto":"smooth"});const first=domainInputs.find(x=>x.dataset.domain===["fieldnotes","workshop","playground","playground","studio"][i]);if(first){domainInputs.forEach(x=>x.checked=x===first);renderFeed();}};tile.addEventListener("click",activate);tile.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();activate();}});});
   document.documentElement.classList.add("portal-ready");
   const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!reduceMotion) {
