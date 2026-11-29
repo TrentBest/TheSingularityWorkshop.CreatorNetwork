@@ -586,5 +586,46 @@ Do not create a new general-purpose legal platform or security package as a prer
 This is a domain decision and design gate, not a claim that a portal, legal process, cache purge, or production takedown capability already exists. No endpoint, schema, public portal, legal deadline, or enforcement automation should be implemented until the case lifecycle, authority model, evidence requirements, and independent acceptance tests are reviewed.
 
 
+
+## 13.9 Multi-creator hosting and subscriber release delivery (2026-11-29)
+
+The product model is broader than one creator operating one server for their own work. A single CreatorNetwork server should be able to host multiple independent creators. The server operator supplies infrastructure; each creator retains a distinct identity, publication space, administration boundary, and audience relationship. The operator may itself be a creator, collective, community, or independent hosting provider.
+
+This is a domain requirement only. It does not authorize multi-tenant endpoint expansion or establish that the current loopback Node is safe for shared or public hosting.
+
+### Roles and authority
+
+| Role | Owns / controls | Must not silently inherit |
+|---|---|---|
+| Infrastructure operator | Server lifecycle, capacity, storage, transport, monitoring, backups, service terms, and operational access | Creator editorial authority, creator identity, ownership of publications, or the creator's subscriber relationship |
+| Creator tenant | Creator identity reference, creator space, publication and release choices, audience policy, notification settings, provider choice and supported export | Host infrastructure administration or access to another tenant |
+| Subscriber | Explicit follows, channel preferences, mute/pause/unsubscribe choices, and access to content they are authorized to see | Access to private content merely by receiving a notification |
+
+A shared server is not a shared trust domain. Before public multi-creator hosting, the review must prove tenant isolation across identity bindings, credentials, publication metadata, artifacts/resources, authorization decisions, administration, logs, quotas, cache keys, backups, and exports. It must also define operator break-glass access, auditability, tenant suspension, incident response, termination, and migration. The host/provider remains the enforcement authority; a creator ID or tenant label in a DTO is not an isolation control.
+
+### Release notifications are not the subscription itself
+
+A follow relationship, eligibility decision, notification event, delivery preference, and transport attempt are distinct concepts. A release notification should identify a specific creator publication revision and canonical destination, then evaluate current subscription and authorization state before delivery.
+
+Potential delivery channels include in-app activity, email, and browser/device push. They are not interchangeable and none is universally guaranteed. Push depends on platform permission and a live endpoint; email has separate verification, unsubscribe, bounce, and abuse concerns. The model must support channel preferences, mute/pause/digest, deduplication, bounded retries, delivery outcome reporting, and rate limits. It must not leak private titles, destinations, subscriber lists, or audience membership. A notification is not an access grant.
+
+Do not choose a bespoke push protocol or assume ActivityPub solves this lifecycle. Evaluate established delivery mechanisms at replaceable provider boundaries after the portable event, subscription, preference, authorization, and privacy contracts are defined.
+
+### Required acceptance evidence before implementation claims
+
+1. One server hosts at least two creator tenants with separate identities and publication spaces; a tenant cannot read, mutate, administer, or enumerate another tenant's protected data.
+2. The operator can perform documented infrastructure operations without silently becoming the creator or gaining editorial ownership; privileged access is explicit and audited.
+3. Tenant-specific quotas, logs, backups, export, suspension, deletion, and migration are tested, including cache and artifact boundaries.
+4. A creator can publish a public immutable revision and produce one release event tied to that exact revision.
+5. Only subscribers with an active, explicit follow and eligible delivery preference receive a notification candidate.
+6. Duplicate event delivery and retries do not create duplicate notifications; mute, pause, and unsubscribe suppress subsequent eligible deliveries.
+7. Private publication metadata is not disclosed by notifications, previews, logs, or provider callbacks; receiving a notification does not authorize fetching private content.
+8. Channel-specific failures, expired push endpoints, email bounces, and provider outages are observable without falsely reporting successful delivery.
+9. A creator can migrate away from the operator with supported publications and subscriber relationships, subject to explicit consent, portability, and privacy rules.
+
+### Current disposition
+
+No inspected evidence in this review establishes production multi-tenant isolation, subscriber relationship management, notification-event processing, or push/email delivery in CreatorNetwork. The existing loopback Node remains a development proof and must not be presented as a public multi-tenant host. These requirements extend the Issue #7 domain/trust review; they do not bypass its gate. First audit existing Profiles, host authorization, repository, cache, and provider contracts for reusable boundaries, then propose the smallest independent-host test fixture. No public endpoint, production push integration, or tenant onboarding flow is authorized by this documentation change.
+
 <!-- THE SINGULARITY WORKSHOP FOOTER -->
 <p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/Avatar.jpg" alt="The Singularity Workshop avatar" width="180" /></p>
