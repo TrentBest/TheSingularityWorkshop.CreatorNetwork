@@ -8,5 +8,6 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../../src/CreatorNetwork.Contracts/CreatorNetwork.Contracts.csproj" />
+    <ProjectReference Include="../../src/CreatorNetwork.Authoring/CreatorNetwork.Authoring.csproj" />
   </ItemGroup>
 </Project>
