@@ -247,7 +247,7 @@ public sealed class CreatorNodeClient
 
         if (expectedETag is null)
         {
-            request.Headers.IfNoneMatch.Add(new System.Net.Http.Headers.EntityTagHeaderValue("*"));
+            request.Headers.IfNoneMatch.Add(System.Net.Http.Headers.EntityTagHeaderValue.Any);
         }
         else
         {
