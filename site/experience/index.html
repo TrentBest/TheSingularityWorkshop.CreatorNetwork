@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d18">
+<meta name="description" content="Try the CreatorNetwork Creator Studio: shape a creator-owned home while keeping the platforms you already use.">
+<title>Creator Studio — CreatorNetwork</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<a class="skip" href="#workspace">Skip to studio</a>
+<header class="studio-top">
+  <a class="brand" href="../"><img src="../assets/creator-network-mark.svg" alt="" width="34" height="34"><span>CREATOR<span>NETWORK</span></span></a>
+  <div class="top-context"><span class="live-dot"></span> CREATOR STUDIO <span class="prototype-tag">INTERACTIVE PROTOTYPE</span></div>
+  <div class="top-actions"><a href="../docs/">How it works</a><button id="export-top" class="quiet-button">Export space ↗</button></div>
+</header>
+<main id="workspace" class="workspace">
+  <aside class="rail" aria-label="Studio navigation">
+    <div class="rail-label">YOUR SPACE</div>
+    <button class="rail-link active" data-view="home"><span>⌂</span> Home</button>
+    <button class="rail-link" data-view="library"><span>▤</span> Your work</button>
+    <button class="rail-link" data-view="identity"><span>✳</span> Identity</button>
+    <div class="rail-spacer"></div>
+    <div class="rail-note"><span class="note-glyph">◇</span><b>Your space. Your rules.</b><small>Keep your existing channels. Add a home you control.</small></div>
+    <a class="back-link" href="../">← Back to CreatorNetwork</a>
+  </aside>
+  <section class="stage" aria-label="Creator space preview">
+    <div class="stage-head"><div><div class="eyebrow">CREATOR SPACE / PREVIEW</div><h1 id="stage-title">Your corner of the internet.</h1></div><div class="preview-state"><span></span> LOCAL PREVIEW</div></div>
+    <div class="creator-canvas">
+      <div class="cover-art"><div class="cover-orbit"></div><div class="cover-orbit second"></div><div class="cover-copy"><span>INDEPENDENT BY DESIGN</span><strong id="cover-name">The Creative Lab</strong><small id="cover-tagline">Making things, exploring ideas, sharing the journey.</small></div><div class="cover-mark">✳</div></div>
+      <div class="profile-row"><div class="avatar" id="avatar">CL</div><div class="profile-copy"><h2 id="profile-name">The Creative Lab</h2><p id="profile-tagline">Making things, exploring ideas, sharing the journey.</p><div class="profile-meta"><span>CREATOR-OWNED SPACE</span><span>·</span><span>YOUR CONTENT, YOUR CHOICE</span></div></div><button id="follow-demo" class="follow-button">＋ Follow preview</button></div>
+      <div class="channel-tabs"><button class="channel-tab active" data-channel="featured">Featured</button><button class="channel-tab" data-channel="videos">Videos</button><button class="channel-tab" data-channel="writing">Writing</button><button class="channel-tab" data-channel="experiences">Experiences</button></div>
+      <div class="feature-intro"><div><span class="eyebrow">PUBLISHED FROM YOUR SPACE</span><h3 id="feed-heading">A home for everything you make.</h3></div><span class="item-count" id="item-count">03 ITEMS</span></div>
+      <div class="content-grid" id="content-grid" aria-live="polite"></div>
+      <div class="empty-state" id="empty-state" hidden><div>✧</div><h3>Your next thing belongs here.</h3><p>Add a video, a story, or an interactive experience using the studio panel.</p></div>
+      <div class="preview-footer"><span>CREATORNETWORK / PORTABLE PUBLICATION PREVIEW</span><span>THIS IS YOUR SPACE TO SHAPE</span></div>
+    </div>
+  </section>
+  <aside class="inspector" aria-label="Creator studio controls">
+    <div class="inspector-head"><div class="eyebrow">STUDIO CONTROLS</div><span class="saved-indicator" id="saved-indicator">● LOCAL DRAFT</span></div>
+    <section class="control-section" id="identity-controls">
+      <div class="control-title"><span>01</span><div><h2>Make it yours</h2><p>Your identity travels with your work.</p></div></div>
+      <label for="creator-name">Creator / space name</label><input id="creator-name" maxlength="48" value="The Creative Lab">
+      <label for="creator-tagline">What do you make?</label><textarea id="creator-tagline" rows="2" maxlength="110">Making things, exploring ideas, sharing the journey.</textarea>
+      <div class="color-row"><label for="accent-color">Your accent</label><input id="accent-color" type="color" value="#69e5df"></div>
+    </section>
+    <section class="control-section add-section">
+      <div class="control-title"><span>02</span><div><h2>Bring in your work</h2><p>Keep publishing elsewhere. Add a home here too.</p></div></div>
+      <label for="item-title">Title</label><input id="item-title" maxlength="70" placeholder="A project, video, or idea">
+      <label for="item-kind">What is it?</label><select id="item-kind"><option value="video">Video / stream</option><option value="writing">Writing / article</option><option value="experience">Interactive experience</option><option value="art">Art / project</option></select>
+      <label for="item-url">Existing public link <span class="optional">OPTIONAL</span></label><input id="item-url" type="url" placeholder="https://youtube.com/watch?v=…">
+      <label for="item-description">A little context <span class="optional">OPTIONAL</span></label><textarea id="item-description" rows="2" maxlength="180" placeholder="What should people know?"></textarea>
+      <button id="add-item" class="add-button">＋ Add to my space</button>
+      <div class="field-hint">A link can point to YouTube or any existing host. You keep that channel and add your own front door.</div>
+    </section>
+    <section class="publish-section">
+      <div class="publish-copy"><b>Ready to shape your space?</b><small>Save this draft in this browser or export a portable JSON snapshot.</small></div>
+      <button id="save-space" class="publish-button">Save my space <span>→</span></button>
+      <button id="export-space" class="export-button">Export my creator space ↗</button>
+      <p id="status-message" class="status-message" role="status">Your edits stay in this browser until you export them.</p>
+    </section>
+  </aside>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="studio.js"></script>
+</body></html>
