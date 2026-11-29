@@ -19,6 +19,19 @@ jobs:
     name: Build and validate showcase
     runs-on: ubuntu-24.04
     steps:
+      - name: Enforce development ref for manual publication
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          EXPECTED_REF: refs/heads/development
+          ACTUAL_REF: ${{ github.ref }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$ACTUAL_REF" != "$EXPECTED_REF" ]]; then
+            echo "::error::Manual Pages publication is restricted to the development branch."
+            exit 1
+          fi
+
       - name: Check out exact CreatorNetwork source
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # pinned checkout
         with:
