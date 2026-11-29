@@ -4,9 +4,9 @@
 
 CreatorNetwork exists to give creators meaningful control over the work they make, the people who discover it, the systems that deliver it, and the money it earns.
 
-This is not another attention platform asking creators to feed an opaque algorithm. It is an alternative to dependency on centralized media platforms whose business incentives, distribution decisions, advertising systems, and economics creators do not control.
+This is a creator-controlled publishing and delivery ecosystem. It is designed to reduce dependence on any single platform by giving creators choices over their canonical home, hosting, distribution, discovery, advertising, and revenue arrangements.
 
-The founding position is straightforward: **the people who create the value should retain the power and the largest share of the value.**
+The product principle is straightforward: **creators should retain control of their work and audience relationships, and receive the largest share of the value their work generates.**
 
 This document records the product's intended principles. It is not a claim that every capability described below is implemented today.
 
@@ -18,9 +18,9 @@ The reason to use this technology should be visible before a creator is asked to
 - The creator can choose their own origin/host, storage and delivery providers, and distribution destinations.
 - The creator can publish through existing channels while directing interested people toward a durable home and experience they control.
 - The creator can move between providers without having to rebuild their identity, content catalog, or audience relationship from scratch.
-- The system is designed to operate without the cost structure, executive extraction targets, or growth-at-all-costs expectations of a giant media corporation.
+- The creator can start with a provider they trust, including infrastructure they operate themselves, and change providers as their needs evolve.
 
-The founder's stated motivation is not to build another luxury-profit machine. It is to build economically sustainable infrastructure that returns more of the proceeds to the people doing the creative work. That motivation should be explained plainly, not hidden behind corporate branding.
+The product should explain the practical requirements and trade-offs before asking a creator to self-host. Independence is a choice with real operating responsibilities, not a claim that infrastructure becomes effortless.
 
 ## 2. No opaque visibility machine
 
@@ -69,7 +69,7 @@ The economic design should make the value flow legible.
 - Payment and rights terms are explicit; the system does not imply that a creator owns rights they do not have.
 - A creator can use a third-party host or payment provider and see exactly what that provider charges.
 
-The founder's proposed model includes taking a tiny, transparent slice of economic activity to sustain the infrastructure. The actual rate, payment flow, tax responsibilities, refund handling, and provider obligations remain decisions requiring validation. Do not invent a percentage or promise a payment capability before it exists.
+The proposed model may include a small, transparent infrastructure fee to sustain shared tooling and services. The actual rate, payment flow, tax responsibilities, refund handling, and provider obligations remain decisions requiring validation. Do not invent a percentage or promise a payment capability before it exists.
 
 ## 5. Creators can become infrastructure providers
 
@@ -87,7 +87,31 @@ This creates a path for successful creators to help smaller creators become inde
 
 Provider choice, portability, published service terms, transparent pricing, and the ability to leave are essential. A creator-host must not become a new unaccountable gatekeeper.
 
-## 6. Product principles that follow
+## 6. Self-hosting: control comes with operating responsibility
+
+A creator who wants to run a dedicated content server can use the Workshop stack to establish a creator-controlled origin and publish their finalized content there. A practical starting point may be a dedicated machine in a home or studio, with the creator's own domain pointing to the service. This is a possible operating model, not a plug-and-play capability claim: the server setup, deployment workflow, security posture, and production support still need to be proven.
+
+A self-hosting creator is taking responsibility for more than buying hardware. They need to plan for:
+
+- Suitable server hardware, storage capacity, and replacement parts.
+- Reliable broadband, upload capacity, power, cooling, and possibly battery backup.
+- Domain registration, DNS, certificates, firewall rules, and secure remote administration.
+- Operating-system and application updates, vulnerability response, access control, and credential/key protection.
+- Backups, restore tests, monitoring, incident response, and recovery when the home connection or machine is unavailable.
+- Bandwidth limits, traffic spikes, storage growth, abuse reports, rights complaints, and service expectations for anyone they host.
+- Any ISP, local-law, insurance, tax, and business obligations that apply to operating a paid hosting service.
+
+A creator does not need to do all of this alone. They can choose a specialist provider or a creator-operated hosting collective instead. But the trade-off must be visible: self-hosting can increase control and create a service opportunity, while also transferring operational cost and responsibility to the operator.
+
+## 7. Creator-operated infrastructure services
+
+A creator who has an established audience, suitable hardware, connectivity, and operational skills may be able to turn that infrastructure into a dedicated service for other creators. Using the Workshop stack, they could offer agreed storage, content hosting, streaming/media delivery, caching, or technical support for a disclosed price. This can help spread the cost of capable equipment and let creators earn service revenue by helping other creators establish independent homes.
+
+The provider and customer must have clear terms covering capacity, pricing, uptime expectations, support, backups, data access, security responsibilities, portability, termination, and what happens during outages or disputes. A provider must not claim ownership of a customer's content or audience merely because it hosts the files. Customers need a workable export and migration path, and the ability to choose another provider.
+
+This is a potential network model, not a currently proven commercial hosting service. Before it is offered publicly, the stack needs independently tested installation and upgrade paths, secure multi-tenant isolation where applicable, resource metering, operational monitoring, abuse handling, and provider/customer acceptance tests.
+
+## 8. Product principles that follow
 
 | Principle | Required product behavior |
 |---|---|
@@ -102,7 +126,7 @@ Provider choice, portability, published service terms, transparent pricing, and 
 | Trust and rights | Identity, authorization, attribution, licenses, claims, and takedowns remain distinct and auditable. |
 | Honest capability claims | Clearly distinguish implemented, tested behavior from prototypes, plans, and aspirations. |
 
-## 7. What this means for the technical architecture
+## 9. What this means for the technical architecture
 
 CreatorNetwork is the portable publication, discovery/addressing, provenance, rights-policy, and distribution coordination layer—not a replacement for every system in the Workshop.
 
@@ -118,7 +142,7 @@ The implementation must preserve the existing domain boundaries:
 
 The architecture should support a creator-owned origin with replaceable providers and independent discovery indexes. A directory or recommendation service may help people find work, but it must not become the sole authority over visibility or publication existence.
 
-## 8. A first honest demonstration
+## 10. A first honest demonstration
 
 The first compelling demonstration should let a person experience the difference, not merely read a promise:
 
@@ -134,7 +158,7 @@ A later economic proof should show a real transaction with an explicit fee and c
 
 The current Creator Node and channel/media transport prototype do not yet demonstrate this full experience or a production creator economy. They remain bounded development proofs. This document does not authorize public service launch, payment processing, or new endpoint expansion.
 
-## 9. Questions that must be resolved before monetization claims
+## 11. Questions that must be resolved before monetization claims
 
 - What is the exact fee basis, and how is the tiny infrastructure share calculated and disclosed?
 - Which payment processors and jurisdictions are supported, and who is merchant of record?
