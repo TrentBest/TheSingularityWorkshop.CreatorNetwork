@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using CreatorNetwork.Contracts;
+using CreatorNetwork.Authoring;
+using System.Text;
 
 // This is a local, in-memory consumer demonstration. The allow-list below stands in for
 // a real host's authenticated publisher/rights-holder verification and authorization service.
@@ -109,6 +111,42 @@ if (originalMayBeEmbedded)
 {
     Console.Error.WriteLine("The fixture is invalid: the original unexpectedly grants embedding.");
     return 3;
+}
+
+if (args.Length != 0)
+{
+    if (args.Length != 2 || !Uri.TryCreate(args[0], UriKind.Absolute, out Uri? nodeUri) || nodeUri is null)
+    {
+        Console.Error.WriteLine("Usage: CreatorNetwork.MuseumConsumer <creator-node-base-uri> <publication-id>");
+        return 4;
+    }
+
+    using var http = new HttpClient();
+    var client = new CreatorNodeClient(http, nodeUri);
+    ChannelPublication publication = await client.GetPublicationAsync(args[1]);
+    ContentReference? originalReference = publication.Content.SingleOrDefault(
+        reference => string.Equals(reference.Id, offer.OriginalContentId, StringComparison.Ordinal));
+    ContentReference? alternativeReference = publication.Content.SingleOrDefault(
+        reference => string.Equals(reference.Id, offer.AlternativeContentId, StringComparison.Ordinal));
+
+    if (originalReference is null || alternativeReference is null)
+    {
+        Console.Error.WriteLine("The provider publication does not contain both the declared source and approved alternative references.");
+        return 5;
+    }
+
+    await using var verifiedAlternative = new MemoryStream();
+    await client.DownloadVerifiedAsync(alternativeReference, verifiedAlternative);
+    string alternativeSvg = Encoding.UTF8.GetString(verifiedAlternative.ToArray());
+    if (!alternativeSvg.Contains("<svg", StringComparison.OrdinalIgnoreCase))
+    {
+        Console.Error.WriteLine("The selected alternative is not the expected SVG representation.");
+        return 6;
+    }
+
+    Console.WriteLine($"Provider-backed publication retrieved: {publication.PublicationId}");
+    Console.WriteLine($"Verified approved representation bytes: {verifiedAlternative.Length}");
+    Console.WriteLine("The consumer did not request the restricted original asset.");
 }
 
 Console.WriteLine("Museum representation contract validated.");
