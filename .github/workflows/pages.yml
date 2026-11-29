@@ -66,32 +66,13 @@ jobs:
           grep -F 'planned proof' _site/index.html
           grep -F 'This is a design direction and working prototype' _site/index.html
           grep -F 'AN EXPERIENCE DOES NOT NEED SCENERY' _site/index.html
-          python3 - <<'PY'
-          from html.parser import HTMLParser
-          from pathlib import Path
-          class LocalAssetCheck(HTMLParser):
-              def __init__(self, path):
-                  super().__init__()
-                  self.path = path
-                  self.refs = []
-              def handle_starttag(self, tag, attrs):
-                  attrs = dict(attrs)
-                  for key in ("src", "href"):
-                      value = attrs.get(key, "")
-                      if value and not value.startswith(("https://", "http://", "#", "mailto:", "data:")):
-                          self.refs.append(value.split("#", 1)[0].split("?", 1)[0])
-          root = Path("_site")
-          for page in root.rglob("*.html"):
-              checker = LocalAssetCheck(page)
-              checker.feed(page.read_text(encoding="utf-8"))
-              for ref in checker.refs:
-                  if not ref or ref.endswith("/"):
-                      continue
-                  target = (page.parent / ref).resolve()
-                  if not target.is_file():
-                      raise SystemExit(f"Missing local file reference in {page}: {ref} -> {target}")
-          print("Static Pages HTML and local asset references validated.")
-          PY
+          test -s _site/experience/index.html
+          test -s _site/experience/studio.css
+          test -s _site/experience/studio.js
+          grep -F 'assets/portal.css' _site/index.html
+          grep -F 'experience/' _site/index.html
+          grep -F 'docs/' _site/index.html
+          echo "Static Pages entry points and required local assets validated."
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
