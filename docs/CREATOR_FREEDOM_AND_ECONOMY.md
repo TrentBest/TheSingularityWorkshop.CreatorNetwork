@@ -87,7 +87,42 @@ This creates a path for successful creators to help smaller creators become inde
 
 Provider choice, portability, published service terms, transparent pricing, and the ability to leave are essential. A creator-host must not become a new unaccountable gatekeeper.
 
-## 6. Self-hosting: control comes with operating responsibility
+## 6. One server can host a network of creators
+
+CreatorNetwork should support more than one creator operating one server per creator. A server operator—an individual creator, collective, community, or independent provider—should be able to host multiple creator spaces on shared infrastructure. This makes hosting capacity a service that can be shared, while preserving each creator's own identity, publications, audience relationships, and administration.
+
+The product must distinguish three roles:
+
+- **Infrastructure operator:** operates the server, capacity, storage, delivery, monitoring, and service-level commitments.
+- **Creator / tenant:** controls their creator space, publication choices, audience settings, release schedule, and supported integrations.
+- **Subscriber / visitor:** chooses which creators to follow, what notifications to receive, and how to access published work.
+
+Shared hardware must not mean shared authority. Before multi-creator hosting is offered, the implementation needs independently tested tenant isolation for data, credentials, administration, publication permissions, storage quotas, logs, backups, and export. The operator's infrastructure privileges must not silently grant editorial control over a creator's work or ownership of the creator's audience. Provider terms must explain what the operator can access and what happens on suspension, outage, termination, or migration.
+
+Creators should be able to join a host, leave it, and move their supported publications and audience relationships without being trapped by the operator. The network should support creator-operated hosts as well as third-party providers; neither should become a mandatory central authority.
+
+This is a product requirement, not a claim that production-grade multi-tenant isolation, onboarding, metering, or migration is already implemented.
+
+## 7. Subscriber relationships and release notifications
+
+A subscription should represent an explicit relationship between a subscriber and a creator (or a clearly defined creator publication stream). It must not be inferred from a view, import, or one-time visit. Subscribers should be able to inspect, change, pause, and revoke those relationships.
+
+When a followed creator publishes a release, CreatorNetwork should be able to create a notification event for the eligible subscribers. The event and its delivery are separate concerns:
+
+- **Release event:** identifies the creator, publication, immutable revision, release time, and canonical destination.
+- **Subscription policy:** determines whether the subscriber follows that creator or stream and whether this release is eligible for notification.
+- **Delivery preference:** records the subscriber's chosen channels and controls, such as immediate notification, digest, pause, or mute.
+- **Delivery provider:** sends through a supported channel and reports the outcome it can actually observe.
+
+In-app activity, email, and browser/device push are possible channels to evaluate; no channel should be assumed available or successful for every subscriber. Push requires explicit platform permission and a valid subscription endpoint, can expire or be revoked, and must not be represented as guaranteed delivery. Email requires its own consent, address verification, unsubscribe, bounce, and abuse controls. Delivery attempts need bounded retries, deduplication, failure visibility, and rate limits so a retry or republish does not spam subscribers.
+
+The notification model must preserve privacy: do not expose a subscriber list to creators or other tenants by default; do not leak private publication titles or destinations in previews; and evaluate the subscriber's current authorization and disclosure policy at delivery time. A notification is a pointer to a release, not a grant of access to private content. Unsubscribe and preference changes must take effect predictably, and delivery logs must retain only the information needed for operation and dispute resolution.
+
+The first proof should be modest and measurable: a creator publishes a new public revision; only subscribers who opted into that creator's release stream become eligible; a test delivery adapter records one deduplicated notification per eligible subscriber; unsubscribe and mute suppress later events; and private content is never disclosed through notification metadata. Actual browser push, email-provider integration, and cross-host federation remain separate implementation decisions.
+
+This is a product requirement and acceptance target, not a claim that subscriber management or push delivery is implemented today.
+
+## 8. Self-hosting: control comes with operating responsibility
 
 A creator who wants to run a dedicated content server can use the Workshop stack to establish a creator-controlled origin and publish their finalized content there. A practical starting point may be a dedicated machine in a home or studio, with the creator's own domain pointing to the service. This is a possible operating model, not a plug-and-play capability claim: the server setup, deployment workflow, security posture, and production support still need to be proven.
 
