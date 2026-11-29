@@ -54,11 +54,14 @@ jobs:
           test -s _site/docs/index.html
           test -s _site/404.html
           test -s _site/assets/site.css
+          test -s _site/assets/portal.css
+          test -s _site/assets/portal.js
           test -s _site/assets/creator-network-mark.svg
           test -s _site/assets/favicon.svg
           grep -F 'Your work.' _site/index.html
           grep -F 'Your audience.' _site/index.html
-          grep -F 'not a claim that payment settlement' _site/index.html
+          grep -F 'This is a design direction and working prototype' _site/index.html
+          grep -F 'An Experience does not need scenery' _site/index.html
           python3 - <<'PY'
           from html.parser import HTMLParser
           from pathlib import Path
