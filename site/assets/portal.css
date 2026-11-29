@@ -12,10 +12,10 @@
 body.intro-running .intro-cinematic{position:absolute;z-index:8;inset:0;display:grid;place-items:center;padding:30px;text-align:center;background:radial-gradient(ellipse at center,rgba(20,43,48,.94),rgba(7,11,18,.985) 68%);pointer-events:none}
 body.intro-running .threshold-copy,body.intro-running .orbit-stage,body.intro-running .threshold-footer{opacity:0}
 .cinema-line{position:absolute;max-width:950px;margin:0;padding:0 24px;color:var(--ink);font:500 clamp(30px,5.4vw,72px)/1.12 var(--display);letter-spacing:-.055em;opacity:0;transform:translateY(24px);text-wrap:balance}
-.cinema-one{animation:cinemaReveal 2.1s cubic-bezier(.2,.7,.2,1) .2s both}
-.cinema-two{animation:cinemaReveal 2.1s cubic-bezier(.2,.7,.2,1) 2.1s both}
-.cinema-three{max-width:1050px;color:#d8e3e5;animation:cinemaReveal 2.5s cubic-bezier(.2,.7,.2,1) 4.0s both}
-.cinema-four{color:var(--mint);font-size:clamp(36px,6.4vw,88px);animation:cinemaReveal 2.4s cubic-bezier(.2,.7,.2,1) 6.3s both}
+.cinema-one{animation:cinemaReveal 2.5s cubic-bezier(.2,.7,.2,1) .25s both}
+.cinema-two{animation:cinemaReveal 2.5s cubic-bezier(.2,.7,.2,1) 2.55s both}
+.cinema-three{max-width:1050px;color:#d8e3e5;animation:cinemaReveal 3.0s cubic-bezier(.2,.7,.2,1) 4.85s both}
+.cinema-four{color:var(--mint);font-size:clamp(36px,6.4vw,88px);animation:cinemaReveal 2.8s cubic-bezier(.2,.7,.2,1) 7.55s both}
 @keyframes cinemaReveal{0%{opacity:0;transform:translateY(26px);filter:blur(8px)}18%,72%{opacity:1;transform:translateY(0);filter:blur(0)}100%{opacity:0;transform:translateY(-18px);filter:blur(5px)}}
 body.intro-complete .threshold-copy,body.intro-complete .orbit-stage,body.intro-complete .threshold-footer{opacity:1;transition:opacity 1.1s ease}
 body.intro-complete .threshold-copy{animation:welcomeCopy 1.1s ease both}
@@ -59,7 +59,7 @@ body.intro-running .intro-cinematic{overflow:hidden;background:radial-gradient(e
 .cinema-visual svg{width:min(1180px,100vw);height:min(720px,100vh);overflow:visible}
 .cinema-visual text{fill:#91aaa9;font:10px var(--mono);letter-spacing:.2em}
 .cinema-scene{opacity:0}
-.cinema-create{animation:sceneCreate 9s ease both}.cinema-community{animation:sceneCommunity 9s ease both}.cinema-gate{animation:sceneGate 9s ease both}.cinema-choice{animation:sceneChoice 9s ease both}
+.cinema-create{animation:sceneCreate 10.8s ease both}.cinema-community{animation:sceneCommunity 10.8s ease both}.cinema-gate{animation:sceneGate 10.8s ease both}.cinema-choice{animation:sceneChoice 10.8s ease both}
 .cinema-card,.cinema-gate-box,.cinema-domain,.cinema-feed-card{fill:rgba(16,31,40,.88);stroke:rgba(131,239,208,.58);stroke-width:1.5}
 .cinema-card-top{fill:rgba(131,239,208,.1);stroke:rgba(131,239,208,.35)}
 .cinema-art{fill:rgba(131,239,208,.36);stroke:#83efd0;stroke-width:2}
@@ -79,3 +79,17 @@ body.intro-running .intro-cinematic{overflow:hidden;background:radial-gradient(e
 @keyframes cinemaTravel{to{stroke-dashoffset:-84}}@keyframes cinemaPulse{0%{transform:scale(.55);opacity:.8}100%{transform:scale(1.7);opacity:0}}
 @media(max-width:700px){.cinema-visual{opacity:.42}.cinema-visual svg{width:150vw;height:70vh;max-width:none}.cinema-visual text{font-size:13px}.cinema-line{font-size:clamp(27px,7vw,46px)}}
 @media(prefers-reduced-motion:reduce){.cinema-scene{animation:none!important;opacity:.65}.cinema-wire,.cinema-pulse{animation:none!important}}
+
+
+/* A slower camera gives the illustrated network room to breathe. */
+body.intro-running .cinema-visual{opacity:.9}
+body.intro-running .cinema-visual svg{animation:cinemaCamera 10.8s cubic-bezier(.45,0,.25,1) both;transform-origin:50% 48%}
+body.intro-running .intro-cinematic{background:
+  radial-gradient(ellipse at 50% 48%,rgba(28,67,67,.44),transparent 43%),
+  radial-gradient(ellipse at 50% 50%,rgba(21,25,49,.35),rgba(5,8,15,.97) 78%)}
+.cinema-visual:after{content:"";position:absolute;inset:8% 12%;pointer-events:none;opacity:.2;
+  background:linear-gradient(90deg,transparent 49.8%,rgba(131,239,208,.18) 50%,transparent 50.2%),
+  linear-gradient(0deg,transparent 49.8%,rgba(169,154,255,.14) 50%,transparent 50.2%);
+  mask-image:radial-gradient(ellipse,#000,transparent 72%)}
+@keyframes cinemaCamera{0%{transform:scale(.94) translateY(1.2%)}35%{transform:scale(1) translateY(0)}68%{transform:scale(1.035) translateY(-.4%)}100%{transform:scale(1.07) translateY(-.8%)}}
+@media(prefers-reduced-motion:reduce){body.intro-running .cinema-visual svg{animation:none!important;transform:none!important}}
