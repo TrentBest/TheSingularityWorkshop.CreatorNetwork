@@ -2,27 +2,27 @@
   const nodes = {
     work: {
       index: "01 / 04",
-      title: "The work is an Experience.",
-      copy: "Not a post template. An Experience can be a world, a museum, a board game, a die, a tool, an editor, a simulation—or something we have not named yet.",
-      foot: "AUTHORED IN THE WORKSHOP · PUBLISHED THROUGH A PORTABLE CONTRACT"
+      title: "Your content has an origin.",
+      copy: "Keep the canonical copy of your work on a server and domain you control. Publish finalized Experiences there instead of making a third-party platform the only place your audience can reach them.",
+      foot: "YOUR CONTENT · YOUR CANONICAL ORIGIN · PORTABLE EXPERIENCES"
     },
     discovery: {
       index: "02 / 04",
-      title: "Discovery is a path, not a gate.",
-      copy: "People should be able to find work through direct links, search, collections, and independent indexes. Paid placement must be visible; ranking must not become a hidden permission system.",
-      foot: "MULTIPLE INDEXES · EXPLAINABLE ORDERING · DIRECT ACCESS"
+      title: "Set the rules for being found.",
+      copy: "Choose how your work is described, indexed, grouped, and promoted. A network can offer transparent search and independent indexes without pretending one opaque recommendation system should decide who gets seen.",
+      foot: "OPEN DISCOVERY · EXPLAINABLE ORDER · LABELED PROMOTION"
     },
     delivery: {
       index: "03 / 04",
-      title: "The route can change.",
-      copy: "A creator may serve an Experience directly, use a specialist provider, or syndicate to existing platforms. The audience can arrive through different clients without surrendering the origin.",
-      foot: "REPLACEABLE PROVIDERS · PORTABLE REFERENCES · EXPLICIT TERMS"
+      title: "Distribution becomes your choice.",
+      copy: "Serve the work directly, use an independent host, or syndicate previews and copies to YouTube and other platforms. Those channels can bring people in without owning the only path back to your content.",
+      foot: "DIRECT DELIVERY · OPTIONAL SYNDICATION · PORTABLE ROUTES"
     },
     origin: {
       index: "04 / 04",
-      title: "The origin belongs to the creator.",
-      copy: "A dedicated server and creator-owned domain are one possible path. A chosen independent host is another. Either way, operational duties and real service limits must be visible.",
-      foot: "SELF-HOST OR CHOOSE A PROVIDER · NO PLUG-AND-PLAY CLAIM"
+      title: "Your server. Your operating choice.",
+      copy: "Run the content server yourself or choose a provider whose terms you understand. Your domain and publication origin remain portable; uptime, security, backups, bandwidth, and support still need an owner.",
+      foot: "YOUR INFRASTRUCTURE · CLEAR RESPONSIBILITY · PORTABILITY"
     }
   };
   const buttons = [...document.querySelectorAll(".orbit-node")];
