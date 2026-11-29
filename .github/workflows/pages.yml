@@ -85,11 +85,11 @@ jobs:
               checker = LocalAssetCheck(page)
               checker.feed(page.read_text(encoding="utf-8"))
               for ref in checker.refs:
-                  if not ref:
+                  if not ref or ref.endswith("/"):
                       continue
                   target = (page.parent / ref).resolve()
-                  if not target.exists():
-                      raise SystemExit(f"Missing local reference in {page}: {ref}")
+                  if not target.is_file():
+                      raise SystemExit(f"Missing local file reference in {page}: {ref} -> {target}")
           print("Static Pages HTML and local asset references validated.")
           PY
 
