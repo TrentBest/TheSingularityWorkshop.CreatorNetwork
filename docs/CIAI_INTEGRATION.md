@@ -30,7 +30,7 @@ TrentBest/TheSingularityWorkshop.CiAi/.github/workflows/deploy-pages.yml
 
 The reusable workflow is pinned to a full immutable CiAi source commit. The deploy job consumes the artifact produced by the build job; it does not rebuild different content. Deployment runs on pushes to `development` and explicit manual dispatch. Pull requests build and validate but do not deploy.
 
-The workflow uses non-cancelling per-repository concurrency so an in-flight Pages deployment is not cancelled by a later push. The public site is a showcase, not a substitute for implementation documentation or source evidence.
+The workflow uses non-cancelling per-repository concurrency so an in-flight Pages deployment is not cancelled by a later push. Manual dispatch is fail-closed to `refs/heads/development`; pull requests build and validate but do not deploy. The public site is a showcase, not a substitute for implementation documentation or source evidence.
 
 ## Exact-commit evidence
 
@@ -57,7 +57,16 @@ Missing or ambiguous Pages runs remain missing or ambiguous evidence. The observ
 
 ## Current status
 
-The workflows are checked in on `development`. Their behavior is not considered verified until the exact source commit has successful CI, a successful Pages build/deploy run, and a matching CiAi evidence report. The first Pages run also verifies the repository's GitHub Pages environment configuration. If GitHub rejects the deployment because of environment branch restrictions or Pages settings, adjust repository configuration deliberately; do not weaken evidence requirements.
+The first complete exact-commit cycle is verified on `development` at SHA `45cd83f5c732adee530f51161031b7c08c325122`:
+
+| Evidence | Result |
+|---|---|
+| [CreatorNetwork CI run #46232577203](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/46232577203) | Success — 44 contract tests, 8 Profiles integration tests, museum contract sample, separate-process HTTP publisher/consumer proof, benchmark build |
+| [Pages run #46232577425](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/46232577425) | Success — static artifact validation, Pages configuration, pinned CiAi deployment |
+| [CiAi evidence run #46232577198](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/46232577198) | Success — exact-commit onboarding `ELIGIBLE`, unique Pages run/attempt resolved, observer exit code 0, `ciai.commit-observation.v2` identity/schema checks passed |
+| [Sith Policy run #46232577245](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/46232577245) | Success — branch inventory policy passed |
+
+The public showcase is live at https://trentbest.github.io/TheSingularityWorkshop.CreatorNetwork/. This is the first verified integration baseline; every later target SHA still needs its own CI, Pages, and CiAi evidence. A successful observer report remains read-only evidence, not authorization for merge, release, package publication, or future production-service deployment.
 
 ---
 
