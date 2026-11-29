@@ -285,6 +285,90 @@ public sealed class CreatorNodeClientTests
 
         await client.PublishAsync(publication);
 
+        Assert.Equal("*", Assert.Single(handler.LastRequestHeaders.IfNoneMatch).Tag);
+        Assert.Equal(1, handler.RequestCount);
+    }
+
+    [Fact]
+    public async Task PublishAsync_UsesStrongIfMatchForConditionalUpdates()
+    {
+        const string etag = "\"current-publication-etag\"";
+        var handler = new RecordingHandler((request, _) =>
+        {
+            Assert.Equal(HttpMethod.Put, request.Method);
+            Assert.Equal(etag, Assert.Single(request.Headers.IfMatch).ToString());
+            Assert.Empty(request.Headers.IfNoneMatch);
+            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.NoContent));
+        });
+        using var http = new HttpClient(handler);
+        var client = new CreatorNodeClient(http, new Uri("http://localhost:5080"));
+        var publication = new ChannelPublication(
+            ChannelPublication.CurrentSchema,
+            "channel-update",
+            new CreatorIdentity("creator-001"),
+            "Updated channel",
+            null,
+            "unlisted",
+            2,
+            DateTimeOffset.UtcNow);
+
+        await client.PublishAsync(publication, etag);
+
+        Assert.Equal(1, handler.RequestCount);
+    }
+
+    [Fact]
+    public async Task PublishAsync_RejectsWeakExpectedETagBeforeSending()
+    {
+        var handler = new RecordingHandler((_, _) =>
+            Task.FromResult(new HttpResponseMessage(HttpStatusCode.NoContent)));
+        using var http = new HttpClient(handler);
+        var client = new CreatorNodeClient(http, new Uri("http://localhost:5080"));
+        var publication = new ChannelPublication(
+            ChannelPublication.CurrentSchema,
+            "channel-update",
+            new CreatorIdentity("creator-001"),
+            "Updated channel",
+            null,
+            "unlisted",
+            2,
+            DateTimeOffset.UtcNow);
+
+        await Assert.ThrowsAsync<ArgumentException>(() =>
+            client.PublishAsync(publication, "W/\"weak-etag\""));
+        Assert.Equal(0, handler.RequestCount);
+    }
+
+    [Fact]
+    public async Task GetPublicationSnapshotAsync_RequiresAndReturnsStrongETag()
+    {
+        var publication = new ChannelPublication(
+            ChannelPublication.CurrentSchema,
+            "channel-snapshot",
+            new CreatorIdentity("creator-001"),
+            "Snapshot",
+            null,
+            "unlisted",
+            1,
+            DateTimeOffset.UtcNow);
+        const string etag = "\"snapshot-etag\"";
+        var handler = new RecordingHandler((_, _) =>
+        {
+            var response = new HttpResponseMessage(HttpStatusCode.OK)
+            {
+                Content = JsonContent.Create(publication)
+            };
+            response.Headers.ETag = new System.Net.Http.Headers.EntityTagHeaderValue(etag);
+            return Task.FromResult(response);
+        });
+        using var http = new HttpClient(handler);
+        var client = new CreatorNodeClient(http, new Uri("http://localhost:5080"));
+
+        CreatorNodePublicationSnapshot snapshot =
+            await client.GetPublicationSnapshotAsync("channel-snapshot");
+
+        Assert.Equal(publication.PublicationId, snapshot.Publication.PublicationId);
+        Assert.Equal(etag, snapshot.ETag);
         Assert.Equal(1, handler.RequestCount);
     }
 
@@ -306,11 +390,13 @@ public sealed class CreatorNodeClientTests
             _send = send;
 
         public int RequestCount { get; private set; }
+        public HttpRequestHeaders LastRequestHeaders { get; private set; } = new();
 
         protected override Task<HttpResponseMessage> SendAsync(
             HttpRequestMessage request, CancellationToken cancellationToken)
         {
             RequestCount++;
+            LastRequestHeaders = request.Headers;
             return _send(request, cancellationToken);
         }
     }
