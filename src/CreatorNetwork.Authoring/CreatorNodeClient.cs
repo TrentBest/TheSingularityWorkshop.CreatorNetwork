@@ -83,7 +83,7 @@ public sealed class CreatorNodeClient
         CancellationToken cancellationToken = default)
     {
         var result = await GetPublicationCoreAsync(
-            publicationId, requireStrongETag: false, cancellationToken).ConfigureAwait(false);
+            publicationId, requireStrongETag: false, cancellationToken: cancellationToken).ConfigureAwait(false);
         return result.Publication;
     }
 
@@ -96,7 +96,7 @@ public sealed class CreatorNodeClient
         CancellationToken cancellationToken = default)
     {
         var result = await GetPublicationCoreAsync(
-            publicationId, requireStrongETag: true, cancellationToken).ConfigureAwait(false);
+            publicationId, requireStrongETag: true, cancellationToken: cancellationToken).ConfigureAwait(false);
         return new CreatorNodePublicationSnapshot(
             result.Publication,
             result.ETag ?? throw new InvalidDataException("The Node did not return a strong ETag."));
@@ -225,7 +225,7 @@ public sealed class CreatorNodeClient
     public Task PublishAsync(
         ChannelPublication publication,
         CancellationToken cancellationToken = default) =>
-        PublishAsync(publication, expectedETag: null, cancellationToken);
+        PublishAsync(publication, expectedETag: null, cancellationToken: cancellationToken);
 
     public async Task PublishAsync(
         ChannelPublication publication,
