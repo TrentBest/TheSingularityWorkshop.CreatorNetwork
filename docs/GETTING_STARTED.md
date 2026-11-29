@@ -4,7 +4,7 @@
 
 The first milestone is intended to prove creator portability end to end. The current runnable slice demonstrates local contract validation, metadata storage, and reads; it does not yet prove complete portability. CreatorNetwork is the creator-facing Content Creator platform, but this repository's current runnable Node is only one local proving component—not the finished creator workspace or production network.
 
-> **Current status:** the `creator-network.channel/1` publication contract, validation tests, a runnable museum representation contract sample, and a loopback-only file-backed Creator Node prototype exist. Independent provider-backed publisher/consumer applications and export/import remain in progress.
+> **Current status:** the `creator-network.channel/1` publication contract, validation tests, a loopback-only file-backed Creator Node, and separate museum publisher/consumer applications now exist. The publisher and consumer exercise channel and media delivery over HTTP; the rights/provenance selection fixture is still local to the consumer. Multi-provider export/import and production trust enforcement remain outstanding.
 
 ## 1. Run the tests
 
@@ -14,7 +14,7 @@ With the .NET 10 SDK installed, from the repository root:
 dotnet test tests/CreatorNetwork.Contracts.Tests/CreatorNetwork.Contracts.Tests.csproj -c Release
 ```
 
-The repository CI also runs the Profiles integration tests, museum consumer sample, and benchmark build. See the [latest verified CI run](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/45755130931).
+The repository CI also runs the Profiles integration tests, contract-only museum consumer, independent HTTP publisher/consumer proof, and benchmark build. See [CreatorNetwork CI](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/workflows/ci.yml) for exact-commit results.
 
 ## 2. Start the local Creator Node
 
@@ -68,7 +68,7 @@ Publish it to the local node:
 ```bash
 curl -i -X PUT http://127.0.0.1:5080/v1/channels/demo-channel \
   -H "Content-Type: application/json" \
-  --data-binary @channel.json
+  -H 'If-None-Match: *' \\\n  --data-binary @channel.json
 ```
 
 A successful write returns `204 No Content`. The media URL is an example reference, not a real asset and not a claim that the media has been downloaded or verified.
@@ -88,7 +88,7 @@ The response includes an ETag. Send it back with `If-None-Match` to test conditi
 - It serves media bytes only for assets explicitly uploaded to the local `/v1/assets/{assetId}` endpoint; it does not automatically fetch `ContentReference.SourceUri` locations or prove cross-provider media migration.
 - It does **not** enforce private/unlisted authorization, prove creator ownership, sign manifests, or provide a production authentication boundary.
 - It is bound to loopback and has no authentication. **Do not expose it to a network or use it for real private content.**
-- The museum sample demonstrates provenance/rights-aware contract selection in memory, not remote provider delivery.
+- The museum sample demonstrates provenance/rights-aware contract selection in memory, and its separate-process mode proves channel/media delivery through the local HTTP provider. The rights/provenance fixture is not yet retrieved as provider-published sidecar metadata.
 - Metadata portability is not media-byte portability. Export/import and independent-client acceptance tests remain required.
 
 ## End-to-end acceptance criteria
@@ -105,7 +105,7 @@ The response includes an ETag. Send it back with `If-None-Match` to test conditi
 
 ## What comes after the slice
 
-The next implementation step is a provider-backed museum publication flow using the existing `creator-network.channel/1` record end to end, then resolving it from a separate consumer while preserving the current active Experience on failure. The local Experience artifact/catalog provider gap is tracked upstream in [MicroBundleRepository issue #22](https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/issues/22); CreatorNetwork must reuse that provider boundary rather than create a competing artifact store.
+The next implementation step is to publish the provenance, rights, and representation-offer declarations as provider-served typed resources, then prove a second independent provider can import the same immutable bytes and publication identity. The local Experience artifact/catalog provider gap is tracked upstream in [MicroBundleRepository issue #22](https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/issues/22); local MicroBundle storage is tracked in [issue #25](https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/issues/25). CreatorNetwork must reuse those provider boundaries rather than create competing artifact stores.
 
 Later work can add signed publications, explicit sharing-policy enforcement, multiple discovery providers, subscription export, media replication, and improved streaming. Each addition needs a concrete consumer and a testable contract.
 
