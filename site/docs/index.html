@@ -1,15 +1,60 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="CreatorNetwork architecture, contracts, trust, and implementation documentation."><title>CreatorNetwork Documentation</title><link rel="stylesheet" href="../assets/site.css"></head>
-<body><header class="topbar"><a class="brand" href="../"><img src="../assets/creator-network-mark.svg" width="38" height="38" alt=""><span>CREATOR<span class="brand-accent">NETWORK</span></span></a><nav><a href="../">Overview</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork">Source</a></nav><a class="nav-cta" href="https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork">GitHub ↗</a></header>
-<main class="section-wrap"><div class="section-kicker">THE SINGULARITY WORKSHOP / CREATORNETWORK</div><h1 style="font-size:clamp(42px,6vw,68px)">Understand the<br><span class="gradient-text">open creator network.</span></h1><p style="max-width:650px;color:#aab6cb;font-size:17px">The public site explains the mission. The source documentation records the contracts, implementation boundaries, security limitations, and evidence. These documents are maintained alongside the code.</p>
-<div class="principle-grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">
-<article><span class="card-tag">START HERE</span><h3>Concept &amp; theory</h3><p>Why creator independence matters and the domain model behind portable publication.</p><p><a class="button button-secondary" href="https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/blob/development/docs/THEORY.md">Read theory ↗</a></p></article>
-<article><span class="card-tag">SYSTEM DESIGN</span><h3>Architecture</h3><p>Ownership boundaries, publication flow, control plane, media plane, and migration.</p><p><a class="button button-secondary" href="https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/blob/development/docs/ARCHITECTURE.md">Read architecture ↗</a></p></article>
-<article><span class="card-tag">CONTRACTS</span><h3>Publication contracts</h3><p>The current v1 channel contract, validation, versioning, and compatibility constraints.</p><p><a class="button button-secondary" href="https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/blob/development/docs/PUBLICATION_CONTRACTS.md">Read contracts ↗</a></p></article>
-<article><span class="card-tag">TRUST</span><h3>Domain review</h3><p>Actors, authority, trust boundaries, risks, implementation disposition, and open questions.</p><p><a class="button button-secondary" href="https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/blob/development/docs/DOMAIN_REVIEW.md">Read domain review ↗</a></p></article>
-<article><span class="card-tag">CREATIVE LINEAGE</span><h3>Provenance &amp; rights</h3><p>Typed lineage, resource-scoped rights, and source-approved alternate representations.</p><p><a class="button button-secondary" href="https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/blob/development/docs/PROVENANCE_AND_REPRESENTATIONS.md">Read provenance ↗</a></p></article>
-<article><span class="card-tag">FIRST PROOF</span><h3>Getting started</h3><p>Run the current local prototype and understand exactly what it does—and does not—prove.</p><p><a class="button button-secondary" href="https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/blob/development/docs/GETTING_STARTED.md">Run the sample ↗</a></p></article>
-<article><span class="card-tag">SECURITY</span><h3>Security &amp; trust</h3><p>Authorization, URI safety, integrity, rights, moderation, and prototype limitations.</p><p><a class="button button-secondary" href="https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/blob/development/docs/SECURITY_AND_TRUST.md">Read security ↗</a></p></article>
-<article><span class="card-tag">BUILD WITH US</span><h3>Contributing</h3><p>Development workflow, verification expectations, and repository ownership rules.</p><p><a class="button button-secondary" href="https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/blob/development/docs/DEVELOPMENT.md">Contribute ↗</a></p></article>
-<article><span class="card-tag">INTEROPERABILITY</span><h3>Independent provider proof</h3><p>Run the museum publisher and consumer as separate processes across the Creator Node HTTP boundary.</p><p><a class="button button-secondary" href="https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/blob/development/samples/CreatorNetwork.MuseumPublisher/README.md">Run the proof ↗</a></p></article>
-<article><span class="card-tag">GOVERNED DELIVERY</span><h3>CiAi and Pages</h3><p>Exact-commit onboarding, read-only workflow evidence, and a pinned reusable Pages deployment.</p><p><a class="button button-secondary" href="https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/blob/development/docs/CIAI_INTEGRATION.md">Read integration ↗</a></p></article></div></main><footer class="footer"><div class="footer-bottom"><span>CreatorNetwork · The Singularity Workshop</span><div><a href="../">Home</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork">Source code</a></div></div></footer></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080d13">
+  <meta name="description" content="CreatorNetwork field index: domain, Experience, publication, trust, rights, infrastructure, and implementation records.">
+  <title>Field Index — CreatorNetwork</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/portal.css">
+  <link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <a class="skip" href="#field-index">Skip to the field index</a>
+  <header class="masthead">
+    <a class="sigil" href="../"><img src="../assets/creator-network-mark.svg" alt="" width="34" height="34"><span>CREATOR<span>NETWORK</span></span></a>
+    <div class="mast-context"><span class="signal"></span> FIELD RECORDS <span class="mast-divider">/</span> DEVELOPMENT BRANCH</div>
+    <a class="source-link" href="https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork">SOURCE ↗</a>
+  </header>
+  <main id="field-index" class="field-index">
+    <section class="archive-intro">
+      <p class="overline"><span>CN / INDEX</span> · THE SINGULARITY WORKSHOP</p>
+      <h1>Field notes for<br><em>an open network.</em></h1>
+      <p>These records describe the domain, contracts, boundaries, experiments, and unresolved questions. They are not marketing promises. Follow the evidence to the implementation.</p>
+      <div class="archive-stamp"><span>LIVE SOURCE</span><b>DEVELOPMENT</b><small>DOCUMENTATION INDEX / 2026</small></div>
+    </section>
+    <section class="archive-map" aria-label="Documentation index">
+      <div class="archive-group">
+        <div class="archive-group-head"><span>01</span><b>ORIENTATION</b><small>START WITH THE SHAPE OF THE SYSTEM</small></div>
+        <a class="archive-row" href="https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/blob/development/docs/THEORY.md"><span class="record-no">01.01</span><span class="record-name">Domain theory</span><span class="record-desc">What CreatorNetwork is—and what it is not</span><span class="record-arrow">↗</span></a>
+        <a class="archive-row" href="https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/blob/development/docs/CREATOR_ECOSYSTEM_MODEL.md"><span class="record-no">01.02</span><span class="record-name">Creator ecosystem</span><span class="record-desc">Creators, hosts, providers, audiences, and authority</span><span class="record-arrow">↗</span></a>
+        <a class="archive-row" href="https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/blob/development/docs/CREATOR_FREEDOM_AND_ECONOMY.md"><span class="record-no">01.03</span><span class="record-name">Creator freedom &amp; economy</span><span class="record-desc">Self-hosting, provider choice, creator economics, operating duties</span><span class="record-arrow">↗</span></a>
+      </div>
+      <div class="archive-group">
+        <div class="archive-group-head"><span>02</span><b>COMPOSITION &amp; PUBLICATION</b><small>HOW WORK BECOMES PORTABLE</small></div>
+        <a class="archive-row" href="https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/blob/development/docs/ARCHITECTURE.md"><span class="record-no">02.01</span><span class="record-name">Architecture</span><span class="record-desc">Control plane, content plane, providers, and host seams</span><span class="record-arrow">↗</span></a>
+        <a class="archive-row" href="https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/blob/development/docs/PUBLICATION_CONTRACTS.md"><span class="record-no">02.02</span><span class="record-name">Publication contracts</span><span class="record-desc">Versioned declarations, validation, references, revisions</span><span class="record-arrow">↗</span></a>
+        <a class="archive-row" href="https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/blob/development/docs/PROVENANCE_AND_REPRESENTATIONS.md"><span class="record-no">02.03</span><span class="record-name">Provenance &amp; representations</span><span class="record-desc">Creative lineage, resource-scoped rights, approved alternatives</span><span class="record-arrow">↗</span></a>
+        <a class="archive-row" href="https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/blob/development/docs/CREATOR_STUDIO_AND_STREAMING.md"><span class="record-no">02.04</span><span class="record-name">Studio &amp; streaming</span><span class="record-desc">Creator workflow and current prototype boundaries</span><span class="record-arrow">↗</span></a>
+      </div>
+      <div class="archive-group">
+        <div class="archive-group-head"><span>03</span><b>TRUST &amp; INTEROPERABILITY</b><small>WHAT THE SYSTEM MUST NOT ASSUME</small></div>
+        <a class="archive-row" href="https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/blob/development/docs/DOMAIN_REVIEW.md"><span class="record-no">03.01</span><span class="record-name">Domain review</span><span class="record-desc">Actors, authority, trust boundaries, risks, and open decisions</span><span class="record-arrow">↗</span></a>
+        <a class="archive-row" href="https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/blob/development/docs/SECURITY_AND_TRUST.md"><span class="record-no">03.02</span><span class="record-name">Security &amp; trust</span><span class="record-desc">Authorization, integrity, URI safety, moderation, and limits</span><span class="record-arrow">↗</span></a>
+        <a class="archive-row" href="https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/blob/development/docs/INTEROPERABILITY.md"><span class="record-no">03.03</span><span class="record-name">Interoperability</span><span class="record-desc">Provider boundaries and portability questions</span><span class="record-arrow">↗</span></a>
+        <a class="archive-row" href="https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/blob/development/docs/HTTP_OWNERSHIP.md"><span class="record-no">03.04</span><span class="record-name">HTTP ownership</span><span class="record-desc">Which host owns each request and decision</span><span class="record-arrow">↗</span></a>
+      </div>
+      <div class="archive-group">
+        <div class="archive-group-head"><span>04</span><b>RUN &amp; VERIFY</b><small>REPRODUCE THE CURRENT EVIDENCE</small></div>
+        <a class="archive-row" href="https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/blob/development/docs/GETTING_STARTED.md"><span class="record-no">04.01</span><span class="record-name">Getting started</span><span class="record-desc">Build and run the bounded local proof</span><span class="record-arrow">↗</span></a>
+        <a class="archive-row" href="https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/blob/development/samples/CreatorNetwork.MuseumPublisher/README.md"><span class="record-no">04.02</span><span class="record-name">Museum publisher / consumer</span><span class="record-desc">Independent processes across the local Creator Node boundary</span><span class="record-arrow">↗</span></a>
+        <a class="archive-row" href="https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/blob/development/docs/PERFORMANCE.md"><span class="record-no">04.03</span><span class="record-name">Performance</span><span class="record-desc">Current benchmark scope and measurement notes</span><span class="record-arrow">↗</span></a>
+        <a class="archive-row" href="https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/blob/development/docs/DEVELOPMENT.md"><span class="record-no">04.04</span><span class="record-name">Development guide</span><span class="record-desc">Contribution, verification, and repository policy</span><span class="record-arrow">↗</span></a>
+      </div>
+    </section>
+    <aside class="archive-warning"><span>!</span><p><b>Read implementation status, not just the diagrams.</b> The Creator Node remains an unauthenticated loopback development prototype. A successful local transport test does not establish public hosting, multi-user authorization, private-audience enforcement, or payment settlement.</p></aside>
+    <div class="archive-return"><a href="../">← Return to the network threshold</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/issues/7">Review the open domain gate ↗</a></div>
+  </main>
+  <footer class="site-footer"><span>CREATORNETWORK / FIELD INDEX</span><span>DOCUMENTATION IS PART OF THE PRODUCT</span><a href="../">RETURN TO ORIGIN ↗</a></footer>
+</body>
+</html>
