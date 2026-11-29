@@ -61,7 +61,7 @@ jobs:
           grep -F 'Your work.' _site/index.html
           grep -F 'Your audience.' _site/index.html
           grep -F 'This is a design direction and working prototype' _site/index.html
-          grep -F 'An Experience does not need scenery' _site/index.html
+          grep -F 'AN EXPERIENCE DOES NOT NEED SCENERY' _site/index.html
           python3 - <<'PY'
           from html.parser import HTMLParser
           from pathlib import Path
