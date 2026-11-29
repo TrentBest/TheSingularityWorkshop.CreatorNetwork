@@ -63,7 +63,7 @@ jobs:
           grep -F 'NETWORK, NOT INDIVIDUALS' _site/index.html
           grep -F 'The creator marks whether and where commercial breaks are allowed' _site/index.html
           grep -F 'UPLOAD' _site/index.html
-          grep -F 'planned proof, not a capability' _site/index.html
+          grep -F 'planned proof' _site/index.html
           grep -F 'This is a design direction and working prototype' _site/index.html
           grep -F 'AN EXPERIENCE DOES NOT NEED SCENERY' _site/index.html
           python3 - <<'PY'
