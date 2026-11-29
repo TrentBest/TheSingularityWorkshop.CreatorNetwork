@@ -62,3 +62,4 @@ Console.WriteLine($"Publication: {publication.PublicationId}");
 Console.WriteLine($"Original source: {original.AssetId} ({original.LengthBytes} bytes, SHA-256 {original.Sha256})");
 Console.WriteLine($"Approved alternative: {approvedAlternative.AssetId} ({approvedAlternative.LengthBytes} bytes, SHA-256 {approvedAlternative.Sha256})");
 Console.WriteLine("The publisher uploaded finalized bytes and published only after both descriptors were returned.");
+return 0;
