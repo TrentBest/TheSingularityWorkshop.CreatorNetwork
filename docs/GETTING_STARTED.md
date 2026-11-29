@@ -68,7 +68,8 @@ Publish it to the local node:
 ```bash
 curl -i -X PUT http://127.0.0.1:5080/v1/channels/demo-channel \
   -H "Content-Type: application/json" \
-  -H 'If-None-Match: *' \\\n  --data-binary @channel.json
+  -H 'If-None-Match: *' \
+  --data-binary @channel.json
 ```
 
 A successful write returns `204 No Content`. The media URL is an example reference, not a real asset and not a claim that the media has been downloaded or verified.
