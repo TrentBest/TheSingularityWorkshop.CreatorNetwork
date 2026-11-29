@@ -139,6 +139,14 @@
       </div>
     </section>
 
+
+    <section class="feed-lab" id="feed-lab">
+      <div class="feed-lab-head"><p class="overline"><span>04</span> / TAKE CONTROL OF THE FEED</p><h2>Build a feed.<br><em>By your rules.</em></h2><p>This is a hands-on model of the experience we intend to build. Select the domains you want in your stream, choose an ordering rule, and inspect why each item appears. Sample content only—no live servers are connected.</p></div>
+      <div class="feed-console">
+        <div class="feed-controls"><div class="feed-control-group"><span class="feed-label">YOUR DOMAINS</span><label class="domain-toggle"><input type="checkbox" data-domain="workshop" checked><span class="toggle-mark"></span><span><b>Workshop Dispatch</b><small>Tools · making · systems</small></span></label><label class="domain-toggle"><input type="checkbox" data-domain="fieldnotes" checked><span class="toggle-mark"></span><span><b>Field Notes</b><small>Research · essays · ideas</small></span></label><label class="domain-toggle"><input type="checkbox" data-domain="playground" checked><span class="toggle-mark"></span><span><b>Open Playground</b><small>Games · experiments</small></span></label><label class="domain-toggle"><input type="checkbox" data-domain="studio"><span class="toggle-mark"></span><span><b>Studio Window</b><small>Art · process · behind the scenes</small></span></label></div><div class="feed-control-group"><span class="feed-label">ORDER THIS STREAM</span><div class="order-options" role="group" aria-label="Feed ordering"><button class="order-option is-active" data-order="time" aria-pressed="true">Chronological</button><button class="order-option" data-order="domain" aria-pressed="false">Group by domain</button><button class="order-option" data-order="shuffle" aria-pressed="false">Mix the stream</button></div><p class="feed-rule-note" id="feed-rule-note">Newest first. No hidden relevance score.</p></div><div class="feed-summary"><span class="feed-label">YOUR CURRENT STREAM</span><strong id="feed-count">3 domains · 4 items</strong><small>Change a source or ordering rule. The stream responds immediately.</small><button class="reset-feed" id="reset-feed">Reset the example ↺</button></div></div>
+        <div class="feed-stream-wrap"><div class="stream-topline"><span>COMBINED STREAM / DEMONSTRATION DATA</span><span id="stream-mode">ORDER: CHRONOLOGICAL</span></div><div class="feed-stream" id="feed-stream" aria-live="polite"></div><p class="feed-disclaimer">A simulated feed to demonstrate user-directed source selection and transparent ordering. It does not fetch, rank, or publish real content.</p></div>
+      </div>
+    </section>
     <section class="independence" id="independence">
       <div class="independence-visual">
         <div class="server-rack"><span class="rack-light"></span><span class="rack-light"></span><span class="rack-light"></span><i></i><i></i><i></i><b>YOUR<br>SERVER</b></div>
@@ -148,7 +156,7 @@
         <div class="independence-pulse"></div>
       </div>
       <div class="independence-copy">
-        <p class="overline"><span>04</span> / OWN THE ORIGIN</p>
+        <p class="overline"><span>05</span> / OWN THE ORIGIN</p>
         <h2>Your work travels through<br><em>a network you choose.</em></h2>
         <p>The primary promise is escaping opaque, centralized recommendation algorithms—not abandoning scrolling feeds. A companion WebApp and AnyApp will let people browse and consume content across many independent servers and domains in a coherent experience. Users choose which domains contribute, how feeds are combined, and which ordering rules apply. A server may host one creator or many; multi-creator hosting is an important supporting capability, not the central product story.</p>
         <p>Creators keep durable canonical homes and can choose their hosting provider. Users can follow creators directly, subscribe to domain feeds, browse categories, or combine several sources. The same content can be discovered from more than one compatible index without making any one index the authority over whether that content exists.</p>
@@ -160,7 +168,7 @@
     </section>
 
     <section class="proof-room">
-      <div class="proof-heading"><p class="overline"><span>05</span> / WHAT EXISTS TODAY</p><h2>Ideas are cheap.<br><em>Proof has edges.</em></h2></div>
+      <div class="proof-heading"><p class="overline"><span>06</span> / WHAT EXISTS TODAY</p><h2>Ideas are cheap.<br><em>Proof has edges.</em></h2></div>
       <div class="proof-track">
         <a class="proof-point" href="experience/"><span class="proof-state prototype">PROTOTYPE</span><b>Creator space</b><small>Shape a local preview and export a JSON snapshot.</small><span class="proof-arrow">↗</span></a>
         <a class="proof-point" href="docs/"><span class="proof-state bounded">BOUNDED PROOF</span><b>Publication transport</b><small>Inspect the tested publisher/consumer loopback slice and its limits.</small><span class="proof-arrow">↗</span></a>
