@@ -285,7 +285,7 @@ public sealed class CreatorNodeClientTests
 
         await client.PublishAsync(publication);
 
-        Assert.Equal("*", Assert.Single(handler.LastRequestHeaders.IfNoneMatch).Tag);
+        Assert.Equal("*", Assert.Single(handler.LastRequest!.Headers.IfNoneMatch).Tag);
         Assert.Equal(1, handler.RequestCount);
     }
 
@@ -390,13 +390,13 @@ public sealed class CreatorNodeClientTests
             _send = send;
 
         public int RequestCount { get; private set; }
-        public HttpRequestHeaders LastRequestHeaders { get; private set; } = new();
+        public HttpRequestMessage? LastRequest { get; private set; }
 
         protected override Task<HttpResponseMessage> SendAsync(
             HttpRequestMessage request, CancellationToken cancellationToken)
         {
             RequestCount++;
-            LastRequestHeaders = request.Headers;
+            LastRequest = request;
             return _send(request, cancellationToken);
         }
     }
