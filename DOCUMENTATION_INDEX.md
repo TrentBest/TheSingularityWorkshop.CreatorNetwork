@@ -6,7 +6,7 @@ Use this index to find the right level of explanation. The README introduces the
 
 ## Start here
 
-| Repository guidance | [CreatorNetwork LLM contract](CreatorNetworkLLM.md) · [Domain and trust review](docs/DOMAIN_REVIEW.md) · [Creator ecosystem model](docs/CREATOR_ECOSYSTEM_MODEL.md) |
+| Repository guidance | [Agent onboarding](AgentOnboarding.md) · [CreatorNetwork LLM contract](CreatorNetworkLLM.md) · [Domain and trust review](docs/DOMAIN_REVIEW.md) · [Creator ecosystem model](docs/CREATOR_ECOSYSTEM_MODEL.md) |
 
 | If you want to… | Read |
 |---|---|
@@ -21,7 +21,7 @@ Use this index to find the right level of explanation. The README introduces the
 | Compare interoperability approaches | [Interoperability](docs/INTEROPERABILITY.md) |
 | Understand security, trust, and moderation limits | [Security and Trust](docs/SECURITY_AND_TRUST.md) |
 | Understand how performance is measured | [Performance](docs/PERFORMANCE.md) |
-| Contribute without breaking boundaries | [Development](docs/DEVELOPMENT.md) |
+| Understand CiAi evidence and Pages deployment | [CiAi integration](docs/CIAI_INTEGRATION.md) |\n| Contribute without breaking boundaries | [Development](docs/DEVELOPMENT.md) |
 
 ## The central model
 
