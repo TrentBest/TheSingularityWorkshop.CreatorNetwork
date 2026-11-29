@@ -42,6 +42,24 @@ No system can promise every creator equal attention or guarantee an audience. Th
 
 Paid placement, sponsorship, moderation, safety restrictions, and editorial curation must be clearly labeled and governed by explicit policies. Payment must never masquerade as organic relevance.
 
+## 2.1 User-directed feeds and cross-server discovery
+
+CreatorNetwork must let people keep the familiar continuous browsing experience while changing who supplies and governs the feed. The primary product promise is escaping opaque recommendation algorithms, not eliminating scrolling. A companion WebApp and AnyApp should let users select multiple servers/domains, combine their content into a coherent feed, inspect why each item appears, choose named ordering rules, and follow creators across host boundaries.
+
+A shared CreatorNetwork knowledge base should describe servers, domains, creators, publications, immutable revisions, topics, formats, provenance, canonical origins, and discovery/update endpoints. It facilitates cross-server feeding by making catalogs and changes discoverable. It must not become the sole authority over whether content exists, the canonical host for every creator, or an undisclosed ranking gatekeeper. Independent indexes and direct origin links remain important.
+
+Keep these responsibilities distinct:
+- **Knowledge/index:** what sources and publication references are known, who declared them, provenance, freshness, and how to discover updates.
+- **Feed composition:** which user-selected domains contribute, which ordering mode is active, and why an item is included.
+- **Origin serving:** the canonical host resolves the publication and enforces current access policy.
+- **Notifications:** opt-in alerts about releases, separate from ordinary feed queries and from authorization to view content.
+
+The user-facing clients should expose source/domain selection, chronological browsing, transparent named ordering, visible provenance, per-source mute/remove controls, and direct canonical links. Optional recommendations may exist only with disclosed inputs and controls; users must be able to decline them. Paid placement, moderation, rights restrictions, and source failures must never be disguised as organic relevance.
+
+A centralized knowledge base is a coordination service, not a centralized content authority. It should distinguish verified facts, creator/operator declarations, imported claims, and inference; preserve provenance and freshness; support correction and withdrawal; minimize personal data; and avoid exposing private subscriber relationships. Cross-server catalog and update mechanisms should be evaluated against established standards before bespoke protocol design.
+
+This is a product direction, not a claim that the shared knowledge base, federated discovery, cross-server feeds, WebApp companion, or AnyApp companion are implemented. The proposed first proof is two independent test servers, one index, a user-selected two-domain chronological feed, visible provenance/inclusion reasons, source removal, deduplicated revision updates, and canonical-origin access enforcement. Issue #7 remains the domain/trust review gate.
+
 ## 3. Creators control distribution and presentation
 
 A creator should be able to:
