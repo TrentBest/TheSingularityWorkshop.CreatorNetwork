@@ -125,7 +125,7 @@ if (args.Length != 0)
     var client = new CreatorNodeClient(http, nodeUri);
     ChannelPublication publication = await client.GetPublicationAsync(args[1]);
     ContentReference? originalReference = publication.Content.SingleOrDefault(
-        reference => string.Equals(reference.Id, offer.OriginalContentId, StringComparison.Ordinal));
+        reference => string.Equals(reference.Id, offer.SourceContentId, StringComparison.Ordinal));
     ContentReference? alternativeReference = publication.Content.SingleOrDefault(
         reference => string.Equals(reference.Id, offer.AlternativeContentId, StringComparison.Ordinal));
 
