@@ -3,20 +3,8 @@ name: Publish CreatorNetwork Pages
 on:
   push:
     branches: [development]
-    paths:
-      - 'site/**'
-      - 'docs/**'
-      - 'README.md'
-      - 'assets/**'
-      - '.github/workflows/pages.yml'
   pull_request:
     branches: [development]
-    paths:
-      - 'site/**'
-      - 'docs/**'
-      - 'README.md'
-      - 'assets/**'
-      - '.github/workflows/pages.yml'
   workflow_dispatch:
 
 permissions:
