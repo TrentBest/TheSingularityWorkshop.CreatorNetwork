@@ -135,3 +135,23 @@ The current CreatorNetwork loopback Node and static Creator Studio remain bounde
 - **Independent indexes/providers:** optional discovery and aggregation services that can interoperate without becoming the sole authority.
 
 **The promise:** Your feed should reflect the domains you choose—not the unexplained priorities of a platform you cannot question.
+
+## Hosting is a network role, not a creator prerequisite
+
+Participation must not be restricted to people who publish content. A host operator may contribute storage, bandwidth, availability, delivery, and operational support for one creator, a community, or multiple independent creators. The operator is an infrastructure participant—not automatically the publisher, editorial owner, identity authority, or owner of creator/subscriber relationships.
+
+A creator should be able to choose whether a host may offer advertising to help fund delivery. The creator marks explicit commercial-break opportunities in the publication or finalized media timeline. A host may fill only those declared opportunities, subject to the creator's category/sponsor restrictions and the user's applicable preferences. Ad insertion must be distinguishable from the creator's original bytes, clearly disclosed, auditable, and removable when the creator withdraws permission. The host must not silently rewrite or splice arbitrary content. Revenue terms and any split must be explicit before use; no percentage or payment capability is implied by this requirement.
+
+Cross-creator references are first-class network links. A reference should identify the creator's stable publication identity, the selected immutable revision where appropriate, and its canonical origin. For time-based media, an optional time offset or fragment can point to the relevant moment without replacing the canonical publication URL. The destination host remains responsible for current access authorization; a link or index record is not a license or access grant. Do not copy another creator's work merely to make a reference convenient.
+
+## The cross-device hosting proof
+
+The first hosting demonstration should prove network delivery, not just a browser file picker:
+
+1. From a Creator Studio page, select a media file and explicitly upload it to a remote development host.
+2. The host returns a stable, shareable publication/media URL and an integrity result for the accepted bytes.
+3. Open that URL from a second device or a separate browser session that cannot access the uploader's local filesystem.
+4. Confirm that the second device receives the media from the remote host, with the request and response observable in host logs or network diagnostics.
+5. Show the canonical origin, file size, content type, and host identity; do not imply that a local preview or GitHub Pages static asset is a user upload.
+
+GitHub Pages is static hosting and cannot receive arbitrary user uploads. The current Creator Studio's local draft/JSON export is not a remote media upload. The existing Creator Node is a loopback-only development prototype, not a public hosting service. The cross-device upload/playback demonstration therefore remains an implementation requirement until a separately hosted, authenticated, bounded upload endpoint and remote delivery path are proven.
