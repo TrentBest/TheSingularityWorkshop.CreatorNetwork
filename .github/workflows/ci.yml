@@ -45,6 +45,36 @@ jobs:
         run: dotnet test tests/CreatorNetwork.Profiles.Tests/CreatorNetwork.Profiles.Tests.csproj --configuration Release -p:ProfilesProjectPath=../../dependencies/TheSingularityWorkshop.Profiles/TheSingularityWorkshop.Profiles.csproj --logger "trx;LogFileName=profiles-tests.trx"
       - name: Run museum representation consumer sample
         run: dotnet run --project samples/CreatorNetwork.MuseumConsumer/CreatorNetwork.MuseumConsumer.csproj --configuration Release
+      - name: Run independent museum publisher and consumer through the Creator Node
+        shell: bash
+        run: |
+          set -euo pipefail
+          data_dir="$RUNNER_TEMP/creator-network-museum-node"
+          mkdir -p "$data_dir"
+          CREATORNETWORK_DATA="$data_dir" dotnet run --project src/CreatorNetwork.Node/CreatorNetwork.Node.csproj --configuration Release --no-build > "$RUNNER_TEMP/creator-network-museum-node.log" 2>&1 &
+          node_pid=$!
+          cleanup() {
+            kill "$node_pid" 2>/dev/null || true
+            wait "$node_pid" 2>/dev/null || true
+          }
+          trap cleanup EXIT
+
+          ready=false
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:5080/health >/dev/null; then
+              ready=true
+              break
+            fi
+            sleep 1
+          done
+          if [ "$ready" != true ]; then
+            cat "$RUNNER_TEMP/creator-network-museum-node.log"
+            echo "::error::Creator Node did not become healthy."
+            exit 1
+          fi
+
+          dotnet run --project samples/CreatorNetwork.MuseumPublisher/CreatorNetwork.MuseumPublisher.csproj --configuration Release -- http://127.0.0.1:5080/
+          dotnet run --project samples/CreatorNetwork.MuseumConsumer/CreatorNetwork.MuseumConsumer.csproj --configuration Release -- http://127.0.0.1:5080/ museum-gallery-demo
       - name: Build benchmarks
         run: dotnet build benchmarks/CreatorNetwork.Benchmarks/CreatorNetwork.Benchmarks.csproj --configuration Release
       - name: Upload test results
