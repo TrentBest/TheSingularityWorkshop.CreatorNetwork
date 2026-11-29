@@ -6,6 +6,9 @@ using CreatorNetwork.Contracts;
 
 namespace CreatorNetwork.Authoring;
 
+/// <summary>Validated publication plus the strong ETag required for a safe conditional update.</summary>
+public sealed record CreatorNodePublicationSnapshot(ChannelPublication Publication, string ETag);
+
 /// <summary>
 /// Host-neutral client for the recorded-media slice of a Creator Node.
 /// Capture and permission prompts belong to the host adapter; this client accepts
@@ -79,6 +82,29 @@ public sealed class CreatorNodeClient
         string publicationId,
         CancellationToken cancellationToken = default)
     {
+        (ChannelPublication publication, _) = await GetPublicationCoreAsync(
+            publicationId, requireStrongETag: false, cancellationToken).ConfigureAwait(false);
+        return publication;
+    }
+
+    /// <summary>
+    /// Retrieves a validated publication and its strong ETag. Supply that ETag to PublishAsync
+    /// when updating the publication so a stale writer cannot silently overwrite a newer revision.
+    /// </summary>
+    public async Task<CreatorNodePublicationSnapshot> GetPublicationSnapshotAsync(
+        string publicationId,
+        CancellationToken cancellationToken = default)
+    {
+        (ChannelPublication publication, string? etag) = await GetPublicationCoreAsync(
+            publicationId, requireStrongETag: true, cancellationToken).ConfigureAwait(false);
+        return new CreatorNodePublicationSnapshot(publication, etag!);
+    }
+
+    private async Task<(ChannelPublication Publication, string? ETag)> GetPublicationCoreAsync(
+        string publicationId,
+        bool requireStrongETag,
+        CancellationToken cancellationToken)
+    {
         if (string.IsNullOrWhiteSpace(publicationId) || publicationId.Length > 200 ||
             publicationId.Any(char.IsControl) || publicationId is "." or "..")
             throw new ArgumentException("Publication ID must be a non-empty opaque identifier of at most 200 characters.", nameof(publicationId));
@@ -101,7 +127,11 @@ public sealed class CreatorNodeClient
             throw new InvalidDataException("The Node returned an invalid publication manifest: " +
                 string.Join("; ", errors.Select(error => error.Message)));
 
-        return publication;
+        System.Net.Http.Headers.EntityTagHeaderValue? etag = response.Headers.ETag;
+        if (requireStrongETag && (etag is null || etag.IsWeak))
+            throw new InvalidDataException("The Node did not return a strong ETag required for a conditional publication update.");
+
+        return (publication, etag?.ToString());
     }
 
     /// <summary>
@@ -186,8 +216,14 @@ public sealed class CreatorNodeClient
             throw new InvalidDataException("Downloaded media SHA-256 does not match the expected asset descriptor.");
     }
 
-    /// <summary>Publishes a manifest only when the caller explicitly invokes this method.</summary>
-    public async Task PublishAsync(ChannelPublication publication, CancellationToken cancellationToken = default)
+    /// <summary>
+    /// Publishes a new manifest with a create-only precondition, or updates an existing manifest
+    /// only when the caller supplies the current strong ETag returned by GetPublicationSnapshotAsync.
+    /// </summary>
+    public async Task PublishAsync(
+        ChannelPublication publication,
+        string? expectedETag = null,
+        CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(publication);
         IReadOnlyList<PublicationValidationError> errors = PublicationValidator.Validate(publication);
@@ -195,9 +231,28 @@ public sealed class CreatorNodeClient
             throw new ArgumentException("The publication failed validation: " +
                 string.Join("; ", errors.Select(error => error.Message)), nameof(publication));
 
-        using HttpResponseMessage response = await _httpClient.PutAsJsonAsync(
-            new Uri(_baseUri, $"v1/channels/{Uri.EscapeDataString(publication.PublicationId)}"),
-            publication, JsonOptions, cancellationToken).ConfigureAwait(false);
+        using var request = new HttpRequestMessage(
+            HttpMethod.Put,
+            new Uri(_baseUri, $"v1/channels/{Uri.EscapeDataString(publication.PublicationId)}"))
+        {
+            Content = JsonContent.Create(publication, options: JsonOptions)
+        };
+
+        if (expectedETag is null)
+        {
+            request.Headers.IfNoneMatch.Add(new System.Net.Http.Headers.EntityTagHeaderValue("*"));
+        }
+        else
+        {
+            if (!System.Net.Http.Headers.EntityTagHeaderValue.TryParse(expectedETag, out var etag) ||
+                etag.IsWeak)
+                throw new ArgumentException("Expected ETag must be one valid strong entity tag.", nameof(expectedETag));
+
+            request.Headers.IfMatch.Add(etag);
+        }
+
+        using HttpResponseMessage response = await _httpClient.SendAsync(
+            request, HttpCompletionOption.ResponseHeadersRead, cancellationToken).ConfigureAwait(false);
         response.EnsureSuccessStatusCode();
     }
 
