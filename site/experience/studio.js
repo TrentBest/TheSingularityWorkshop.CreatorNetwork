@@ -31,7 +31,7 @@ function render(){
   const card=document.createElement("article");card.className="content-card";
   const art=document.createElement("div");art.className="content-art "+item.kind;
   const embed=youtubeEmbed(item.url||"");
-  const directMedia=/\\.(mp4|webm|ogg)(?:[?#].*)?$/i.test(item.url||"");
+  const directMedia=/\.(mp4|webm|ogg)(?:[?#].*)?$/i.test(item.url||"");
   art.textContent=item.kind==="video"?"▶":item.kind==="writing"?"✎":item.kind==="experience"?"✧":"◇";
   if(embed){const frame=document.createElement("iframe");frame.src=embed;frame.title=item.title+" video";frame.loading="lazy";frame.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";frame.allowFullscreen=true;frame.referrerPolicy="strict-origin-when-cross-origin";art.textContent="";art.append(frame)}
   else if(directMedia){const video=document.createElement("video");video.src=safeUrl(item.url);video.controls=true;video.preload="metadata";video.setAttribute("aria-label",item.title);art.textContent="";art.append(video)}
