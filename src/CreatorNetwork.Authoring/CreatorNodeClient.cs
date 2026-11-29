@@ -82,9 +82,9 @@ public sealed class CreatorNodeClient
         string publicationId,
         CancellationToken cancellationToken = default)
     {
-        (ChannelPublication publication, _) = await GetPublicationCoreAsync(
+        var result = await GetPublicationCoreAsync(
             publicationId, requireStrongETag: false, cancellationToken).ConfigureAwait(false);
-        return publication;
+        return result.Publication;
     }
 
     /// <summary>
@@ -95,9 +95,11 @@ public sealed class CreatorNodeClient
         string publicationId,
         CancellationToken cancellationToken = default)
     {
-        (ChannelPublication publication, string? etag) = await GetPublicationCoreAsync(
+        var result = await GetPublicationCoreAsync(
             publicationId, requireStrongETag: true, cancellationToken).ConfigureAwait(false);
-        return new CreatorNodePublicationSnapshot(publication, etag!);
+        return new CreatorNodePublicationSnapshot(
+            result.Publication,
+            result.ETag ?? throw new InvalidDataException("The Node did not return a strong ETag."));
     }
 
     private async Task<(ChannelPublication Publication, string? ETag)> GetPublicationCoreAsync(
@@ -220,9 +222,14 @@ public sealed class CreatorNodeClient
     /// Publishes a new manifest with a create-only precondition, or updates an existing manifest
     /// only when the caller supplies the current strong ETag returned by GetPublicationSnapshotAsync.
     /// </summary>
+    public Task PublishAsync(
+        ChannelPublication publication,
+        CancellationToken cancellationToken = default) =>
+        PublishAsync(publication, expectedETag: null, cancellationToken);
+
     public async Task PublishAsync(
         ChannelPublication publication,
-        string? expectedETag = null,
+        string? expectedETag,
         CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(publication);
