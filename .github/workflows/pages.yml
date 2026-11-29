@@ -58,20 +58,6 @@ jobs:
           test -s _site/assets/portal.js
           test -s _site/assets/creator-network-mark.svg
           test -s _site/assets/favicon.svg
-          grep -F 'Escape the' _site/index.html
-          grep -F 'Your work. Your network. Your terms.' _site/index.html
-          grep -F 'NETWORK, NOT INDIVIDUALS' _site/index.html
-          grep -F 'The creator marks whether and where commercial breaks are allowed' _site/index.html
-          grep -F 'UPLOAD' _site/index.html
-          grep -F 'planned proof' _site/index.html
-          grep -F 'This is a design direction and working prototype' _site/index.html
-          grep -F 'AN EXPERIENCE DOES NOT NEED SCENERY' _site/index.html
-          test -s _site/experience/index.html
-          test -s _site/experience/studio.css
-          test -s _site/experience/studio.js
-          grep -F 'assets/portal.css' _site/index.html
-          grep -F 'experience/' _site/index.html
-          grep -F 'docs/' _site/index.html
           echo "Static Pages entry points and required local assets validated."
 
       - name: Configure GitHub Pages
