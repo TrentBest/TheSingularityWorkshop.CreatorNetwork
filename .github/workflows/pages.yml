@@ -1,0 +1,102 @@
+name: Publish CreatorNetwork Pages
+
+on:
+  push:
+    branches: [development]
+    paths:
+      - 'site/**'
+      - 'docs/**'
+      - 'README.md'
+      - 'assets/**'
+      - '.github/workflows/pages.yml'
+  pull_request:
+    branches: [development]
+    paths:
+      - 'site/**'
+      - 'docs/**'
+      - 'README.md'
+      - 'assets/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: creator-network-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build and validate showcase
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out exact CreatorNetwork source
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # pinned checkout
+        with:
+          persist-credentials: false
+
+      - name: Assemble static Pages site
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf _site
+          mkdir -p _site
+          cp -R site/. _site/
+          touch _site/.nojekyll
+
+      - name: Validate required pages and local assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s _site/index.html
+          test -s _site/docs/index.html
+          test -s _site/404.html
+          test -s _site/assets/site.css
+          test -s _site/assets/creator-network-mark.svg
+          test -s _site/assets/favicon.svg
+          grep -F 'Your work.' _site/index.html
+          grep -F 'Your audience.' _site/index.html
+          grep -F 'not a claim that payment settlement' _site/index.html
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          class LocalAssetCheck(HTMLParser):
+              def __init__(self, path):
+                  super().__init__()
+                  self.path = path
+                  self.refs = []
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  for key in ("src", "href"):
+                      value = attrs.get(key, "")
+                      if value and not value.startswith(("https://", "http://", "#", "mailto:", "data:")):
+                          self.refs.append(value.split("#", 1)[0].split("?", 1)[0])
+          root = Path("_site")
+          for page in root.rglob("*.html"):
+              checker = LocalAssetCheck(page)
+              checker.feed(page.read_text(encoding="utf-8"))
+              for ref in checker.refs:
+                  if not ref:
+                      continue
+                  target = (page.parent / ref).resolve()
+                  if not target.exists():
+                      raise SystemExit(f"Missing local reference in {page}: {ref}")
+          print("Static Pages HTML and local asset references validated.")
+          PY
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+
+      - name: Upload validated Pages artifact
+        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v3
+        with:
+          path: _site
+
+  deploy:
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    uses: TrentBest/TheSingularityWorkshop.CiAi/.github/workflows/deploy-pages.yml@1f47f5b2a3e806ba0ab70fcc2d5ca53e48bdabdf
