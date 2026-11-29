@@ -58,9 +58,9 @@ jobs:
           test -s _site/assets/portal.js
           test -s _site/assets/creator-network-mark.svg
           test -s _site/assets/favicon.svg
-          grep -F 'Your content.' _site/index.html
-          grep -F 'Your server.' _site/index.html
-          grep -F 'Your rules.' _site/index.html
+          grep -F 'Many creators.' _site/index.html
+          grep -F 'One server.' _site/index.html
+          grep -F 'Independent spaces.' _site/index.html
           grep -F 'Control the discovery rules, not somebody else' _site/index.html
           grep -F 'This is a design direction and working prototype' _site/index.html
           grep -F 'AN EXPERIENCE DOES NOT NEED SCENERY' _site/index.html
