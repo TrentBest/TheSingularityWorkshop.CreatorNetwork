@@ -45,4 +45,12 @@
   }
   buttons.forEach(button => button.addEventListener("click", () => selectNode(button.dataset.node)));
   document.documentElement.classList.add("portal-ready");
+  const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduceMotion) {
+    document.body.classList.add("intro-running");
+    window.setTimeout(() => {
+      document.body.classList.remove("intro-running");
+      document.body.classList.add("intro-complete");
+    }, 9000);
+  }
 })();
