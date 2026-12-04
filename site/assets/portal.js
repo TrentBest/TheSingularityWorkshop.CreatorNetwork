@@ -96,6 +96,6 @@
     window.setTimeout(() => {
       document.body.classList.remove("intro-running");
       document.body.classList.add("intro-complete");
-    }, 10800);
+    }, 6600);
   }
 })();
