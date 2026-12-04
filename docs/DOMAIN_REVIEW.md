@@ -627,7 +627,22 @@ Do not choose a bespoke push protocol or assume ActivityPub solves this lifecycl
 
 No inspected evidence in this review establishes production multi-tenant isolation, subscriber relationship management, notification-event processing, or push/email delivery in CreatorNetwork. The existing loopback Node remains a development proof and must not be presented as a public multi-tenant host. These requirements extend the Issue #7 domain/trust review; they do not bypass its gate. First audit existing Profiles, host authorization, repository, cache, and provider contracts for reusable boundaries, then propose the smallest independent-host test fixture. No public endpoint, production push integration, or tenant onboarding flow is authorized by this documentation change.
 
+## 13.10 User-directed discovery and cross-server feeds (2026-11-29)
 
+The primary product promise is escaping opaque recommendation algorithms, not eliminating scrolling feeds. Users should be able to choose multiple servers/domains and browse their content in a companion WebApp or AnyApp, with visible provenance, named ordering rules, source controls, and direct canonical-origin paths. Multi-creator hosting remains a supporting capability rather than the headline.
+
+A shared knowledge base is proposed to facilitate cross-server discovery. It may describe servers/domains, creator references, publications and immutable revisions, topics/formats, canonical origins, provenance, freshness, and discovery/update endpoints. It is a coordination/index layer—not a universal identity provider, content host, access-control authority, or exclusive ranking engine. Independent indexes and direct origin access remain necessary so the knowledge base cannot become the next single point of editorial or discovery control.
+
+The domain model must separate:
+- Catalog/index records from canonical publication authority.
+- Feed-source selection from follow/subscription relationships.
+- Feed inclusion and ordering from notification eligibility.
+- Discovery metadata from host authentication and current authorization.
+- Release/update signals from the transport used to deliver them.
+
+The proposed first proof is two independently addressed test servers, one discovery index, a user-selected two-domain chronological feed, visible source/creator/revision/inclusion reason, source removal without source mutation, deduplicated revision updates, and canonical-origin access enforcement. An index outage must not erase creator origins or prevent direct access.
+
+**Current disposition:** this is product direction and discovery-domain review only. No production knowledge base, federated catalog, cross-server feed, WebApp/AnyApp companion, or notification network is established by current evidence. Issue #7 remains open. Audit existing publication, provenance, Profiles, host authorization, and provider contracts before proposing implementation. Do not add public federation/index endpoints or production companion integrations until the review gate and a small independently testable vertical-slice proposal are satisfied.
 
 ### 13.11 Creator-operated origins and the StoryBuilder narrative boundary
 
@@ -645,21 +660,3 @@ The public Creator Exchange journey should remain truthful and optional: create 
 
 <!-- THE SINGULARITY WORKSHOP FOOTER -->
 <p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/Avatar.jpg" alt="The Singularity Workshop avatar" width="180" /></p>
-
-
-## 13.10 User-directed discovery and cross-server feeds (2026-11-29)
-
-The primary product promise is escaping opaque recommendation algorithms, not eliminating scrolling feeds. Users should be able to choose multiple servers/domains and browse their content in a companion WebApp or AnyApp, with visible provenance, named ordering rules, source controls, and direct canonical-origin paths. Multi-creator hosting remains a supporting capability rather than the headline.
-
-A shared knowledge base is proposed to facilitate cross-server discovery. It may describe servers/domains, creator references, publications and immutable revisions, topics/formats, canonical origins, provenance, freshness, and discovery/update endpoints. It is a coordination/index layer—not a universal identity provider, content host, access-control authority, or exclusive ranking engine. Independent indexes and direct origin access remain necessary so the knowledge base cannot become the next single point of editorial or discovery control.
-
-The domain model must separate:
-- Catalog/index records from canonical publication authority.
-- Feed-source selection from follow/subscription relationships.
-- Feed inclusion and ordering from notification eligibility.
-- Discovery metadata from host authentication and current authorization.
-- Release/update signals from the transport used to deliver them.
-
-The proposed first proof is two independently addressed test servers, one discovery index, a user-selected two-domain chronological feed, visible source/creator/revision/inclusion reason, source removal without source mutation, deduplicated revision updates, and canonical-origin access enforcement. An index outage must not erase creator origins or prevent direct access.
-
-**Current disposition:** this is product direction and discovery-domain review only. No production knowledge base, federated catalog, cross-server feed, WebApp/AnyApp companion, or notification network is established by current evidence. Issue #7 remains open. Audit existing publication, provenance, Profiles, host authorization, and provider contracts before proposing implementation. Do not add public federation/index endpoints or production companion integrations until the review gate and a small independently testable vertical-slice proposal are satisfied.
