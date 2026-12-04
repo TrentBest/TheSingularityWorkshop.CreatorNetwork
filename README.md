@@ -74,7 +74,7 @@ The current code proves important parts, not the complete platform:
 5. Run an in-memory museum consumer that selects a source-approved representation for a requested action.
 6. Exercise the local v1 Creator Node and its host authorization/conditional-write seams.
 
-The existing `creator-network.channel/1` contract and current vertical slice pass in the [latest CI run](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/45755257347). The default Node remains loopback-only. A provider-backed independent publisher/consumer, two-provider export/import, and production identity/rights/sharing enforcement are the next proof—not claims about the current implementation.
+The existing `creator-network.channel/1` contract and current vertical slice passed in [CI run #46232577203](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/46232577203). The separate-process publisher/consumer proves one local HTTP provider boundary; the default Node remains loopback-only. A second independent provider, two-provider export/import, and production identity/rights/sharing enforcement remain the next proofs—not claims about the current implementation.
 
 ## 🟪 05 — Build the open network
 
