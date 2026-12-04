@@ -13,6 +13,21 @@ This document is the coordination contract for AI-assisted work in CreatorNetwor
 - Report the exact commit, tests/workflows executed, and outcomes. Distinguish verified results from unverified implementation and design intent.
 - **One publication interface per release:** `creator-network.channel/1` is the sole current publication wire contract. Do not add a second publication schema identifier, a parallel DTO, or a compatibility generation alongside it. If a future breaking contract is justified, reconcile every producer, consumer, adapter, test, sample, and document as one coordinated release change; do not span interface generations within a release, especially a pre-release package. Preserve the current contract until that complete migration is ready.
 
+
+
+## Package-aware release branch semantics — mandatory
+
+Branch meaning depends on whether this package has actually been published, not merely on the existence or name of a branch.
+
+- **Never published:** `development` is the authoritative source of truth. `master` is pre-release scaffolding, not a released-package baseline, and may be identical to `development`. Before the first release, the owner may replace/reset the pre-release `master` tree to the verified, approved `development` candidate. Do not preserve artificial pre-release history as though it represented a NuGet release.
+- **Previously published:** `master` must represent the exact source commit corresponding to the latest successfully published NuGet package. `development` remains the active forward-moving source. Do not move `master` merely to make it match newer development work.
+- **First release transition:** after the exact candidate has passed its release gates and the owner explicitly authorizes publication, publish that approved candidate. Establish `master` at the exact released source commit. Afterward, development may advance independently.
+- **Classification evidence:** verify publication history from the authoritative NuGet feed and release/publish evidence. Do not infer that a package was published from a project file, version string, tag, successful pack job, skipped publish job, or branch name.
+- **Branch count:** the permanent target remains exactly `master` and `development`. For an unreleased package, equality is normal and desirable; for a released package, divergence is normal after subsequent development.
+- **Authorization boundary:** this policy describes the intended release model; it is not blanket permission to publish, force-push, replace a branch, merge, delete branches, or deploy. Obtain explicit owner authorization for the specific operation. Never publish NuGet packages without explicit authorization.
+
+When auditing, record the package's verified publication state as `never-published` or `published`, the latest published version and source SHA when applicable, both branch SHAs, and the evidence used to classify it. If publication state cannot be verified, mark it `unknown` and preserve both refs until clarified.
+
 ## Mandatory domain gate
 
 Before feature expansion, review [Issue #7](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/issues/7) and [the domain review](docs/DOMAIN_REVIEW.md). Keep the review evidence-based; inspect actual source contracts and development branches before introducing dependencies or assuming capabilities.
@@ -31,7 +46,7 @@ Before making provenance, derivative, rights-aware representation, creator-venue
 - **FSM_COS:** resolve and assemble MicroBundle-based runtime capabilities. Do not add editor metadata to `RuntimeManifest`; do not make FSM_COS the editor, media engine, scheduler, or application UI.
 - **MicroBundleDomain / MicroBundleRepository:** MicroBundle meaning and artifact retrieval. Reuse the existing `ExperienceManifest` / artifact identity contract from Experiences and `IExperienceRepository`, `IExperienceCatalog`, `ExperienceArtifact`, and `ExperiencePublication` from MicroBundleRepository for Experience publication and immutable artifact delivery. Do not create parallel Experience artifact/publication DTOs or a second artifact store in CreatorNetwork. Coordinate missing local providers, catalog concurrency, or cache behavior with the owning repository through issues/PRs. Keep Experience artifacts, MicroBundle artifacts, and non-executable typed resources distinct; do not assume executable artifacts and recorded media share storage or threat semantics.
 - **UserIO:** source selection, capture, and permission lifecycle. Consume finalized capture output rather than rebuilding device capture in CreatorNetwork.
-- **FSM_Execution:** general workflow sequencing, cancellation, run status, and structured outcomes. CreatorNetwork provides narrow domain operations and remains usable headlessly. CreatorNetwork provides narrow domain operations and remains usable headlessly.
+- **FSM_Execution:** general workflow sequencing, cancellation, run status, and structured outcomes. CreatorNetwork provides narrow domain operations and remains usable headlessly.
 - **GUI:** optional host-selected presentation; not the authoritative workflow or run state.
 - **Artifact/resource providers and repositories:** byte storage/delivery, integrity verification, and cache/replication mechanics behind provider-neutral contracts. MicroBundle artifacts, Experience artifacts, and non-executable resources remain distinct kinds with different lifecycle and trust semantics. Hashes prove byte equality, not identity or rights.
 - **FSM_COS + host:** FSM_COS composes verified MicroBundle capabilities; the host owns artifact resolution integration, execution authorization, runtime lifecycle, and presentation. A valid digest is not permission to execute.
@@ -85,17 +100,3 @@ Every substantial work session should state:
 
 <!-- THE SINGULARITY WORKSHOP FOOTER -->
 <p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/Avatar.jpg" alt="The Singularity Workshop avatar" width="180" /></p>
-
-
-## Package-aware release branch semantics — mandatory
-
-Branch meaning depends on whether this package has actually been published, not merely on the existence or name of a branch.
-
-- **Never published:** `development` is the authoritative source of truth. `master` is pre-release scaffolding, not a released-package baseline, and may be identical to `development`. Before the first release, the owner may replace/reset the pre-release `master` tree to the verified, approved `development` candidate. Do not preserve artificial pre-release history as though it represented a NuGet release.
-- **Previously published:** `master` must represent the exact source commit corresponding to the latest successfully published NuGet package. `development` remains the active forward-moving source. Do not move `master` merely to make it match newer development work.
-- **First release transition:** after the exact candidate has passed its release gates and the owner explicitly authorizes publication, publish that approved candidate. Establish `master` at the exact released source commit. Afterward, development may advance independently.
-- **Classification evidence:** verify publication history from the authoritative NuGet feed and release/publish evidence. Do not infer that a package was published from a project file, version string, tag, successful pack job, skipped publish job, or branch name.
-- **Branch count:** the permanent target remains exactly `master` and `development`. For an unreleased package, equality is normal and desirable; for a released package, divergence is normal after subsequent development.
-- **Authorization boundary:** this policy describes the intended release model; it is not blanket permission to publish, force-push, replace a branch, merge, delete branches, or deploy. Obtain explicit owner authorization for the specific operation. Never publish NuGet packages without explicit authorization.
-
-When auditing, record the package's verified publication state as `never-published` or `published`, the latest published version and source SHA when applicable, both branch SHAs, and the evidence used to classify it. If publication state cannot be verified, mark it `unknown` and preserve both refs until clarified.
