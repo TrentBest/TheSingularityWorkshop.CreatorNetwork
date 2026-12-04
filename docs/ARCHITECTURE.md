@@ -20,7 +20,7 @@ This document describes the intended system boundary. It distinguishes portable 
 | Discovery provider | Indexing, search, feeds, recommendations under a declared policy | Exclusive authority over which publications exist |
 | Subscription relationship | User-controlled relationship, with consent and privacy constraints | An unexportable provider-owned graph |
 | Client / manifestation | Playback, presentation, accessibility, interaction, user choice | Canonical ownership of publication |
-| Foundry | General Hub workflow validation, sequencing, cancellation, status, and structured outcomes when CreatorNetwork operations are invoked as a Hub workflow | CreatorNetwork's domain data, publication rules, or media storage |
+| FSM_Execution | General Hub workflow validation, sequencing, cancellation, status, and structured outcomes when CreatorNetwork operations are invoked as a Hub workflow | CreatorNetwork's domain data, publication rules, or media storage |
 | GUI | Optional presentation when a host chooses to present a workflow or publication | Workflow execution, authoritative run state, or mandatory presentation for headless use |
 | FSM_COS | Resolves and assembles MicroBundle-based runtime capabilities when a host needs composition | General Hub workflow execution, creator registry, media network, or universal recommendations |
 
@@ -45,16 +45,16 @@ CreatorNetwork must not fork Profiles' domain semantics or treat a publication D
 
 See [Profiles Integration](PROFILES_INTEGRATION.md) for the mapping flow and acceptance checks.
 
-## 4. Foundry owns general workflow execution
+## 4. FSM_Execution owns general workflow execution
 
 CreatorNetwork is a domain capability provider. It must not implement a second general-purpose workflow scheduler, run-state model, cancellation system, or generic orchestration engine.
 
 - CreatorNetwork owns domain operations such as validating a publication, ingesting an asset, publishing a manifest, and exporting content.
-- When a Hub-managed workflow needs to sequence those operations, Foundry owns workflow validation, sequencing, cancellation, status, and structured outcomes.
-- Any CreatorNetwork-to-Foundry integration should be a narrow registered handler/adapter over real, tested domain operations. Do not add a Foundry dependency merely to document the relationship, and do not invent handler APIs before the actual Foundry contract is verified.
-- CreatorNetwork remains usable independently and headlessly; Foundry is not required for direct domain use.
+- When a Hub-managed workflow needs to sequence those operations, FSM_Execution owns workflow validation, sequencing, cancellation, status, and structured outcomes.
+- Any CreatorNetwork-to-FSM_Execution integration should be a narrow registered handler/adapter over real, tested domain operations. Do not add a FSM_Execution dependency merely to document the relationship, and do not invent handler APIs before the actual FSM_Execution contract is verified.
+- CreatorNetwork remains usable independently and headlessly; FSM_Execution is not required for direct domain use.
 - GUI is optional presentation selected by the host. It does not execute the workflow or own authoritative run state.
-- FSM_COS may assemble capabilities for a host, but composition is not a substitute for Foundry's workflow lifecycle.
+- FSM_COS may assemble capabilities for a host, but composition is not a substitute for FSM_Execution's workflow lifecycle.
 
 ## 5. Contract before implementation
 
@@ -92,7 +92,7 @@ Rights are action-specific and scoped to the actual resource or representation. 
 ## 8. Relationship to the Workshop ecosystem
 
 - **Profiles** provides the domain vocabulary for profile identity and observer-specific disclosure. CreatorNetwork uses an adapter rather than serializing private profile state into public manifests.
-- **Foundry** owns general Hub workflow execution and run lifecycle. CreatorNetwork exposes domain operations; it does not recreate orchestration.
+- **FSM_Execution** owns general Hub workflow execution and run lifecycle. CreatorNetwork exposes domain operations; it does not recreate orchestration.
 - **GUI** provides optional presentation chosen by the Hub/host; headless use must remain possible.
 - **FSM_COS** may assemble capabilities for a host that consumes CreatorNetwork; it should not absorb identity, publishing, discovery, or media responsibilities.
 - **MicroBundleDomain** remains authoritative for MicroBundle domain concepts. Use stable references and existing contracts where they add value.
