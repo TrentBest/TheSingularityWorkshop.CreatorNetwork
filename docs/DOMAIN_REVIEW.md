@@ -131,7 +131,7 @@ The evidence above is source inspection recorded in [Issue #7](https://github.co
 | `CreatorNetwork.Contracts` publication/content-reference DTOs and validator | **Keep provisionally; revise against the broader domain** | Useful provider-neutral wire types, but current channel/media fields and validation do not yet define a general Experience/artifact publication lifecycle, finalized-reference linkage, monotonic revision policy, rights decision, or host authorization. |
 | Loopback file-backed Creator Node | **Keep as a local development prototype** | Useful HTTP/persistence proving surface. It is unauthenticated and not a production network or private-audience boundary. Keep loopback-only. |
 | Streaming media ingest, SHA-256, finalized descriptor, range delivery | **Keep as one resource-provider fixture** | Useful bounded streaming and integrity primitives, but they do not define CreatorNetwork's root domain. Source review found normal exception cleanup in code, while tests do not assert all temporary-file cleanup paths; crash orphan sweeping is not established. |
-| Publication-to-resource linkage and revisions | **Revise after policy decisions** | Source trace confirmed publication writes do not resolve references against finalized asset descriptors, enforce monotonic revisions, or retain prior revisions. These are contract gaps, not merely documentation gaps. |
+| Publication-to-resource linkage and revisions | **Keep bounded revision guard; revise linkage/history after policy decisions** | Current `FilePublicationStore` enforces strictly increasing creator-assigned revisions, serializes writes per publication within one process, uses atomic file replacement, and supports conditional ETag writes. It stores only the current manifest; it does not retain revision history or resolve each `ContentReference` against finalized asset descriptors. The single-process lock does not establish multi-process/shared-host concurrency. |
 | Profiles adapter | **Keep provisionally** | The adapter is a narrow integration experiment; identity projection/disclosure does not itself authenticate the caller or authorize publication. Require CI and fail-closed projection tests. |
 | Experience authoring/build workflow | **Missing domain seam; upstream in Experiences** | Current packaging does not establish editability support, unsupported-content rejection, deterministic finalization, or editor-only root exclusion. Do not try to fix this by adding editor fields to FSM_COS RuntimeManifest. |
 | Current README and theory/architecture docs | **Keep and reconcile** | The docs name the ecosystem boundaries, but the implementation and current runnable slice remain channel/media-centered. End-user claims must match code and tested behavior. |
@@ -727,6 +727,32 @@ At exact CreatorNetwork source SHA `abb59822ba64fc31cb1a5ec4a0531598d7237058`:
 - CiAi evidence [run 47689712824](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47689712824) failed before report serialization because GitHub returned a one-second inverted start/completion interval for the intentionally skipped deploy job. This provider/observer compatibility defect is tracked in [CiAi #126](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/126). The observer remains fail-closed; no CreatorNetwork workflow was weakened to hide the provider anomaly.
 
 The Page is still a static artifact, not a deployment or public CreatorNetwork service. This contribution does not close Issue #7 and authorizes no public hosting, endpoint, federation, new media/publication schema, release, or deployment.
+
+
+## 13.16 Current publication-route and authorization implementation audit (2026-12-06)
+
+A focused source-and-test pass against current CreatorNetwork `development` (source SHA `fed551d0342e3cf55af9f86cd958cd7ba3b4997a`) refines several earlier disposition statements. Exact implementation paths: `src/CreatorNetwork.Node/Program.cs`, `ICreatorNetworkAccessPolicy.cs`, and `FilePublicationStore.cs`; contract paths: `ChannelPublication.cs`, `PublicationValidator.cs`, `ProvenanceGraphValidator.cs`, `RightsDeclaration.cs`, and `RepresentationOffer.cs`. Tests include `CreatorNodeAuthorizationTests.cs`, `FilePublicationStoreTests.cs`, `ProvenanceGraphValidatorTests.cs`, and `RightsAndRepresentationTests.cs`.
+
+### What is implemented now
+
+- Publication GET and asset GET call the host policy before store lookup or returning descriptors, ETags, conditional responses, range metadata, or bytes. Asset PUT calls the policy before ingesting the request body.
+- Publication PUT checks route/body identifier consistency and structural `PublicationValidator` errors, then calls `CanWritePublicationAsync`. For requests that reach the policy, a denial returns 403. Read denials return 404 to avoid disclosing resource existence.
+- Publication PUT requires either `If-None-Match: *` for create-only or one syntactically valid strong `If-Match` ETag for update. The store rejects non-increasing revisions, serializes writes per publication with an in-process semaphore, writes a temporary file, and atomically replaces the current manifest. Focused tests cover missing/stale/duplicate conditional headers, strictly increasing revisions, concurrent stale writers within one store instance, persistence across store recreation, and denied policy decisions.
+- Provenance, rights declarations, and representation offers have separate structural validators. The cross-reference offer validator checks that the supplied provenance output and rights resource match the exact alternative artifact, that the source is an input, and that the referenced rights declaration is asserted rather than disputed/withdrawn.
+
+### What those checks do not establish
+
+- The publication store retains only the latest manifest. It does not preserve a revision ledger or historical snapshots, and it does not resolve publication content references against finalized asset descriptors.
+- The write semaphore is process-local. The implementation explicitly does not support concurrent multi-process writers or shared-directory hosting.
+- The publication HTTP route does not persist or evaluate provenance, rights declarations, or representation offers as part of the channel write. Their validators do not authenticate the claimant, verify evidence, determine legal permission, or authorize a viewer.
+- For channel PUT, route/body mismatch and publication structural validation occur before `CanWritePublicationAsync`. Therefore a malformed or mismatched request may receive a 400 before the host policy is consulted; the 403 guarantee applies to a structurally valid, route-matched request that reaches the policy. The security documentation now states this ordering explicitly. A future host contract should decide whether authentication must be separated from resource-specific authorization so anonymous malformed requests do not receive a validation oracle.
+- The built-in policy is loopback-only and is not suitable for public or private multi-user hosting.
+
+### Cross-repository coordination check
+
+The current StoryBuilder `site/destinations.json` at checked revision `c4e58b23e3b2480d0c782873df2f99fa727fa6ae` contains 22 destination records and no CreatorNetwork / Creator Exchange entry. StoryBuilder #21 owns that shared destination register; CreatorNetwork has not edited StoryBuilder's canon unilaterally. The/Architect's repository identity and host-consumer contract were not established by installed-repository or repository-name searches, so no integration is attributed to it.
+
+**Disposition:** This is a documentation correction and discovery result, not authorization to add endpoint/schema surface or to expose the Node. Issue #7 remains open. Before a vertical slice is approved, decide whether publication revision history is required, how content references bind to finalized artifacts/origins/audiences, and how authentication is separated from resource authorization; then test the chosen contract with an independent consumer and provider.
 
 <!-- THE SINGULARITY WORKSHOP FOOTER -->
 <p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/Avatar.jpg" alt="The Singularity Workshop avatar" width="180" /></p>
