@@ -658,5 +658,37 @@ The public Creator Exchange journey should remain truthful and optional: create 
 
 **Current disposition:** these are product and operating requirements for Issue #7 review. They authorize no new public endpoint, tenant onboarding, self-hosting installer, notification transport, federation, monetization, or Pages deployment. Keep implementation claims tied to domain-owned source and exact evidence.
 
+## 13.12 Cinematic media and original-audio delivery boundary (2026-12-06)
+
+The StoryBuilder-coordinated cinematic Pages work adds a concrete media use case, but it does not change CreatorNetwork's domain root or authorize feature expansion. CreatorNetwork remains the publication, provenance/rights, discovery/addressing, and replaceable-provider coordination plane. Audio is one typed resource family alongside other creator-authored resources; it is not a reason to turn CreatorNetwork into a DAW, capture runtime, encoder, or browser player.
+
+### Ownership decisions
+
+| Concern | Owning boundary | CreatorNetwork relationship |
+|---|---|---|
+| Compose, synthesize, edit, mix, render, and encode original music/effects | Creator audio tool; proposed SingularitySFX is tracked by [Experiences #72](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/issues/72), but its repository is not yet established | Accept only finalized outputs through a future approved publication/provider workflow |
+| Microphone/device selection and capture permission | Host-owned adapter / FSM_UserIO and platform | Do not duplicate capture or infer consent to publish from device permission |
+| Experience scene, cue timing, arrangement, accessibility, and presentation | Experiences and the actual Pages/AnyApp/WebApp host | Publish stable references; do not own playback lifecycle |
+| Immutable MicroBundle artifacts and their repository lifecycle | MicroBundleDomain / MicroBundleRepository | Reference owning artifact contracts; do not create a competing artifact store |
+| Media byte ingest, storage, integrity, range delivery, and replication | Replaceable media provider | Current Creator Node is only a loopback development fixture |
+| Creator identity, persona projection, and disclosure | Profiles plus trusted host | Reference approved identity projection; authentication and authorization remain host-enforced |
+| Rights assertions, provenance, disputes, and permitted-use decisions | CreatorNetwork trust domain coordinated with rights-holder/host policy | Preserve claims and evidence distinctions; metadata is not proof of legal permission |
+
+### Verified current capability and explicit non-capability
+
+At the inspected source implementation commit `70288aba5659ca956a2b70836531754ced098322`, `CreatorNetwork.Node` binds to `127.0.0.1:5080`, delegates publication and asset operations to `ICreatorNetworkAccessPolicy`, and defaults to `LoopbackDevelopmentAccessPolicy`. `FileMediaStore` provides bounded streaming ingest, SHA-256/length verification, immutable finalized asset IDs, and range-capable reads. `CreatorNodeClient` transfers already-produced streams and verifies downloaded bytes. These are local transport primitives only.
+
+No inspected evidence establishes CreatorNetwork composition/editing/synthesis, audio encoding/transcoding, microphone capture, browser playback, synchronized stem playback, public media hosting, production authentication/authorization, rights verification, or independent-host media migration. The current CI publisher/consumer proof does not establish a Pages browser audio experience. The cinematic media plan is documented separately in [Cinematic Media Delivery](CINEMATIC_MEDIA_DELIVERY.md).
+
+### Browser and portability boundary
+
+For static Pages, the browser is the playback host and should load immutable, versioned media from the selected static asset origin. It should start audio only after an explicit visitor action, expose mute/volume/replay, retain a useful silent path, and load optional layers only when needed. A Pages scene must not acquire a CreatorNetwork runtime dependency merely to play its own assets. AnyApp/WebApp may provide different host adapters over the same portable references.
+
+A byte digest proves integrity, not authorship, copyright ownership, or permission. A public URL is not an authorization grant. Any future rights-aware publication or migration path must distinguish creator assertion, evidence, rights-holder authority, host authorization, audience scope, and legal permission. A device-capture grant is not consent to upload, publish, redistribute, or commercially use the resulting work.
+
+### Gate disposition
+
+The immediate CreatorNetwork contribution is **discovery and domain alignment**, not a new audio schema, endpoint, playback package, or public media service. The bounded next proof may be proposed only after the Issue #7 deliverables and host/trust decisions are reviewed: a small set of original finalized assets, explicit creator confirmation, exact attribution/rights records, local ingest and independent byte verification, and a separate static Pages consumer that plays without CreatorNetwork runtime calls. Public hosting, real creator publication, deployment, package release, credentials, and live streaming remain outside this authorization.
+
 <!-- THE SINGULARITY WORKSHOP FOOTER -->
 <p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/Avatar.jpg" alt="The Singularity Workshop avatar" width="180" /></p>
