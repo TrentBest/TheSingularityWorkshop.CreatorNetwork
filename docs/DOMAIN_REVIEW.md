@@ -690,5 +690,15 @@ A byte digest proves integrity, not authorship, copyright ownership, or permissi
 
 The immediate CreatorNetwork contribution is **discovery and domain alignment**, not a new audio schema, endpoint, playback package, or public media service. The bounded next proof may be proposed only after the Issue #7 deliverables and host/trust decisions are reviewed: a small set of original finalized assets, explicit creator confirmation, exact attribution/rights records, local ingest and independent byte verification, and a separate static Pages consumer that plays without CreatorNetwork runtime calls. Public hosting, real creator publication, deployment, package release, credentials, and live streaming remain outside this authorization.
 
+## 13.13 Workshop ecosystem contract audit (2026-12-06)
+
+The cross-repository source audit is recorded in [Workshop Ecosystem Contract Audit](ECOSYSTEM_CONTRACT_AUDIT.md). It inspects development contracts for Profiles, FSM_UserIO, SingularityWarehouse, MicroBundleDomain, MicroBundleRepository, FSM_COS, FSM_Execution, FSM_REST, GUI, AnyApp, Experiences, and Economy.
+
+The most important reuse finding is concrete: MicroBundleRepository already implements a persistent read-through cache keyed by exact immutable artifact address (bundle ID, version, SHA-256). A verified disk hit avoids downloading the same MicroBundle again; a miss retrieves the exact address from the origin, validates the returned address, and persists it. This is a real MicroBundle capability, not yet evidence of a general media cache. Media has materially different workload and policy requirements (large objects, ranges, streaming, format variants, audience authorization, retention, takedown), so CreatorNetwork must not silently generalize or duplicate that cache without a workload-backed decision.
+
+The audit also confirms that Profiles identity/disclosure is not authentication or endpoint authorization; UserIO capture permission is not publication consent; MicroBundle identity and repository/runtime numeric handles are separate; FSM_COS composes capabilities; FSM_Execution owns workflow lifecycle; FSM_REST is an optional transport boundary; GUI/Experiences/AnyApp own presentation and host capabilities; Economy owns shop/catalog semantics. CreatorNetwork remains an optional publication/discovery/provenance boundary.
+
+**Issue #7 remains open.** The audit is a discovery deliverable, not maintainer approval. The The/Architect contract, further WebPage/StoryBuilder implementation paths, CreatorNetwork publication revision/origin/audience/revocation semantics, standards decisions, and exact consumer integration tests remain incomplete. No new endpoint, public host, federation mechanism, shared media cache, or production vertical slice is authorized by this documentation pass.
+
 <!-- THE SINGULARITY WORKSHOP FOOTER -->
 <p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/Avatar.jpg" alt="The Singularity Workshop avatar" width="180" /></p>
