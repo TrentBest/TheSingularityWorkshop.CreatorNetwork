@@ -187,3 +187,18 @@ main#threshold>section{scroll-snap-align:start;scroll-snap-stop:normal}
 @media(max-width:1100px){.studio-rooms{grid-template-columns:repeat(3,minmax(0,1fr))}.studio-front{transform:scale(.94);transform-origin:center right}}
 @media(max-width:780px){.threshold{min-height:1150px}.studio-front{width:100%;height:520px;min-height:520px;margin:-5px auto 0;transform:none}.front-building{inset:8% -12% 0;width:124%;height:90%;max-width:none;left:-12%}.front-sign{top:2%;gap:8px;padding:10px 12px}.front-sign b{font-size:14px}.front-sign small{font-size:7px;margin-left:5px;padding-left:8px}.front-door{top:66%;padding:11px 12px;white-space:nowrap}.front-caption{bottom:2%;font-size:7px}.studio-interior{padding:85px 20px 70px}.foyer-map{padding:17px}.studio-rooms{grid-template-columns:repeat(2,minmax(0,1fr))}.studio-room{min-height:210px;padding:15px 13px}.studio-room b{font-size:15px}}
 @media(max-width:420px){.studio-rooms{grid-template-columns:1fr}.studio-room{min-height:170px}.front-sign small{display:none}.studio-front{height:420px;min-height:420px}}
+
+
+/* First-viewport operational evidence, coordinated with StoryBuilder's Pages charter. */
+.status-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:25px 0 9px;color:#86a19f;font:8px var(--mono);letter-spacing:.14em}
+.status-heading a{color:var(--mint);font:8px var(--mono);letter-spacing:.08em;border-bottom:1px solid rgba(131,239,208,.35);padding-bottom:3px}
+.status-rail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0 0 22px}
+.status-card{display:flex;min-width:0;min-height:82px;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:6px;padding:9px 10px;border:1px solid rgba(145,177,182,.2);background:linear-gradient(145deg,rgba(23,39,48,.78),rgba(9,16,23,.92));transition:border-color .2s,transform .2s}
+.status-card:hover,.status-card:focus-visible{border-color:rgba(131,239,208,.62);transform:translateY(-2px);outline:none}
+.status-card>span{color:#9aafb0;font:8px var(--mono);letter-spacing:.1em}
+.status-card img{display:block;width:auto;max-width:100%;height:15px;object-fit:contain;object-position:left center}
+.status-card small{color:#778c92;font:7px/1.45 var(--mono);letter-spacing:.015em}
+.status-manual b{color:var(--amber);font:600 12px var(--display);letter-spacing:.06em}
+.status-manual small{max-width:100%}
+@media(max-width:780px){.status-rail{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.status-card{min-height:78px;padding:10px 11px}.status-card>span{font-size:9px}.status-card small{font-size:8px}}
+@media(max-width:420px){.status-heading{align-items:flex-start;flex-direction:column;gap:5px}.status-rail{grid-template-columns:repeat(2,minmax(0,1fr))}.status-card{min-height:82px}}
