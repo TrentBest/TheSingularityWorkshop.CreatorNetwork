@@ -712,5 +712,21 @@ StoryBuilder's proposed cinematic contract requires a concise purpose/proof/hand
 
 The/Architect repository identity and consumer contract remain unverified. StoryBuilder's branch list currently includes `development`, `master`, and `feature/surps-storybuilder-pages`; no branch changes were made. CreatorNetwork #7 remains open and continues to gate new media/publication schemas, endpoints, hosting, federation and production vertical-slice work. No deployment or release is authorized by this coordination pass.
 
+
+
+## 13.15 Creator Exchange Pages status and exact artifact provenance (2026-12-06)
+
+The StoryBuilder-coordinated Pages contribution is now implemented and recorded in [StoryBuilder Pages Alignment](STORYBUILDER_PAGES_ALIGNMENT.md). The first viewport exposes Build + Tests, Sith Policy, Pages artifact, and CiAi observer status badges, plus a visibly separate manual deployment gate. The field index links the Workshop ecosystem audit, StoryBuilder alignment, and cinematic media-delivery boundary. Navigation numbering was corrected as part of the same presentation pass.
+
+The Pages workflow now generates and validates a `creatornetwork.pages-build.v1` record in the artifact. It binds repository, source ref, exact full SHA, workflow name, run ID, attempt, and run URL. The record is not committed as mutable source; it is generated during artifact assembly. The badge images are latest-branch status projections, while `build.json` is the exact artifact provenance record.
+
+At exact CreatorNetwork source SHA `abb59822ba64fc31cb1a5ec4a0531598d7237058`:
+- CreatorNetwork CI [run 47689712629](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47689712629) passed.
+- Sith Policy [run 47689712783](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47689712783) passed.
+- Pages artifact [run 47689713041](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47689713041) passed; its artifact was downloaded and inspected, and its `build.json` identified the exact SHA/ref/run/attempt. The deploy job was skipped by the explicit manual gate.
+- CiAi evidence [run 47689712824](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47689712824) failed before report serialization because GitHub returned a one-second inverted start/completion interval for the intentionally skipped deploy job. This provider/observer compatibility defect is tracked in [CiAi #126](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/126). The observer remains fail-closed; no CreatorNetwork workflow was weakened to hide the provider anomaly.
+
+The Page is still a static artifact, not a deployment or public CreatorNetwork service. This contribution does not close Issue #7 and authorizes no public hosting, endpoint, federation, new media/publication schema, release, or deployment.
+
 <!-- THE SINGULARITY WORKSHOP FOOTER -->
 <p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/Avatar.jpg" alt="The Singularity Workshop avatar" width="180" /></p>
