@@ -1,0 +1,76 @@
+# StoryBuilder Pages and Workshop narrative alignment
+
+**Review date:** 2026-12-06  
+**CreatorNetwork source revision:** `e111993d8e6194d2b7d1572d64f7f699fcf03cc2`  
+**StoryBuilder source revision:** [`a458a4357c821f970d95ba29b8d914b7307666e2`](https://github.com/TrentBest/StoryBuilder/tree/development)  
+**Coordination:** [StoryBuilder #26 — shared diegetic Pages language](https://github.com/TrentBest/StoryBuilder/issues/26), [StoryBuilder #21 — unified Workshop universe](https://github.com/TrentBest/StoryBuilder/issues/21), [CreatorNetwork #7 — domain/trust gate](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/issues/7)
+
+## Decision
+
+CreatorNetwork's public destination is the **Creator Exchange**: an optional Workshop institution where creators may eventually coordinate publication, provenance/rights assertions, discovery references, and replaceable delivery providers while retaining control of their canonical origin and audience.
+
+StoryBuilder owns the shared narrative grammar and visitor continuity. CreatorNetwork owns the technical truth of its publication and trust domain. The Page is a navigation and evidence surface; it is not a CreatorNetwork service, and a StoryBuilder link does not create a runtime dependency.
+
+## StoryBuilder contract inspected
+
+At the exact StoryBuilder development revision above, the following current documents define the coordination boundary:
+
+- [Ecosystem Narrative Charter](https://github.com/TrentBest/StoryBuilder/blob/development/docs/ECOSYSTEM_NARRATIVE_CHARTER.md): one Workshop story, repository-specific identities, evidence before claims, and a visitor route from Workshop front door through StoryBuilder, domain destinations, Gauntlet, CiAi, and back.
+- [Cinematic Pages Experience Contract](https://github.com/TrentBest/StoryBuilder/blob/development/docs/CINEMATIC_PAGES_EXPERIENCE_CONTRACT.md): a concise five-beat opening (arrival, purpose, composition, proof, handoff), skip/replay, accessibility, evidence classifications, optional original audio, and domain-owned interaction modes.
+- [Pages Experience](https://github.com/TrentBest/StoryBuilder/blob/development/docs/PAGES_EXPERIENCE.md): static Pages artifact assembly and source provenance, separate from the local .NET WebDemo and from a hosted runtime.
+- [Repository Cinematic and Navigation Contract](https://github.com/TrentBest/StoryBuilder/blob/development/docs/REPOSITORY_CINEMATIC_AND_NAVIGATION_CONTRACT.md): shared opening/navigation conventions without homogenizing repository identities.
+- [Repository Experience Roster](https://github.com/TrentBest/StoryBuilder/blob/development/docs/REPOSITORY_EXPERIENCE_ROSTER.md): CreatorNetwork's audio contribution is a candidate/pilot, not a verified media integration.
+
+These are proposed coordination contracts, not proof that every Workshop destination already implements a cinematic runtime. StoryBuilder's own Pages workflow builds a static site artifact and gates deployment behind a manual dispatch with `deploy: true`; it explicitly separates build, test, artifact assembly, deployment, and runtime verification.
+
+## CreatorNetwork's current Page against the shared grammar
+
+The current `site/index.html` is already an authored Creator Exchange portal, not a README rendered as a page. Its sections form a clear visitor route:
+
+1. **Arrival:** Creator Exchange identity and invitation.
+2. **The building:** creator-owned spaces and the local authoring concept.
+3. **Experience hall:** relationship to creator-owned Experiences.
+4. **Exchange floor:** host, economics, and cross-network reference concepts.
+5. **Discovery control booth:** a visitor-operated feed model using sample records.
+6. **Proof stage:** local studio prototype, bounded publication transport, and open work.
+7. **Atlas handoff:** links back to StoryBuilder and the Workshop front door.
+
+The Page already labels the discovery feed as simulated, the studio as a local prototype, and the cross-device upload/playback proof as planned. Those distinctions must remain visible. The current page is a strong narrative shell; the missing work is not another layer of aspirational copy. It is to keep every claim bound to current source and evidence, and later replace selected conceptual moments with a bounded, independently testable demonstration.
+
+### Verified versus planned
+
+| Capability shown or described | Current classification | Evidence boundary |
+|---|---|---|
+| Creator Exchange static Pages portal | Implemented as source | `site/index.html`, `site/assets/portal.js`, `site/assets/portal.css` |
+| Local creator-space draft and JSON export | Prototype | `site/experience/`; no remote upload/account/hosting implied |
+| Local Creator Node media ingest/read | Bounded local proof | Loopback-only; no production authentication/authorization; do not expose |
+| Independent publisher/consumer through local Node | Verified by CreatorNetwork CI on exact commit | HTTP loopback proof; not public hosting or browser playback |
+| User-directed feed interaction | Illustrative simulation | Sample records; no live federation or remote sources |
+| Cross-device upload and playback | Planned proof | The page itself says it is not implemented |
+| Multi-creator hosting, commercial placements, federation, public delivery | Planned/domain requirements | Not established by the current Node or static Page |
+
+## Media and audio handoff
+
+StoryBuilder's cinematic contract calls for original, appropriately licensed material; user-initiated playback; visible mute/volume; pause/replay; reduced-motion and silent paths; captions/transcripts; and asset metadata for format, duration, size, loop behavior, attribution, creator, rights scope, and immutable reference.
+
+The responsibility split is:
+
+- Creator audio authoring tool: compose, synthesize, edit, mix, render, and encode original material. Experiences #72 identifies a proposed SingularitySFX implementation home, but that repository is not yet established.
+- Experiences and the actual Pages/AnyApp/WebApp host: scene timing, cue arrangement, accessibility, playback initiation, focus, and runtime permission.
+- CreatorNetwork: only a future approved path for finalized media references, creator assertions, provenance/rights metadata, publication revisions, and provider coordination.
+- Static Pages: may play its own immutable, versioned static assets directly after a user gesture. It must not need a CreatorNetwork runtime call merely to play a local cinematic cue.
+
+Capture permission is not publication consent. A public URL is not authorization. A digest is byte-integrity evidence, not authorship or legal permission. The current Creator Node is not a DAW, encoder, capture engine, browser player, or public media host.
+
+## Coordination contribution to StoryBuilder
+
+CreatorNetwork's concrete contribution to the shared narrative is the Creator Exchange destination and its evidence discipline. The proposed audio pilot should be sequenced only after a real audio-authoring source and an independently playable, rights-declared asset exist. CreatorNetwork #7 remains the gate for any new publication/media schema, endpoint, public host, federation, or production slice.
+
+No StoryBuilder source changes are made by this review. No Pages deployment, package release, branch deletion, credential change, or public hosting is authorized here.
+
+## Remaining coordination questions
+
+- StoryBuilder's shared contract is proposed; each destination still needs owner-reviewed briefs and exact-revision evidence.
+- The/Architect's repository identity and consumer contracts could not be established from the accessible TrentBest repository search. Do not assign it a CreatorNetwork integration until identified.
+- StoryBuilder currently has `development`, `master`, and `feature/surps-storybuilder-pages`. No branch was changed; cleanup remains owner-controlled.
+- CreatorNetwork's next safe Pages improvement is a source-backed status/proof surface and a reviewed destination declaration, not a new network feature. A shared destination schema should be adopted only after its owner and contract version are agreed in StoryBuilder.

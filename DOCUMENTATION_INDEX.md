@@ -13,6 +13,7 @@ Use this index to find the right level of explanation. The README introduces the
 | Understand the problem CreatorNetwork solves | [Theory learning path](docs/theory/README.md) · [Theory overview](docs/THEORY.md) |
 | See who owns each responsibility | [Architecture](docs/ARCHITECTURE.md) |
 | Review actual Workshop ecosystem contracts, cache reuse, trust boundaries and open risks | [Ecosystem Contract Audit](docs/ECOSYSTEM_CONTRACT_AUDIT.md) |
+| Align CreatorNetwork's Creator Exchange Pages, media boundaries and evidence with StoryBuilder's shared Workshop narrative | [StoryBuilder Pages Alignment](docs/STORYBUILDER_PAGES_ALIGNMENT.md) |
 | Understand the single publication contract | [Publication contracts](docs/PUBLICATION_CONTRACTS.md) |
 | Understand provenance, source-work identity, museum reuse, approved representations, creator venues, royalties, and exploratory advertising | [Creator ecosystem model](docs/CREATOR_ECOSYSTEM_MODEL.md) · [Provenance and rights-aware representations](docs/PROVENANCE_AND_REPRESENTATIONS.md) |
 | Integrate profile identity and disclosure safely | [Profiles Integration](docs/PROFILES_INTEGRATION.md) |

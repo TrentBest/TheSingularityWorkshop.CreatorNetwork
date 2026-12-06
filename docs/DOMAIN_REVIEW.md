@@ -700,5 +700,17 @@ The audit also confirms that Profiles identity/disclosure is not authentication 
 
 **Issue #7 remains open.** The audit is a discovery deliverable, not maintainer approval. The The/Architect contract, further WebPage/StoryBuilder implementation paths, CreatorNetwork publication revision/origin/audience/revocation semantics, standards decisions, and exact consumer integration tests remain incomplete. No new endpoint, public host, federation mechanism, shared media cache, or production vertical slice is authorized by this documentation pass.
 
+
+
+## 13.14 StoryBuilder Pages and Workshop narrative alignment (2026-12-06)
+
+The source-grounded coordination review is recorded in [StoryBuilder Pages Alignment](STORYBUILDER_PAGES_ALIGNMENT.md), inspected against StoryBuilder development revision `a458a4357c821f970d95ba29b8d914b7307666e2`. StoryBuilder owns the shared narrative grammar and visitor continuity; CreatorNetwork owns its publication, provenance/rights, discovery and provider-coordination truth. Creator Exchange is an optional Workshop destination, not a new runtime dependency.
+
+The current CreatorNetwork Page already has a distinctive Creator Exchange journey (arrival, building, Experience hall, exchange floor, discovery control booth, proof stage, and atlas handoff). It explicitly labels the discovery feed as simulated, the Studio as a local prototype, and cross-device upload/playback as planned. Preserve these evidence labels. The Page is an authored narrative shell, not a public network service.
+
+StoryBuilder's proposed cinematic contract requires a concise purpose/proof/handoff sequence, skip/replay, accessibility and optional user-initiated original audio. The CreatorNetwork media role remains limited to a future approved publication/provenance/reference path for finalized assets. The authoring tool creates audio; Experiences and the browser/host own scene timing and playback; CreatorNetwork must not become a DAW, capture engine, encoder or player. Experiences #72 still describes the proposed SingularitySFX home; no such repository was established in this review.
+
+The/Architect repository identity and consumer contract remain unverified. StoryBuilder's branch list currently includes `development`, `master`, and `feature/surps-storybuilder-pages`; no branch changes were made. CreatorNetwork #7 remains open and continues to gate new media/publication schemas, endpoints, hosting, federation and production vertical-slice work. No deployment or release is authorized by this coordination pass.
+
 <!-- THE SINGULARITY WORKSHOP FOOTER -->
 <p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/Avatar.jpg" alt="The Singularity Workshop avatar" width="180" /></p>
