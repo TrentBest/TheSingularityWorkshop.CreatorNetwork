@@ -175,6 +175,18 @@ This pass materially advances the ecosystem map and cache/storage reuse decision
 - Add or reconcile the dedicated data-flow/trust-boundary diagram, risk register and disposition into the central domain review; get maintainer challenge/approval before implementation.
 - Run exact-source CI/tests for any consumer contracts used by the selected vertical slice. Source inspection alone is not an integration test.
 
+## 9.1 Current CreatorNetwork source trace — publication revisions and host-policy ordering (2026-12-06)
+
+A follow-up trace against CreatorNetwork `development` SHA `fed551d0342e3cf55af9f86cd958cd7ba3b4997a` corrected the earlier broad statement that publication writes lacked monotonic revision enforcement.
+
+- `Program.cs` checks route/body publication ID equality, runs `PublicationValidator`, then invokes `ICreatorNetworkAccessPolicy.CanWritePublicationAsync`. It subsequently requires create-only `If-None-Match: *` or one strong `If-Match` ETag.
+- `FilePublicationStore.PutAsync` rejects attempted revisions less than or equal to the current revision, uses a per-publication in-process semaphore, writes a temporary file, and atomically replaces the current manifest. It caches the current model/bytes/ETag. It does **not** retain historical revisions, resolve content references against media descriptors, or support shared-directory multi-process writers.
+- `CreatorNodeAuthorizationTests` verifies policy denial for valid publication and asset operations, and `FilePublicationStoreTests` verifies revision ordering, stale concurrent writes within one store instance, and persistence after store recreation.
+- The channel route performs route-ID and structural validation before calling the write policy. Thus malformed or mismatched input can receive 400 before the host authorization callback; the documented 403 result applies only after a valid request reaches that policy. This ordering is now explicit in `SECURITY_AND_TRUST.md` and `DOMAIN_REVIEW.md`.
+- Provenance, rights, and representation validators exist as separate provider-neutral contract checks. They are not currently part of the channel PUT persistence path and do not establish identity, authority, legal permission, or access decisions.
+
+This makes the current disposition more precise: keep the conditional/revision guard as a useful local fixture; do not call it revision history, publication-to-asset binding, production authorization, or a rights engine. The multi-process limitation and pre-policy validation ordering are open design constraints for any future host adapter.
+
 ## 10. Inspected source snapshots
 
 The following are exact development branch commits inspected for this audit:
