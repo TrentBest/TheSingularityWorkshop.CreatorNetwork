@@ -2,7 +2,7 @@
 
 **Status:** owner-review draft  
 **Repository:** [TrentBest/TheSingularityWorkshop.CreatorNetwork](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork)  
-**Latest exact-head validation:** [`cfd582eeab8c3f6257b0dc733cafc9fd05f9ec37`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/cfd582eeab8c3f6257b0dc733cafc9fd05f9ec37)  
+**Latest exact-head validation:** [`5edc81e26d8758cbc8e7ad4ec87f9a03e85e402b`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/5edc81e26d8758cbc8e7ad4ec87f9a03e85e402b)  
 **Domain/evidence review source:** [`dd77309e9ce7e56df3c0d32345a3286e8c9d0182`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/dd77309e9ce7e56df3c0d32345a3286e8c9d0182)  
 **Five-beat Pages implementation:** [`f443403019df9d654ecadf18a9bfd8e60c3d1673`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/f443403019df9d654ecadf18a9bfd8e60c3d1673)  
 **StoryBuilder coordination:** [StoryBuilder #21](https://github.com/TrentBest/StoryBuilder/issues/21)  
@@ -14,7 +14,7 @@
 - **Purpose in one sentence:** An optional Workshop institution where independent creators retain control of their canonical origins while making work discoverable and distributable through transparent, user-directed networks.
 - **Intended visitor:** Creators, publishers, independent hosts, and audiences who want alternatives to opaque platform-controlled distribution.
 - **Authoritative domain data:** CreatorNetwork publication contracts, creator-selected origin references, content references, provenance/rights declarations, and provider/discovery metadata. StoryBuilder owns shared narrative canon; CreatorNetwork owns the technical truth.
-- **Primary destination:** Candidate GitHub Pages artifact built from `development`; no public deployment is claimed.
+- **Primary destination:** Creator Exchange Pages artifact built from `development`; latest exact-head artifact validation passed, but the deploy job was skipped and no new public deployment is claimed.
 - **Return path:** StoryBuilder Archive and the Workshop front door, linked from the portal.
 
 ## Visitor journey and current implementation
@@ -102,3 +102,17 @@ CreatorNetwork must not become a parallel authoring editor, DAW, capture engine,
 **Latest exact-head validation:** `d19ae1888bf8451124d4e9bc8453f5e5ca296d2d`  
 **Latest Pages implementation:** `f443403019df9d654ecadf18a9bfd8e60c3d1673`  
 **Domain/evidence review source:** `dd77309e9ce7e56df3c0d32345a3286e8c9d0182`
+
+
+## Latest exact-head continuation — 2026-12-07
+
+CreatorNetwork development checkpoint [`5edc81e`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/5edc81e26d8758cbc8e7ad4ec87f9a03e85e402b) passed all four exact-head workflows:
+
+- [CreatorNetwork CI 47758223102](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47758223102): passed; the manual BenchmarkDotNet job was skipped.
+- [Sith Policy 47758223126](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47758223126): passed.
+- [Pages artifact 47758223776](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47758223776): build, provenance, required-page/local-asset validation, Pages configuration, and artifact upload passed. The separate `deploy` job was skipped by the explicit gate.
+- [CiAi exact-head evidence 47758223045](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47758223045): passed.
+
+The Pages workflow's skipped deploy job reported equal start/completion timestamps on this run, so the CiAi observer passed without exercising the inverted-timestamp case. [CiAi #126](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/126) remains open until its focused regression behavior is implemented and verified; this successful run is not evidence that the observer defect has been fixed.
+
+This checkpoint validates the current source and artifact only. It does not claim a public deployment, production CreatorNetwork service, or resolution of Issue #7. The StoryBuilder destination register remains StoryBuilder-owned; no canonical Creator Exchange route is asserted.
