@@ -3,7 +3,7 @@
 # Workshop ecosystem contract audit
 
 **Review date:** 2026-12-06  
-**CreatorNetwork source reviewed:** `29bde136c873d4cbabbf2867f120599863f8da66`  
+**CreatorNetwork source reviewed:** `dd77309e9ce7e56df3c0d32345a3286e8c9d0182`  
 **Status:** source-grounded discovery snapshot for [CreatorNetwork #7](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/issues/7). This is not maintainer approval of a new vertical slice.
 
 This audit records what the inspected development contracts actually own, what can be reused, and what they do not prove. A repository link or a domain type is not evidence of a deployed integration.
