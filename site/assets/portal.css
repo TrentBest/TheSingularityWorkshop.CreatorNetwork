@@ -15,7 +15,18 @@ body.intro-running .threshold-copy,body.intro-running .orbit-stage,body.intro-ru
 .cinema-one{animation:cinemaReveal 1.7s cubic-bezier(.2,.7,.2,1) .1s both}
 .cinema-two{animation:cinemaReveal 1.7s cubic-bezier(.2,.7,.2,1) 1.55s both}
 .cinema-three{max-width:1050px;color:#d8e3e5;animation:cinemaReveal 1.9s cubic-bezier(.2,.7,.2,1) 3.0s both}
-.cinema-four{color:var(--amber);font-size:clamp(36px,6.4vw,88px);animation:cinemaReveal 2.0s cubic-bezier(.2,.7,.2,1) 4.8s both}
+.cinema-four{max-width:1050px;color:#d8e3e5;animation:cinemaReveal 1.7s cubic-bezier(.2,.7,.2,1) 4.1s both}
+.cinema-five{color:var(--amber);font-size:clamp(36px,6.4vw,88px);animation:cinemaReveal 1.9s cubic-bezier(.2,.7,.2,1) 5.5s both}
+.cinema-controls{position:absolute;z-index:14;left:0;right:0;bottom:clamp(20px,4vh,38px);display:flex;justify-content:center;pointer-events:auto}
+.cinema-controls button,.replay-intro{border:1px solid rgba(131,239,208,.5);background:rgba(7,14,21,.82);color:var(--mint);padding:11px 16px;font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(10px)}
+.cinema-controls button:hover,.replay-intro:hover{background:rgba(131,239,208,.12);border-color:var(--mint)}
+.cinema-controls button:focus-visible,.replay-intro:focus-visible{outline:2px solid var(--amber);outline-offset:4px}
+.cinema-controls button{box-shadow:0 8px 30px rgba(0,0,0,.3)}
+.replay-intro{display:none;align-self:flex-start}
+body.intro-complete .replay-intro{display:inline-flex}
+body.intro-running .replay-intro{display:none}
+body:not(.intro-running) .cinema-controls{display:none}
+@media(prefers-reduced-motion:reduce){.cinema-controls{display:none!important}}
 @keyframes cinemaReveal{0%{opacity:0;transform:translateY(26px);filter:blur(8px)}18%,72%{opacity:1;transform:translateY(0);filter:blur(0)}100%{opacity:0;transform:translateY(-18px);filter:blur(5px)}}
 body.intro-complete .threshold-copy,body.intro-complete .orbit-stage,body.intro-complete .threshold-footer{opacity:1;transition:opacity 1.1s ease}
 body.intro-complete .threshold-copy{animation:welcomeCopy 1.1s ease both}

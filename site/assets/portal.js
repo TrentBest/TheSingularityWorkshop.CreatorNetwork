@@ -91,11 +91,24 @@
   }
   document.documentElement.classList.add("portal-ready");
   const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!reduceMotion) {
-    document.body.classList.add("intro-running");
-    window.setTimeout(() => {
-      document.body.classList.remove("intro-running");
-      document.body.classList.add("intro-complete");
-    }, 6600);
+  const skipIntro = document.getElementById("skip-intro");
+  const replayIntro = document.getElementById("replay-intro");
+  let introTimer = null;
+  function finishIntro() {
+    if (introTimer !== null) window.clearTimeout(introTimer);
+    introTimer = null;
+    document.body.classList.remove("intro-running");
+    document.body.classList.add("intro-complete");
   }
+  function startIntro() {
+    if (reduceMotion) return;
+    if (introTimer !== null) window.clearTimeout(introTimer);
+    document.body.classList.remove("intro-running", "intro-complete");
+    void document.body.offsetWidth;
+    document.body.classList.add("intro-running");
+    introTimer = window.setTimeout(finishIntro, 7600);
+  }
+  skipIntro?.addEventListener("click", finishIntro);
+  replayIntro?.addEventListener("click", startIntro);
+  if (!reduceMotion) startIntro();
 })();
