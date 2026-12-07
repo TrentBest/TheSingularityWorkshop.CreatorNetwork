@@ -60,14 +60,14 @@ The five beats are arrival, creative purpose, creator community, origin/user-dir
 
 ### Exact source evidence
 
-The following domain/transport evidence was established at source revision `dd77309e9ce7e56df3c0d32345a3286e8c9d0182`; the later Pages/documentation checkpoint `cfd582eeab8c3f6257b0dc733cafc9fd05f9ec37` independently passed all four repository workflows:
+The domain/transport proving slice was established at `dd77309e9ce7e56df3c0d32345a3286e8c9d0182`. The latest documentation checkpoint is `d19ae1888bf8451124d4e9bc8453f5e5ca296d2d`; its exact-head provider results are:
 
-- [CreatorNetwork CI run 47693432642](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47693432642) passed. Its .NET 10 job completed contract/authoring/node tests, Profiles integration tests, the contract-only museum sample, separate-process publisher/consumer HTTP exchange through the local Creator Node, and benchmark build. The manual BenchmarkDotNet job was skipped.
-- [Sith Policy run 47693432617](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47693432617) passed; the only branches are `development` and `master`.
-- [Pages artifact run 47693432851](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47693432851) passed and produced the `github-pages` artifact (38,561 bytes). Its deploy job was skipped by the manual gate.
-- [CiAi evidence run 47693432634](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47693432634) passed.
+- [CreatorNetwork CI run 47752893515](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47752893515) passed. The .NET 10 job completed contract/authoring/node tests, Profiles integration tests, the museum consumer sample, the independent museum publisher/consumer HTTP proof through the local Creator Node, and benchmark build. The manual BenchmarkDotNet job was skipped.
+- [Sith Policy run 47752893559](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47752893559) passed; the branch inventory is exactly `development` and `master`.
+- [Pages artifact run 47752893862](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47752893862) passed build, exact-SHA provenance, required page/local-asset validation, Pages configuration, and artifact upload. Its deploy job was skipped by the manual gate.
+- [CiAi evidence run 47752893599](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47752893599) failed during report validation because GitHub reported the intentionally skipped Pages deploy job with `started_at=2026-12-07T04:59:29Z` and `completed_at=2026-12-07T04:59:28Z`. This is an upstream observer compatibility defect tracked in [CiAi issue #126](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/126), with this exact run recorded as a second reproduction.
 
-These are exact-source build/artifact/evidence results. They do not establish a live Pages deployment or a public CreatorNetwork service.
+The successful CreatorNetwork CI, Sith, and Pages artifact results remain valid independent provider facts. The observer failure does not turn the successful Pages artifact build into a deployment, and no live Pages deployment or public CreatorNetwork service is claimed.
 
 ## Ownership and handoffs
 
@@ -99,6 +99,6 @@ CreatorNetwork must not become a parallel authoring editor, DAW, capture engine,
 
 **Owner review:** pending  
 **Review date:** pending  
-**Latest exact-head validation:** `cfd582eeab8c3f6257b0dc733cafc9fd05f9ec37`  
+**Latest exact-head validation:** `d19ae1888bf8451124d4e9bc8453f5e5ca296d2d`  
 **Latest Pages implementation:** `f443403019df9d654ecadf18a9bfd8e60c3d1673`  
 **Domain/evidence review source:** `dd77309e9ce7e56df3c0d32345a3286e8c9d0182`
