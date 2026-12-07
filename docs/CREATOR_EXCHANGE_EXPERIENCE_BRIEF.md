@@ -30,13 +30,15 @@
 
 ## Opening cinematic
 
-The portal currently runs a CSS/SVG illustrated sequence for approximately 6.6 seconds unless the visitor prefers reduced motion. The experience is silent; no audio is required or played automatically. The page includes a keyboard-accessible “Skip to the experience” link, but it does **not** yet provide dedicated cinematic Skip/Replay controls or a five-beat FPS/RPG scene.
+The portal now runs a five-beat CSS/SVG illustrated sequence for approximately 7.6 seconds unless the visitor prefers reduced motion. A keyboard-operable **Skip opening** control is available during the sequence; **Replay the opening** becomes available after the sequence completes. The experience is silent; no audio is required or played automatically. These controls were added at Pages source revision `f443403019df9d654ecadf18a9bfd8e60c3d1673`; exact-head CI/Pages validation is pending.
 
-**Next presentation increment:** add explicit skip/replay controls, make the opening sequence's five beats inspectable, and give the visitor a clear transition into a domain-specific interactive space. Do not imply that a live CreatorNetwork server or a CreatorNetwork-backed feed powers the page.
+The five beats are arrival, creative purpose, creator community, origin/user-directed discovery, and invitation into the Exchange. This is a cinematic portal, not yet a five-beat FPS/RPG world. Do not imply that a live CreatorNetwork server or a CreatorNetwork-backed feed powers the page.
+
+**Next presentation increment:** make the domain-specific spaces more explorable while preserving keyboard/touch access, visible evidence boundaries, and the distinction between the simulated feed and a future independent network.
 
 ## Navigation and accessibility
 
-- Current navigation is a responsive, section-based portal with scene-dock anchors, a skip link, and reduced-motion handling.
+- Current navigation is a responsive, section-based portal with scene-dock anchors, opening Skip/Replay controls, a skip link, and reduced-motion handling.
 - Orbit controls and feed-order/domain controls are native buttons/inputs with state reflected to assistive technology where implemented.
 - The local Studio uses ordinary browser controls and local storage; it is not an authenticated account or remotely hosted creator space.
 - The page is not yet a non-scrolling FPS/RPG world. Do not describe it as one.
@@ -89,7 +91,7 @@ CreatorNetwork must not become a parallel authoring editor, DAW, capture engine,
 
 - [ ] Repository owner reviewed and approved this brief.
 - [ ] StoryBuilder destination entry accepted by the StoryBuilder coordinator.
-- [ ] Opening Skip/Replay and accessible handoff verified.
+- [ ] Opening Skip/Replay and accessible handoff verified (implemented at `f443403`; exact-head validation pending).
 - [ ] Visitor-visible claims match implementation and exact evidence.
 - [ ] Any future live integration is demonstrated by an independent consumer and owner-controlled host/provider.
 

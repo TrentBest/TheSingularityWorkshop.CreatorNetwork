@@ -105,3 +105,12 @@ CreatorNetwork development now stands at [`dd77309`](https://github.com/TrentBes
 The repository-owned [Creator Exchange Experience Brief](CREATOR_EXCHANGE_EXPERIENCE_BRIEF.md) records the current portal, its actual browser interactions, evidence classification, accessibility behavior, and missing StoryBuilder handoff controls. StoryBuilder's latest checked roster revision is `9b8a29198c286d8dd75edd8b740881367fce4c92`; it still has no CreatorNetwork destination entry. StoryBuilder #21 remains the shared-register owner. The brief is prepared for owner review; no StoryBuilder canon/register change is claimed here.
 
 This is an artifact-validation checkpoint, not a live deployment. No endpoint/schema expansion, public hosting, federation, release, merge, branch deletion, or credential setup occurred. CreatorNetwork #7 remains the domain/trust gate.
+
+
+## Five-beat opening and visitor control update — 2026-12-06
+
+At [CreatorNetwork Pages source `f443403`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/f443403019df9d654ecadf18a9bfd8e60c3d1673), the arrival sequence now follows five explicit narrative beats: arrival, creative purpose, creator community, creator-controlled origin/user-directed discovery, and invitation into the Exchange. Visitors can skip the opening while it is running and replay it after completion. The sequence remains silent, respects `prefers-reduced-motion`, and does not autoplay audio. The portal remains a responsive section-based experience rather than an FPS/RPG world.
+
+The exact-head CI, Sith, Pages artifact, and CiAi workflows for `f443403019df9d654ecadf18a9bfd8e60c3d1673` have been triggered; results are pending at the time of this documentation update. The previous exact-head checkpoint `dd77309` passed all four workflows, including the local independent publisher/consumer proof. No deployment is claimed or initiated.
+
+The repository-owned [Creator Exchange Experience Brief](CREATOR_EXCHANGE_EXPERIENCE_BRIEF.md) now records these controls and distinguishes the current static portal, simulated feed, local Studio prototype, and bounded local HTTP transport proof. StoryBuilder #21 has been updated with the candidate role and request for shared-roster coordination; its register remains StoryBuilder-owned, and the CreatorNetwork brief remains pending owner review.
