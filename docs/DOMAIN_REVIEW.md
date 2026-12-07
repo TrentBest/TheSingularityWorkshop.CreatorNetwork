@@ -731,7 +731,7 @@ The Page is still a static artifact, not a deployment or public CreatorNetwork s
 
 ## 13.16 Current publication-route and authorization implementation audit (2026-12-06)
 
-A focused source-and-test pass against current CreatorNetwork `development` (source SHA `fed551d0342e3cf55af9f86cd958cd7ba3b4997a`) refines several earlier disposition statements. Exact implementation paths: `src/CreatorNetwork.Node/Program.cs`, `ICreatorNetworkAccessPolicy.cs`, and `FilePublicationStore.cs`; contract paths: `ChannelPublication.cs`, `PublicationValidator.cs`, `ProvenanceGraphValidator.cs`, `RightsDeclaration.cs`, and `RepresentationOffer.cs`. Tests include `CreatorNodeAuthorizationTests.cs`, `FilePublicationStoreTests.cs`, `ProvenanceGraphValidatorTests.cs`, and `RightsAndRepresentationTests.cs`.
+A focused source-and-test pass against current CreatorNetwork `development` (source SHA `dd77309e9ce7e56df3c0d32345a3286e8c9d0182`) refines several earlier disposition statements. Exact implementation paths: `src/CreatorNetwork.Node/Program.cs`, `ICreatorNetworkAccessPolicy.cs`, and `FilePublicationStore.cs`; contract paths: `ChannelPublication.cs`, `PublicationValidator.cs`, `ProvenanceGraphValidator.cs`, `RightsDeclaration.cs`, and `RepresentationOffer.cs`. Tests include `CreatorNodeAuthorizationTests.cs`, `FilePublicationStoreTests.cs`, `ProvenanceGraphValidatorTests.cs`, and `RightsAndRepresentationTests.cs`.
 
 ### What is implemented now
 
@@ -750,7 +750,7 @@ A focused source-and-test pass against current CreatorNetwork `development` (sou
 
 ### Cross-repository coordination check
 
-The current StoryBuilder `site/destinations.json` at checked revision `c4e58b23e3b2480d0c782873df2f99fa727fa6ae` contains 22 destination records and no CreatorNetwork / Creator Exchange entry. StoryBuilder #21 owns that shared destination register; CreatorNetwork has not edited StoryBuilder's canon unilaterally. The/Architect's repository identity and host-consumer contract were not established by installed-repository or repository-name searches, so no integration is attributed to it.
+The current StoryBuilder `site/destinations.json` at checked revision `9b8a29198c286d8dd75edd8b740881367fce4c92` still contains no CreatorNetwork / Creator Exchange entry. StoryBuilder #21 owns that shared destination register; CreatorNetwork has not edited StoryBuilder's canon unilaterally. A repository-owned Creator Exchange experience brief is being prepared as the owner-reviewable contribution before requesting a roster/register entry. The/Architect's repository identity and host-consumer contract were not established by installed-repository or repository-name searches, so no integration is attributed to it.
 
 **Disposition:** This is a documentation correction and discovery result, not authorization to add endpoint/schema surface or to expose the Node. Issue #7 remains open. Before a vertical slice is approved, decide whether publication revision history is required, how content references bind to finalized artifacts/origins/audiences, and how authentication is separated from resource authorization; then test the chosen contract with an independent consumer and provider.
 
