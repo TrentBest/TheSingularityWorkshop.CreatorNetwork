@@ -1,7 +1,7 @@
 # StoryBuilder Pages and Workshop narrative alignment
 
 **Review date:** 2026-12-06  
-**CreatorNetwork source revision:** `e111993d8e6194d2b7d1572d64f7f699fcf03cc2`  
+**CreatorNetwork source revision:** `dd77309e9ce7e56df3c0d32345a3286e8c9d0182`  
 **StoryBuilder source revision:** [`a458a4357c821f970d95ba29b8d914b7307666e2`](https://github.com/TrentBest/StoryBuilder/tree/development)  
 **Coordination:** [StoryBuilder #26 — shared diegetic Pages language](https://github.com/TrentBest/StoryBuilder/issues/26), [StoryBuilder #21 — unified Workshop universe](https://github.com/TrentBest/StoryBuilder/issues/21), [CreatorNetwork #7 — domain/trust gate](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/issues/7)
 
@@ -91,3 +91,17 @@ Exact-commit provider evidence at that revision:
 - [CiAi evidence run 47689712824](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47689712824): failure in the pinned observer due GitHub's one-second inverted timestamps on the intentionally skipped deploy job. The defect is tracked in [CiAi #126](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/126); it does not invalidate the independent CreatorNetwork CI, Sith, or Pages provider results.
 
 The field index also links the ecosystem audit, this StoryBuilder alignment record, and the cinematic media-delivery boundary. These improvements satisfy the immediate source-backed status/provenance contribution without claiming that the Page is deployed, that CreatorNetwork is a public host, or that a cinematic audio integration exists.
+
+
+## Exact-head continuation checkpoint — 2026-12-06
+
+CreatorNetwork development now stands at [`dd77309`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/dd77309e9ce7e56df3c0d32345a3286e8c9d0182). Exact-head workflow evidence:
+
+- [CreatorNetwork CI](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47693432642): success. The .NET 10 job passed contract/authoring/node tests, Profiles integration tests, the contract-only museum sample, the separate-process publisher/consumer HTTP proof, and benchmark build. The manual BenchmarkDotNet job was skipped.
+- [Sith Policy](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47693432617): success; branch inventory is exactly `development` and `master`.
+- [Pages artifact](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47693432851): success; the 38,561-byte `github-pages` artifact was produced for this exact SHA. The build/validation job passed; deployment was skipped by the manual gate.
+- [CiAi evidence](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47693432634): success on the same exact SHA.
+
+The repository-owned [Creator Exchange Experience Brief](CREATOR_EXCHANGE_EXPERIENCE_BRIEF.md) records the current portal, its actual browser interactions, evidence classification, accessibility behavior, and missing StoryBuilder handoff controls. StoryBuilder's latest checked roster revision is `9b8a29198c286d8dd75edd8b740881367fce4c92`; it still has no CreatorNetwork destination entry. StoryBuilder #21 remains the shared-register owner. The brief is prepared for owner review; no StoryBuilder canon/register change is claimed here.
+
+This is an artifact-validation checkpoint, not a live deployment. No endpoint/schema expansion, public hosting, federation, release, merge, branch deletion, or credential setup occurred. CreatorNetwork #7 remains the domain/trust gate.
