@@ -2,7 +2,8 @@
 
 **Status:** owner-review draft  
 **Repository:** [TrentBest/TheSingularityWorkshop.CreatorNetwork](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork)  
-**Source revision:** [`dd77309e9ce7e56df3c0d32345a3286e8c9d0182`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/dd77309e9ce7e56df3c0d32345a3286e8c9d0182)  
+**Domain/evidence review revision:** [`dd77309e9ce7e56df3c0d32345a3286e8c9d0182`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/dd77309e9ce7e56df3c0d32345a3286e8c9d0182)  
+**Latest Pages source revision:** [`f443403019df9d654ecadf18a9bfd8e60c3d1673`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/f443403019df9d654ecadf18a9bfd8e60c3d1673)  
 **StoryBuilder coordination:** [StoryBuilder #21](https://github.com/TrentBest/StoryBuilder/issues/21)  
 **Domain gate:** [CreatorNetwork #7](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/issues/7)
 
@@ -97,4 +98,5 @@ CreatorNetwork must not become a parallel authoring editor, DAW, capture engine,
 
 **Owner review:** pending  
 **Review date:** pending  
-**Source revision:** `dd77309e9ce7e56df3c0d32345a3286e8c9d0182`
+**Latest Pages source revision:** `f443403019df9d654ecadf18a9bfd8e60c3d1673`  
+**Domain/evidence review revision:** `dd77309e9ce7e56df3c0d32345a3286e8c9d0182`
