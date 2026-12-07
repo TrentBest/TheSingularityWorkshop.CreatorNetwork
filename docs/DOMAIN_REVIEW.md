@@ -756,3 +756,19 @@ The current StoryBuilder `site/destinations.json` at checked revision `9b8a29198
 
 <!-- THE SINGULARITY WORKSHOP FOOTER -->
 <p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/Avatar.jpg" alt="The Singularity Workshop avatar" width="180" /></p>
+
+
+## 13.17 Exact-head validation of Creator Exchange portal and documentation (2026-12-07)
+
+The latest CreatorNetwork `development` checkpoint is [`cfd582eeab8c3f6257b0dc733cafc9fd05f9ec37`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/cfd582eeab8c3f6257b0dc733cafc9fd05f9ec37). All four exact-head repository workflows passed:
+
+- [CreatorNetwork CI #47747836058](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47747836058): .NET 10 build and test passed; manual BenchmarkDotNet job skipped.
+- [Sith Policy #47747836051](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47747836051): passed.
+- [Pages artifact #47747836405](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47747836405): build, exact-SHA provenance record, required page/local-asset validation, Pages configuration, and artifact upload passed. The deploy job was skipped.
+- [CiAi evidence #47747836072](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47747836072): passed.
+
+The validated source includes the five-beat silent opening, keyboard-operable Skip/Replay controls, and reduced-motion behavior introduced at [`f443403`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/f443403019df9d654ecadf18a9bfd8e60c3d1673). This proves the source and Pages artifact validate; it does not prove a live public Pages deployment or production CreatorNetwork service. No deployment was performed.
+
+The [Creator Exchange Experience Brief](CREATOR_EXCHANGE_EXPERIENCE_BRIEF.md) has been reconciled to the exact-head validation and marks the Skip/Replay acceptance item complete. Its owner review remains pending. StoryBuilder's current `development` destination register at [`c2ad4ec3fb14ec912016b3071c8a5a80d081d823`](https://github.com/TrentBest/StoryBuilder/commit/c2ad4ec3fb14ec912016b3071c8a5a80d081d823) contains 30 destination records and still has no CreatorNetwork/Creator Exchange entry. StoryBuilder #21 remains the register owner; CreatorNetwork has not modified shared canon or register files.
+
+This update refreshes evidence and acceptance status only. It does not resolve Issue #7's publication-history, finalized-asset binding, host authentication/authorization, rights, or independent-provider questions, and does not authorize schema/endpoint expansion, hosting, federation, release, or deployment.

@@ -2,8 +2,9 @@
 
 **Status:** owner-review draft  
 **Repository:** [TrentBest/TheSingularityWorkshop.CreatorNetwork](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork)  
-**Domain/evidence review revision:** [`dd77309e9ce7e56df3c0d32345a3286e8c9d0182`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/dd77309e9ce7e56df3c0d32345a3286e8c9d0182)  
-**Latest Pages source revision:** [`f443403019df9d654ecadf18a9bfd8e60c3d1673`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/f443403019df9d654ecadf18a9bfd8e60c3d1673)  
+**Latest exact-head validation:** [`cfd582eeab8c3f6257b0dc733cafc9fd05f9ec37`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/cfd582eeab8c3f6257b0dc733cafc9fd05f9ec37)  
+**Domain/evidence review source:** [`dd77309e9ce7e56df3c0d32345a3286e8c9d0182`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/dd77309e9ce7e56df3c0d32345a3286e8c9d0182)  
+**Five-beat Pages implementation:** [`f443403019df9d654ecadf18a9bfd8e60c3d1673`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/f443403019df9d654ecadf18a9bfd8e60c3d1673)  
 **StoryBuilder coordination:** [StoryBuilder #21](https://github.com/TrentBest/StoryBuilder/issues/21)  
 **Domain gate:** [CreatorNetwork #7](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/issues/7)
 
@@ -31,7 +32,7 @@
 
 ## Opening cinematic
 
-The portal now runs a five-beat CSS/SVG illustrated sequence for approximately 7.6 seconds unless the visitor prefers reduced motion. A keyboard-operable **Skip opening** control is available during the sequence; **Replay the opening** becomes available after the sequence completes. The experience is silent; no audio is required or played automatically. These controls were added at Pages source revision `f443403019df9d654ecadf18a9bfd8e60c3d1673`; exact-head CI/Pages validation is pending.
+The portal now runs a five-beat CSS/SVG illustrated sequence for approximately 7.6 seconds unless the visitor prefers reduced motion. A keyboard-operable **Skip opening** control is available during the sequence; **Replay the opening** becomes available after the sequence completes. The experience is silent; no audio is required or played automatically. These controls were added at Pages source revision `f443403019df9d654ecadf18a9bfd8e60c3d1673`; exact-head validation subsequently passed at `cfd582eeab8c3f6257b0dc733cafc9fd05f9ec37`.
 
 The five beats are arrival, creative purpose, creator community, origin/user-directed discovery, and invitation into the Exchange. This is a cinematic portal, not yet a five-beat FPS/RPG world. Do not imply that a live CreatorNetwork server or a CreatorNetwork-backed feed powers the page.
 
@@ -59,7 +60,7 @@ The five beats are arrival, creative purpose, creator community, origin/user-dir
 
 ### Exact source evidence
 
-At source revision `dd77309e9ce7e56df3c0d32345a3286e8c9d0182`:
+The following domain/transport evidence was established at source revision `dd77309e9ce7e56df3c0d32345a3286e8c9d0182`; the later Pages/documentation checkpoint `cfd582eeab8c3f6257b0dc733cafc9fd05f9ec37` independently passed all four repository workflows:
 
 - [CreatorNetwork CI run 47693432642](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47693432642) passed. Its .NET 10 job completed contract/authoring/node tests, Profiles integration tests, the contract-only museum sample, separate-process publisher/consumer HTTP exchange through the local Creator Node, and benchmark build. The manual BenchmarkDotNet job was skipped.
 - [Sith Policy run 47693432617](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47693432617) passed; the only branches are `development` and `master`.
@@ -84,7 +85,7 @@ CreatorNetwork must not become a parallel authoring editor, DAW, capture engine,
 
 1. Owner-review this brief and approve the Creator Exchange's one-sentence role and visitor journey.
 2. Coordinate a **partial** destination entry with StoryBuilder #21 only after the brief is reviewed; keep `canonicalRoute` null until deployment and independent live-route observation are authorized and verified.
-3. Add explicit opening Skip/Replay and accessible five-beat handoff controls without implying a live backend.
+3. Continue improving the opening and accessible handoff, while preserving the verified five-beat Skip/Replay controls and avoiding claims of a live backend.
 4. Choose one domain-approved publication vertical slice only after CreatorNetwork #7 resolves revision history, finalized-asset binding, and authentication-versus-resource-authorization ordering.
 5. Keep all future evidence pinned to exact source SHAs and distinguish build artifacts from published destinations.
 
@@ -92,11 +93,12 @@ CreatorNetwork must not become a parallel authoring editor, DAW, capture engine,
 
 - [ ] Repository owner reviewed and approved this brief.
 - [ ] StoryBuilder destination entry accepted by the StoryBuilder coordinator.
-- [ ] Opening Skip/Replay and accessible handoff verified (implemented at `f443403`; exact-head validation pending).
+- [x] Opening Skip/Replay and accessible five-beat opening passed exact-head CI and Pages artifact validation; deployment remains a separate manual gate.
 - [ ] Visitor-visible claims match implementation and exact evidence.
 - [ ] Any future live integration is demonstrated by an independent consumer and owner-controlled host/provider.
 
 **Owner review:** pending  
 **Review date:** pending  
-**Latest Pages source revision:** `f443403019df9d654ecadf18a9bfd8e60c3d1673`  
-**Domain/evidence review revision:** `dd77309e9ce7e56df3c0d32345a3286e8c9d0182`
+**Latest exact-head validation:** `cfd582eeab8c3f6257b0dc733cafc9fd05f9ec37`  
+**Latest Pages implementation:** `f443403019df9d654ecadf18a9bfd8e60c3d1673`  
+**Domain/evidence review source:** `dd77309e9ce7e56df3c0d32345a3286e8c9d0182`
