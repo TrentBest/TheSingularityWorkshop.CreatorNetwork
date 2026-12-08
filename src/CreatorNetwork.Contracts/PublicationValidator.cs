@@ -45,10 +45,7 @@ public static class PublicationValidator
             if (!IsResourceKind(item.ResourceKind))
                 Add(ref errors, "content.resource_kind.invalid", field + ".resourceKind",
                     "Resource kind must be a lowercase token containing only letters, digits, dots, or hyphens.");
-            if (item.Version is not null &&
-                (string.IsNullOrWhiteSpace(item.Version) || item.Version.Length > 128 ||
-                 item.Version.Any(char.IsControl) || item.Version.Contains('/') ||
-                 item.Version.Contains('\\') || item.Version is "." or ".."))
+            if (item.Version is not null && !IsSafeVersion(item.Version))
                 Add(ref errors, "content.version.invalid", field + ".version",
                     "Resource version must be a non-empty safe identity segment of at most 128 characters.");
             if (item.LengthBytes < 0)
@@ -69,7 +66,7 @@ public static class PublicationValidator
                 if (string.IsNullOrWhiteSpace(item.Version))
                     Add(ref errors, "content.version.required", field + ".version",
                         "Immutable Experience and MicroBundle artifact references require an exact version.");
-                if (string.IsNullOrWhiteSpace(item.Sha256) || !IsSha256(item.Sha256))
+                if (item.Sha256 is null || !IsSha256(item.Sha256))
                     Add(ref errors, "content.sha256.required", field + ".sha256",
                         "Immutable Experience and MicroBundle artifact references require a valid SHA-256 digest.");
                 if (string.IsNullOrWhiteSpace(item.SourceUri))
@@ -79,6 +76,21 @@ public static class PublicationValidator
         }
 
         return errors is null ? Array.Empty<PublicationValidationError>() : errors;
+    }
+
+    private static bool IsSafeVersion(string value)
+    {
+        if (string.IsNullOrWhiteSpace(value) || value.Length > 128 || value is "." or "..")
+            return false;
+
+        for (int i = 0; i < value.Length; i++)
+        {
+            char c = value[i];
+            if (char.IsControl(c) || c == '/' || c == '\\\\')
+                return false;
+        }
+
+        return true;
     }
 
     private static bool IsResourceKind(string value)
