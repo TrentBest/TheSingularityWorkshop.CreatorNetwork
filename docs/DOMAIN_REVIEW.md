@@ -842,3 +842,15 @@ Source checkpoint [`f27a395`](https://github.com/TrentBest/TheSingularityWorksho
 - [CiAi evidence #47958444668](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47958444668): **passed** exact-commit observation for this run. This run did not reproduce the inverted skipped-job timestamp; it does not establish that CiAi #126's focused regression is fixed. [CiAi #126](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/126) remains open.
 
 This advances the local publication lifecycle but does not resolve multi-provider portability, the Experience artifact reference integration, remote import, production authentication/authorization, rights governance, or StoryBuilder canonical placement. No public deployment or release occurred.
+
+
+
+## 13.20 Typed resource identity and Experience artifact reference (2026-12-08)
+
+The portable `ContentReference` contract now distinguishes a resource's stable ID, open `ResourceKind`, exact optional `Version`, content type, byte length, SHA-256, and untrusted `SourceUri`. Existing construction remains source-compatible: omitted kind defaults to `media`. Known kinds include `media`, `experience-artifact`, `microbundle-artifact`, and `typed-resource`; the token vocabulary remains open for future domains.
+
+The validator now requires Experience/MicroBundle artifact references to include an exact version, valid SHA-256, and absolute HTTP(S) location hint without embedded credentials. This is metadata validation only: CreatorNetwork does not dereference the URI. A consumer resolves the typed identity/version/digest through the owning repository and verifies the returned artifact.
+
+The upstream MicroBundleRepository development source [`b757edc`](https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/commit/b757edc76d29a4a22eec7876bd84bdaeb47aacc0) now has local filesystem-backed `IExperienceRepository` / `IExperienceCatalog` providers and REST lookup/retrieval routes. Its `RestExperienceClient` validates the returned address and recomputes SHA-256 through `ExperienceArtifact`. The repository's issue #22 still tracks remaining deployed-hosting, operational limits, and full FSM_COS consumer proof. CreatorNetwork will reference this boundary without a direct package dependency or duplicate artifact store.
+
+Regression tests cover valid typed Experience references, missing exact identity fields, unsafe URI schemes, and embedded credentials. The local asset-binding path continues to bind provider-local media references to finalized descriptors.
