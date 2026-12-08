@@ -821,3 +821,24 @@ Source revision [`0065580c87f02ee742fe1c90f000c332d0efd237`](https://github.com/
 - [CiAi evidence #47957526935](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47957526935): **failed** during read-only observation because GitHub again returned an inverted timestamp interval for the intentionally skipped Pages deploy job. The observer reports `GitHub job completion timestamp predates its start timestamp`; the report is not serialized. This is the already-tracked provider compatibility defect in [CiAi #126](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/126), not a CreatorNetwork build/test or Pages artifact failure.
 
 The new asset-binding regression test is included in the 45 passing contract/Node tests. The successful CI, Sith, and Pages artifact results remain distinct from the CiAi observer failure. No public deployment, release, merge, branch deletion, or credential setup occurred.
+
+
+
+## 13.19 Immutable publication history implementation and exact-head proof (2026-12-08)
+
+The selected revision-history model is now implemented in the local Node.
+
+- `FilePublicationStore` writes an immutable snapshot for each accepted publication revision, then atomically replaces the current manifest pointer. The prior current revision is preserved before advancement. Existing pre-history stores are backfilled for their current revision on the first subsequent update; older overwritten revisions cannot be reconstructed.
+- `GET /v1/channels/{publicationId}/revisions/{revision}` returns an exact historical manifest with its own content-derived ETag and conditional `If-None-Match` support.
+- Historical reads invoke the same `CanReadPublicationAsync` host decision before store lookup. A production provider may require a more expressive revision/audience policy.
+- The history regression test creates two revisions, recreates the host/store, retrieves both snapshots, verifies the current pointer remains revision 2, and confirms an unknown revision returns 404.
+- The existing per-publication semaphore remains process-local. No shared-directory multi-process writer guarantee, distributed compare-and-swap, retention/legal-hold policy, tamper-evident audit log, or deletion workflow is claimed.
+
+Source checkpoint [`f27a395`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/f27a395c043647829ae6846f87d8583ff2bbf7f8) passed all four exact-source workflows:
+
+- [CreatorNetwork CI #47958444526](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47958444526): **passed**; 46 contract/Node tests and 8 Profiles integration tests passed, with 0 failures and 0 skipped tests. Build succeeded with 0 warnings and 0 errors. Manual BenchmarkDotNet execution was skipped.
+- [Sith Policy #47958444529](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47958444529): **passed**; the permanent branch policy evaluated successfully.
+- [Pages artifact #47958444899](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47958444899): **passed** build and artifact preparation; deploy was skipped by the manual gate.
+- [CiAi evidence #47958444668](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47958444668): **passed** exact-commit observation for this run. This run did not reproduce the inverted skipped-job timestamp; it does not establish that CiAi #126's focused regression is fixed. [CiAi #126](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/126) remains open.
+
+This advances the local publication lifecycle but does not resolve multi-provider portability, the Experience artifact reference integration, remote import, production authentication/authorization, rights governance, or StoryBuilder canonical placement. No public deployment or release occurred.
