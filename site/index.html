@@ -186,6 +186,36 @@
         <article><span>05 / DISCOVER</span><b>Choose your sources</b><small>Viewers select domains and ordering. This page's feed lab uses sample records, not live federation.</small><em>SIMULATED FEED</em></article>
       </div>
       <p class="ownership-caption">This is the intended end-to-end journey, not a claim that every step is already integrated. Each boundary stays with its owning repository; a local/private creator workflow remains useful without CreatorNetwork.</p>
+      <div class="resource-observatory" aria-labelledby="resource-observatory-title">
+        <div class="resource-observatory-heading">
+          <span class="resource-kicker">PUBLICATION REFERENCE / INTERACTIVE MODEL</span>
+          <h3 id="resource-observatory-title">One exchange.<br><em>Many kinds of work.</em></h3>
+          <p>A publication can point to a finished Experience, an executable capability artifact, or a recorded resource. The reference carries the identity; the owning provider carries the bytes.</p>
+        </div>
+        <div class="resource-observatory-console">
+          <div class="resource-selectors" role="group" aria-label="Choose a resource family">
+            <button type="button" class="resource-selector is-active" data-resource="experience" aria-pressed="true"><span>01</span><b>EXPERIENCE</b><small>Authored composition</small></button>
+            <button type="button" class="resource-selector" data-resource="microbundle" aria-pressed="false"><span>02</span><b>MICROBUNDLE</b><small>Reusable capability</small></button>
+            <button type="button" class="resource-selector" data-resource="media" aria-pressed="false"><span>03</span><b>MEDIA / RESOURCE</b><small>Finalized bytes</small></button>
+          </div>
+          <div class="resource-readout" aria-live="polite">
+            <div class="resource-identity">
+              <span class="resource-identity-orbit"></span>
+              <span class="resource-identity-label" id="resource-identity-label">EXPERIENCE ARTIFACT</span>
+              <strong id="resource-identity-id">42</strong>
+              <small>STABLE DOMAIN ID</small>
+            </div>
+            <div class="resource-fields">
+              <div class="resource-field"><span>RESOURCE KIND</span><b id="resource-kind-value">experience-artifact</b></div>
+              <div class="resource-field"><span>EXACT VERSION</span><b id="resource-version-value">1.2.0</b></div>
+              <div class="resource-field"><span>CONTENT IDENTITY</span><b id="resource-digest-value">SHA-256 · exact digest</b></div>
+              <div class="resource-field"><span>CANONICAL PROVIDER</span><b id="resource-origin-value">MicroBundleRepository</b></div>
+              <div class="resource-field resource-field-wide"><span>CONSUMER ACTION</span><b id="resource-action-value">Resolve the exact ExperienceArtifactAddress, retrieve the immutable artifact, verify its digest, then hand composition to the host.</b></div>
+            </div>
+          </div>
+        </div>
+        <p class="resource-demo-caveat"><b>MODEL, NOT LIVE TELEMETRY.</b> These example identities illustrate the portable contract. This Page does not contact a repository. A source URI is a location hint—not identity, authorization, or permission—and the receiving host verifies the exact artifact before use.</p>
+      </div>
       <div class="network-grid">
         <article class="network-card">
           <span class="network-number">01 / HOST</span><div class="network-glyph">▤</div>
