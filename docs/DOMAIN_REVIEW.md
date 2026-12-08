@@ -772,3 +772,39 @@ The validated source includes the five-beat silent opening, keyboard-operable Sk
 The [Creator Exchange Experience Brief](CREATOR_EXCHANGE_EXPERIENCE_BRIEF.md) has been reconciled to the exact-head validation and marks the Skip/Replay acceptance item complete. Its owner review remains pending. StoryBuilder's current `development` destination register at [`c2ad4ec3fb14ec912016b3071c8a5a80d081d823`](https://github.com/TrentBest/StoryBuilder/commit/c2ad4ec3fb14ec912016b3071c8a5a80d081d823) contains 30 destination records and still has no CreatorNetwork/Creator Exchange entry. StoryBuilder #21 remains the register owner; CreatorNetwork has not modified shared canon or register files.
 
 This update refreshes evidence and acceptance status only. It does not resolve Issue #7's publication-history, finalized-asset binding, host authentication/authorization, rights, or independent-provider questions, and does not authorize schema/endpoint expansion, hosting, federation, release, or deployment.
+
+
+
+## 13.18 Maintainer-directed technical choices and first binding increment (2026-12-08)
+
+The maintainer has explicitly authorized choosing the more capable, less restrictive technical approach, with functionality first and performance immediately behind it. This resolves the need to pause for maintainer selection of the technical trade-offs; it does **not** waive host security, legal review, provider policy, or the explicit deployment/release gates.
+
+### Selected architecture
+
+1. **CreatorNetwork is the publication/discovery control plane, not a competing artifact repository.** For immutable Experience and MicroBundle bytes, prefer the existing MicroBundleRepository provider-neutral artifact contracts and exact identity (semantic ID + version + SHA-256). CreatorNetwork should publish portable references and creator-controlled distribution metadata. Do not duplicate immutable artifact storage or the persistent MicroBundle cache here. The inspected MicroBundleRepository development head is `b757edc76d29a4a22eec7876bd84bdaeb47aacc0`; its `IExperienceRepository` retrieves/stores immutable `ExperienceArtifact` values and its `IExperienceCatalog` owns the mutable current-publication pointer. This is a source-level contract finding, not proof that every local provider is ready or that CreatorNetwork has integrated it.
+2. **Keep mutable publication state separate from immutable artifact bytes.** Select append-only publication revision snapshots plus a separately updated current pointer as the intended history model. A revision is immutable once accepted; unpublishing moves/removes the current pointer and does not silently rewrite historical bytes. Retention, legal holds, and provider deletion remain provider policy. This is the more portable and audit-friendly model; optimize indexes/storage only after measuring a real workload.
+3. **Bind local resource references at publication time.** A reference without an explicit external `SourceUri` is a provider-local asset reference and must match a finalized descriptor by stable asset ID, media type, byte length, and SHA-256 before the publication is committed. An explicit `SourceUri` is an external location hint and is not fetched or trusted by this path. Remote import remains a separate SSRF-safe, origin-authorized workflow.
+4. **Separate authentication from resource authorization.** A production host must authenticate before parsing/validation can expose resource-specific information, then authorize the requested action and audience at the serving boundary. Profiles projection, creator IDs, visibility metadata, and rights declarations do not substitute for either decision. The existing local Node remains loopback-only; this change does not create production identity or authorization.
+5. **Keep rights declarations evidence-aware, not verdict-shaped.** Creator assertions, third-party evidence, rights-holder authority, host policy, and legal permission remain distinct. No automatic verified-rights badge or universal compliance claim is selected.
+
+### Implemented first increment
+
+At source commit [`3aafc0c`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/3aafc0c3968f36504cae07d2adb573d454b730d9), the channel PUT path now performs local asset binding after the host write-policy callback and before conditional-write persistence:
+
+- Local references must resolve to a finalized `FileMediaStore` descriptor.
+- Byte length, media type, and SHA-256 must match exactly (media type and digest comparisons are case-insensitive).
+- Missing assets, omitted integrity identity, and mismatched descriptors produce structured validation errors; no publication is persisted.
+- References with an explicit `SourceUri` remain external location hints and are not fetched.
+- The existing authorization decision still runs before descriptor lookup, avoiding an asset-existence oracle for denied callers.
+
+The new `PublicationAssetBindingValidator` is deliberately a local-provider validation seam, not a remote origin resolver. Exact-head CI is pending at the time this entry is authored; no test result is claimed until Actions completes.
+
+### Next bounded implementation sequence
+
+1. Validate the local binding increment with exact-head CI and the independent museum publisher/consumer.
+2. Add immutable revision snapshots/current-pointer behavior to the local prototype, preserving conditional ETag semantics and explicit process-local concurrency limits.
+3. Add a typed Experience publication reference that carries the upstream immutable Experience artifact address without copying artifact bytes or introducing a mandatory UI/runtime dependency.
+4. Prove retrieval with an independent consumer and a second provider only after the upstream local Experience provider is available and its contract tests pass.
+5. Revisit multi-process coordination, cache policy, quotas, and benchmarks against that end-to-end workload.
+
+This sequence advances real functionality while preserving replaceable providers and avoiding premature generic media-cache infrastructure. It does not authorize public hosting, federation, NuGet publication, or Pages deployment.
