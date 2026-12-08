@@ -86,7 +86,7 @@ public static class PublicationValidator
         for (int i = 0; i < value.Length; i++)
         {
             char c = value[i];
-            if (char.IsControl(c) || c == '/' || c == '\\')
+            if (char.IsControl(c) || c == '/' || c == (char)92)
                 return false;
         }
 
