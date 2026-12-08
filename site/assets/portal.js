@@ -45,6 +45,63 @@
   }
   buttons.forEach(button => button.addEventListener("click", () => selectNode(button.dataset.node)));
 
+  const resourceExamples = {
+    experience: {
+      label: "EXPERIENCE ARTIFACT",
+      id: "42",
+      kind: "experience-artifact",
+      version: "1.2.0",
+      digest: "SHA-256 · exact digest",
+      origin: "MicroBundleRepository",
+      action: "Resolve the exact ExperienceArtifactAddress, retrieve the immutable artifact, verify its digest, then hand composition to the host."
+    },
+    microbundle: {
+      label: "MICROBUNDLE ARTIFACT",
+      id: "108",
+      kind: "microbundle-artifact",
+      version: "0.4.0",
+      digest: "SHA-256 · exact digest",
+      origin: "MicroBundleRepository",
+      action: "Resolve the exact bundle identity, version, and digest. Reuse the verified persistent cache; FSM_COS owns dependency closure and composition."
+    },
+    media: {
+      label: "FINALIZED MEDIA / RESOURCE",
+      id: "content:scene-01",
+      kind: "media",
+      version: "provider asset revision",
+      digest: "SHA-256 · finalized descriptor",
+      origin: "Creator-selected provider",
+      action: "Bind the publication reference to the provider's finalized descriptor by ID, media type, byte length, and digest before the manifest is committed."
+    }
+  };
+  const resourceButtons = [...document.querySelectorAll("[data-resource]")];
+  const resourceFields = {
+    label: document.getElementById("resource-identity-label"),
+    id: document.getElementById("resource-identity-id"),
+    kind: document.getElementById("resource-kind-value"),
+    version: document.getElementById("resource-version-value"),
+    digest: document.getElementById("resource-digest-value"),
+    origin: document.getElementById("resource-origin-value"),
+    action: document.getElementById("resource-action-value")
+  };
+  function selectResource(key) {
+    const data = resourceExamples[key];
+    if (!data) return;
+    resourceButtons.forEach(button => {
+      const active = button.dataset.resource === key;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+    resourceFields.label.textContent = data.label;
+    resourceFields.id.textContent = data.id;
+    resourceFields.kind.textContent = data.kind;
+    resourceFields.version.textContent = data.version;
+    resourceFields.digest.textContent = data.digest;
+    resourceFields.origin.textContent = data.origin;
+    resourceFields.action.textContent = data.action;
+  }
+  resourceButtons.forEach(button => button.addEventListener("click", () => selectResource(button.dataset.resource)));
+
   const sampleItems = [
     {id:"a",domain:"workshop",name:"Workshop Dispatch",title:"Why your creative home should have an origin",description:"A practical look at canonical sources, portable publication references, and keeping a direct route to your work.",time:1764453600,icon:"⌂",reason:"You selected this domain"},
     {id:"b",domain:"fieldnotes",name:"Field Notes",title:"The hidden cost of opaque discovery",description:"An essay about feeds that explain their sources and let readers choose the rules.",time:1764446400,icon:"⌕",reason:"You selected this domain"},
