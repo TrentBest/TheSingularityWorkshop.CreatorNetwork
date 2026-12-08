@@ -147,3 +147,11 @@ The new asset-binding regression test is included in the 45 passing contract/Nod
 The local Node now retains immutable publication revision snapshots and exposes authorized historical reads at `GET /v1/channels/{publicationId}/revisions/{revision}`. Each revision has its own ETag. The current publication remains the pointer returned by `GET /v1/channels/{publicationId}`; updating it does not overwrite prior snapshots. A new regression test proves two revisions survive a fresh host/store instance.
 
 This is still a single-process local provider. Historical reads use the existing publication-level host authorization callback; there is no separate revision/audience policy, distributed writer coordination, retention/legal-hold system, or tamper-evident audit log. The static Creator Exchange feed remains simulated, and this API change does not make the Pages experience a live network client.
+
+
+
+## Typed resource distribution update — 2026-12-08
+
+Publication references now distinguish open resource kinds and exact immutable versions. Existing media references remain compatible; Experience and MicroBundle artifact references must carry an exact version, SHA-256, and HTTP(S) location hint. CreatorNetwork validates that metadata but does not fetch or duplicate upstream artifacts. An Experience artifact reference targets the owning MicroBundleRepository address contract; consumers must resolve and verify the exact identity/digest through that repository.
+
+This is the foundation for a broader Creator Exchange that can distribute Experiences, executable artifacts, media, meshes, datasets, and other typed resources without treating everything as a video or treating every resource as executable. The browser discovery feed is still simulated until a separate provider-backed consumer is implemented.
