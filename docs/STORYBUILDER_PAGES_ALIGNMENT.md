@@ -182,3 +182,16 @@ This improves the repository's real publication lifecycle but does not turn the 
 CreatorNetwork's portable resource reference now includes an open `ResourceKind` and exact optional `Version`. Existing media callers default to `media`; Experience and MicroBundle artifact references require version, SHA-256, and an HTTP(S) location hint. The upstream Experience identity maps to MicroBundleRepository's existing immutable `ExperienceArtifactAddress` and read-only REST retrieval contract. CreatorNetwork records references only; it does not own artifact bytes, authoring, or runtime composition.
 
 This contract increment is intended to let the Creator Exchange grow beyond media while keeping domain ownership intact. It is not yet a provider-backed discovery feed or an independent browser consumer. StoryBuilder still owns shared narrative canon and destination placement.
+
+
+
+## Exact-head validation — typed resource reference increment (2026-12-08)
+
+Source checkpoint [`9b3339a`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/9b3339ad477895e6281677694d7b18dca0b79107) includes the open resource-kind/version fields, immutable Experience/MicroBundle reference validation, and regression tests.
+
+- [CreatorNetwork CI #47960180435](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47960180435): **passed**; 49 contract/Node tests and 8 Profiles integration tests passed, with 0 failures and 0 skipped tests. Build succeeded with 0 warnings and 0 errors. Manual BenchmarkDotNet execution was skipped.
+- [Sith Policy #47960180523](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47960180523): **passed**.
+- [Pages artifact #47960181401](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47960181401): **passed** build and artifact preparation; deploy was skipped by the manual gate.
+- [CiAi evidence #47960180437](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47960180437): **failed** because GitHub again supplied an inverted timestamp interval for the intentionally skipped Pages deploy job. This is the known observer defect tracked in [CiAi #126](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/126); it does not invalidate the separate CreatorNetwork CI, Sith, or Pages artifact results.
+
+The typed reference contract does not fetch remote artifacts or assert origin trust. The independent consumer must resolve the exact identity/version/digest through the owning repository and verify returned bytes. The current Pages feed remains simulated.
