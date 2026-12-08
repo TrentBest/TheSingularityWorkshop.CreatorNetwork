@@ -2,9 +2,9 @@
 
 # Getting Started: the first vertical slice
 
-The first milestone is intended to prove creator portability end to end. The current runnable slice demonstrates local contract validation, metadata storage, and reads; it does not yet prove complete portability. CreatorNetwork is the creator-facing Content Creator platform, but this repository's current runnable Node is only one local proving component—not the finished creator workspace or production network.
+The first bounded proving slice now demonstrates contract validation, a loopback-only publication/media provider, and separate publisher and consumer processes exchanging a publication and verified media over HTTP. It does not prove complete creator portability: there is still one provider, no multi-provider export/import, and no production trust boundary. CreatorNetwork is the creator-facing Content Creator platform, but this repository's current runnable Node is one local proving component—not the finished creator workspace or production network.
 
-> **Current status:** the `creator-network.channel/1` publication contract, validation tests, a loopback-only file-backed Creator Node, and separate museum publisher/consumer applications now exist. The publisher and consumer exercise channel and media delivery over HTTP; the rights/provenance selection fixture is still local to the consumer. Multi-provider export/import and production trust enforcement remain outstanding.
+> **Current status:** the `creator-network.channel/1` publication contract, validation tests, a loopback-only file-backed Creator Node, and separate museum publisher/consumer applications exist. CI runs the publisher and consumer as separate processes against a fresh Node. The consumer retrieves the published channel, selects the declared approved alternative, and verifies its streamed bytes against the publication's length and SHA-256. The provenance/rights selection fixture and its trust allow-list remain local and illustrative; they are not provider-published, production-verified rights records. Multi-provider export/import and production trust enforcement remain outstanding.
 
 ## 1. Run the tests
 
@@ -89,7 +89,7 @@ The response includes an ETag. Send it back with `If-None-Match` to test conditi
 - It serves media bytes only for assets explicitly uploaded to the local `/v1/assets/{assetId}` endpoint; it does not automatically fetch `ContentReference.SourceUri` locations or prove cross-provider media migration.
 - It does **not** enforce private/unlisted authorization, prove creator ownership, sign manifests, or provide a production authentication boundary.
 - It is bound to loopback and has no authentication. **Do not expose it to a network or use it for real private content.**
-- The museum sample demonstrates provenance/rights-aware contract selection in memory, and its separate-process mode proves channel/media delivery through the local HTTP provider. The rights/provenance fixture is not yet retrieved as provider-published sidecar metadata.
+- The museum sample has two distinct modes: contract-only provenance/rights-aware selection in memory, and a separate-process HTTP mode that retrieves a real channel publication and downloads/verifies only the approved alternative. The rights/provenance fixture is not yet retrieved as provider-published sidecar metadata and its allow-list is not production identity verification.
 - Metadata portability is not media-byte portability. Export/import and independent-client acceptance tests remain required.
 
 ## End-to-end acceptance criteria
@@ -106,7 +106,7 @@ The response includes an ETag. Send it back with `If-None-Match` to test conditi
 
 ## What comes after the slice
 
-The next implementation step is to publish the provenance, rights, and representation-offer declarations as provider-served typed resources, then prove a second independent provider can import the same immutable bytes and publication identity. The local Experience artifact/catalog provider gap is tracked upstream in [MicroBundleRepository issue #22](https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/issues/22); local MicroBundle storage is tracked in [issue #25](https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/issues/25). CreatorNetwork must reuse those provider boundaries rather than create competing artifact stores.
+The next implementation step is not another media endpoint or a duplicate artifact store. First close the independent immutable-Experience consumer proof: resolve the exact Experience ID, version, and SHA-256 through MicroBundleRepository's owning provider contract, verify the returned artifact identity and bytes, and report missing/mismatched artifacts without trusting `SourceUri` as identity. In parallel, the provenance/rights/representation-offer declarations need a provider-served typed-resource design, followed by a second-provider import proof. The local Experience artifact/catalog provider gap is tracked upstream in [MicroBundleRepository issue #22](https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/issues/22); local MicroBundle storage is tracked in [issue #25](https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/issues/25). CreatorNetwork must reuse those provider boundaries rather than create competing artifact stores.
 
 Later work can add signed publications, explicit sharing-policy enforcement, multiple discovery providers, subscription export, media replication, and improved streaming. Each addition needs a concrete consumer and a testable contract.
 
