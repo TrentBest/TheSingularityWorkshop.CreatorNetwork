@@ -808,3 +808,16 @@ The new `PublicationAssetBindingValidator` is deliberately a local-provider vali
 5. Revisit multi-process coordination, cache policy, quotas, and benchmarks against that end-to-end workload.
 
 This sequence advances real functionality while preserving replaceable providers and avoiding premature generic media-cache infrastructure. It does not authorize public hosting, federation, NuGet publication, or Pages deployment.
+
+
+
+## Exact-head validation — local publication binding increment (2026-12-08)
+
+Source revision [`0065580c87f02ee742fe1c90f000c332d0efd237`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/0065580c87f02ee742fe1c90f000c332d0efd237) includes the local publication-to-asset binding implementation and its documentation.
+
+- [CreatorNetwork CI #47957526799](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47957526799): **passed**. Contract/Node tests: 45 passed, 0 failed, 0 skipped. Profiles integration tests: 8 passed, 0 failed, 0 skipped. Build succeeded with 0 warnings and 0 errors. The manual BenchmarkDotNet job was skipped.
+- [Sith Policy #47957526856](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47957526856): **passed**.
+- [Pages artifact #47957527369](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47957527369): **passed** build and artifact preparation; the separate `deploy` job was skipped by the explicit manual gate. This is artifact validation, not a public deployment.
+- [CiAi evidence #47957526935](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47957526935): **failed** during read-only observation because GitHub again returned an inverted timestamp interval for the intentionally skipped Pages deploy job. The observer reports `GitHub job completion timestamp predates its start timestamp`; the report is not serialized. This is the already-tracked provider compatibility defect in [CiAi #126](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/126), not a CreatorNetwork build/test or Pages artifact failure.
+
+The new asset-binding regression test is included in the 45 passing contract/Node tests. The successful CI, Sith, and Pages artifact results remain distinct from the CiAi observer failure. No public deployment, release, merge, branch deletion, or credential setup occurred.
