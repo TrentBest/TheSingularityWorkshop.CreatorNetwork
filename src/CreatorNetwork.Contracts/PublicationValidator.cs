@@ -63,6 +63,10 @@ public static class PublicationValidator
             if (string.Equals(item.ResourceKind, ContentReference.ExperienceArtifactResourceKind, StringComparison.Ordinal) ||
                 string.Equals(item.ResourceKind, ContentReference.MicroBundleArtifactResourceKind, StringComparison.Ordinal))
             {
+                if (!ulong.TryParse(item.Id, System.Globalization.NumberStyles.None,
+                        System.Globalization.CultureInfo.InvariantCulture, out ulong artifactId) || artifactId == 0)
+                    Add(ref errors, "content.artifact_id.invalid", field + ".id",
+                        "Experience and MicroBundle artifact IDs must be non-zero unsigned integer identities.");
                 if (string.IsNullOrWhiteSpace(item.Version))
                     Add(ref errors, "content.version.required", field + ".version",
                         "Immutable Experience and MicroBundle artifact references require an exact version.");
