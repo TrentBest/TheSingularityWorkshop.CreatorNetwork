@@ -60,3 +60,22 @@ The local Creator Node now preserves each accepted publication revision as an im
 - Per-publication write synchronization remains process-local. Shared-directory multi-process writers and distributed compare-and-swap are not supported.
 
 This is a local history capability, not a complete federation, audit-ledger, or production persistence system.
+
+
+
+## Typed immutable resource references
+
+`ContentReference` now carries an open `ResourceKind` token and optional exact `Version`, in addition to stable ID, media type, optional byte length, SHA-256, and source URI. Existing callers remain compatible: omitted `ResourceKind` defaults to `media`, and `Version` is optional for ordinary media references.
+
+Known resource kinds include:
+
+- `media`: provider-local finalized bytes; when `SourceUri` is absent, the local Node binds the reference to a finalized media descriptor.
+- `experience-artifact`: immutable Experience artifact address; requires exact version, SHA-256, and an HTTP(S) source location.
+- `microbundle-artifact`: immutable MicroBundle artifact address; requires exact version, SHA-256, and an HTTP(S) source location.
+- `typed-resource`: an extensible non-executable resource family for domain-specific consumers.
+
+The kind vocabulary is intentionally an open token rather than a closed enum so new Workshop domains can add resource kinds without forcing every consumer to understand or execute them. The validator rejects malformed kind tokens, unsafe version segments, non-HTTP(S) source URIs, and embedded URI credentials.
+
+For Experience artifacts, the reference maps to MicroBundleRepository's existing `ExperienceArtifactAddress(ExperienceId, Version, ContentHash)` and its read-only REST path `/api/experiences/{experienceId}/{version}/{contentHash}`. CreatorNetwork stores the portable reference; it does not fetch, author, compose, or duplicate the artifact. Consumers must resolve the exact identity through the owning repository and verify returned identity and digest. The inspected upstream development contract is [MicroBundleRepository `b757edc`](https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/commit/b757edc76d29a4a22eec7876bd84bdaeb47aacc0).
+
+An external `SourceUri` remains an untrusted location hint. Syntax validation does not establish origin identity, availability, authorization, or safe fetch behavior. Remote consumers must use the typed identity/version/digest as the authority for resolution and apply their own origin-fetch and SSRF policy.
