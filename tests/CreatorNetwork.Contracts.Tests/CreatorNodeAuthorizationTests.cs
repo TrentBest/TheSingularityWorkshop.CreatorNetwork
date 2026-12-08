@@ -51,12 +51,15 @@ public sealed class CreatorNodeAuthorizationTests
             assetBody.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue("application/octet-stream");
             using HttpResponseMessage assetWrite = await client.PutAsync("/v1/assets/asset-denied", assetBody);
             using HttpResponseMessage assetRead = await client.GetAsync("/v1/assets/asset-denied");
+            using HttpResponseMessage historicalPublicationRead = await client.GetAsync(
+                "/v1/channels/publication%3Adenied/revisions/1");
 
             Assert.Equal(HttpStatusCode.Forbidden, publicationWrite.StatusCode);
             Assert.True(publicationRead.StatusCode == HttpStatusCode.NotFound, $"Expected NotFound, received {publicationRead.StatusCode}: {await publicationRead.Content.ReadAsStringAsync()}");
             Assert.Equal(HttpStatusCode.Forbidden, assetWrite.StatusCode);
             Assert.Equal(HttpStatusCode.NotFound, assetRead.StatusCode);
-            Assert.Equal(4, policy.DecisionCount);
+            Assert.Equal(HttpStatusCode.NotFound, historicalPublicationRead.StatusCode);
+            Assert.Equal(5, policy.DecisionCount);
         }
         finally
         {
