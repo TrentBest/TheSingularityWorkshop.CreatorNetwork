@@ -116,3 +116,13 @@ CreatorNetwork development checkpoint [`5edc81e`](https://github.com/TrentBest/T
 The Pages workflow's skipped deploy job reported equal start/completion timestamps on this run, so the CiAi observer passed without exercising the inverted-timestamp case. [CiAi #126](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/126) remains open until its focused regression behavior is implemented and verified; this successful run is not evidence that the observer defect has been fixed.
 
 This checkpoint validates the current source and artifact only. It does not claim a public deployment, production CreatorNetwork service, or resolution of Issue #7. The StoryBuilder destination register remains StoryBuilder-owned; no canonical Creator Exchange route is asserted.
+
+
+
+## Domain implementation update — 2026-12-08
+
+The first publication-integrity increment now binds local content references to finalized asset descriptors before a channel publication is committed. References without an explicit external `SourceUri` must resolve by asset ID and match media type, byte length, and SHA-256. External source URIs remain untrusted location hints and are not fetched. The host write-policy callback runs before descriptor lookup, so denied callers cannot use validation responses to probe local asset existence.
+
+This improves the actual publication path; it does not turn the local loopback Node into a public network, prove rights, authenticate creators, or establish remote import. The broader architectural choice is to reuse MicroBundleRepository's immutable Experience artifact/address contracts rather than duplicating artifact storage in CreatorNetwork, while keeping CreatorNetwork responsible for publication/discovery references and creator distribution policy.
+
+The next technical slice is immutable publication revision history with a current pointer, followed by a typed reference to the upstream finalized Experience artifact and an independent consumer. The visitor-facing Creator Exchange remains a static portal until a separate authorized deployment; StoryBuilder remains the owner of canonical destination placement.
