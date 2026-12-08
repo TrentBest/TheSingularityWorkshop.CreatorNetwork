@@ -1,3 +1,6 @@
+using System;
+using System.Globalization;
+
 namespace CreatorNetwork.Contracts;
 
 /// <summary>
@@ -10,6 +13,50 @@ public sealed class ContentReference
     public const string ExperienceArtifactResourceKind = "experience-artifact";
     public const string MicroBundleArtifactResourceKind = "microbundle-artifact";
     public const string TypedResourceKind = "typed-resource";
+    public const string ExperienceArtifactMediaType = "application/vnd.singularityworkshop.experience-artifact+json";
+    public const string MicroBundleArtifactMediaType = "application/vnd.singularityworkshop.microbundle-artifact";
+
+    /// <summary>Creates a reference to one immutable Experience artifact using its owning domain identity.</summary>
+    public static ContentReference ForExperienceArtifact(
+        ulong experienceId,
+        string version,
+        string sha256,
+        string sourceUri,
+        long? lengthBytes = null)
+    {
+        if (experienceId == 0)
+            throw new ArgumentOutOfRangeException(nameof(experienceId));
+
+        return new ContentReference(
+            experienceId.ToString(CultureInfo.InvariantCulture),
+            ExperienceArtifactMediaType,
+            lengthBytes,
+            sha256,
+            sourceUri,
+            ExperienceArtifactResourceKind,
+            version);
+    }
+
+    /// <summary>Creates a reference to one immutable MicroBundle artifact using its owning domain identity.</summary>
+    public static ContentReference ForMicroBundleArtifact(
+        ulong bundleId,
+        string version,
+        string sha256,
+        string sourceUri,
+        long? lengthBytes = null)
+    {
+        if (bundleId == 0)
+            throw new ArgumentOutOfRangeException(nameof(bundleId));
+
+        return new ContentReference(
+            bundleId.ToString(CultureInfo.InvariantCulture),
+            MicroBundleArtifactMediaType,
+            lengthBytes,
+            sha256,
+            sourceUri,
+            MicroBundleArtifactResourceKind,
+            version);
+    }
 
     /// <summary>Creates a reference to one logical resource.</summary>
     public ContentReference(
