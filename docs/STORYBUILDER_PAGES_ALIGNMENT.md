@@ -174,3 +174,11 @@ CreatorNetwork's local Node now preserves immutable publication revision snapsho
 Exact source checkpoint [`f27a395`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/f27a395c043647829ae6846f87d8583ff2bbf7f8) passed CI (46 contract/Node + 8 Profiles tests), Sith Policy, Pages artifact validation, and CiAi exact-commit observation. Pages deployment was skipped. CiAi #126 remains open; this successful run did not reproduce its inverted skipped-deploy timestamp case.
 
 This improves the repository's real publication lifecycle but does not turn the static Creator Exchange feed into live discovery or establish a public deployment. Shared destination placement remains StoryBuilder-owned.
+
+
+
+## Typed resource contract handoff — 2026-12-08
+
+CreatorNetwork's portable resource reference now includes an open `ResourceKind` and exact optional `Version`. Existing media callers default to `media`; Experience and MicroBundle artifact references require version, SHA-256, and an HTTP(S) location hint. The upstream Experience identity maps to MicroBundleRepository's existing immutable `ExperienceArtifactAddress` and read-only REST retrieval contract. CreatorNetwork records references only; it does not own artifact bytes, authoring, or runtime composition.
+
+This contract increment is intended to let the Creator Exchange grow beyond media while keeping domain ownership intact. It is not yet a provider-backed discovery feed or an independent browser consumer. StoryBuilder still owns shared narrative canon and destination placement.
