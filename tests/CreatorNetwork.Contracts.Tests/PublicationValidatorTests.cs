@@ -97,14 +97,12 @@ public sealed class PublicationValidatorTests
     [Fact]
     public void TypedExperienceArtifactReferenceAcceptsExactVersionDigestAndHttpLocation()
     {
-        var reference = new ContentReference(
-            "experience:42",
-            "application/vnd.singularityworkshop.experience-artifact+json",
-            4096,
+        var reference = ContentReference.ForExperienceArtifact(
+            42,
+            "1.2.0",
             new string('b', 64),
             "https://repository.example/api/experiences/42/1.2.0/" + new string('b', 64),
-            ContentReference.ExperienceArtifactResourceKind,
-            "1.2.0");
+            4096);
         var publication = new ChannelPublication(
             ChannelPublication.CurrentSchema,
             "publication:experience-reference",
@@ -142,6 +140,32 @@ public sealed class PublicationValidatorTests
         Assert.Contains(errors, x => x.Code == "content.version.required");
         Assert.Contains(errors, x => x.Code == "content.sha256.required");
         Assert.Contains(errors, x => x.Code == "content.source_uri.required");
+    }
+
+    [Fact]
+    public void TypedArtifactReferenceRequiresOwningDomainNumericIdentity()
+    {
+        var reference = new ContentReference(
+            "experience:42",
+            ContentReference.ExperienceArtifactMediaType,
+            4096,
+            new string('b', 64),
+            "https://repository.example/api/experiences/42/1.2.0/" + new string('b', 64),
+            ContentReference.ExperienceArtifactResourceKind,
+            "1.2.0");
+        var publication = new ChannelPublication(
+            ChannelPublication.CurrentSchema,
+            "publication:invalid-artifact-id",
+            new CreatorIdentity("creator:experience-reference"),
+            "Invalid artifact ID",
+            null,
+            "public",
+            1,
+            DateTimeOffset.UtcNow,
+            new[] { reference });
+
+        Assert.Contains(PublicationValidator.Validate(publication),
+            x => x.Code == "content.artifact_id.invalid");
     }
 
     [Fact]
