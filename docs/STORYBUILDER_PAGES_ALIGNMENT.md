@@ -224,3 +224,20 @@ Exact Pages source checkpoint [`9a1c570`](https://github.com/TrentBest/TheSingul
 - [CiAi evidence #47961642747](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47961642747): **passed** exact-commit observation. This run does not establish that the CiAi #126 inverted skipped-job timestamp regression is fixed.
 
 This is a validated Pages artifact, not a new public deployment. StoryBuilder still owns the shared destination register and canonical route.
+
+
+## Exact-head continuation — 2026-12-08
+
+CreatorNetwork development is now at [`5fed15b`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/5fed15b13b35e3d4a46c5086dd860a8573bff682). The latest documentation pass reconciles the getting-started and publication-contract docs with the independent museum publisher/consumer proof: the separate-process consumer retrieves the published channel, selects the declared approved alternative, and verifies streamed bytes against the declared length and SHA-256. This remains one local provider boundary, not multi-provider portability or production trust.
+
+Exact-head provider evidence:
+- [CreatorNetwork CI #304](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47978348551): passed.
+- [Sith Policy #294](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47978348553): passed; the branch inventory remains exactly `development` and `master`.
+- [Pages artifact #174](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47978348929): passed artifact build and provenance validation; deployment did not run.
+- [CiAi evidence #175](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47978348570): failed report validation after the observer encountered GitHub's inverted timestamp for a skipped job. The defect remains tracked in [CiAi #126](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/126).
+
+The Creator Exchange Resource Observatory is implemented in the Pages source, but its identities remain illustrative fixtures and it does not fetch live artifact metadata. The Creator Exchange brief remains an owner-review draft. A source-grounded contribution has been posted to [StoryBuilder #21](https://github.com/TrentBest/StoryBuilder/issues/21); StoryBuilder retains authority over the destination register and canonical narrative route. No register edit or Pages deployment is claimed.
+
+The authoring-provider discovery is recorded in [CreatorNetwork #7](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/issues/7): no SingularitySFX repository surfaced in the inspected account inventory, and CreatorNetwork's browser Studio is a local draft/export prototype rather than an audio authoring tool. The proposed audio-authoring implementation remains a separate Experiences #72 decision.
+
+No public deployment, merge, release, package publication, master change, or branch deletion occurred.
