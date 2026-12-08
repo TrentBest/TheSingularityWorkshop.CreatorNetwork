@@ -44,3 +44,13 @@ This document states required design concerns; it does not certify the current r
 
 <!-- THE SINGULARITY WORKSHOP FOOTER -->
 <p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/Avatar.jpg" alt="The Singularity Workshop avatar" width="180" /></p>
+
+
+
+## Local publication-to-asset binding (2026-12-08)
+
+For channel PUT, the route/body identifier and structural publication contract are validated first. The host's `CanWritePublicationAsync` policy then runs. Only after that decision allows the write does `PublicationAssetBindingValidator` resolve references that have no explicit `SourceUri` against finalized local `FileMediaStore` descriptors. A local reference must supply and exactly match the descriptor's media type, byte length, and SHA-256. Missing or mismatched assets are rejected before conditional-write persistence. This ordering prevents a denied caller from using binding errors to probe local asset existence.
+
+An explicit `SourceUri` is treated only as an external location hint and is not fetched by the local binding validator. Do not interpret it as identity, integrity, authorization, or permission to import. Remote resolution requires a separate policy for allowed origins/schemes, DNS and redirect validation, private-network blocking, credential isolation, size/time limits, content validation, and origin authorization.
+
+The binding check proves that the publication references the exact finalized bytes currently known to this local provider. It does not prove authorship, ownership, licensing, safety to execute, or permission to redistribute. The Node remains loopback-only and its development policy is not a production security boundary.
