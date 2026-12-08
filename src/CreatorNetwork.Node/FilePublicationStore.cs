@@ -30,6 +30,34 @@ public sealed class FilePublicationStore
         return document?.Publication;
     }
 
+    /// <summary>Gets an immutable publication revision, including historical revisions.</summary>
+    internal async Task<StoredPublication?> GetRevisionAsync(
+        string publicationId,
+        long revision,
+        CancellationToken cancellationToken)
+    {
+        if (revision <= 0)
+            return null;
+
+        StoredPublication? current = await GetDocumentAsync(publicationId, cancellationToken);
+        if (current is not null && current.Publication.Revision == revision)
+            return current;
+
+        string path = GetRevisionPath(publicationId, revision);
+        if (!File.Exists(path))
+            return null;
+
+        byte[] bytes = await File.ReadAllBytesAsync(path, cancellationToken);
+        ChannelPublication? publication = JsonSerializer.Deserialize<ChannelPublication>(bytes, _jsonOptions);
+        if (publication is null ||
+            !string.Equals(publication.PublicationId, publicationId, StringComparison.Ordinal) ||
+            publication.Revision != revision ||
+            PublicationValidator.Validate(publication).Count != 0)
+            throw new InvalidDataException("Stored publication revision is invalid or does not match its requested identity.");
+
+        return new StoredPublication(publication, bytes);
+    }
+
     internal async Task<StoredPublication?> GetDocumentAsync(string publicationId, CancellationToken cancellationToken)
     {
         if (_cache.TryGetValue(publicationId, out StoredPublication? cached))
@@ -81,6 +109,16 @@ public sealed class FilePublicationStore
 
             byte[] bytes = JsonSerializer.SerializeToUtf8Bytes(publication, _jsonOptions);
             var document = new StoredPublication(publication, bytes);
+
+            // Preserve the previous current revision before advancing the pointer. This also
+            // backfills the first historical snapshot when upgrading an existing local store.
+            if (current is not null)
+                await EnsureRevisionSnapshotAsync(id, current, cancellationToken);
+
+            // The immutable snapshot is committed first. If pointer replacement later fails,
+            // an identical retry can safely reuse this snapshot without losing history.
+            await EnsureRevisionSnapshotAsync(id, document, cancellationToken);
+
             string targetPath = GetPath(id);
             string temporaryPath = targetPath + "." + Guid.NewGuid().ToString("N") + ".tmp";
 
@@ -108,6 +146,66 @@ public sealed class FilePublicationStore
             gate.Release();
         }
     }
+
+    private async Task EnsureRevisionSnapshotAsync(
+        string publicationId,
+        StoredPublication document,
+        CancellationToken cancellationToken)
+    {
+        string revisionsDirectory = GetRevisionsDirectory(publicationId);
+        Directory.CreateDirectory(revisionsDirectory);
+        string targetPath = GetRevisionPath(publicationId, document.Publication.Revision);
+
+        if (File.Exists(targetPath))
+        {
+            byte[] existing = await File.ReadAllBytesAsync(targetPath, cancellationToken);
+            if (existing.Length != document.JsonBytes.Length ||
+                !CryptographicOperations.FixedTimeEquals(existing, document.JsonBytes))
+                throw new PublicationRevisionConflictException(
+                    publicationId, document.Publication.Revision, document.Publication.Revision);
+            return;
+        }
+
+        string temporaryPath = targetPath + "." + Guid.NewGuid().ToString("N") + ".tmp";
+        try
+        {
+            await using (var stream = new FileStream(
+                temporaryPath, FileMode.CreateNew, FileAccess.Write, FileShare.None,
+                bufferSize: 16 * 1024, FileOptions.Asynchronous | FileOptions.SequentialScan))
+            {
+                await stream.WriteAsync(document.JsonBytes, cancellationToken);
+                await stream.FlushAsync(cancellationToken);
+            }
+
+            try
+            {
+                File.Move(temporaryPath, targetPath);
+            }
+            catch (IOException) when (File.Exists(targetPath))
+            {
+                byte[] existing = await File.ReadAllBytesAsync(targetPath, cancellationToken);
+                if (existing.Length != document.JsonBytes.Length ||
+                    !CryptographicOperations.FixedTimeEquals(existing, document.JsonBytes))
+                    throw new PublicationRevisionConflictException(
+                        publicationId, document.Publication.Revision, document.Publication.Revision);
+            }
+        }
+        finally
+        {
+            if (File.Exists(temporaryPath))
+                File.Delete(temporaryPath);
+        }
+    }
+
+    private string GetRevisionsDirectory(string publicationId)
+    {
+        byte[] idBytes = Encoding.UTF8.GetBytes(publicationId);
+        string stem = Convert.ToHexString(SHA256.HashData(idBytes)).ToLowerInvariant();
+        return Path.Combine(_directory, stem + ".revisions");
+    }
+
+    private string GetRevisionPath(string publicationId, long revision) =>
+        Path.Combine(GetRevisionsDirectory(publicationId), revision.ToString("D20", System.Globalization.CultureInfo.InvariantCulture) + ".json");
 
     private string GetPath(string publicationId)
     {
