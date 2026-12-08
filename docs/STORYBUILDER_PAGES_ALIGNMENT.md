@@ -241,3 +241,15 @@ The Creator Exchange Resource Observatory is implemented in the Pages source, bu
 The authoring-provider discovery is recorded in [CreatorNetwork #7](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/issues/7): no SingularitySFX repository surfaced in the inspected account inventory, and CreatorNetwork's browser Studio is a local draft/export prototype rather than an audio authoring tool. The proposed audio-authoring implementation remains a separate Experiences #72 decision.
 
 No public deployment, merge, release, package publication, master change, or branch deletion occurred.
+
+
+## Exact-head evidence refresh — 2026-12-08
+
+The current CreatorNetwork `development` evidence checkpoint is [`cc860f0`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/cc860f00d8fbf86bcb8ae27d034dd6880350891d). The commit is a documentation-only StoryBuilder alignment update; the preceding implementation and Pages source checkpoint remains [`9a1c570`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/9a1c57018ab0951f5f7a906dbea358e608ee906d). The exact-head workflow results for `cc860f0` are:
+
+- [CreatorNetwork CI #47986186750](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47986186750): **passed**. Contract/Node tests, Profiles integration tests, both museum consumer exercises, and benchmark build all succeeded; the manual BenchmarkDotNet execution was skipped.
+- [Sith Policy #47986186766](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47986186766): **passed**.
+- [Pages artifact #47986187406](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47986187406): **passed** build, provenance, required-page/local-asset validation, and artifact upload. The deploy job was **skipped** by the manual gate; this is not a public deployment.
+- [CiAi evidence #47986186728](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47986186728): exact checkout, pinned observer build, onboarding validation, and observation succeeded; report identity/schema validation failed on the known inverted timestamp for a skipped job, tracked in [CiAi #126](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/126). Do not weaken the evidence gate or treat this as a CreatorNetwork test failure.
+
+The Pages experience includes the Creator Exchange Resource Observatory, but its resource identities remain illustrative fixtures: it does not query MicroBundleRepository or retrieve live artifact metadata. The independent museum HTTP consumer proves one local provider boundary for publication metadata and media bytes, not multi-provider portability. StoryBuilder owns the canonical narrative route and shared destination register; this repository supplies its domain facts and evidence. No StoryBuilder register edit, public Pages deployment, release, package publication, merge, or master change is claimed. The branch inventory remains exactly `development` and `master`.
