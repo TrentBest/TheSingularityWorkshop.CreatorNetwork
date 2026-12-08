@@ -47,6 +47,28 @@ app.MapGet("/v1/channels/{publicationId}", async Task<IResult> (
     return Results.Bytes(document.JsonBytes, "application/json; charset=utf-8");
 });
 
+app.MapGet("/v1/channels/{publicationId}/revisions/{revision:long}", async Task<IResult> (
+    string publicationId,
+    long revision,
+    HttpContext context,
+    ICreatorNetworkAccessPolicy accessPolicy,
+    FilePublicationStore store,
+    CancellationToken cancellationToken) =>
+{
+    if (!await accessPolicy.CanReadPublicationAsync(context, publicationId, cancellationToken))
+        return Results.NotFound(new { error = "publication.not_found", publicationId });
+
+    StoredPublication? document = await store.GetRevisionAsync(publicationId, revision, cancellationToken);
+    if (document is null)
+        return Results.NotFound(new { error = "publication.revision_not_found", publicationId, revision });
+
+    context.Response.Headers["ETag"] = document.ETag;
+    if (context.Request.Headers["If-None-Match"].Any(value => string.Equals(value, document.ETag, StringComparison.Ordinal)))
+        return Results.StatusCode(StatusCodes.Status304NotModified);
+
+    return Results.Bytes(document.JsonBytes, "application/json; charset=utf-8");
+});
+
 app.MapPut("/v1/channels/{publicationId}", async Task<IResult> (
     string publicationId,
     ChannelPublication publication,
