@@ -42,13 +42,58 @@ public static class PublicationValidator
                 Add(ref errors, "content.id.required", field + ".id", "Provide a stable content identifier.");
             if (string.IsNullOrWhiteSpace(item.MediaType))
                 Add(ref errors, "content.media_type.required", field + ".mediaType", "Provide a media type.");
+            if (!IsResourceKind(item.ResourceKind))
+                Add(ref errors, "content.resource_kind.invalid", field + ".resourceKind",
+                    "Resource kind must be a lowercase token containing only letters, digits, dots, or hyphens.");
+            if (item.Version is not null &&
+                (string.IsNullOrWhiteSpace(item.Version) || item.Version.Length > 128 ||
+                 item.Version.Any(char.IsControl) || item.Version.Contains('/') ||
+                 item.Version.Contains('\\') || item.Version is "." or ".."))
+                Add(ref errors, "content.version.invalid", field + ".version",
+                    "Resource version must be a non-empty safe identity segment of at most 128 characters.");
             if (item.LengthBytes < 0)
                 Add(ref errors, "content.length.invalid", field + ".lengthBytes", "Byte length cannot be negative.");
             if (item.Sha256 is not null && !IsSha256(item.Sha256))
                 Add(ref errors, "content.sha256.invalid", field + ".sha256", "SHA-256 must contain exactly 64 hexadecimal characters.");
+
+            if (!string.IsNullOrWhiteSpace(item.SourceUri) &&
+                (!Uri.TryCreate(item.SourceUri, UriKind.Absolute, out Uri? sourceUri) ||
+                 (sourceUri.Scheme != Uri.UriSchemeHttp && sourceUri.Scheme != Uri.UriSchemeHttps) ||
+                 !string.IsNullOrEmpty(sourceUri.UserInfo)))
+                Add(ref errors, "content.source_uri.invalid", field + ".sourceUri",
+                    "Source URI must be an absolute HTTP(S) location without embedded user information.");
+
+            if (string.Equals(item.ResourceKind, ContentReference.ExperienceArtifactResourceKind, StringComparison.Ordinal) ||
+                string.Equals(item.ResourceKind, ContentReference.MicroBundleArtifactResourceKind, StringComparison.Ordinal))
+            {
+                if (string.IsNullOrWhiteSpace(item.Version))
+                    Add(ref errors, "content.version.required", field + ".version",
+                        "Immutable Experience and MicroBundle artifact references require an exact version.");
+                if (string.IsNullOrWhiteSpace(item.Sha256) || !IsSha256(item.Sha256))
+                    Add(ref errors, "content.sha256.required", field + ".sha256",
+                        "Immutable Experience and MicroBundle artifact references require a valid SHA-256 digest.");
+                if (string.IsNullOrWhiteSpace(item.SourceUri))
+                    Add(ref errors, "content.source_uri.required", field + ".sourceUri",
+                        "Immutable Experience and MicroBundle artifact references require an origin location hint.");
+            }
         }
 
         return errors is null ? Array.Empty<PublicationValidationError>() : errors;
+    }
+
+    private static bool IsResourceKind(string value)
+    {
+        if (string.IsNullOrWhiteSpace(value) || value.Length > 64)
+            return false;
+
+        for (int i = 0; i < value.Length; i++)
+        {
+            char c = value[i];
+            if (!((c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c is '.' or '-'))
+                return false;
+        }
+
+        return value[0] is >= 'a' and <= 'z';
     }
 
     private static bool IsVisibility(string value) =>
