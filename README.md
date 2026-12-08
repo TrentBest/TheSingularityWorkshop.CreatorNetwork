@@ -29,7 +29,7 @@ CreatorNetwork coordinates with the Workshop's specialist domains rather than re
 
 Exact source [`9a1c57018ab0951f5f7a906dbea358e608ee906d`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/9a1c57018ab0951f5f7a906dbea358e608ee906d) passed [CI](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47961642843) (50 contract/Node + 8 Profiles tests; 0 failures/skips; 0 build warnings/errors), [Sith Policy](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47961642938), [Pages artifact](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47961643046), and [CiAi evidence](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47961642747). Manual BenchmarkDotNet was skipped; Pages deployment was skipped by its explicit gate. CiAi #126 remains open because one successful observation does not prove the inverted skipped-job timestamp case is fixed.
 
-**Current showcase status:** the typed-resource observatory is included in a validated Pages artifact, while public deployment remains a separate owner-controlled action. Do not infer that the latest source is publicly deployed from the workflow badge.ntains a validated Pages artifact, while deployment remains a separate gated action. Do not infer that the latest source revision is publicly deployed from the workflow badge.
+**Current showcase status:** the typed-resource observatory is included in a validated Pages artifact, while public deployment remains a separate owner-controlled action. Do not infer that the latest source revision is publicly deployed from the workflow badge.
 
 **[Start with the concept](docs/THEORY.md) · [Understand the architecture](docs/ARCHITECTURE.md) · [Publication contracts](docs/PUBLICATION_CONTRACTS.md) · [First vertical slice](docs/GETTING_STARTED.md) · [Local media assets and authoring client](docs/MEDIA_ASSETS.md) · [Independent museum publisher/consumer proof](samples/CreatorNetwork.MuseumPublisher/README.md) · [Creator studio, capture, and streaming](docs/CREATOR_STUDIO_AND_STREAMING.md) · [Profiles integration](docs/PROFILES_INTEGRATION.md) · [Provenance and rights-aware representations](docs/PROVENANCE_AND_REPRESENTATIONS.md) · [Museum representation consumer sample](samples/CreatorNetwork.MuseumConsumer/README.md) · [Documentation index](DOCUMENTATION_INDEX.md)**
 
@@ -122,3 +122,15 @@ Keep the portable contract layer dependency-light. Provider-specific integration
 
 <!-- THE SINGULARITY WORKSHOP FOOTER -->
 <p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/Avatar.jpg" alt="The Singularity Workshop avatar" width="180" /></p>
+
+
+## Exact-head continuation — 2026-12-08
+
+Development is at [`5fed15b`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/5fed15b13b35e3d4a46c5086dd860a8573bff682). This checkpoint reconciles the getting-started and publication-contract documentation with the existing independent museum HTTP consumer proof.
+
+- [CreatorNetwork CI #304](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47978348551): passed.
+- [Sith Policy #294](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47978348553): passed; only `development` and `master` are present.
+- [Pages artifact #174](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47978348929): passed exact-source artifact/provenance validation. The separate deployment job did not run.
+- [CiAi evidence #175](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47978348570): observation ran, but report validation failed because GitHub supplied a job completion timestamp earlier than its start timestamp. Tracked in [CiAi #126](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/126).
+
+The Creator Exchange remains an owner-review Pages artifact, not a newly deployed destination. The domain/trust pause in [CreatorNetwork #7](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/issues/7) remains active.
