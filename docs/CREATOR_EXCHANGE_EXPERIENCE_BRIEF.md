@@ -139,3 +139,11 @@ Source revision [`0065580c87f02ee742fe1c90f000c332d0efd237`](https://github.com/
 - [CiAi evidence #47957526935](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47957526935): **failed** during read-only observation because GitHub again returned an inverted timestamp interval for the intentionally skipped Pages deploy job. The observer reports `GitHub job completion timestamp predates its start timestamp`; the report is not serialized. This is the already-tracked provider compatibility defect in [CiAi #126](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/126), not a CreatorNetwork build/test or Pages artifact failure.
 
 The new asset-binding regression test is included in the 45 passing contract/Node tests. The successful CI, Sith, and Pages artifact results remain distinct from the CiAi observer failure. No public deployment, release, merge, branch deletion, or credential setup occurred.
+
+
+
+## Publication lifecycle implementation update — 2026-12-08
+
+The local Node now retains immutable publication revision snapshots and exposes authorized historical reads at `GET /v1/channels/{publicationId}/revisions/{revision}`. Each revision has its own ETag. The current publication remains the pointer returned by `GET /v1/channels/{publicationId}`; updating it does not overwrite prior snapshots. A new regression test proves two revisions survive a fresh host/store instance.
+
+This is still a single-process local provider. Historical reads use the existing publication-level host authorization callback; there is no separate revision/audience policy, distributed writer coordination, retention/legal-hold system, or tamper-evident audit log. The static Creator Exchange feed remains simulated, and this API change does not make the Pages experience a live network client.
