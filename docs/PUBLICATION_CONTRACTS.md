@@ -44,3 +44,19 @@ A package release contains one reconciled interface generation. Any contract cha
 
 <!-- THE SINGULARITY WORKSHOP FOOTER -->
 <p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/Avatar.jpg" alt="The Singularity Workshop avatar" width="180" /></p>
+
+
+
+## Immutable publication revision history
+
+The local Creator Node now preserves each accepted publication revision as an immutable JSON snapshot under a publication-ID-derived storage directory. The existing manifest file remains the current-publication pointer. A new revision is written to its immutable snapshot first, then the current pointer is atomically replaced. A failed pointer replacement can be retried with the identical revision bytes; a different payload cannot overwrite an existing revision snapshot.
+
+- Current publication: `GET /v1/channels/{publicationId}`
+- Historical revision: `GET /v1/channels/{publicationId}/revisions/{revision}`
+- Both return the serialized `ChannelPublication` and a content-derived strong ETag; conditional `If-None-Match` reads are supported.
+- Historical reads pass through the host's `CanReadPublicationAsync` policy before the store is queried. A production host may need finer-grained revision/audience policy; the current interface uses the same publication-level read decision.
+- The local store backfills the previously current revision when the first update occurs after this feature is introduced. It cannot reconstruct revisions that were overwritten before history existed.
+- Revision snapshots are retained by this local prototype; no retention, legal-hold, or deletion policy is implied.
+- Per-publication write synchronization remains process-local. Shared-directory multi-process writers and distributed compare-and-swap are not supported.
+
+This is a local history capability, not a complete federation, audit-ledger, or production persistence system.
