@@ -93,6 +93,79 @@ public sealed class PublicationValidatorTests
         Assert.Equal("content:original", publication.Content[0].Id);
     }
 
+    [Fact]
+    public void TypedExperienceArtifactReferenceAcceptsExactVersionDigestAndHttpLocation()
+    {
+        var reference = new ContentReference(
+            "experience:42",
+            "application/vnd.singularityworkshop.experience-artifact+json",
+            4096,
+            new string('b', 64),
+            "https://repository.example/api/experiences/42/1.2.0/" + new string('b', 64),
+            ContentReference.ExperienceArtifactResourceKind,
+            "1.2.0");
+        var publication = new ChannelPublication(
+            ChannelPublication.CurrentSchema,
+            "publication:experience-reference",
+            new CreatorIdentity("creator:experience-reference"),
+            "Experience reference",
+            null,
+            "public",
+            1,
+            DateTimeOffset.UtcNow,
+            new[] { reference });
+
+        Assert.Empty(PublicationValidator.Validate(publication));
+    }
+
+    [Fact]
+    public void TypedExperienceArtifactReferenceRequiresVersionDigestAndOrigin()
+    {
+        var reference = new ContentReference(
+            "experience:42",
+            "application/vnd.singularityworkshop.experience-artifact+json",
+            resourceKind: ContentReference.ExperienceArtifactResourceKind);
+        var publication = new ChannelPublication(
+            ChannelPublication.CurrentSchema,
+            "publication:incomplete-experience-reference",
+            new CreatorIdentity("creator:experience-reference"),
+            "Incomplete Experience reference",
+            null,
+            "public",
+            1,
+            DateTimeOffset.UtcNow,
+            new[] { reference });
+
+        IReadOnlyList<PublicationValidationError> errors = PublicationValidator.Validate(publication);
+
+        Assert.Contains(errors, x => x.Code == "content.version.required");
+        Assert.Contains(errors, x => x.Code == "content.sha256.required");
+        Assert.Contains(errors, x => x.Code == "content.source_uri.required");
+    }
+
+    [Fact]
+    public void SourceUriRejectsNonHttpSchemesAndEmbeddedCredentials()
+    {
+        var publication = new ChannelPublication(
+            ChannelPublication.CurrentSchema,
+            "publication:unsafe-source",
+            new CreatorIdentity("creator:unsafe-source"),
+            "Unsafe source",
+            null,
+            "public",
+            1,
+            DateTimeOffset.UtcNow,
+            new[]
+            {
+                new ContentReference("external:one", "application/octet-stream", sourceUri: "file:///etc/passwd"),
+                new ContentReference("external:two", "application/octet-stream", sourceUri: "https://user:password@example.test/content")
+            });
+
+        IReadOnlyList<PublicationValidationError> errors = PublicationValidator.Validate(publication);
+
+        Assert.Equal(2, errors.Count(x => x.Code == "content.source_uri.invalid"));
+    }
+
     private static ChannelPublication ValidPublication(string? schema = null) =>
         new(
             schema ?? ChannelPublication.CurrentSchema,
