@@ -32,9 +32,9 @@ A source URI is an untrusted location hint, not identity, integrity evidence, pe
 
 ## Current implementation status
 
-The local Creator Node accepts the existing `creator-network.channel/1` shape. The authoring client and current integrations must continue to use this same contract. The museum consumer is an in-memory contract demonstration; it is not proof of independent provider delivery.
+The local Creator Node accepts the existing `creator-network.channel/1` shape. The authoring client and current integrations must continue to use this same contract. The museum consumer supports both an in-memory provenance/rights contract demonstration and a separate-process HTTP mode. The latter retrieves a published channel and verifies the selected alternative media bytes through the local Creator Node; it is a bounded one-provider transport proof, not multi-provider portability or a production trust proof.
 
-The local Creator Node remains loopback-only and unauthenticated. Do not expose it to a network or use it for real private content. Production identity, authorization, rights evaluation, provider-backed publication/consumption, export/import, and independent-host interoperability remain unproven.
+The local Creator Node remains loopback-only and unauthenticated. Do not expose it to a network or use it for real private content. Production identity and authorization, provider-served provenance/rights evaluation, export/import, second-provider migration, and independent-host interoperability remain unproven. The museum HTTP sample proves only one local provider boundary for channel metadata and media bytes.
 
 ## Release rule
 
