@@ -54,3 +54,11 @@ For channel PUT, the route/body identifier and structural publication contract a
 An explicit `SourceUri` is treated only as an external location hint and is not fetched by the local binding validator. Do not interpret it as identity, integrity, authorization, or permission to import. Remote resolution requires a separate policy for allowed origins/schemes, DNS and redirect validation, private-network blocking, credential isolation, size/time limits, content validation, and origin authorization.
 
 The binding check proves that the publication references the exact finalized bytes currently known to this local provider. It does not prove authorship, ownership, licensing, safety to execute, or permission to redistribute. The Node remains loopback-only and its development policy is not a production security boundary.
+
+
+
+## Immutable publication revision reads
+
+Historical publication reads use `GET /v1/channels/{publicationId}/revisions/{revision}`. The route calls the same host-provided `CanReadPublicationAsync` decision before reading the revision store or returning an ETag/body. A host that has different rules for historical disclosure, legal holds, deleted content, or audience changes must implement that distinction in its policy or extend the policy contract before production use. The local prototype does not infer authorization from a revision number or from the fact that a snapshot exists.
+
+The revision store writes immutable snapshots before atomically replacing the current manifest pointer. This protects accepted local history from ordinary subsequent updates, but it is not a tamper-evident audit log, distributed transaction, backup strategy, or retention/legal-hold system. Writes remain serialized only within one process.
