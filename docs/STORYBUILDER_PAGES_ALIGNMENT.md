@@ -151,3 +151,16 @@ CreatorNetwork has made a first functional publication-integrity increment at so
 The selected longer-term boundary is also explicit: immutable Experience/MicroBundle bytes stay in their owning artifact repositories; CreatorNetwork publishes portable artifact references, provenance/rights declarations, and creator-directed distribution metadata. The chosen publication history model is append-only immutable revision snapshots with a separately managed current pointer. These are CreatorNetwork domain decisions, not StoryBuilder canon.
 
 The Creator Exchange remains a section-based static portal with a simulated discovery feed and local Studio prototype. This code increment does not make the feed live or establish a public service. Please advise whether the existing destination register should receive a **partial** Creator Exchange entry now, with `canonicalRoute: null`, or whether StoryBuilder prefers to wait for a larger independent-consumer proof. No register/canon file has been changed by CreatorNetwork.
+
+
+
+## Exact-head validation — local publication binding increment (2026-12-08)
+
+Source revision [`0065580c87f02ee742fe1c90f000c332d0efd237`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/0065580c87f02ee742fe1c90f000c332d0efd237) includes the local publication-to-asset binding implementation and its documentation.
+
+- [CreatorNetwork CI #47957526799](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47957526799): **passed**. Contract/Node tests: 45 passed, 0 failed, 0 skipped. Profiles integration tests: 8 passed, 0 failed, 0 skipped. Build succeeded with 0 warnings and 0 errors. The manual BenchmarkDotNet job was skipped.
+- [Sith Policy #47957526856](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47957526856): **passed**.
+- [Pages artifact #47957527369](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47957527369): **passed** build and artifact preparation; the separate `deploy` job was skipped by the explicit manual gate. This is artifact validation, not a public deployment.
+- [CiAi evidence #47957526935](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47957526935): **failed** during read-only observation because GitHub again returned an inverted timestamp interval for the intentionally skipped Pages deploy job. The observer reports `GitHub job completion timestamp predates its start timestamp`; the report is not serialized. This is the already-tracked provider compatibility defect in [CiAi #126](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/126), not a CreatorNetwork build/test or Pages artifact failure.
+
+The new asset-binding regression test is included in the 45 passing contract/Node tests. The successful CI, Sith, and Pages artifact results remain distinct from the CiAi observer failure. No public deployment, release, merge, branch deletion, or credential setup occurred.
