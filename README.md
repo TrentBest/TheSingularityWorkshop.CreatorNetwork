@@ -81,11 +81,12 @@ The current code proves important parts, not the complete platform:
 1. Validate provider-neutral provenance, rights, and representation declarations.
 2. Validate and publish the single `ChannelPublication` contract.
 3. Bind local content references to finalized provider assets by ID, media type, byte length, and SHA-256 before a publication is committed; external `SourceUri` values remain untrusted location hints.
-4. Preserve immutable publication revision snapshots and expose authorized historical reads while keeping the current manifest as the latest pointer.
-5. Preserve creator, publication identity, revision, visibility, content references, and attribution consistently across producers and consumers.
-6. Keep provenance, rights evaluation, artifact storage, and media delivery behind their owning domain/provider boundaries.
-7. Run an in-memory museum consumer that selects a source-approved representation for a requested action.
-8. Exercise the local v1 Creator Node and its host authorization/conditional-write seams.
+4. Carry open typed resource kinds and exact versions for Experience and MicroBundle artifact references without duplicating their storage or retrieval.
+5. Preserve immutable publication revision snapshots and expose authorized historical reads while keeping the current manifest as the latest pointer.
+6. Preserve creator, publication identity, revision, visibility, content references, and attribution consistently across producers and consumers.
+7. Keep provenance, rights evaluation, artifact storage, and media delivery behind their owning domain/provider boundaries.
+8. Run an in-memory museum consumer that selects a source-approved representation for a requested action.
+9. Exercise the local v1 Creator Node and its host authorization/conditional-write seams.
 
 The existing `creator-network.channel/1` contract and current vertical slice passed in [CI run #46232577203](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/46232577203). The separate-process publisher/consumer proves one local HTTP provider boundary; the default Node remains loopback-only. A second independent provider, two-provider export/import, and production identity/rights/sharing enforcement remain the next proofs—not claims about the current implementation.
 
