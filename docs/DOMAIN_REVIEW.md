@@ -867,3 +867,16 @@ Source checkpoint [`9b3339a`](https://github.com/TrentBest/TheSingularityWorksho
 - [CiAi evidence #47960180437](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47960180437): **failed** because GitHub again supplied an inverted timestamp interval for the intentionally skipped Pages deploy job. This is the known observer defect tracked in [CiAi #126](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/126); it does not invalidate the separate CreatorNetwork CI, Sith, or Pages artifact results.
 
 The typed reference contract does not fetch remote artifacts or assert origin trust. The independent consumer must resolve the exact identity/version/digest through the owning repository and verify returned bytes. The current Pages feed remains simulated.
+
+
+
+## Exact-head validation — typed artifact identity factories (2026-12-08)
+
+Source checkpoint [`60da750`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/60da7500142086f89056a9d723d47d5d0033c24b) adds `ContentReference.ForExperienceArtifact` and `ForMicroBundleArtifact` factories. Both preserve the owning domain's non-zero unsigned numeric identity, exact version, SHA-256, source location, and resource-kind token. Validation rejects nonnumeric/zero IDs for these known immutable artifact kinds.
+
+- [CreatorNetwork CI #47960895286](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47960895286): **passed**; 50 contract/Node tests and 8 Profiles integration tests passed, with 0 failures and 0 skipped tests. Build succeeded with 0 warnings and 0 errors. Manual BenchmarkDotNet was skipped.
+- [Sith Policy #47960895251](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47960895251): **passed**.
+- [Pages artifact #47960895910](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47960895910): **passed** build and artifact preparation; deploy was skipped by the manual gate.
+- [CiAi evidence #47960895345](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47960895345): **passed** exact-commit observation. This successful run does not exercise or close the inverted skipped-job timestamp regression tracked in [CiAi #126](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/126).
+
+This makes the portable reference shape easier to construct correctly while preserving provider ownership. It still does not fetch artifacts or prove that a source URI is a trusted origin.
