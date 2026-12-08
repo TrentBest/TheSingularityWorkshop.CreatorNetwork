@@ -53,6 +53,7 @@ app.MapPut("/v1/channels/{publicationId}", async Task<IResult> (
     HttpContext context,
     ICreatorNetworkAccessPolicy accessPolicy,
     FilePublicationStore store,
+    FileMediaStore mediaStore,
     CancellationToken cancellationToken) =>
 {
     if (!string.Equals(publicationId, publication.PublicationId, StringComparison.Ordinal))
@@ -64,6 +65,11 @@ app.MapPut("/v1/channels/{publicationId}", async Task<IResult> (
 
     if (!await accessPolicy.CanWritePublicationAsync(context, publication, cancellationToken))
         return Results.StatusCode(StatusCodes.Status403Forbidden);
+
+    IReadOnlyList<PublicationValidationError> bindingErrors =
+        await PublicationAssetBindingValidator.ValidateAsync(publication, mediaStore, cancellationToken);
+    if (bindingErrors.Count != 0)
+        return Results.BadRequest(new { error = "publication.content_unbound", details = bindingErrors });
 
     var ifMatchHeader = context.Request.Headers[HeaderNames.IfMatch];
     var ifNoneMatchHeader = context.Request.Headers[HeaderNames.IfNoneMatch];
