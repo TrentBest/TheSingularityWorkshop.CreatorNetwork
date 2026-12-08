@@ -141,3 +141,13 @@ The Pages build/provenance/asset validation and artifact upload passed; its sepa
 The shared StoryBuilder destination register remains under StoryBuilder ownership. CreatorNetwork has not edited its roster/canon or asserted a canonical route. The current Creator Exchange contribution remains a static, section-based portal with an accessible silent five-beat opening, a simulated discovery feed, and a local Studio prototype. It is not a live network, public hosting service, or FPS/RPG environment.
 
 CreatorNetwork [#7](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/issues/7) remains the maintainer-review gate for the full publication/trust domain model and a bounded vertical slice. No schema/endpoint expansion, public deployment, release, merge, branch deletion, or credential setup occurred in this documentation pass.
+
+
+
+## Domain implementation handoff — 2026-12-08
+
+CreatorNetwork has made a first functional publication-integrity increment at source commit [`3aafc0c`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/3aafc0c3968f36504cae07d2adb573d454b730d9): local publication content references now have to bind to finalized asset descriptors by ID, media type, length, and SHA-256 before persistence. The host write-policy callback runs before this descriptor lookup. Explicit external source URIs remain untrusted location hints and are not fetched. Exact-head CI is still pending; no pass is claimed yet.
+
+The selected longer-term boundary is also explicit: immutable Experience/MicroBundle bytes stay in their owning artifact repositories; CreatorNetwork publishes portable artifact references, provenance/rights declarations, and creator-directed distribution metadata. The chosen publication history model is append-only immutable revision snapshots with a separately managed current pointer. These are CreatorNetwork domain decisions, not StoryBuilder canon.
+
+The Creator Exchange remains a section-based static portal with a simulated discovery feed and local Studio prototype. This code increment does not make the feed live or establish a public service. Please advise whether the existing destination register should receive a **partial** Creator Exchange entry now, with `canonicalRoute: null`, or whether StoryBuilder prefers to wait for a larger independent-consumer proof. No register/canon file has been changed by CreatorNetwork.
