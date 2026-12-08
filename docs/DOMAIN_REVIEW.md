@@ -880,3 +880,19 @@ Source checkpoint [`60da750`](https://github.com/TrentBest/TheSingularityWorksho
 - [CiAi evidence #47960895345](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47960895345): **passed** exact-commit observation. This successful run does not exercise or close the inverted skipped-job timestamp regression tracked in [CiAi #126](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/126).
 
 This makes the portable reference shape easier to construct correctly while preserving provider ownership. It still does not fetch artifacts or prove that a source URI is a trusted origin.
+
+
+
+## Creator Exchange typed-resource observatory — 2026-12-08
+
+The Pages source now includes an interactive **Resource Observatory** on the Exchange floor. Visitors can select Experience artifact, MicroBundle artifact, or media/resource and inspect the illustrative resource kind, stable identity, version, digest role, provider ownership, and consumer action. The selectors are keyboard-operable native buttons with `aria-pressed`; the changing readout uses `aria-live`. The layout adapts to narrow screens and respects reduced-motion preferences.
+
+All displayed identities are explicitly demonstration fixtures. The page does not call a repository, retrieve live artifact metadata, or execute a resource. It explains the boundary: CreatorNetwork carries typed references; owning repositories serve immutable artifacts; the consumer verifies exact identity/digest; the host owns composition and execution. The page remains a static, section-based experience rather than an FPS/RPG runtime.
+
+Exact Pages source checkpoint [`9a1c570`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/9a1c57018ab0951f5f7a906dbea358e608ee906d) passed:
+- [CreatorNetwork CI #47961642843](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47961642843): **passed**; 50 contract/Node tests + 8 Profiles integration tests, zero failures/skips, build 0 warnings/errors. Manual BenchmarkDotNet skipped.
+- [Sith Policy #47961642938](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47961642938): **passed**.
+- [Pages artifact #47961643046](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47961643046): **passed** build and artifact preparation; deploy was skipped by the manual gate.
+- [CiAi evidence #47961642747](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47961642747): **passed** exact-commit observation. This run does not establish that the CiAi #126 inverted skipped-job timestamp regression is fixed.
+
+This is a validated Pages artifact, not a new public deployment. StoryBuilder still owns the shared destination register and canonical route.
