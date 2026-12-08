@@ -80,7 +80,8 @@ The current code proves important parts, not the complete platform:
 
 1. Validate provider-neutral provenance, rights, and representation declarations.
 2. Validate and publish the single `ChannelPublication` contract.
-3. Preserve its creator, publication identity, revision, visibility, content references, and attribution consistently across producers and consumers.
+3. Bind local content references to finalized provider assets by ID, media type, byte length, and SHA-256 before a publication is committed; external `SourceUri` values remain untrusted location hints.
+4. Preserve its creator, publication identity, revision, visibility, content references, and attribution consistently across producers and consumers.
 4. Keep provenance, rights evaluation, artifact storage, and media delivery behind their owning domain/provider boundaries.
 5. Run an in-memory museum consumer that selects a source-approved representation for a requested action.
 6. Exercise the local v1 Creator Node and its host authorization/conditional-write seams.
