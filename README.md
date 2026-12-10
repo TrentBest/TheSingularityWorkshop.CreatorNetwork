@@ -124,13 +124,17 @@ Keep the portable contract layer dependency-light. Provider-specific integration
 <p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/Avatar.jpg" alt="The Singularity Workshop avatar" width="180" /></p>
 
 
-## Exact-head continuation — 2026-12-08
+## Verified implementation and Pages artifact checkpoint — 2026-12-09
 
-Development is at [`5fed15b`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/5fed15b13b35e3d4a46c5086dd860a8573bff682). This checkpoint reconciles the getting-started and publication-contract documentation with the existing independent museum HTTP consumer proof.
+The latest verified implementation and Creator Exchange Pages source checkpoint is [`9a1c57018ab0951f5f7a906dbea358e608ee906d`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/9a1c57018ab0951f5f7a906dbea358e608ee906d). It includes the interactive typed-resource observatory; its Experience, MicroBundle, and media/resource identities are explicitly illustrative fixtures, not live repository queries.
 
-- [CreatorNetwork CI #304](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47978348551): passed.
-- [Sith Policy #294](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47978348553): passed; only `development` and `master` are present.
-- [Pages artifact #174](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47978348929): passed exact-source artifact/provenance validation. The separate deployment job did not run.
-- [CiAi evidence #175](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47978348570): observation ran, but report validation failed because GitHub supplied a job completion timestamp earlier than its start timestamp. Tracked in [CiAi #126](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/126).
+Exact-source workflow evidence for `9a1c570`:
 
-The Creator Exchange remains an owner-review Pages artifact, not a newly deployed destination. The domain/trust pause in [CreatorNetwork #7](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/issues/7) remains active.
+- [CreatorNetwork CI #47961642843](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47961642843): passed; 50 contract/Node tests and 8 Profiles integration tests, zero failures/skips, zero build warnings/errors. Manual BenchmarkDotNet execution was skipped.
+- [Sith Policy #47961642938](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47961642938): passed; the repository branch inventory is exactly `development` and `master`.
+- [Pages artifact #47961643046](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47961643046): passed build, provenance, page validation, and artifact preparation. The separate deployment job was skipped by the manual gate.
+- [CiAi evidence #47961642747](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47961642747): passed this exact observation. This does not close the skipped-job timestamp edge case tracked in [CiAi #126](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/126).
+
+The local Node now has finalized local-media reference binding and immutable publication revision snapshots/current-pointer behavior; portable references can identify exact Experience and MicroBundle artifacts by kind, stable identity, version, and digest. These capabilities do not establish remote artifact retrieval, a second-provider migration, production authentication/authorization, legal rights verification, or a live discovery network.
+
+The Creator Exchange remains a validated Pages artifact, not a newly deployed public destination. [CreatorNetwork #7](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/issues/7) remains open as the domain/trust approval gate. No public deployment, package publication, release, merge, or `master` change is claimed.
