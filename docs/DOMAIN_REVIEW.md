@@ -134,7 +134,7 @@ The evidence above is source inspection recorded in [Issue #7](https://github.co
 | Publication-to-resource linkage and revisions | **Keep bounded revision guard; revise linkage/history after policy decisions** | Current `FilePublicationStore` enforces strictly increasing creator-assigned revisions, serializes writes per publication within one process, uses atomic file replacement, and supports conditional ETag writes. It stores only the current manifest; it does not retain revision history or resolve each `ContentReference` against finalized asset descriptors. The single-process lock does not establish multi-process/shared-host concurrency. |
 | Profiles adapter | **Keep provisionally** | The adapter is a narrow integration experiment; identity projection/disclosure does not itself authenticate the caller or authorize publication. Require CI and fail-closed projection tests. |
 | Experience authoring/build workflow | **Missing domain seam; upstream in Experiences** | Current packaging does not establish editability support, unsupported-content rejection, deterministic finalization, or editor-only root exclusion. Do not try to fix this by adding editor fields to FSM_COS RuntimeManifest. |
-| Current README and theory/architecture docs | **Keep and reconcile** | The docs name the ecosystem boundaries, but the implementation and current runnable slice remain channel/media-centered. End-user claims must match code and tested behavior. |
+| Current README and theory/architecture docs | **Keep and reconcile** | The local runnable provider proof remains channel/media-centered, while the portable contract now also expresses typed immutable Experience/MicroBundle references. No independent Experience-artifact consumer or second-provider migration is yet proven. End-user claims must match exact code and tests. |
 | Benchmark scaffolding | **Defer expansion** | Select a domain-approved Experience distribution/composition workload first. Then measure end-to-end resolution, integrity, caching, allocations, and latency. |
 | New endpoints, federation, custom identity/rights protocols, monetization | **Defer** | Require a concrete behavior, fit analysis, domain decision, and interoperability tests before implementation. |
 | Full creator studio inside CreatorNetwork contracts | **Do not implement** | UI/editor belongs in a host or Experience; capture and media tooling remain replaceable capabilities. |
@@ -896,3 +896,34 @@ Exact Pages source checkpoint [`9a1c570`](https://github.com/TrentBest/TheSingul
 - [CiAi evidence #47961642747](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47961642747): **passed** exact-commit observation. This run does not establish that the CiAi #126 inverted skipped-job timestamp regression is fixed.
 
 This is a validated Pages artifact, not a new public deployment. StoryBuilder still owns the shared destination register and canonical route.
+
+
+## 13.21 Exact-head status reconciliation — 2026-12-09
+
+This entry supersedes the earlier disposition-table statements that publication history and local finalized-asset binding were still absent. Those statements remain useful as a historical record of the earlier audit, but they are no longer the current implementation status.
+
+The latest verified implementation/Pages source checkpoint is [`9a1c57018ab0951f5f7a906dbea358e608ee906d`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/9a1c57018ab0951f5f7a906dbea358e608ee906d). Exact-source evidence:
+
+- [CreatorNetwork CI #47961642843](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47961642843): passed; 50 contract/Node tests and 8 Profiles integration tests, zero failures/skips, zero build warnings/errors. Manual BenchmarkDotNet execution was skipped.
+- [Sith Policy #47961642938](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47961642938): passed.
+- [Pages artifact #47961643046](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47961643046): passed build, provenance, page validation, and artifact preparation; deploy was skipped by the explicit manual gate.
+- [CiAi evidence #47961642747](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47961642747): passed for this observation only; the separate skipped-job timestamp compatibility issue remains open in [CiAi #126](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/126).
+
+### Current implementation disposition
+
+| Capability | Current evidence-backed status | Remaining boundary |
+|---|---|---|
+| Local media ingest and finalized descriptor | Bounded streaming ingest, SHA-256, length/type metadata, range reads, and finalized descriptors exist in the loopback-only Node. | No production authentication, multi-user authorization, quotas, abuse controls, or public hosting. |
+| Local publication-to-media binding | Provider-local references are checked against finalized asset ID, media type, byte length, and digest before publication persistence. | External SourceUri remains an untrusted hint; no remote fetch or origin authorization occurs. |
+| Publication revision history | Immutable revision snapshots, current-pointer replacement, historical reads, ETags, and host read-policy checks are implemented and tested. | Process-local writer coordination only; no distributed compare-and-swap, retention/legal-hold, tamper-evident audit, or unpublish/delete lifecycle. |
+| Typed immutable resource references | Experience/MicroBundle kinds carry exact stable IDs, versions, SHA-256, and source location hints; factories and validation are tested. | No independent consumer in CreatorNetwork yet resolves the Experience artifact through MicroBundleRepository and verifies the returned identity/bytes. |
+| Provenance and rights declarations | Structural graph, rights, and representation-offer validators exist. | They are not yet persisted/evaluated as part of publication writes; no claimant authority verification, legal verdict, production moderation, dispute, or takedown workflow. |
+| Profiles projection | Narrow source-integrated projection/adapter tests exist. | Host authentication and trusted identity-link resolution remain distinct and incomplete production responsibilities. |
+| Discovery | Creator Exchange page contains an interactive Resource Observatory with illustrative fixtures. | No live discovery index, remote feed, federation, or live repository lookup. |
+| Pages | Exact-source static artifact and provenance validation passed. | Deployment remains manually gated and was skipped; no public route is asserted. |
+
+The next candidate technical proof remains an independent consumer resolving an exact Experience artifact through MicroBundleRepository and verifying returned ID/version/digest, followed by a second-provider portability exercise only when the owning repository's provider contract and the CreatorNetwork trust review support it. This remains a proposed next slice, not authorization to expand endpoints or schemas.
+
+StoryBuilder owns the shared destination register and canonical narrative route. The latest checked StoryBuilder `development` register contains 31 records and no CreatorNetwork/Creator Exchange destination. CreatorNetwork's brief remains an owner-review contribution; no destination ID or canonical route is claimed. See [StoryBuilder #21](https://github.com/TrentBest/StoryBuilder/issues/21).
+
+Issue #7 remains open. The domain review is not complete until the maintainer can review and approve the actor/authority model, ecosystem decisions, risks, implementation disposition, and bounded vertical-slice acceptance criteria. No public deployment, package publication, release, merge, or `master` change is authorized by this documentation update.
