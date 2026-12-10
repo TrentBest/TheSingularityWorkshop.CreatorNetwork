@@ -658,7 +658,7 @@ The public Creator Exchange journey should remain truthful and optional: create 
 
 **Current disposition:** these are product and operating requirements for Issue #7 review. They authorize no new public endpoint, tenant onboarding, self-hosting installer, notification transport, federation, monetization, or Pages deployment. Keep implementation claims tied to domain-owned source and exact evidence.
 
-## 13.12 Cinematic media and original-audio delivery boundary (2026-12-06)
+## 13.12 Cinematic media and original-audio delivery boundary (updated 2026-12-10)
 
 The StoryBuilder-coordinated cinematic Pages work adds a concrete media use case, but it does not change CreatorNetwork's domain root or authorize feature expansion. CreatorNetwork remains the publication, provenance/rights, discovery/addressing, and replaceable-provider coordination plane. Audio is one typed resource family alongside other creator-authored resources; it is not a reason to turn CreatorNetwork into a DAW, capture runtime, encoder, or browser player.
 
@@ -666,7 +666,7 @@ The StoryBuilder-coordinated cinematic Pages work adds a concrete media use case
 
 | Concern | Owning boundary | CreatorNetwork relationship |
 |---|---|---|
-| Compose, synthesize, edit, mix, render, and encode original music/effects | Creator audio tool; proposed SingularitySFX is tracked by [Experiences #72](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/issues/72), but its repository is not yet established | Accept only finalized outputs through a future approved publication/provider workflow |
+| Compose, synthesize, edit, mix, render, and export original music/effects | [SingularitySFX](https://github.com/TrentBest/TheSingularityWorkshop.SingularitySFX) | Designated Workshop audio-authoring home; CreatorNetwork accepts only finalized, creator-approved outputs through an approved publication/provider workflow. The repository exists, but currently contains only a placeholder README on `main`; no API or implementation is yet verified. |
 | Microphone/device selection and capture permission | Host-owned adapter / FSM_UserIO and platform | Do not duplicate capture or infer consent to publish from device permission |
 | Experience scene, cue timing, arrangement, accessibility, and presentation | Experiences and the actual Pages/AnyApp/WebApp host | Publish stable references; do not own playback lifecycle |
 | Immutable MicroBundle artifacts and their repository lifecycle | MicroBundleDomain / MicroBundleRepository | Reference owning artifact contracts; do not create a competing artifact store |
@@ -690,7 +690,7 @@ A byte digest proves integrity, not authorship, copyright ownership, or permissi
 
 The immediate CreatorNetwork contribution is **discovery and domain alignment**, not a new audio schema, endpoint, playback package, or public media service. The bounded next proof may be proposed only after the Issue #7 deliverables and host/trust decisions are reviewed: a small set of original finalized assets, explicit creator confirmation, exact attribution/rights records, local ingest and independent byte verification, and a separate static Pages consumer that plays without CreatorNetwork runtime calls. Public hosting, real creator publication, deployment, package release, credentials, and live streaming remain outside this authorization.
 
-## 13.13 Workshop ecosystem contract audit (2026-12-06)
+### SingularitySFX repository status correction — 2026-12-10\n\nRepository discovery now finds [TheSingularityWorkshop.SingularitySFX](https://github.com/TrentBest/TheSingularityWorkshop.SingularitySFX). The repository is public and currently exposes only the `main` branch; its README contains only the repository heading. This establishes the implementation home, not an implemented engine, portable contract, package, or working audio provider. Route every new Workshop SFX/audio-authoring implementation to that repository. Do not place DSP, synthesis, mixing, audio rendering, or audio export into CreatorNetwork, Experiences, Physics, Visualize, or UserIO. Keep Experiences #72 as the coordinating first-audible-proof issue and update its references to the actual repository.\n\n## 13.13 Workshop ecosystem contract audit (2026-12-06)
 
 The cross-repository source audit is recorded in [Workshop Ecosystem Contract Audit](ECOSYSTEM_CONTRACT_AUDIT.md). It inspects development contracts for Profiles, FSM_UserIO, SingularityWarehouse, MicroBundleDomain, MicroBundleRepository, FSM_COS, FSM_Execution, FSM_REST, GUI, AnyApp, Experiences, and Economy.
 
@@ -708,7 +708,7 @@ The source-grounded coordination review is recorded in [StoryBuilder Pages Align
 
 The current CreatorNetwork Page already has a distinctive Creator Exchange journey (arrival, building, Experience hall, exchange floor, discovery control booth, proof stage, and atlas handoff). It explicitly labels the discovery feed as simulated, the Studio as a local prototype, and cross-device upload/playback as planned. Preserve these evidence labels. The Page is an authored narrative shell, not a public network service.
 
-StoryBuilder's proposed cinematic contract requires a concise purpose/proof/handoff sequence, skip/replay, accessibility and optional user-initiated original audio. The CreatorNetwork media role remains limited to a future approved publication/provenance/reference path for finalized assets. The authoring tool creates audio; Experiences and the browser/host own scene timing and playback; CreatorNetwork must not become a DAW, capture engine, encoder or player. Experiences #72 still describes the proposed SingularitySFX home; no such repository was established in this review.
+StoryBuilder's cinematic contract requires a concise purpose/proof/handoff sequence, skip/replay, accessibility and optional user-initiated original audio. The CreatorNetwork media role remains limited to a future approved publication/provenance/reference path for finalized assets. [SingularitySFX](https://github.com/TrentBest/TheSingularityWorkshop.SingularitySFX) is now the designated home for all Workshop SFX/audio authoring, synthesis, processing, mixing, rendering, and export. Experiences #72 coordinates the first audible Experience proof and integration; it does not own the audio engine. Experiences owns authored cue/scene intent, while the browser/host owns scene timing, playback, and permission. CreatorNetwork must not become a DAW, capture engine, encoder, or player. Repository existence is verified, but its current `main` branch contains only a placeholder README; no working API or engine capability is claimed.
 
 The/Architect repository identity and consumer contract remain unverified. StoryBuilder's branch list currently includes `development`, `master`, and `feature/surps-storybuilder-pages`; no branch changes were made. CreatorNetwork #7 remains open and continues to gate new media/publication schemas, endpoints, hosting, federation and production vertical-slice work. No deployment or release is authorized by this coordination pass.
 
