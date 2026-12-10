@@ -1,7 +1,7 @@
 # StoryBuilder Pages and Workshop narrative alignment
 
-**Review date:** 2026-12-06  
-**CreatorNetwork source revision:** `dd77309e9ce7e56df3c0d32345a3286e8c9d0182`  
+**Review date:** 2026-12-09  
+**CreatorNetwork verified implementation/Pages source:** [`9a1c57018ab0951f5f7a906dbea358e608ee906d`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/9a1c57018ab0951f5f7a906dbea358e608ee906d)  
 **StoryBuilder source revision:** [`a458a4357c821f970d95ba29b8d914b7307666e2`](https://github.com/TrentBest/StoryBuilder/tree/development)  
 **Coordination:** [StoryBuilder #26 — shared diegetic Pages language](https://github.com/TrentBest/StoryBuilder/issues/26), [StoryBuilder #21 — unified Workshop universe](https://github.com/TrentBest/StoryBuilder/issues/21), [CreatorNetwork #7 — domain/trust gate](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/issues/7)
 
@@ -253,3 +253,18 @@ The current CreatorNetwork `development` evidence checkpoint is [`cc860f0`](http
 - [CiAi evidence #47986186728](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47986186728): exact checkout, pinned observer build, onboarding validation, and observation succeeded; report identity/schema validation failed on the known inverted timestamp for a skipped job, tracked in [CiAi #126](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/126). Do not weaken the evidence gate or treat this as a CreatorNetwork test failure.
 
 The Pages experience includes the Creator Exchange Resource Observatory, but its resource identities remain illustrative fixtures: it does not query MicroBundleRepository or retrieve live artifact metadata. The independent museum HTTP consumer proves one local provider boundary for publication metadata and media bytes, not multi-provider portability. StoryBuilder owns the canonical narrative route and shared destination register; this repository supplies its domain facts and evidence. No StoryBuilder register edit, public Pages deployment, release, package publication, merge, or master change is claimed. The branch inventory remains exactly `development` and `master`.
+
+
+## Exact-source and StoryBuilder register recheck — 2026-12-09
+
+CreatorNetwork's latest verified implementation/Pages source checkpoint is [`9a1c57018ab0951f5f7a906dbea358e608ee906d`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/9a1c57018ab0951f5f7a906dbea358e608ee906d). It adds the interactive typed-resource observatory while keeping every displayed resource identity explicitly illustrative.
+
+Exact-source evidence:
+- [CreatorNetwork CI #47961642843](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47961642843): passed; 50 contract/Node tests and 8 Profiles integration tests, zero failures/skips and zero build warnings/errors. Manual BenchmarkDotNet skipped.
+- [Sith Policy #47961642938](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47961642938): passed.
+- [Pages artifact #47961643046](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47961643046): passed build, provenance, validation, and artifact preparation; deployment was skipped by the manual gate.
+- [CiAi evidence #47961642747](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47961642747): passed this observation; it does not close the skipped-job timestamp edge case in [CiAi #126](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/126).
+
+The StoryBuilder `development` destination register was re-read directly at the current branch. Its fetched file blob is `b504ed8e9a2c8c4b1e36a703bd5167b67025d476`; the register contains 31 destination records and no CreatorNetwork/Creator Exchange entry. The current [Repository Experience Roster](https://github.com/TrentBest/StoryBuilder/blob/development/docs/REPOSITORY_EXPERIENCE_ROSTER.md) contains the generic CreatorNetwork ownership boundary but no owner-specific Creator Exchange destination brief entry. StoryBuilder #21 remains the shared-register owner; #26 defines the shared diegetic Pages language.
+
+**Coordination state:** Creator Exchange remains an owner-review candidate. Its route is unset; no destination ID, scene canon, or visitor-map placement is invented here. CreatorNetwork contributes its domain facts and exact evidence, while StoryBuilder decides the shared destination record and canonical route. The static Pages artifact is validated but not publicly deployed. No StoryBuilder register/canon file was changed by this recheck.
