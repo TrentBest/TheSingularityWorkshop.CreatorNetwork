@@ -69,12 +69,13 @@ The publication contract is the portable center. Storage, discovery, delivery, a
 | [Experiences](https://github.com/TrentBest/TheSingularityWorkshop.Experiences) | Reusable Experience definitions, composition, validation, and finalization. |
 | [Profiles](https://github.com/TrentBest/TheSingularityWorkshop.Profiles) | Shared domain semantics for entities, claims, relationships, and observer-specific disclosure. CreatorNetwork carries only an approved publication-safe projection. |
 | [UserIO](https://github.com/TrentBest/FSM_UserIO) | Source-neutral semantic interaction; host-owned adapters acquire devices and handle OS permissions. |
+| [SingularitySFX](https://github.com/TrentBest/TheSingularityWorkshop.SingularitySFX) | Dedicated home for original audio/SFX authoring, signal processing, mixing, rendering, and export. CreatorNetwork consumes only finalized, creator-approved outputs; the repository currently has no published implementation contract. |
 | [MicroBundleDomain](https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleDomain) | Domain contracts for independently meaningful MicroBundles. CreatorNetwork references them through Experience artifacts; it does not redefine them. |
 | [MicroBundleRepository](https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository) | Immutable MicroBundle/Experience artifact storage and retrieval through replaceable providers. |
 | [FSM_COS](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS) | Resolves and assembles runtime capabilities for a host. It is not the creator registry, media host, or recommendation authority. |
 | Media/storage providers and application hosts | Store, replicate, deliver, render, and execute under their own provider and host policies. |
 
-**Core principle:** CreatorNetwork is the Content Creator platform; its specialist Workshop domains remain authoritative for their own authoring, capture, artifact, composition, and presentation responsibilities.
+**Audio boundary:** [SingularitySFX](https://github.com/TrentBest/TheSingularityWorkshop.SingularitySFX) is the designated repository for all Workshop SFX/audio authoring and processing. CreatorNetwork is not an audio editor, DSP engine, synthesizer, encoder, or player. Experiences owns authored cue/scene intent; the actual host owns playback and permission. The SingularitySFX repository has been created, but its current `main` branch contains only a placeholder README, so no executable capability or API is claimed yet. See [Cinematic Media Delivery](docs/CINEMATIC_MEDIA_DELIVERY.md) and [Creator Studio boundaries](docs/CREATOR_STUDIO_AND_STREAMING.md).\n\n**Core principle:** CreatorNetwork is the Content Creator platform; its specialist Workshop domains remain authoritative for their own authoring, capture, artifact, composition, and presentation responsibilities.
 
 ## 🟢 04 — See the current proof
 
