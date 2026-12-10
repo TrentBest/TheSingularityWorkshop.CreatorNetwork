@@ -4,7 +4,7 @@
 
 CreatorNetwork is the publishing and portability layer—not the editor, capture engine, transcoder, or player. A creator must be able to make content, publish it, and reach viewers without making one application or hosting company the owner of the whole workflow.
 
-This boundary keeps the network useful to independent tools while still making creator authoring a first-class ecosystem goal.
+This boundary keeps the network useful to independent tools while still making creator authoring a first-class ecosystem goal. **Audio/SFX authoring is assigned to [SingularitySFX](https://github.com/TrentBest/TheSingularityWorkshop.SingularitySFX), not CreatorNetwork.**
 
 ## The user-facing workflow
 
@@ -26,7 +26,7 @@ A local prototype is useful for proving the workflow, but it is not a production
 |---|---|---|
 | Creator-facing editor and workflow | A creator-facing application or Experience | UI and workflow may evolve independently of the portable protocol. |
 | Microphone, screen, device, and other capture | Host-specific capture adapters such as UserIO | Ask only for the source the creator selected; report permission, availability, and failures honestly. |
-| Media editing, encoding, thumbnails, and transcoding | Authoring/media tools or replaceable media providers | Keep codecs and heavyweight media dependencies out of the portable contracts. |
+| Original audio/SFX authoring, synthesis, DSP, mixing, rendering, and audio export | [SingularitySFX](https://github.com/TrentBest/TheSingularityWorkshop.SingularitySFX) | All Workshop audio authoring work belongs there; CreatorNetwork accepts only finalized, creator-approved outputs. The repository exists, but its current `main` branch is a placeholder with no verified API/implementation yet. |\n| General media editing, video encoding, thumbnails, and transcoding | Specialist authoring/media tools or replaceable media providers | Keep codecs and heavyweight media dependencies out of the portable contracts. |
 | Portable creator identity and publication metadata | CreatorNetwork | Publish only approved identity projections; a display name or profile URI is not authentication proof. |
 | Media bytes, upload, byte ranges, live delivery, and replication | Content/media provider boundary | Metadata references media; they do not imply the bytes are stored, reachable, or portable. |
 | Search, feeds, recommendations, and indexes | Discovery provider boundary | No mandatory global feed or single ranking authority. |
