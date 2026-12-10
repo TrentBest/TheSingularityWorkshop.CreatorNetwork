@@ -2,9 +2,9 @@
 
 **Status:** owner-review draft  
 **Repository:** [TrentBest/TheSingularityWorkshop.CreatorNetwork](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork)  
-**Latest exact-head validation:** [`5edc81e26d8758cbc8e7ad4ec87f9a03e85e402b`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/5edc81e26d8758cbc8e7ad4ec87f9a03e85e402b)  
-**Domain/evidence review source:** [`dd77309e9ce7e56df3c0d32345a3286e8c9d0182`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/dd77309e9ce7e56df3c0d32345a3286e8c9d0182)  
-**Five-beat Pages implementation:** [`f443403019df9d654ecadf18a9bfd8e60c3d1673`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/f443403019df9d654ecadf18a9bfd8e60c3d1673)  
+**Latest verified implementation/Pages source:** [`9a1c57018ab0951f5f7a906dbea358e608ee906d`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/9a1c57018ab0951f5f7a906dbea358e608ee906d)  
+**Domain/evidence review:** [Domain Review](DOMAIN_REVIEW.md) (current development document)  
+**Latest Pages presentation increment:** [`9a1c57018ab0951f5f7a906dbea358e608ee906d`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/9a1c57018ab0951f5f7a906dbea358e608ee906d) (typed-resource observatory; five-beat opening remains at [`f443403`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/f443403019df9d654ecadf18a9bfd8e60c3d1673))  
 **StoryBuilder coordination:** [StoryBuilder #21](https://github.com/TrentBest/StoryBuilder/issues/21)  
 **Domain gate:** [CreatorNetwork #7](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/issues/7)
 
@@ -226,3 +226,20 @@ The current CreatorNetwork `development` evidence checkpoint is [`cc860f0`](http
 - [CiAi evidence #47986186728](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47986186728): exact checkout, pinned observer build, onboarding validation, and observation succeeded; report identity/schema validation failed on the known inverted timestamp for a skipped job, tracked in [CiAi #126](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/126). Do not weaken the evidence gate or treat this as a CreatorNetwork test failure.
 
 The Pages experience includes the Creator Exchange Resource Observatory, but its resource identities remain illustrative fixtures: it does not query MicroBundleRepository or retrieve live artifact metadata. The independent museum HTTP consumer proves one local provider boundary for publication metadata and media bytes, not multi-provider portability. StoryBuilder owns the canonical narrative route and shared destination register; this repository supplies its domain facts and evidence. No StoryBuilder register edit, public Pages deployment, release, package publication, merge, or master change is claimed. The branch inventory remains exactly `development` and `master`.
+
+
+## Latest verified implementation and StoryBuilder coordination — 2026-12-09
+
+The latest verified implementation/Pages source checkpoint is [`9a1c57018ab0951f5f7a906dbea358e608ee906d`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/9a1c57018ab0951f5f7a906dbea358e608ee906d). The Creator Exchange now includes the interactive Resource Observatory: visitors can switch among Experience artifact, MicroBundle artifact, and media/resource fixtures and inspect the stable identity/version/digest role, owning provider, and consumer action. The selectors are keyboard-operable, expose their selected state, update a live readout, adapt to narrow screens, and respect reduced-motion preferences. The resource records are illustrative fixtures; the page makes no repository calls and does not execute artifacts.
+
+Exact-source evidence:
+- [CreatorNetwork CI #47961642843](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47961642843): passed; 50 contract/Node tests and 8 Profiles integration tests, zero failures/skips and zero build warnings/errors. Manual BenchmarkDotNet skipped.
+- [Sith Policy #47961642938](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47961642938): passed.
+- [Pages artifact #47961643046](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47961643046): passed build/provenance/page validation and artifact preparation; deployment skipped by the manual gate.
+- [CiAi evidence #47961642747](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47961642747): passed this observation only; the known skipped-job timestamp compatibility issue remains open in [CiAi #126](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/126).
+
+The underlying implementation now includes local finalized-media reference binding, immutable publication revision snapshots/current-pointer behavior, and typed/versioned Experience and MicroBundle artifact references. It still does not provide an independent Experience-artifact consumer, second-provider migration, production identity/authorization, provider-enforced rights evaluation, live discovery, or a public CreatorNetwork service.
+
+StoryBuilder's current `development` destination register contains 31 records and no CreatorNetwork/Creator Exchange entry. The StoryBuilder roster contains the generic CreatorNetwork ownership statement but no owner-specific destination brief entry. StoryBuilder #21 remains the register owner; StoryBuilder #26 remains the shared Pages-language coordination work item. The Creator Exchange is therefore still an owner-review candidate with no assigned canonical route or destination ID. This repository supplies the brief and evidence; StoryBuilder owns the shared register and narrative placement.
+
+**Current publication state:** the Pages artifact is validated, but the deploy job was skipped. No public deployment or canonical route is claimed. Owner review remains pending, and [CreatorNetwork #7](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/issues/7) remains the domain/trust approval gate.
