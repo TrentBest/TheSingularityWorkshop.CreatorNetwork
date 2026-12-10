@@ -44,7 +44,7 @@ The five beats are arrival, creative purpose, creator community, origin/user-dir
 - Orbit controls and feed-order/domain controls are native buttons/inputs with state reflected to assistive technology where implemented.
 - The local Studio uses ordinary browser controls and local storage; it is not an authenticated account or remotely hosted creator space.
 - The page is not yet a non-scrolling FPS/RPG world. Do not describe it as one.
-- No audio playback is implemented by CreatorNetwork. Original music/effects authoring belongs to a separate tool; Experiences and the host own playback and timing.
+- No audio playback is implemented by CreatorNetwork. All original Workshop music/SFX authoring belongs in [SingularitySFX](https://github.com/TrentBest/TheSingularityWorkshop.SingularitySFX); Experiences owns cue/scene intent, and the host owns playback, timing, and permission. The SFX repository exists but currently contains only a placeholder README, so no working audio capability is claimed.
 
 ## Technical truth and evidence
 
@@ -211,7 +211,7 @@ Exact-head provider evidence:
 
 The Creator Exchange Resource Observatory is implemented in the Pages source, but its identities remain illustrative fixtures and it does not fetch live artifact metadata. The Creator Exchange brief remains an owner-review draft. A source-grounded contribution has been posted to [StoryBuilder #21](https://github.com/TrentBest/StoryBuilder/issues/21); StoryBuilder retains authority over the destination register and canonical narrative route. No register edit or Pages deployment is claimed.
 
-The authoring-provider discovery is recorded in [CreatorNetwork #7](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/issues/7): no SingularitySFX repository surfaced in the inspected account inventory, and CreatorNetwork's browser Studio is a local draft/export prototype rather than an audio authoring tool. The proposed audio-authoring implementation remains a separate Experiences #72 decision.
+The authoring-provider discovery has changed: [TheSingularityWorkshop.SingularitySFX](https://github.com/TrentBest/TheSingularityWorkshop.SingularitySFX) now exists and is the designated home for all Workshop SFX/audio authoring. Its current `main` branch contains only a placeholder README, so implementation and portable contracts remain future work. [Experiences #72](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/issues/72) coordinates the first audible Experience proof; it does not own or implement the audio engine. CreatorNetwork's browser Studio remains a local draft/export prototype, not an audio authoring tool.
 
 No public deployment, merge, release, package publication, master change, or branch deletion occurred.
 
