@@ -12,7 +12,8 @@ public static class PublicationEvidenceValidator
 {
     public static IReadOnlyList<PublicationValidationError> Validate(ChannelPublication publication)
     {
-        ArgumentNullException.ThrowIfNull(publication);
+        if (publication is null)
+            throw new ArgumentNullException(nameof(publication));
         var errors = new List<PublicationValidationError>();
         var contentIds = new HashSet<string>(
             publication.Content.Where(x => x is not null).Select(x => x.Id),
@@ -32,9 +33,11 @@ public static class PublicationEvidenceValidator
 
             errors.AddRange(RightsDeclarationValidator.Validate(declaration)
                 .Select(error => Prefix(error, field)));
-            if (!rightsById.TryAdd(declaration.DeclarationId, declaration))
+            if (rightsById.ContainsKey(declaration.DeclarationId))
                 errors.Add(new PublicationValidationError("rights.id.duplicate", field + ".declarationId",
                     "Rights declaration identifiers must be unique within a publication."));
+            else
+                rightsById.Add(declaration.DeclarationId, declaration);
             if (!contentIds.Contains(declaration.ResourceId))
                 errors.Add(new PublicationValidationError("rights.resource.not_in_publication",
                     field + ".resourceId",
@@ -49,10 +52,10 @@ public static class PublicationEvidenceValidator
             ProvenanceRecord? record = publication.ProvenanceRecords[i];
             if (record is null)
                 continue;
-            if (!provenanceById.TryAdd(record.RecordId, record))
-                errors.Add(new PublicationValidationError("provenance.record_id.duplicate",
-                    $"provenanceRecords[{i}].recordId",
-                    "Provenance record identifiers must be unique within a publication."));
+            // ProvenanceGraphValidator already reports duplicate record IDs. Keep the first
+            // record for deterministic offer resolution without emitting the same error twice.
+            if (!provenanceById.ContainsKey(record.RecordId))
+                provenanceById.Add(record.RecordId, record);
             if (!contentIds.Contains(record.OutputContentId))
                 errors.Add(new PublicationValidationError("provenance.output.not_in_publication",
                     $"provenanceRecords[{i}].outputContentId",
