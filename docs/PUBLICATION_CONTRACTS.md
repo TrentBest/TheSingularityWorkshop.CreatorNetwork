@@ -24,6 +24,16 @@ Do not introduce a second channel DTO or a separate publication-snapshot DTO alo
 
 CreatorNetwork must not duplicate artifact or media storage to work around an upstream provider gap.
 
+## Publication-carried rights and provenance evidence
+
+`ChannelPublication` now carries optional `RightsDeclarations`, `ProvenanceRecords`, and `RepresentationOffers` collections in the existing `creator-network.channel/1` DTO. Older manifests that omit these properties deserialize to empty collections, preserving the legacy metadata/content shape. No parallel publication DTO or schema generation was introduced.
+
+At publication validation time, `PublicationEvidenceValidator` checks each rights declaration structurally and requires its exact `ResourceId` to identify content in the same publication. It validates the supplied provenance graph and requires each declared output artifact to be present in the publication. Each representation offer must identify source and alternative artifacts in the publication and cross-reference the exact provenance output and resource-scoped rights declaration for the alternative. Duplicate rights and offer IDs are rejected. These are consistency checks, not identity verification, legal conclusions, proof of ownership, or serving authorization.
+
+The collections are immutable snapshots at construction. Because they are part of `ChannelPublication`, the existing Node persistence, immutable revision snapshots, ETags, authoring client, and independent consumers carry the same evidence without a separate endpoint or storage model. Hosts still own the contextual decision for a requested actor, action, audience, territory, and time. A withdrawn/disputed declaration cannot support an active representation offer; expiration and actual host authorization remain contextual host responsibilities.
+
+A publication without evidence remains valid and backward compatible. This is an opt-in evidence-carrying capability, not a claim that every legacy publication has complete rights or lineage records. The Hermit-first proof has not yet been upgraded to populate these collections; it remains the separately described private text publication proof until its adapter emits creator-asserted rights and provenance data.
+
 ## Trust and resource rules
 
 A digest identifies exact bytes; it does not prove authorship, ownership, license, or permission. Provenance and rights declarations are claims that require evaluation. Declared visibility is metadata, not access control. Trusted hosts/providers enforce policy for metadata, bytes, ranges, caches, exports, and imports.
