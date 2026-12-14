@@ -75,32 +75,22 @@ DateTimeOffset now = DateTimeOffset.UtcNow;
 bool hostTrustsPublisher =
     string.Equals(offer.PublisherId, trustedPublisher, StringComparison.Ordinal) &&
     string.Equals(alternativeRights.RightsHolderId, trustedRightsHolder, StringComparison.Ordinal);
-bool inValidityWindow =
-    (!alternativeRights.ValidFrom.HasValue || now >= alternativeRights.ValidFrom.Value) &&
-    (!alternativeRights.ValidUntil.HasValue || now < alternativeRights.ValidUntil.Value);
-bool audienceMatches =
-    string.IsNullOrEmpty(alternativeRights.AudienceScope) ||
-    string.Equals(alternativeRights.AudienceScope, requestedAudience, StringComparison.Ordinal);
-bool territoryMatches =
-    string.IsNullOrEmpty(alternativeRights.Territory) ||
-    string.Equals(alternativeRights.Territory, requestedTerritory, StringComparison.Ordinal);
-bool actionGranted =
-    alternativeRights.Status == RightsDeclarationStatus.Asserted &&
-    alternativeRights.GrantedActions.Contains(requestedAction) &&
-    inValidityWindow &&
-    audienceMatches &&
-    territoryMatches;
+RightsDeclarationEvaluationResult alternativeScope = RightsDeclarationEvaluator.Evaluate(
+    alternativeRights, offer.AlternativeContentId, requestedAction,
+    requestedAudience, requestedTerritory, now);
 
-if (!hostTrustsPublisher || !actionGranted)
+if (!hostTrustsPublisher || alternativeScope != RightsDeclarationEvaluationResult.WithinDeclaredScope)
 {
-    Console.Error.WriteLine("The host did not authorize this representation for the requested action.");
+    Console.Error.WriteLine($"The host did not accept this representation's declared scope: {alternativeScope}.");
     return 2;
 }
 
-if (sourceRights.GrantedActions.Contains(requestedAction) ||
-    sourceRights.Status != RightsDeclarationStatus.Asserted)
+RightsDeclarationEvaluationResult originalScope = RightsDeclarationEvaluator.Evaluate(
+    sourceRights, offer.SourceContentId, requestedAction,
+    requestedAudience, requestedTerritory, now);
+if (originalScope != RightsDeclarationEvaluationResult.ActionNotGranted)
 {
-    Console.Error.WriteLine("The fixture does not establish a restricted original source for the requested action.");
+    Console.Error.WriteLine($"The fixture does not establish an original restricted for this action: {originalScope}.");
     return 3;
 }
 
@@ -128,13 +118,14 @@ if (client is not null)
     Console.WriteLine($"Provider-backed publication retrieved: {publication.PublicationId}");
     Console.WriteLine($"Verified approved representation bytes: {verifiedAlternative.Length}");
     Console.WriteLine("The consumer did not request the restricted original asset.");
+    Console.WriteLine($"Alternative rights declaration scope: {alternativeScope}; original scope: {originalScope}.");
 }
 
 Console.WriteLine("Museum representation publication validated.");
 Console.WriteLine($"Semantic role: {offer.SemanticRole}");
 Console.WriteLine($"Selected source-approved alternative: {offer.AlternativeContentId}");
 Console.WriteLine($"Evidence records read from publication: {publication.RightsDeclarations.Count} rights, {publication.ProvenanceRecords.Count} provenance, {publication.RepresentationOffers.Count} offers");
-Console.WriteLine("Host trust checks remain illustrative; they are not production identity verification or legal rights adjudication.");
+Console.WriteLine("WithinDeclaredScope is only a declaration-scope result. Host trust checks remain illustrative, not production identity verification or legal rights adjudication.");
 return 0;
 
 static ChannelPublication CreateIllustrativePublication()
