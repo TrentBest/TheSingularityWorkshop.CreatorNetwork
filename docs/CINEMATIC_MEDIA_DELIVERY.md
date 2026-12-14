@@ -2,7 +2,7 @@
 
 # Cinematic media: author, publish, and play without coupling
 
-CreatorNetwork can participate in the Workshop's cinematic Pages work by carrying finalized, rights-described media through a portable publication boundary. All Workshop SFX/audio authoring—composition, synthesis, DSP, editing, mixing, rendering, and export—belongs in [SingularitySFX](https://github.com/TrentBest/TheSingularityWorkshop.SingularitySFX). Experiences owns authored cue/scene intent; the host that presents an Experience owns playback, scheduling, and permission. CreatorNetwork is not an audio engine or playback runtime and must not become a runtime dependency of a static Pages destination. The SingularitySFX repository exists, but currently contains only a placeholder README; no implementation/API is claimed.
+CreatorNetwork can participate in the Workshop's cinematic Pages work by integrating audio creation/editing into its format-independent creator studio and carrying finalized, rights-described media through its portable publication boundary. [SingularitySFX](https://github.com/TrentBest/TheSingularityWorkshop.SingularitySFX) remains the first-party owner of audio-engine, DSP, synthesis, mixing, rendering, and export implementation; CreatorNetwork owns the integrated creator workflow and project/revision lineage. Experiences owns authored cue/scene intent; the host that presents an Experience owns playback, scheduling, and permission. CreatorNetwork is not itself a playback runtime and must not become a runtime dependency of a static Pages destination. The SingularitySFX implementation contract must be verified before claiming a working integration.
 
 ## The smallest honest vertical slice
 
@@ -84,7 +84,7 @@ The local Node has no authentication or authorization, no per-creator quotas, no
 
 **Not implemented or not evidenced:** audio composition/editing/synthesis, encoding/transcoding, microphone capture, browser playback, synchronized stem playback, public media hosting, authentication/authorization, production rights enforcement, cross-host media migration, or live streaming.
 
-The next CreatorNetwork contribution is contract/evidence alignment and a local transport proof—not an audio engine. [SingularitySFX](https://github.com/TrentBest/TheSingularityWorkshop.SingularitySFX) owns audio authoring implementation. The first audible Experience proof remains coordinated through [Experiences #72](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/issues/72), with Experiences owning scene/cue semantics and the host owning playback. This document does not bypass the mandatory [CreatorNetwork Issue #7 domain/trust gate](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/issues/7).
+The next CreatorNetwork contribution is to establish the creator project/revision and integrated edit workflow, then connect a verified first-party audio capability through its owning contract. [SingularitySFX](https://github.com/TrentBest/TheSingularityWorkshop.SingularitySFX) owns the audio engine implementation; CreatorNetwork owns the creator-facing audio edit path and publication lifecycle. The first audible Experience proof remains coordinated through [Experiences #72](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/issues/72), with Experiences owning scene/cue semantics and the host owning playback. This document does not bypass the mandatory [CreatorNetwork Issue #7 domain/trust gate](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/issues/7).
 
 ---
 
