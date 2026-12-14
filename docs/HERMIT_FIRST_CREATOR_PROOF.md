@@ -114,3 +114,15 @@ Before building payment infrastructure, recruit a small pilot cohort and measure
 6. Ask StoryBuilder to assign the Creator Exchange's canonical destination, scene/beat placement, route and map position. A fresh register read shows 37 entries and no CreatorNetwork destination; no ID or route is claimed.
 
 **Current decision:** the Hermit-first local text publication and same-implementation two-origin migration are now verified transport/creative-workflow proofs. They are not yet a live-model creator session, second-provider interoperability, or a public service. The earlier Starbase service-panel GLB remains a separate future media/Visualize proof.
+
+
+## Exact-head validation — documentation checkpoint (2026-12-14)
+
+The current documentation checkpoint before this evidence refresh is [`64922dc`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/64922dc6bb169073c2892f65fb43bb845f683a3d). All four workflows completed successfully against that exact commit:
+
+- [CreatorNetwork CI 49190058843](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49190058843): .NET 10 build and tests passed, including contract/authoring/Node tests, Profiles integration, museum representation consumer, and independent museum publisher/consumer through the actual Creator Node. Benchmark build passed; manual BenchmarkDotNet execution was skipped.
+- [Sith Policy 49190058781](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49190058781): passed; the two-branch policy evaluation succeeded.
+- [Pages artifact 49190059095](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49190059095): static site assembly, exact-source provenance, required-page/local-asset validation, Pages configuration, and artifact upload passed. The separate `deploy` job was skipped by the manual gate; this is not a public deployment.
+- [CiAi evidence 49190058801](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49190058801): exact-commit observation, report identity/schema validation, and evidence upload passed.
+
+This is a documentation/evidence checkpoint; it does not expand the CreatorNetwork contract or close [Issue #7](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/issues/7). The Hermit-first private, loopback-only publication and same-implementation two-origin migration remain bounded local proofs, not second-provider interoperability or public hosting. StoryBuilder remains canonical for shared narrative and destination placement. Its latest response to the CreatorNetwork handoff has not yet supplied a destination decision or authored episode/beat roster; the current checked register contains 37 destinations and no CreatorNetwork/Creator Exchange entry. No canonical ID, scene, beat, route, or map position is claimed.
