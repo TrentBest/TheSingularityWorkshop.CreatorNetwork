@@ -66,16 +66,16 @@ The publication contract is the portable center. Storage, discovery, delivery, a
 
 | Component | Responsibility |
 |---|---|
-| **CreatorNetwork** | Creator-facing Content Creator platform; portable channels/publications, provenance and rights/sharing declarations, source-approved representation references, discovery/addressing, and migration. |
+| **CreatorNetwork** | Integrated creator studio and end-to-end creator workflow: modality-neutral projects/revisions, first-party editing integration, finalized representations, portable publications, provenance/rights, distribution choices, migration, and creator economics. |
 | [StoryBuilder](https://github.com/TrentBest/StoryBuilder) | Canonical story records, narrative authoring, scenes, beats, timelines, and story provenance. |
 | [Experiences](https://github.com/TrentBest/TheSingularityWorkshop.Experiences) | Reusable Experience definitions, composition, validation, and finalization. |
 | [Profiles](https://github.com/TrentBest/TheSingularityWorkshop.Profiles) | Shared domain semantics for entities, claims, relationships, and observer-specific disclosure. CreatorNetwork carries only an approved publication-safe projection. |
 | [UserIO](https://github.com/TrentBest/FSM_UserIO) | Source-neutral semantic interaction; host-owned adapters acquire devices and handle OS permissions. |
-| [SingularitySFX](https://github.com/TrentBest/TheSingularityWorkshop.SingularitySFX) | Dedicated home for original audio/SFX authoring, signal processing, mixing, rendering, and export. CreatorNetwork consumes only finalized, creator-approved outputs; the repository currently has no published implementation contract. |
+| [SingularitySFX](https://github.com/TrentBest/TheSingularityWorkshop.SingularitySFX) | First-party owner of the audio engine, DSP, synthesis, mixing, rendering, and export implementation; CreatorNetwork integrates its capabilities into the creator workflow when a verified contract exists. |
 | [MicroBundleDomain](https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleDomain) | Domain contracts for independently meaningful MicroBundles. CreatorNetwork references them through Experience artifacts; it does not redefine them. |
 | [MicroBundleRepository](https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository) | Immutable MicroBundle/Experience artifact storage and retrieval through replaceable providers. |
 | [FSM_COS](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS) | Resolves and assembles runtime capabilities for a host. It is not the creator registry, media host, or recommendation authority. |
-| Media/storage providers and application hosts | Store, replicate, deliver, render, and execute under their own provider and host policies. |
+| First-party and optional external providers / application hosts | Provide replaceable storage, delivery, rendering, and execution capabilities; external platforms remain optional and do not define CreatorNetwork formats, workflow, or pricing. |
 
 **Audio integration:** CreatorNetwork's studio must make audio creation and editing a first-class part of its unified creator workflow. [SingularitySFX](https://github.com/TrentBest/TheSingularityWorkshop.SingularitySFX) remains the first-party owner of audio-engine, DSP, synthesis, mixing, and rendering implementation. CreatorNetwork integrates those capabilities into creator projects, revisions, previews, and publication without requiring an external editor or platform. Its currently verified implementation contract must be audited before claiming an executable integration. See [Cinematic Media Delivery](docs/CINEMATIC_MEDIA_DELIVERY.md) and [Creator Studio boundaries](docs/CREATOR_STUDIO_AND_STREAMING.md).\n\n**Core principle:** CreatorNetwork owns the integrated creator product and end-to-end workflow; Workshop specialist domains remain authoritative for their focused technical implementations.
 
