@@ -1,6 +1,7 @@
 using System.Net;
 using System.Net.Http.Headers;
 using System.Security.Cryptography;
+using CreatorNetwork.Node;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
@@ -53,7 +54,7 @@ public sealed class MediaDeliveryHttpTests
             Assert.Equal("bytes", ranged.Content.Headers.ContentRange!.Unit);
             Assert.Equal(2, ranged.Content.Headers.ContentRange.From);
             Assert.Equal(5, ranged.Content.Headers.ContentRange.To);
-            Assert.Equal(bytes.Length, ranged.Content.Headers.ContentRange.Length);
+            Assert.Equal((long)bytes.Length, ranged.Content.Headers.ContentRange.Length);
             Assert.Equal(bytes[2..6], await ranged.Content.ReadAsByteArrayAsync());
 
             Assert.NotNull(ranged.Headers.ETag);
