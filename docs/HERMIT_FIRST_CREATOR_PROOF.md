@@ -103,12 +103,11 @@ Before building payment infrastructure, recruit a small pilot cohort and measure
 
 ## Next gates
 
-1. Observe a green live Hermit → actual Creator Node → independent read-back workflow on exact source revisions.
-2. Review the local first-slice assumptions in CreatorNetwork #7; do not confuse the local proof with production identity, rights, hosting or discovery.
-3. Add a second independent host/provider exercise and a portable export/import test without conflating media storage with executable MicroBundle caching.
-4. Complete the actor/authority, rights, moderation, dispute/takedown, retention, cache, migration and threat-model decisions before remote multi-creator hosting.
-5. Design transparent discovery and user-selected feeds against existing standards and the actual creator/audience workload.
-6. Validate creator willingness to pay and the provider economics before implementing billing or promising revenue.
-7. Ask StoryBuilder to assign the Creator Exchange's canonical destination, scene/beat placement, route and map position. Until then, no destination ID or route is claimed.
+1. Connect Hermit's live model/search provider through the Workshop's HeadlessAi host boundary. The integration test currently uses a deterministic model adapter; the host must select a real endpoint/protocol/model and supply credentials through its local secret environment. No provider key belongs in browser code or the repository.
+2. Build a second independent origin and a portable export/import exercise. This is the next proof of provider choice and migration; do not conflate media storage with executable MicroBundle caching.
+3. Complete the actor/authority, rights, moderation, dispute/takedown, retention, cache, migration and threat-model decisions before remote multi-creator hosting.
+4. Design transparent discovery and user-selected feeds against existing standards and the actual creator/audience workload.
+5. Validate creator willingness to pay and provider economics before implementing billing or promising revenue.
+6. Ask StoryBuilder to assign the Creator Exchange's canonical destination, scene/beat placement, route and map position. A fresh register read shows 37 entries and no CreatorNetwork destination; no ID or route is claimed.
 
-**Current decision:** this Hermit-first local text publication is the proposed immediate demonstration workload. The earlier Starbase service-panel GLB remains a separate future media/Visualize proof, not the first creator workflow and not a completed integration.
+**Current decision:** the Hermit-first local text publication is now a verified transport/creative-workflow proof. It is not yet a live-model creator session or a public service. The earlier Starbase service-panel GLB remains a separate future media/Visualize proof.
