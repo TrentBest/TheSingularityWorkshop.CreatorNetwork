@@ -1,103 +1,126 @@
 ![The Singularity Workshop animated moniker](https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Visualize/development/docs/assets/moniker.svg)
 
-# Creator Studio, Capture, and Streaming Boundaries
+# Creator Studio: format-independent creation, editing, and distribution
 
-CreatorNetwork is the publishing and portability layer—not the editor, capture engine, transcoder, or player. A creator must be able to make content, publish it, and reach viewers without making one application or hosting company the owner of the whole workflow.
+CreatorNetwork is the Workshop's creator-owned, format-independent Content Creator system. A creator should be able to originate, edit, revise, preview, finalize, publish, distribute, and preserve any kind of work through one coherent product—not reshape every work to fit the preferred format of a video host, short-form feed, social network, or storefront.
 
-This boundary keeps the network useful to independent tools while still making creator authoring a first-class ecosystem goal. **Audio/SFX authoring is assigned to [SingularitySFX](https://github.com/TrentBest/TheSingularityWorkshop.SingularitySFX), not CreatorNetwork.**
+**The product boundary is end-to-end; implementation ownership remains composable.** CreatorNetwork owns the creator workspace and workflow, project/work/revision lifecycle, integrated editing experience, publication and distribution choices, and creator economics. Workshop specialist repositories may implement focused capabilities behind stable internal contracts. Those are first-party ecosystem capabilities, not mandatory third-party services. The creator should experience one integrated studio without erasing the technical ownership of Renderer, Visualize, SingularitySFX, Experiences, UserIO/host capture adapters, or other specialists.
 
-## The user-facing workflow
+External platforms are optional destinations. They must not be required to create, edit, preview, finalize, publish, access, or economically operate a creator's work. Their format constraints, APIs, fees, algorithms, accounts, and monetization terms must not define CreatorNetwork's core workflow or pricing.
 
-A creator-facing experience should make the following path possible:
+## The modality-neutral creator workflow
 
-1. **Create or capture.** Record audio/video, capture a screen or other supported source, import existing media, or author structured content.
-2. **Review and prepare.** Preview the result, inspect metadata, choose a thumbnail or representation, and confirm attribution, rights, and intended audience.
-3. **Publish.** Create or update a versioned CreatorNetwork publication that references the media and its approved metadata.
-4. **Deliver.** Store or stream media through a replaceable content provider; do not embed large media bytes in the publication manifest.
-5. **Discover.** Make the publication discoverable through one or more independently operated discovery providers.
-6. **Consume.** Present it through a web client, desktop application, AnyApp, or an Experience.
-7. **Move.** Export publication metadata and a media inventory, then verify that another host can import or serve the work without changing the creator's portable identity.
+1. **Create or acquire source material.** Start with authored text/data, structured content, imported files, or explicitly selected capture sources. Capture adapters obtain permission and deliver source material; they do not decide publication rights.
+2. **Organize a project.** A project groups a logical work, source assets, editable components, operations, references, and revisions without flattening everything into one opaque output file.
+3. **Edit and transform.** Apply first-party editing capabilities appropriate to the content: text and structured-document editing; image/visual composition; audio editing, synthesis, mixing and effects; video/timeline editing; 3D/animation and scene composition; interactive Experience authoring; and hybrid workflows. Unsupported operations must be explicit, not silently delegated to a required external platform.
+4. **Preview and validate.** Preview intermediate and finalized forms, inspect accessibility/format metadata, resolve missing dependencies, and validate the target representation before publication.
+5. **Finalize and preserve lineage.** Produce an immutable finalized revision with exact source references, operation/provenance records, content identity/integrity, and the project revision from which it came. Preserve editable source projects separately from delivery renditions.
+6. **Publish and distribute.** Publish a versioned CreatorNetwork record and deliver approved representations through replaceable first-party/self-hostable provider implementations. Discovery, hosting, and delivery remain replaceable boundaries, not a mandatory single vendor.
+7. **Export optionally.** Adapt a finalized representation to an external destination only when the creator chooses. A destination adapter may report unsupported formats or transformations, but cannot become the canonical source project or a prerequisite for normal CreatorNetwork use.
+8. **Move and restore.** Export the project manifest, source inventory, revision history, finalized representations, and provenance. Importers verify bytes, identities, compatibility, and authorization and report incomplete transfers honestly.
 
-A local prototype is useful for proving the workflow, but it is not a production service merely because it can write a manifest to disk.
+## Content is broader than a post format
 
-## Responsibility boundaries
+The creator project model must not privilege one medium. The modality inventory includes:
 
-| Capability | Owner / boundary | Rule |
+| Modality | First-party editing workflow to support |
+|---|---|
+| Writing and structured documents | Drafting, rich structure, revision comparison, references, export |
+| Data and knowledge artifacts | Typed data, transformations, visual explanation, reproducible derivations |
+| Images and visual art | Layered composition, non-destructive adjustments, vector/raster assets, export |
+| Audio and sound | Multitrack editing, synthesis, effects, mixing, mastering, stems and renders |
+| Video and motion | Timeline/track editing, clips, titles, audio sync, transitions, render profiles |
+| 3D, animation and spatial media | Scene/asset composition, animation, materials, camera and render workflows |
+| Interactive Experiences and simulations | Structured authoring, composition, validation, deterministic finalization |
+| Hybrid works | Linked components and coordinated revisions across modalities |
+
+This is a product-scope inventory, not a claim that every editor is implemented today. The domain audit and Pages experience must label each capability as implemented and tested, available through an internal first-party specialist, or planned/missing.
+
+## Ownership and integration boundaries
+
+| Concern | CreatorNetwork responsibility | Specialist boundary |
 |---|---|---|
-| Creator-facing editor and workflow | A creator-facing application or Experience | UI and workflow may evolve independently of the portable protocol. |
-| Microphone, screen, device, and other capture | Host-specific capture adapters such as UserIO | Ask only for the source the creator selected; report permission, availability, and failures honestly. |
-| Original audio/SFX authoring, synthesis, DSP, mixing, rendering, and audio export | [SingularitySFX](https://github.com/TrentBest/TheSingularityWorkshop.SingularitySFX) | All Workshop audio authoring work belongs there; CreatorNetwork accepts only finalized, creator-approved outputs. The repository exists, but its current `main` branch is a placeholder with no verified API/implementation yet. |
-| General media editing, video encoding, thumbnails, and transcoding | Specialist authoring/media tools or replaceable media providers | Keep codecs and heavyweight media dependencies out of the portable contracts. |
-| Portable creator identity and publication metadata | CreatorNetwork | Publish only approved identity projections; a display name or profile URI is not authentication proof. |
-| Media bytes, upload, byte ranges, live delivery, and replication | Content/media provider boundary | Metadata references media; they do not imply the bytes are stored, reachable, or portable. |
-| Search, feeds, recommendations, and indexes | Discovery provider boundary | No mandatory global feed or single ranking authority. |
-| Playback and presentation | Independent clients / Experiences | Consumers choose their own UI and may render the same publication differently. |
-| Identity semantics and audience-specific disclosure | Profiles plus trusted host integration | Do not serialize a complete Profile into a public publication. |
-| Runtime capability composition | FSM_COS, when a host needs it | Composition does not turn FSM_COS into the creator registry, media host, or recommendation authority. |
+| Creator workspace and project lifecycle | Own the integrated studio workflow, project identity, revision graph, source inventory, review/finalize/publish lifecycle | Specialist tools expose editing operations without taking over the creator's publication identity |
+| Text and structured content | Provide integrated authoring/editing workflows and project revision semantics | Hermit and other authoring tools may contribute domain-specific creation capabilities |
+| Audio and SFX | Make audio creation/editing a first-class part of the CreatorNetwork workflow and preserve project/output lineage | SingularitySFX owns its audio engine, DSP, synthesis, mixing, and rendering implementation |
+| Image, vector, visualization, and rendered output | Integrate editing, preview, and finalized output into the creator project | Visualize owns visualization and visual authoring capabilities; Renderer owns rendering implementation |
+| Video and motion | Own the creator-facing edit/project workflow and format-neutral timeline/derivation model | Internal media/codec/render capabilities may be supplied by Workshop specialists; no third-party editor or platform is mandatory |
+| Interactive content | Integrate Experience authoring and publication lifecycle without flattening runtime semantics | Experiences owns Experience definitions/composition; FSM_COS owns MicroBundle composition; FSM_Execution owns workflow execution |
+| Capture and device permissions | Coordinate explicit source selection and captured material in the creator workflow | UserIO/host adapters own actual source acquisition and permission lifecycle; CreatorNetwork must not fake capture support |
+| Portable identity and publication | Own CreatorNetwork publication identity, versions, rights/provenance declarations, references and migration semantics | Profiles owns identity semantics and disclosure; trusted hosts own authentication and authorization |
+| Asset storage and delivery | Own creator-facing asset lifecycle and provider-neutral media contracts | First-party provider implementations own storage/streaming; MicroBundleRepository owns its distinct immutable artifact domain |
+| Discovery and audience | Offer replaceable discovery/addressing and creator-controlled audience choices | Independent discovery providers and clients own their ranking/presentation policies |
+| Pricing and creator economics | Own CreatorNetwork's pricing, monetization, licensing, revenue-sharing and cost policy | External destinations and vendors may not dictate core prices, access, or creator economics |
 
-**Placement decision:** keep the portable publishing protocol in CreatorNetwork. Put creator UI and workflows in an application/Experience, reusing shared capture and media components. Do not move the creator studio wholesale into the CreatorNetwork contract library, and do not make Experiences the canonical storage or publication authority.
+Internal specialist integration is not the same as an external platform dependency. Contracts must be replaceable and explicit, and the CreatorNetwork product must remain operable without a third-party social network, editor SaaS, proprietary publishing API, or vendor-specific cloud account.
 
-## Recorded media and live streaming are different lifecycles
+## Project, revision, and provenance requirements
 
-Recorded media usually has a durable asset identity, known or finalized length, content type, integrity metadata, and one or more delivery locations. It can be uploaded, checked, replicated, and referenced by a versioned publication.
+A creator project is not the same thing as a published media asset. Keep these concepts distinct:
 
-A live stream is time-bound and operational. It needs a stream/session identity, lifecycle state, start/end information, an authorized publishing path, viewer delivery endpoints, reconnect behavior, and an explicit policy for whether the live session is later retained as a recording. A manifest pointing at a live endpoint does not guarantee the stream is active or that the viewer is authorized.
+- **Project:** the editable workspace and its logical identity.
+- **Source asset:** imported or captured original material, retained according to creator-selected policy.
+- **Edit operation:** a typed transformation with inputs, parameters, tool/capability identity, and outputs.
+- **Project revision:** an immutable snapshot of the editable project state and referenced source versions.
+- **Finalized representation:** a derived, deliverable output such as a video render, audio master, image export, document, data package, or runnable Experience.
+- **Publication revision:** the versioned CreatorNetwork statement that makes selected finalized representations available to an intended audience.
+- **External destination export:** an optional derived copy adapted to a destination's constraints; it never replaces the canonical project or CreatorNetwork publication.
 
-Keep the portable concepts separate:
+Preserve non-destructive editing where the modality permits it. Record exact input/output identities and tool versions for transformations. Do not claim reproducibility when a tool, model, codec, or external dependency cannot be pinned or recovered. A digest establishes byte integrity, not authorship or permission.
 
-- **Publication:** stable, versioned statement of what the creator publishes.
-- **Media asset:** durable or finalized content with integrity and delivery references.
-- **Live session:** transient session metadata and lifecycle state.
-- **Delivery endpoint:** provider-specific location/protocol, resolved at the edge rather than baked into creator identity.
-- **Recording relationship:** optional link from a completed live session to a durable asset.
+## Creator-owned economics
 
-The first proving slice should prefer ordinary HTTPS media delivery and a simple recorded asset. Add live streaming as a distinct capability only when a concrete publisher and consumer can test session creation, authorization, viewer delivery, interruption/reconnect, finalization, and optional recording. Do not pretend that an HTML capture prototype alone implements network streaming.
+CreatorNetwork must own the commercial rules of its creator workflow. Pricing, subscriptions, licensing, revenue sharing, paid access, commissions, and service costs must be explicit CreatorNetwork policy with creator-visible terms. Do not silently inherit a destination platform's revenue share, ad model, API fees, reach-based pricing, or account restrictions. A self-hosted/non-monetized path remains a valid choice. Payment, tax, legal, fraud, and dispute obligations require their own reviewed implementations; this document does not claim those systems exist.
 
-## Security and creator control
+## Recorded media and live sessions
 
-- Capture requires explicit source selection and clear feedback about what is being captured.
-- Publication visibility is a declaration, not authorization enforcement. The serving host must enforce access at metadata, asset, and stream endpoints.
-- A creator's right to upload or stream an asset must not be inferred from possession of its bytes.
-- Never expose private canonical identity links when publishing under a persona.
-- Do not silently turn recording, audience analytics, advertising, or monetization on because a creator publishes.
-- Preserve a self-hosted and non-monetized path.
-- Avoid provider-specific credentials and URLs in the portable creator identity.
-- Treat live endpoints and upload credentials as secrets; do not place short-lived credentials in durable public manifests.
-- Export should describe both metadata and media inventory, and clearly report assets that could not be copied.
+Recorded media has durable project/asset identity, finalized length and integrity metadata, and one or more delivery references. A live session is time-bound and requires its own session identity, publish/viewer authorization, lifecycle, reconnect, endpoint resolution, and optional recording transition. Do not represent a live stream as a durable asset until it has been finalized as one.
+
+## Current implementation evidence and honest gaps
+
+The current development source demonstrates a bounded local publication/media slice:
+
+- `creator-network.channel/1` carries publication metadata, content references, optional resource-scoped rights declarations, provenance records, and representation offers.
+- The loopback-only .NET Creator Node supports bounded streaming media ingest, SHA-256 verification, finalized asset descriptors, range-enabled delivery, conditional publication updates, and immutable local publication revision snapshots.
+- The authoring client can upload an already-finalized stream and publish a manifest through explicit calls.
+- Hermit's host-owned adapter demonstrates one typed text-tutorial creator handoff through the real Node and reads back the exact Markdown bytes.
+- Museum publisher/consumer tests exercise publication-carried evidence and approved-representation delivery.
+
+These proofs do **not** establish a complete CreatorNetwork editing studio. The current repository does not yet demonstrate the modality-neutral project/revision editor, integrated video/image/audio/3D editors, full project export/import, CreatorNetwork-owned pricing/monetization, independent provider federation, production identity/authorization, or production distribution. The Node remains unauthenticated and loopback-only; do not expose it to a network.
 
 ## Delivery roadmap
 
-### First: prove recorded publication portability
+### 1. Define and prove the creator project core
+- [ ] Inventory existing first-party editing capabilities and their exact development-branch contracts.
+- [ ] Define project, source asset, edit operation, immutable project revision, finalized representation, and publication revision semantics.
+- [ ] Implement a minimal non-destructive edit/revision path for one real modality and test exact source-to-output lineage.
+- [ ] Keep editable project data separate from finalized delivery assets.
 
-- [ ] Capture or import one small recorded asset through a creator-facing tool.
-- [ ] Preview and explicitly confirm the asset and publication metadata.
-- [ ] Upload/store the asset through a replaceable media provider.
-- [ ] Publish a versioned manifest with stable asset identity, media type, size when known, integrity digest when available, attribution, rights declaration, and delivery reference.
-- [ ] Consume the publication in a separate client without hard-coding the channel.
-- [ ] Export the manifest and media inventory; import to a second local/provider origin.
-- [ ] Verify content bytes and creator/publication identity independently.
-- [ ] Make missing media and rejected uploads visible and recoverable.
+### 2. Integrate first-party modality editors
+- [ ] Demonstrate a real text/structured-content editing path.
+- [ ] Integrate first-party image/visual authoring and preview.
+- [ ] Integrate SingularitySFX audio editing through its owning contract.
+- [ ] Establish the CreatorNetwork video/timeline workflow and an internal render/encode capability.
+- [ ] Integrate 3D/spatial and interactive Experience authoring through owning Workshop contracts.
+- [ ] Test a hybrid project with coordinated component revisions.
 
-### Next: make media delivery robust
+### 3. Complete creator portability
+- [ ] Export/import project manifests, source inventory, revision history, provenance, and finalized representations.
+- [ ] Prove a genuinely independent provider implementation can import and serve the same work.
+- [ ] Preserve publication identity and history while reporting unsupported or missing assets.
+- [ ] Define rights withdrawal, dispute, expiry, supersession, cache invalidation, and known-replica notices.
 
-- [ ] Support large uploads, cancellation, retries, resumability where the provider supports it, and bounded memory use.
-- [ ] Test byte-range delivery and client seeking for supported recorded formats.
-- [ ] Define cache and replication behavior without coupling the portable contract to one cloud vendor.
-- [ ] Add explicit content access authorization and abuse/reporting controls before network exposure.
+### 4. Establish creator economics and production trust
+- [ ] Define CreatorNetwork-owned pricing and creator revenue policies, with transparent cost boundaries.
+- [ ] Specify authentication, publication authorization, audience enforcement, abuse reporting, takedown, and appeals before remote exposure.
+- [ ] Review legal, payment, tax, privacy, and operational requirements with qualified owners.
+- [ ] Keep external destination adapters optional and test core creation/editing/publishing with them disabled.
 
-### Then: define live-session interoperability
-
-- [ ] Define a versioned live-session descriptor separately from durable publication metadata.
-- [ ] Specify publish authorization, viewer authorization, expiry, endpoint discovery, and session lifecycle.
-- [ ] Test disconnect/reconnect, stream end, endpoint failure, and the transition from live session to optional recording.
-- [ ] Demonstrate at least two independent implementations or a provider swap.
-- [ ] Document protocol/codec support and real operational limits; do not claim universal streaming compatibility.
-
-## What this boundary does not claim
-
-The loopback-only Creator Node now includes an initial local media asset upload/download prototype, documented in [Local Media Assets](MEDIA_ASSETS.md). It streams recorded bytes, computes SHA-256, checks optional declared length/digest, rejects duplicate asset IDs, and supports range-enabled reads. This is source implementation—not yet a verified end-to-end creator publishing workflow. The Node still has no authentication or production privacy enforcement, and it does not provide independent-client publication, cross-host export/import, capture tooling, or live streaming.
-
-The measure of success is creator choice: content can be created with one tool, published through one host, discovered by another service, consumed in another client, and moved to another provider without surrendering portable identity or publication history.
+### 5. Showcase the real product
+- [ ] Build a StoryBuilder-coordinated Creator Studio destination using canonical narrative records supplied by StoryBuilder.
+- [ ] Demonstrate multiple content modalities and a complete edit → preview → finalize → publish → consume path.
+- [ ] Label live capabilities, test evidence, and planned capabilities separately.
+- [ ] Keep deployment behind its existing manual approval gate.
 
 ---
 
