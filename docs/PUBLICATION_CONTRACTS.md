@@ -32,7 +32,7 @@ At publication validation time, `PublicationEvidenceValidator` checks each right
 
 The collections are immutable snapshots at construction. Because they are part of `ChannelPublication`, the existing Node persistence, immutable revision snapshots, ETags, authoring client, and independent consumers carry the same evidence without a separate endpoint or storage model. Hosts still own the contextual decision for a requested actor, action, audience, territory, and time. A withdrawn/disputed declaration cannot support an active representation offer; expiration and actual host authorization remain contextual host responsibilities.
 
-A publication without evidence remains valid and backward compatible. This is an opt-in evidence-carrying capability, not a claim that every legacy publication has complete rights or lineage records. The Hermit-first proof has not yet been upgraded to populate these collections; it remains the separately described private text publication proof until its adapter emits creator-asserted rights and provenance data.
+A publication without evidence remains valid and backward compatible. This is an opt-in evidence-carrying capability, not a claim that every legacy publication has complete rights or lineage records. The Hermit-first local adapter now emits a creator-asserted rights declaration scoped to its finalized Markdown asset and a provenance record identifying Hermit as the assisting actor and the host-projected creator as the claimed originator. Source IDs are carried as external-evidence inputs. This is a local assertion/lineage handoff, not independent rights verification or authorization; exact-head cross-repository and persistence tests are tracked in the current implementation checkpoint.
 
 ## Trust and resource rules
 
