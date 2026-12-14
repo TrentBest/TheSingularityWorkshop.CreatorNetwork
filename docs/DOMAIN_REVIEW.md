@@ -1003,3 +1003,15 @@ StoryBuilder `development` [site/destinations.json](https://github.com/TrentBest
 ### Gate remains active
 
 [CreatorNetwork #7](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/issues/7) remains open. The Hermit-first local proof is the current bounded technical demonstration, not approval for remote multi-creator operation or the previously proposed Starbase GLB proof. Do not add endpoints/schemas, enable remote binding, expand cache/storage behavior, publish a real asset, or claim production trust until the maintainer review explicitly approves the next bounded increment and its prerequisites. No release, merge, deployment, master write, branch deletion, or credential change is included in this refresh.
+
+
+## Documentation-checkpoint validation — 2026-12-14 04:33 UTC
+
+The current README/domain-review documentation checkpoint is `cbda1b1c9682ddacba304d027f43e45d92334b4b` on `development`. All four workflows for that exact commit completed successfully:
+
+- [CreatorNetwork CI 49212720321](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49212720321): .NET 10 build/tests passed; manual BenchmarkDotNet was skipped.
+- [Pages artifact 49212720689](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49212720689): showcase build/validation passed; the separate deploy job was skipped by the manual gate.
+- [CiAi evidence 49212720229](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49212720229): exact-commit observation and evidence validation passed.
+- [Sith Policy 49212720265](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49212720265): canonical two-branch policy passed.
+
+These are exact-head results for the documentation checkpoint only. The source-level Hermit proof remains tied to its separately recorded implementation/test revisions. The StoryBuilder destination register still has 37 entries and no CreatorNetwork/Creator Exchange entry; no canonical route, scene, beat, or Hermit episode plan is asserted. CreatorNetwork issue #7 remains open as the domain/trust approval gate. No feature expansion, deployment, release, merge, `master` write, branch deletion, or credential change is claimed.
