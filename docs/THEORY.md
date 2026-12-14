@@ -14,7 +14,13 @@ A creator should publish an identity and body of work once, then let independent
 
 A centralized media platform often combines creator identity, publication metadata, media storage and delivery, search and recommendations, subscriptions, analytics, monetization, and playback. These functions are convenient together, but coupling them makes migration expensive. If one provider controls identity, content, discovery, and the only practical client, nominal ownership may not provide real independence.
 
-CreatorNetwork treats these as separate capabilities connected by explicit contracts.
+CreatorNetwork treats these as separate capabilities connected by explicit contracts, but separation of implementation is not separation of the creator experience. CreatorNetwork owns the integrated workspace and end-to-end creation/editing/publication workflow; Workshop specialist repositories provide first-party editing, rendering, capture, and runtime capabilities behind internal contracts. The creator should not have to assemble unrelated third-party accounts and tools to complete ordinary work.
+
+## 1A. The creator owns the workflow
+
+CreatorNetwork is not merely a publication protocol or a neutral wrapper around somebody else's editor. It is the creator-owned system for originating, editing, revising, previewing, finalizing, publishing, distributing, and preserving all content modalities. Its project model must distinguish editable source material, edit operations, immutable project revisions, finalized representations, and publication revisions. First-party Workshop specialists can own focused engines while CreatorNetwork owns the coherent creator workflow and its commercial policy.
+
+External social/video platforms are optional destinations. They do not define supported formats, required tools, project data, access to source work, or CreatorNetwork pricing. A creator can complete the core workflow without an account, API, editor subscription, or monetization agreement from those destinations.
 
 ## 2. The portable center
 
