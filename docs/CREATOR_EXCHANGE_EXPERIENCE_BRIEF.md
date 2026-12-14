@@ -12,11 +12,21 @@
 ## Identity
 
 - **Experience:** The Creator Exchange
-- **Purpose in one sentence:** An optional Workshop institution where independent creators retain control of their canonical origins while making work discoverable and distributable through transparent, user-directed networks.
+- **Purpose in one sentence:** The public-facing Creator Studio and Exchange: one integrated, format-independent home where creators shape projects across modalities, preserve their revisions, finalize work, and choose how it is published and distributed—without surrendering canonical origin or depending on a third-party platform.
 - **Intended visitor:** Creators, publishers, independent hosts, and audiences who want alternatives to opaque platform-controlled distribution.
 - **Authoritative domain data:** CreatorNetwork publication contracts, creator-selected origin references, content references, provenance/rights declarations, and provider/discovery metadata. StoryBuilder owns shared narrative canon; CreatorNetwork owns the technical truth.
 - **Primary destination:** Creator Exchange Pages artifact built from `development`; latest exact-head artifact validation passed, but the deploy job was skipped and no new public deployment is claimed.
 - **Return path:** StoryBuilder Archive and the Workshop front door, linked from the portal.
+
+## Product-domain boundary and current handoff — 2026-12-13
+
+The Creator Exchange is the visitor-facing manifestation of CreatorNetwork's larger creator product, not the complete product definition. CreatorNetwork owns the integrated creator workspace, project/source/revision lifecycle, non-destructive editing workflow, preview/finalization, publication and distribution choices, portability, and creator economics. The current Pages Studio remains a local browser prototype: its draft is stored in browser localStorage and exported as a demo JSON snapshot; it is not backed by the Creator Node and does not implement a persisted project editor.
+
+Workshop specialists retain implementation ownership behind CreatorNetwork's creator-facing workflow: StoryBuilder owns canonical narrative authoring; Experiences owns Experience definitions/composition; UserIO and host adapters own capture/source permissions; SingularitySFX owns audio authoring and processing; Renderer owns rendering; Visualize owns visualization; MicroBundleDomain and MicroBundleRepository own MicroBundle meaning and immutable artifact retrieval; FSM_COS owns runtime composition; FSM_Execution owns general workflow execution. The CreatorNetwork project-revision contract is currently vocabulary plus structural validation; it is not yet persisted or exposed over HTTP.
+
+StoryBuilder's current [Cinematic Pages Experience Contract](https://github.com/TrentBest/StoryBuilder/blob/development/docs/CINEMATIC_PAGES_EXPERIENCE_CONTRACT.md) sets the shared five-beat opening, immediate Skip/Explore, accessibility, evidence classification, and optional user-initiated audio expectations. CreatorNetwork supplied its destination handoff in [StoryBuilder #21](https://github.com/TrentBest/StoryBuilder/issues/21#issuecomment-7689749254): proposed framing is **The Creator Exchange / Creator Studio**, a living production atelier showing source material becoming edited/revised work and then a finalized publication, with outside platforms as optional outward routes. The current StoryBuilder `site/destinations.json` register contains no CreatorNetwork/Creator Exchange record. Canonical destination ID/route, place/scene/revision/beat identities, map placement, and return route remain StoryBuilder decisions; CreatorNetwork must not invent them.
+
+The existing Page remains a section-based portal with a simulated discovery feed and local authoring prototype. It is not yet the spatial/FPS/RPG creator atelier, a live federated network, or a server-backed studio. Preserve those distinctions in every visual and narrative claim.
 
 ## Visitor journey and current implementation
 
