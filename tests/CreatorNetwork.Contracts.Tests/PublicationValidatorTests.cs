@@ -191,6 +191,97 @@ public sealed class PublicationValidatorTests
         Assert.Equal(2, errors.Count(x => x.Code == "content.source_uri.invalid"));
     }
 
+
+    [Fact]
+    public void PublicationCarriesAndValidatesResourceScopedEvidence()
+    {
+        var source = new ContentReference("content:source", "application/octet-stream", 10, new string('a', 64));
+        var alternative = new ContentReference("content:alternative", "image/svg+xml", 20, new string('b', 64));
+        var sourceRights = new RightsDeclaration(
+            "rights:source", source.Id, "rights-holder:creator",
+            new[] { RightsAction.Display });
+        var alternativeRights = new RightsDeclaration(
+            "rights:alternative", alternative.Id, "rights-holder:creator",
+            new[] { RightsAction.Display, RightsAction.Embed });
+        var sourceProvenance = new ProvenanceRecord(
+            "provenance:source", source.Id, "creator:123", "creator:123",
+            "capture", DateTimeOffset.UtcNow,
+            new[] { new ProvenanceReference(ProvenanceReferenceKind.DigitalWork, "work:one") },
+            originatorStatus: ProvenanceOriginatorStatus.Claimed);
+        var alternativeProvenance = new ProvenanceRecord(
+            "provenance:alternative", alternative.Id, "creator:123", "creator:123",
+            "approved-representation", DateTimeOffset.UtcNow,
+            new[] { new ProvenanceReference(ProvenanceReferenceKind.ContentArtifact, source.Id) },
+            originatorStatus: ProvenanceOriginatorStatus.Claimed);
+        var offer = new RepresentationOffer(
+            "offer:one", "creator:123", "work:one", source.Id, alternative.Id,
+            "gallery.centerpiece", alternativeProvenance.RecordId, alternativeRights.DeclarationId);
+
+        var publication = new ChannelPublication(
+            ChannelPublication.CurrentSchema, "publication:evidence",
+            new CreatorIdentity("creator:123"), "Evidence", null, "private", 1,
+            DateTimeOffset.UtcNow, new[] { source, alternative }, null,
+            new[] { sourceRights, alternativeRights },
+            new[] { sourceProvenance, alternativeProvenance },
+            new[] { offer });
+
+        Assert.Empty(PublicationValidator.Validate(publication));
+        Assert.Equal(2, publication.RightsDeclarations.Count);
+        Assert.Equal(2, publication.ProvenanceRecords.Count);
+        Assert.Single(publication.RepresentationOffers);
+    }
+
+    [Fact]
+    public void PublicationEvidenceRejectsCrossWiredRightsAndMissingContent()
+    {
+        var publication = new ChannelPublication(
+            ChannelPublication.CurrentSchema, "publication:evidence-invalid",
+            new CreatorIdentity("creator:123"), "Evidence", null, "private", 1,
+            DateTimeOffset.UtcNow,
+            new[] { new ContentReference("content:one", "application/octet-stream") },
+            null,
+            new[]
+            {
+                new RightsDeclaration("rights:wrong", "content:not-in-publication",
+                    "rights-holder:creator", new[] { RightsAction.Display })
+            });
+
+        IReadOnlyList<PublicationValidationError> errors = PublicationValidator.Validate(publication);
+
+        Assert.Contains(errors, x => x.Code == "rights.resource.not_in_publication");
+    }
+
+    [Fact]
+    public void LegacyPublicationWithoutEvidenceRemainsValid()
+    {
+        var publication = ValidPublication();
+
+        Assert.Empty(PublicationValidator.Validate(publication));
+        Assert.Empty(publication.RightsDeclarations);
+        Assert.Empty(publication.ProvenanceRecords);
+        Assert.Empty(publication.RepresentationOffers);
+    }
+
+    [Fact]
+    public void EvidenceCollectionsAreSnapshottedAtConstruction()
+    {
+        var declarations = new List<RightsDeclaration>
+        {
+            new("rights:one", "content:one", "rights-holder:one", new[] { RightsAction.Display })
+        };
+        var publication = new ChannelPublication(
+            ChannelPublication.CurrentSchema, "publication:evidence-snapshot",
+            new CreatorIdentity("creator:123"), "Evidence snapshot", null, "private", 1,
+            DateTimeOffset.UtcNow,
+            new[] { new ContentReference("content:one", "application/octet-stream") },
+            rightsDeclarations: declarations);
+
+        declarations.Add(new RightsDeclaration(
+            "rights:two", "content:one", "rights-holder:one", new[] { RightsAction.Embed }));
+
+        Assert.Single(publication.RightsDeclarations);
+    }
+
     private static ChannelPublication ValidPublication(string? schema = null) =>
         new(
             schema ?? ChannelPublication.CurrentSchema,
