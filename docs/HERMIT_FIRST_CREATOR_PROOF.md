@@ -25,7 +25,7 @@ The first deliverable is intentionally **a text tutorial / field-note asset with
 | Publication contract, immutable publication revisions, finalized-media references | CreatorNetwork |
 | Serving, presentation, discovery and audience interaction | Replaceable host/provider and client |
 
-StoryBuilder remains canonical narrative authority. CreatorNetwork supplies domain facts and publication contracts; it does not invent scene IDs or routes.
+StoryBuilder remains canonical narrative authority. CreatorNetwork supplies domain facts and publication contracts; it does not invent scene IDs or routes. A fresh read of StoryBuilder development site/destinations.json at blob ef15555f2b65f802a0d102116dd2e518a5e2f434 contains 37 destinations and no CreatorNetwork/Creator Exchange entry.
 
 ## Local proof sequence
 
