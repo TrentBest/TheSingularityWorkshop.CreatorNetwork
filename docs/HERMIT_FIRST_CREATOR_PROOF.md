@@ -133,7 +133,7 @@ This is a documentation/evidence checkpoint; it does not expand the CreatorNetwo
 The Hermit host-owned local adapter now populates the existing `creator-network.channel/1` optional evidence collections after verifying the finalized Markdown asset descriptor:
 
 - One `RightsDeclaration` scopes the creator's assertion to the exact uploaded asset, identifies the host-projected creator as the asserted rights holder, and lists only the local workflow's declared Host and Display actions with private audience scope.
-- One `ProvenanceRecord` identifies Hermit as the assisting actor, the host-projected creator as the claimed originator, the assisted-authoring operation, the exact output asset ID, and source IDs as external-evidence inputs.
+- One `ProvenanceRecord` identifies Hermit as the assisting actor, leaves originator status explicitly Unknown, records the assisted-authoring operation and exact output asset ID, and carries reviewed source IDs as external-evidence inputs. A rights-holder assertion is not treated as authorship evidence.
 - The creator review and host authorization remain separate prerequisites. The rights declaration is not independent verification, and the Node remains unauthenticated and loopback-only.
 - The two-origin migration integration test now checks that rights and provenance collections are preserved byte-for-byte at the object level while the delivery location hint changes.
 
