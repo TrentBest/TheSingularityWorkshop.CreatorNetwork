@@ -20,7 +20,10 @@ public sealed class ChannelPublication
         long revision,
         DateTimeOffset updatedAt,
         IReadOnlyList<ContentReference>? content = null,
-        string? attribution = null)
+        string? attribution = null,
+        IReadOnlyList<RightsDeclaration>? rightsDeclarations = null,
+        IReadOnlyList<ProvenanceRecord>? provenanceRecords = null,
+        IReadOnlyList<RepresentationOffer>? representationOffers = null)
     {
         Schema = schema ?? string.Empty;
         PublicationId = publicationId ?? string.Empty;
@@ -32,17 +35,20 @@ public sealed class ChannelPublication
         UpdatedAt = updatedAt;
         Content = Snapshot(content);
         Attribution = attribution;
+        RightsDeclarations = Snapshot(rightsDeclarations);
+        ProvenanceRecords = Snapshot(provenanceRecords);
+        RepresentationOffers = Snapshot(representationOffers);
     }
 
-    private static IReadOnlyList<ContentReference> Snapshot(IReadOnlyList<ContentReference>? content)
+    private static IReadOnlyList<T> Snapshot<T>(IReadOnlyList<T>? items)
     {
-        if (content is null || content.Count == 0)
-            return Array.Empty<ContentReference>();
+        if (items is null || items.Count == 0)
+            return Array.Empty<T>();
 
-        var snapshot = new ContentReference[content.Count];
-        for (int i = 0; i < snapshot.Length; i++)
-            snapshot[i] = content[i];
-        return Array.AsReadOnly(snapshot);
+        var copy = new T[items.Count];
+        for (int i = 0; i < copy.Length; i++)
+            copy[i] = items[i];
+        return Array.AsReadOnly(copy);
     }
 
     /// <summary>Versioned schema identifier; unknown versions must be rejected or explicitly handled.</summary>
@@ -61,8 +67,14 @@ public sealed class ChannelPublication
     public long Revision { get; }
     /// <summary>Timestamp for this revision in UTC.</summary>
     public DateTimeOffset UpdatedAt { get; }
-    /// <summary>Content references included in the channel, in display order. The list is a defensive read-only snapshot.</summary>
+    /// <summary>Content references included in the channel, in display order.</summary>
     public IReadOnlyList<ContentReference> Content { get; }
-    /// <summary>Optional attribution or rights statement; not a substitute for rights verification.</summary>
+    /// <summary>Optional attribution text; not a substitute for resource-scoped rights declarations.</summary>
     public string? Attribution { get; }
+    /// <summary>Optional rights assertions scoped to exact resources in Content; these are claims, not verified permissions.</summary>
+    public IReadOnlyList<RightsDeclaration> RightsDeclarations { get; }
+    /// <summary>Optional asserted lineage records for exact content artifacts in this publication.</summary>
+    public IReadOnlyList<ProvenanceRecord> ProvenanceRecords { get; }
+    /// <summary>Optional source-publisher representation mappings linked to their own provenance and rights records.</summary>
+    public IReadOnlyList<RepresentationOffer> RepresentationOffers { get; }
 }
