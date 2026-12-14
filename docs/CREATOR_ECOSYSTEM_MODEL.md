@@ -186,17 +186,21 @@ A claim is not proof, and a provenance edge is not a license. Preserve due proce
 
 ## 10. Current implementation reality and explicit non-goals
 
-At the reviewed development commit, the existing contract is much narrower:
+The implementation has advanced beyond the original narrow publication contract. The following describes the current bounded state, not a production service:
 
-- `ContentReference` has an opaque ID, media type, optional byte length, optional SHA-256, and optional source URI.
-- `ChannelPublication` has creator identity, channel metadata, revision, content references, and one optional attribution string.
-- `PublicationValidator` validates basic identifiers/metadata and digest shape; it does not validate provenance, source-work identity, rights, or licensing.
-- `MediaAssetDescriptor` describes finalized bytes and integrity, not authorship or authorization.
-- `FileMediaStore` streams bytes, computes SHA-256, and verifies optional expected length/digest.
-- `ICreatorNetworkAccessPolicy` is a host enforcement seam for publication and asset read/write; it does not provide provenance or rights policy.
-- The current node is loopback-development-only. There is no production identity, public rights-holder portal, representation resolver, provenance graph, royalty ledger, or advertising measurement/billing system.
+- `ContentReference` and finalized `MediaAssetDescriptor` continue to distinguish logical publication references from exact delivered bytes and their integrity metadata.
+- `ChannelPublication` now carries optional immutable snapshots of `RightsDeclarations`, `ProvenanceRecords`, and `RepresentationOffers` in the existing `creator-network.channel/1` contract. Existing publications that omit these collections remain compatible.
+- `PublicationEvidenceValidator` participates in publication acceptance. It checks evidence structure, stable/unique record identities, publication-resource membership, provenance output membership, and cross-references between representation offers and declared evidence. This is structural validation, not a legal or identity verdict.
+- Publication history persists these evidence collections with immutable revision snapshots. Regression coverage writes multiple evidence-bearing revisions and reads current and historical revisions after opening a fresh store/host.
+- `ProvenanceGraphValidator` and the provenance contracts preserve asserted lineage and distinguish real-world referents, logical works, and exact artifacts. An assertion remains an assertion; it does not establish authenticity, authorship, title, or license.
+- `FileMediaStore` streams bytes, computes SHA-256, and verifies optional expected length/digest. A valid digest establishes byte integrity relative to the supplied descriptor, not rights or safety.
+- `ICreatorNetworkAccessPolicy` remains a host enforcement seam. The local Node still binds to loopback and uses a development policy; it has no production authentication or network-safe privacy boundary.
+- The Hermit local adapter emits a resource-scoped creator rights assertion and assisted-authoring provenance for the exact finalized Markdown artifact. Hermit is identified as an assisting actor; originator status is explicitly Unknown. The adapter requires creator review and host authorization before its private local publication path.
+- Representation offers are declarative evidence for consumers. They are not an automated rights resolver, media transformation service, moderation system, or independent verification engine.
 
-Do not retrofit all of these concepts into `ChannelPublication` v1. First finish the CreatorNetwork domain gate, identify the smallest portable provenance/rights vocabulary, and prove it with an independent publisher and consumer. Keep implementation, legal review, and monetization behind their own gates.
+Explicit non-goals remain production identity and account recovery, public hosting, federated discovery, production moderation/abuse handling, automated legal-rights adjudication, royalties/ledger settlement, advertising measurement/billing, and a public rights-holder portal. The current Hermit two-origin exercise uses the same Creator Node implementation on two local origins; it is a migration proof, not independent-provider interoperability.
+
+The next interoperability milestone is a separately implemented publisher/consumer or second provider that consumes the existing versioned publication contract and independently verifies retrieved artifact bytes and declared evidence. Do not claim standards compliance or multi-provider federation until that independent implementation exchanges real data. Keep production security, legal review, and monetization behind their own gates.
 
 ---
 
