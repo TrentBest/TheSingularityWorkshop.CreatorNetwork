@@ -6,7 +6,23 @@ using CreatorNetwork.Contracts;
 using CreatorNetwork.Node;
 
 var builder = WebApplication.CreateBuilder(args);
-builder.WebHost.UseUrls("http://127.0.0.1:5080");
+var configuredUrl = builder.Configuration["CREATORNETWORK_URL"];
+if (string.IsNullOrWhiteSpace(configuredUrl))
+    configuredUrl = "http://127.0.0.1:5080";
+
+if (!Uri.TryCreate(configuredUrl, UriKind.Absolute, out var nodeUri) ||
+    nodeUri.Scheme != Uri.UriSchemeHttp ||
+    !nodeUri.IsLoopback ||
+    !string.IsNullOrEmpty(nodeUri.UserInfo) ||
+    nodeUri.AbsolutePath != "/" ||
+    !string.IsNullOrEmpty(nodeUri.Query) ||
+    !string.IsNullOrEmpty(nodeUri.Fragment))
+{
+    throw new InvalidOperationException(
+        "CREATORNETWORK_URL must be an HTTP loopback origin without credentials, path, query, or fragment.");
+}
+
+builder.WebHost.UseUrls(nodeUri.GetLeftPart(UriPartial.Authority));
 
 var dataDirectory = builder.Configuration["CREATORNETWORK_DATA"];
 if (string.IsNullOrWhiteSpace(dataDirectory))
