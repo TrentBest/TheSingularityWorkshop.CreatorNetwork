@@ -70,14 +70,14 @@ Therefore:
 
 Current tests cover media upload persistence across store instances, digest/length mismatch rejection, maximum size, duplicate-ID protection, same-ID upload concurrency, path-like ID containment, verified client download, type/length/digest mismatch, and publication revision history across host restart. The authoring-client tests now also exercise cancellation while streaming an upload source and while consuming a download response.
 
+The new `MediaDeliveryHttpTests` integration test uploads an asset through the real ASP.NET Core route, requests bytes 2–5, checks the 206 response and exact `Content-Range`/payload, then verifies digest-ETag `If-None-Match` revalidation returns 304. The authoring-client tests exercise cancellation during upload-source streaming and download-response streaming.
+
 Remaining deterministic coverage should include:
 
-1. an HTTP-level byte-range request asserting status, `Content-Range`, and exact returned bytes;
-2. an HTTP-level asset `If-None-Match` revalidation test;
-3. server-side request-abort cancellation during upload, confirming temporary-file cleanup and no visible descriptor;
-4. client error/status propagation for upload and download;
-5. the JSON publication operation through FSM_REST only after the exact development dependency source and its semantics have been verified;
-6. independent-provider export/import with revision and evidence preservation.
+1. server-side request-abort cancellation during upload, confirming temporary-file cleanup and no visible descriptor;
+2. client error/status propagation for upload and download;
+3. the JSON publication operation through FSM_REST only after the exact development dependency source and its semantics have been verified;
+4. independent-provider export/import with revision and evidence preservation.
 
 No live credentials or network services are required for these tests.
 
