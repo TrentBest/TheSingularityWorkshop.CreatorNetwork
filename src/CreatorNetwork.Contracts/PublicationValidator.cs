@@ -79,7 +79,10 @@ public static class PublicationValidator
             }
         }
 
-        return errors is null ? Array.Empty<PublicationValidationError>() : errors;
+        if (errors is null)
+            errors = new List<PublicationValidationError>();
+        errors.AddRange(PublicationEvidenceValidator.Validate(publication));
+        return errors.Count == 0 ? Array.Empty<PublicationValidationError>() : errors;
     }
 
     private static bool IsSafeVersion(string value)
