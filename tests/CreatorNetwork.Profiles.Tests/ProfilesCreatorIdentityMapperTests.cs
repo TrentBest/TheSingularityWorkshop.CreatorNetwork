@@ -53,16 +53,14 @@ public sealed class ProfilesCreatorIdentityMapperTests
     }
 
     [Fact]
-    public void RejectsUninitializedProfileIdentity()
+    public void ProfilesRepresentationRejectsUninitializedProfileIdentity()
     {
-        var representation = new ProfileRepresentation(
-            default,
-            "Untrusted",
-            null,
-            new Dictionary<string, object?>());
-
         var exception = Assert.Throws<ArgumentException>(
-            () => ProfilesCreatorIdentityMapper.MapApprovedRepresentation(representation));
+            () => new ProfileRepresentation(
+                default,
+                "Untrusted",
+                null,
+                new Dictionary<string, object?>()));
 
         Assert.Contains("initialized", exception.Message, StringComparison.OrdinalIgnoreCase);
     }
