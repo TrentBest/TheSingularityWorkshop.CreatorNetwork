@@ -129,8 +129,8 @@ Implemented in the provider-neutral Contracts assembly:
 
 Not implemented:
 
-- provenance persistence, signatures, tamper-evident storage, external evidence verification, identity proof, completeness proofs, rights/license evaluation, identity/authority verification, source-owner representation resolution, cache invalidation, claimant portal, royalty accounting, or ad measurement;
-- changes to the existing `creator-network.channel/1` wire contract;
+- signatures, tamper-evident storage, external evidence verification, identity proof, completeness proofs, legal rights/license evaluation, identity/authority verification, source-owner representation resolution, cache invalidation, claimant portal, royalty accounting, or ad measurement;
+- a future structural schema redesign/version negotiation and independent-provider interoperability;
 - automatic import of remote source URIs or remote graph traversal.
 
 The cross-reference overload of `RepresentationOfferValidator.Validate(offer, provenance, rights)` additionally checks that the supplied provenance record is the referenced record, its output is the exact alternative artifact, the offered source artifact appears as an input, and the supplied rights declaration is the referenced declaration scoped to that exact alternative. Disputed or withdrawn declarations cannot support an active offer. These checks prevent accidental cross-wiring of records; they still do not prove publisher authority or authorize a request.
@@ -143,7 +143,7 @@ The existing `ChannelPublication` DTO now carries optional `RightsDeclarations`,
 
 `PublicationEvidenceValidator` composes the existing structural validators and adds publication-level cross-reference checks: rights declarations must target content in the publication; provenance outputs must be present as content artifacts; representation offers must reference included source/alternative artifacts and resolve to the exact supplied provenance record and alternative-scoped rights declaration. Duplicate rights declaration and representation offer IDs are rejected. The validator deliberately does not infer rights from creator identity, assert that a claimant owns a work, decide whether a license is legally sufficient, or authorize a particular audience/use.
 
-The Hermit-first adapter has not yet been changed to emit these new evidence collections. The verified Hermit publication therefore remains a generic-attribution proof; the new publication contract capability is independently covered by contract validation tests and awaits the Hermit integration increment.
+The Hermit-first local adapter now emits a RightsDeclaration scoped to its exact finalized Markdown asset (creator-asserted rights holder, Host and Display actions, private audience) and a ProvenanceRecord identifying agent:hermit as the assisting actor, with originator status explicitly Unknown and reviewed source IDs represented as external-evidence inputs. The adapter still requires exact-revision creator review, host identity projection, and a host-owned authorization callback. The declaration is not independent rights verification, and the provenance record does not infer authorship from a rights-holder claim. Hermit's real-Node read-back and same-implementation migration tests assert that these records travel with the publication; their current exact-head run state is recorded in Hermit First Creator Proof.
 
 ## 10. Runnable contract demonstration
 

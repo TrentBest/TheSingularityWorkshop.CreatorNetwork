@@ -12,7 +12,7 @@ This document describes the intended system boundary. It distinguishes portable 
 |---|---|---|
 | Profile semantics ([Profiles](https://github.com/TrentBest/TheSingularityWorkshop.Profiles)) | Entity/profile meaning, claims, relationships, exclusions, disclosure rules, observer-specific representations, private identity-link contracts | Hosting, publishing transport, authentication, or whole-application authorization enforcement |
 | Creator identity reference | Stable identity reference intentionally published in a channel | Hosting account as the only identifier, proof of authentication, or permission to expose canonical identity |
-| Publication contracts | Channel metadata, versions, content references, attribution, visibility declarations, and references to provenance/rights declarations | Transcoding, storage engines, UI, or profile disclosure policy |
+| Publication contracts | Channel metadata, versions, content references, attribution, visibility declarations, and optional resource-scoped rights declarations, provenance records, and representation offers | Transcoding, storage engines, UI, or profile disclosure policy |
 | Provenance contracts | Typed lineage references and immutable operation assertions linking exact input and output artifacts | Proof of authorship, license evaluation, identity verification, or host authorization |
 | Rights and representation declarations | Resource-scoped action grants and source-publisher assertions mapping a source artifact to an approved alternative | Legal conclusions, verified rights-holder authority, automatic substitution, or serving-boundary enforcement |
 | Creator Node | Self-hostable implementation for publishing and serving records | Mandatory global registry or exclusive host |
