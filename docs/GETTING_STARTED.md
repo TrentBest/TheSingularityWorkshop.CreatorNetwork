@@ -2,9 +2,9 @@
 
 # Getting Started: the first vertical slice
 
-The first bounded proving slice now demonstrates contract validation, a loopback-only publication/media provider, and separate publisher and consumer processes exchanging a publication and verified media over HTTP. It does not prove complete creator portability: there is still one provider, no multi-provider export/import, and no production trust boundary. CreatorNetwork is the creator-facing Content Creator platform, but this repository's current runnable Node is one local proving component—not the finished creator workspace or production network.
+The first bounded proving slice now demonstrates contract validation, a loopback-only publication/media provider, separate publisher and consumer processes exchanging a publication and verified media over HTTP, and a host-owned migration proof between two isolated loopback instances of the same Node implementation. It does not prove complete creator portability: there is still one provider implementation, no cross-provider export/import, and no production trust boundary. CreatorNetwork is the creator-facing Content Creator platform, but this repository's current runnable Node is one local proving component—not the finished creator workspace or production network.
 
-> **Current status:** the `creator-network.channel/1` publication contract, validation tests, a loopback-only file-backed Creator Node, and separate museum publisher/consumer applications exist. CI runs the publisher and consumer as separate processes against a fresh Node. The consumer retrieves the published channel, selects the declared approved alternative, and verifies its streamed bytes against the publication's length and SHA-256. The provenance/rights selection fixture and its trust allow-list remain local and illustrative; they are not provider-published, production-verified rights records. Multi-provider export/import and production trust enforcement remain outstanding.
+> **Current status:** the `creator-network.channel/1` publication contract, validation tests, a loopback-only file-backed Creator Node, and separate museum publisher/consumer applications exist. CI runs the publisher and consumer as separate processes against a fresh Node. The consumer retrieves the published channel, selects the declared approved alternative, and verifies its streamed bytes against the publication's length and SHA-256. Hermit's two-origin proof also copies a private revision-1 Markdown publication between two separate local Node data stores and verifies the destination bytes. Both origins run this same implementation; cross-provider export/import remains outstanding. The provenance/rights selection fixture and its trust allow-list remain local and illustrative; they are not provider-published, production-verified rights records. Production trust enforcement remains outstanding.
 
 ## 1. Run the tests
 
@@ -90,7 +90,7 @@ The response includes an ETag. Send it back with `If-None-Match` to test conditi
 - It does **not** enforce private/unlisted authorization, prove creator ownership, sign manifests, or provide a production authentication boundary.
 - It is bound to loopback and has no authentication. **Do not expose it to a network or use it for real private content.**
 - The museum sample has two distinct modes: contract-only provenance/rights-aware selection in memory, and a separate-process HTTP mode that retrieves a real channel publication and downloads/verifies only the approved alternative. The rights/provenance fixture is not yet retrieved as provider-published sidecar metadata and its allow-list is not production identity verification.
-- Metadata portability is not media-byte portability. Export/import and independent-client acceptance tests remain required.
+- The two-origin test verifies media bytes between independent instances of this implementation, but does not prove interoperability with a different provider, transfer of revision history, or a standardized export/import package.
 
 ## End-to-end acceptance criteria
 
