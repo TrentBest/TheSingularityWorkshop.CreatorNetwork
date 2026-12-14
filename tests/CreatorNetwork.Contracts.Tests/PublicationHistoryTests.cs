@@ -14,7 +14,7 @@ namespace CreatorNetwork.Contracts.Tests;
 public sealed class PublicationHistoryTests
 {
     [Fact]
-    public async Task PublicationHistory_IsImmutableReadableAndSurvivesStoreRecreation()
+    public async Task PublicationHistory_PreservesEvidenceAcrossPersistenceAndHistoricalReads()
     {
         string directory = Path.Combine(Path.GetTempPath(), "creator-network-history-tests", Guid.NewGuid().ToString("N"));
         const string route = "/v1/channels/publication%3Ahistory";
@@ -44,11 +44,10 @@ public sealed class PublicationHistoryTests
                 using HttpResponseMessage currentResponse = await firstClient.GetAsync(route);
                 ChannelPublication? current = await currentResponse.Content.ReadFromJsonAsync<ChannelPublication>();
                 Assert.NotNull(current);
-                Assert.Equal(2, current!.Revision);
-                Assert.Equal("Revision two", current.Title);
+                AssertEvidence(current!, 2);
             }
 
-            // A fresh host/store instance must be able to retrieve both immutable snapshots.
+            // A fresh host/store instance must recover the current and historical evidence snapshots.
             using (var secondFactory = CreateFactory(directory))
             using (HttpClient secondClient = secondFactory.CreateClient())
             {
@@ -56,15 +55,13 @@ public sealed class PublicationHistoryTests
                 Assert.Equal(HttpStatusCode.OK, firstResponse.StatusCode);
                 ChannelPublication? first = await firstResponse.Content.ReadFromJsonAsync<ChannelPublication>();
                 Assert.NotNull(first);
-                Assert.Equal(1, first!.Revision);
-                Assert.Equal("Revision one", first.Title);
+                AssertEvidence(first!, 1);
 
                 using HttpResponseMessage secondResponse = await secondClient.GetAsync(route + "/revisions/2");
                 Assert.Equal(HttpStatusCode.OK, secondResponse.StatusCode);
                 ChannelPublication? second = await secondResponse.Content.ReadFromJsonAsync<ChannelPublication>();
                 Assert.NotNull(second);
-                Assert.Equal(2, second!.Revision);
-                Assert.Equal("Revision two", second.Title);
+                AssertEvidence(second!, 2);
 
                 using HttpResponseMessage missing = await secondClient.GetAsync(route + "/revisions/3");
                 Assert.Equal(HttpStatusCode.NotFound, missing.StatusCode);
@@ -75,6 +72,23 @@ public sealed class PublicationHistoryTests
             if (Directory.Exists(directory))
                 Directory.Delete(directory, recursive: true);
         }
+    }
+
+    private static void AssertEvidence(ChannelPublication publication, long revision)
+    {
+        Assert.Equal(revision, publication.Revision);
+        Assert.Equal("Revision " + (revision == 1 ? "one" : "two"), publication.Title);
+        Assert.Single(publication.Content);
+        Assert.Equal("artifact:history:" + revision, publication.Content[0].Id);
+        Assert.Single(publication.RightsDeclarations);
+        Assert.Equal("rights:history:" + revision, publication.RightsDeclarations[0].DeclarationId);
+        Assert.Equal(publication.Content[0].Id, publication.RightsDeclarations[0].ResourceId);
+        Assert.Equal(new[] { RightsAction.Host, RightsAction.Display },
+            publication.RightsDeclarations[0].GrantedActions);
+        Assert.Single(publication.ProvenanceRecords);
+        Assert.Equal("provenance:history:" + revision, publication.ProvenanceRecords[0].RecordId);
+        Assert.Equal(publication.Content[0].Id, publication.ProvenanceRecords[0].OutputContentId);
+        Assert.Empty(publication.RepresentationOffers);
     }
 
     private static WebApplicationFactory<Program> CreateFactory(string directory) =>
@@ -88,8 +102,10 @@ public sealed class PublicationHistoryTests
             });
         });
 
-    private static ChannelPublication CreatePublication(long revision, string title) =>
-        new(
+    private static ChannelPublication CreatePublication(long revision, string title)
+    {
+        string resourceId = "artifact:history:" + revision;
+        return new ChannelPublication(
             ChannelPublication.CurrentSchema,
             "publication:history",
             new CreatorIdentity("creator:history"),
@@ -97,7 +113,29 @@ public sealed class PublicationHistoryTests
             null,
             "private",
             revision,
-            DateTimeOffset.UtcNow);
+            DateTimeOffset.UtcNow,
+            new[] { new ContentReference(resourceId, "application/json", 42, new string('a', 64), resourceKind: ContentReference.TypedResourceKind, version: "1") },
+            rightsDeclarations: new[]
+            {
+                new RightsDeclaration(
+                    "rights:history:" + revision,
+                    resourceId,
+                    "creator:history",
+                    new[] { RightsAction.Host, RightsAction.Display })
+            },
+            provenanceRecords: new[]
+            {
+                new ProvenanceRecord(
+                    "provenance:history:" + revision,
+                    resourceId,
+                    "creator:history",
+                    "creator:history",
+                    "author",
+                    DateTimeOffset.UtcNow,
+                    changes: new[] { "Created the revision-specific fixture artifact." },
+                    originatorStatus: ProvenanceOriginatorStatus.Claimed)
+            });
+    }
 
     private sealed class AllowAllAccessPolicy : ICreatorNetworkAccessPolicy
     {
