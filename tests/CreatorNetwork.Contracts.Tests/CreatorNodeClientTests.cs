@@ -258,6 +258,52 @@ public sealed class CreatorNodeClientTests
     }
 
     [Fact]
+    public async Task UploadAsync_PropagatesCancellationWhileStreamingTheSource()
+    {
+        var handler = new RecordingHandler(async (request, cancellationToken) =>
+        {
+            await request.Content!.CopyToAsync(Stream.Null, cancellationToken);
+            return new HttpResponseMessage(HttpStatusCode.Created);
+        });
+        using var http = new HttpClient(handler);
+        var client = new CreatorNodeClient(http, new Uri("http://127.0.0.1:5080/"));
+        using var cancellation = new CancellationTokenSource(TimeSpan.FromMilliseconds(100));
+
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => client.UploadAsync(
+            "asset:cancel-upload", "application/octet-stream",
+            _ => ValueTask.FromResult<Stream>(new BlockingReadStream()),
+            cancellationToken: cancellation.Token));
+
+        Assert.Equal(1, handler.RequestCount);
+    }
+
+    [Fact]
+    public async Task DownloadVerifiedAsync_PropagatesCancellationWhileStreamingTheResponse()
+    {
+        var expected = new MediaAssetDescriptor(
+            "asset:cancel-download", "application/octet-stream", 1,
+            "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef");
+        var handler = new RecordingHandler((_, _) =>
+        {
+            var response = new HttpResponseMessage(HttpStatusCode.OK)
+            {
+                Content = new StreamContent(new BlockingReadStream())
+            };
+            response.Content.Headers.ContentType =
+                new System.Net.Http.Headers.MediaTypeHeaderValue("application/octet-stream");
+            return Task.FromResult(response);
+        });
+        using var http = new HttpClient(handler);
+        var client = new CreatorNodeClient(http, new Uri("http://127.0.0.1:5080/"));
+        using var cancellation = new CancellationTokenSource(TimeSpan.FromMilliseconds(100));
+
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() =>
+            client.DownloadVerifiedAsync(expected, new MemoryStream(), cancellation.Token));
+
+        Assert.Equal(1, handler.RequestCount);
+    }
+
+    [Fact]
     public async Task PublishAsync_UsesExplicitCallAndSendsValidatedManifest()
     {
         var handler = new RecordingHandler(async (request, cancellationToken) =>
@@ -380,6 +426,31 @@ public sealed class CreatorNodeClientTests
 
         Assert.Throws<ArgumentException>(() =>
             new CreatorNodeClient(http, new Uri("http://192.0.2.1:5080")));
+    }
+
+    private sealed class BlockingReadStream : Stream
+    {
+        public override bool CanRead => true;
+        public override bool CanSeek => false;
+        public override bool CanWrite => false;
+        public override long Length => throw new NotSupportedException();
+        public override long Position { get => throw new NotSupportedException(); set => throw new NotSupportedException(); }
+        public override void Flush() => throw new NotSupportedException();
+        public override int Read(byte[] buffer, int offset, int count) => throw new NotSupportedException();
+        public override long Seek(long offset, SeekOrigin origin) => throw new NotSupportedException();
+        public override void SetLength(long value) => throw new NotSupportedException();
+        public override void Write(byte[] buffer, int offset, int count) => throw new NotSupportedException();
+
+        public override async ValueTask<int> ReadAsync(
+            Memory<byte> buffer, CancellationToken cancellationToken = default)
+        {
+            await Task.Delay(Timeout.InfiniteTimeSpan, cancellationToken);
+            return 0;
+        }
+
+        public override Task<int> ReadAsync(
+            byte[] buffer, int offset, int count, CancellationToken cancellationToken) =>
+            ReadAsync(buffer.AsMemory(offset, count), cancellationToken).AsTask();
     }
 
     private sealed class RecordingHandler : HttpMessageHandler
