@@ -22,7 +22,7 @@ The repository CI also runs the Profiles integration tests, contract-only museum
 dotnet run -c Release --project src/CreatorNetwork.Node
 ```
 
-The service binds to `127.0.0.1:5080` only. Its default data directory is `.creatornetwork-data` in the current working directory. Set `CREATORNETWORK_DATA` to choose another local directory.
+The service binds to `127.0.0.1:5080` by default. Its default data directory is `.creatornetwork-data` in the current working directory. Set `CREATORNETWORK_DATA` to choose another local directory. For local multi-instance tests only, set `CREATORNETWORK_URL` to a different HTTP loopback origin (for example `http://127.0.0.1:5081`). Startup rejects non-loopback URLs, HTTPS, credentials, and non-root paths; this setting does not enable remote hosting.
 
 Check health:
 
