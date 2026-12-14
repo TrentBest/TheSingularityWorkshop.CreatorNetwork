@@ -161,7 +161,7 @@ Hermit's local publication adapter now carries the selected Hermit draft format 
 
 - `contract_version` preserves the Hermit draft contract version.
 - `draft_id` and `revision_id` bind the asset envelope to the reviewed Hermit source revision.
-- `format` preserves the selected Hermit content form (for example, `article`, `field-note`, `story`, `poem`, `diagram-brief`, or `interactive-concept`).
+- `format` preserves the selected Hermit content form. Hermit creator-draft contract `1.1.0` adds `tutorial`, `podcast-script`, and `video-script` while retaining backward import support for `1.0.0` journals; existing `article`, `field-note`, `story`, `poem`, `diagram-brief`, `interactive-concept`, and `other` remain available. Production plans map `tutorial` to `tutorial`, `podcast` to a text `podcast-script`, `video` to a text `video-script`, and `interactive-experience` to `interactive-concept`. These labels describe the text draft's intent, not completed media.
 
 This is content-level metadata, not a new CreatorNetwork channel field or endpoint. The existing `text/markdown; charset=utf-8` media type, asset descriptor integrity checks, `creator-network.channel/1` publication, rights assertion, and provenance record remain unchanged. A tutorial can be authored as an article/field note with explicit steps in its Markdown body; the current proof publishes a tutorial text/script, not captured video or an executable Experience.
 
