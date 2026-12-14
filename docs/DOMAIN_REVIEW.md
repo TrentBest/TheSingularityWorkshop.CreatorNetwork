@@ -924,7 +924,7 @@ The latest verified implementation/Pages source checkpoint is [`9a1c57018ab0951f
 
 The next candidate technical proof remains an independent consumer resolving an exact Experience artifact through MicroBundleRepository and verifying returned ID/version/digest, followed by a second-provider portability exercise only when the owning repository's provider contract and the CreatorNetwork trust review support it. This remains a proposed next slice, not authorization to expand endpoints or schemas.
 
-StoryBuilder owns the shared destination register and canonical narrative route. The latest checked StoryBuilder `development` register contains 31 records and no CreatorNetwork/Creator Exchange destination. CreatorNetwork's brief remains an owner-review contribution; no destination ID or canonical route is claimed. See [StoryBuilder #21](https://github.com/TrentBest/StoryBuilder/issues/21).
+StoryBuilder owns the shared destination register and canonical narrative route. The earlier checked StoryBuilder `development` register snapshot recorded in this section contained 31 records and no CreatorNetwork/Creator Exchange destination. CreatorNetwork's brief remains an owner-review contribution; no destination ID or canonical route is claimed. See [StoryBuilder #21](https://github.com/TrentBest/StoryBuilder/issues/21).
 
 Issue #7 remains open. The domain review is not complete until the maintainer can review and approve the actor/authority model, ecosystem decisions, risks, implementation disposition, and bounded vertical-slice acceptance criteria. No public deployment, package publication, release, merge, or `master` change is authorized by this documentation update.
 
