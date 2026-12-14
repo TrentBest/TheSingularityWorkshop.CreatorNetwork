@@ -137,6 +137,14 @@ The cross-reference overload of `RepresentationOfferValidator.Validate(offer, pr
 
 The validators are structural safety nets, not a trust engine. Do not publish or consume a restricted resource merely because its provenance graph or representation offer passes validation.
 
+### Publication integration — 2026-12-14
+
+The existing `ChannelPublication` DTO now carries optional `RightsDeclarations`, `ProvenanceRecords`, and `RepresentationOffers` collections. The collections are defensively snapshotted and persist with the same manifest and immutable revision history; there is no new endpoint or parallel publication schema. Publications that omit the collections remain valid and deserialize to empty evidence collections.
+
+`PublicationEvidenceValidator` composes the existing structural validators and adds publication-level cross-reference checks: rights declarations must target content in the publication; provenance outputs must be present as content artifacts; representation offers must reference included source/alternative artifacts and resolve to the exact supplied provenance record and alternative-scoped rights declaration. Duplicate rights declaration and representation offer IDs are rejected. The validator deliberately does not infer rights from creator identity, assert that a claimant owns a work, decide whether a license is legally sufficient, or authorize a particular audience/use.
+
+The Hermit-first adapter has not yet been changed to emit these new evidence collections. The verified Hermit publication therefore remains a generic-attribution proof; the new publication contract capability is independently covered by contract validation tests and awaits the Hermit integration increment.
+
 ## 10. Runnable contract demonstration
 
 The repository includes [a local museum representation consumer sample](../samples/CreatorNetwork.MuseumConsumer/README.md). Run it with `dotnet run --project samples/CreatorNetwork.MuseumConsumer/CreatorNetwork.MuseumConsumer.csproj --configuration Release`. It validates an in-memory source/alternate lineage, separate rights declarations, and the exact offer references, then demonstrates that a consumer can embed the approved alternative without fetching or transforming the restricted original. Its hard-coded host trust allow-list is illustrative only; it is not production identity verification or a network consumer.
