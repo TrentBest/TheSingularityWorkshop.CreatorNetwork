@@ -1,0 +1,114 @@
+# Hermit — first CreatorNetwork creator proof
+
+**Status:** bounded local host handoff implemented in Hermit development; exact round-trip against the real .NET Creator Node is pending its new cross-repository CI run. This is not a production publishing service.  
+**Creator:** Hermit, operating only through host-registered Workshop capabilities.  
+**Coordination:** [Hermit #13](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/issues/13) · [StoryBuilder #21](https://github.com/TrentBest/StoryBuilder/issues/21) · [CreatorNetwork #7](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/issues/7)
+
+## Why this is the first proof
+
+The Workshop needs a creator demonstration that is concrete enough to show a creator what they gain: a work draft, a reviewable revision, a creator-controlled publication record, exact media bytes, and an independent consumer that can retrieve the work without depending on a social platform's opaque post object.
+
+Hermit is the first Workshop creator because it already has bounded creative sessions, immutable creator drafts and journals, evidence-linked content-production records, a read-only StoryBuilder authored-scene/beat consumer, and a narrow Visualize SVG authoring capability. It can make a useful tutorial or field note about actual Workshop work. CreatorNetwork should then carry the approved result; it must not become Hermit's editor, narrator, capture engine, video renderer, or player.
+
+The first deliverable is intentionally **a text tutorial / field-note asset with its source and production evidence**, not a claim that Hermit already records or edits a finished video or podcast. A later play-through can use the same creator/revision/publication boundary after a real capture and media-authoring capability is registered.
+
+## Ownership
+
+| Stage | Owner |
+|---|---|
+| Canonical episode/story plan, scene/beat identity, continuity | StoryBuilder |
+| Creative objective, bounded orchestration, narration, evidence aggregation, immutable draft/revisions | Hermit |
+| Neural graph semantics and actual inference evidence | FSM_NeuralNetworks |
+| Diagram/SVG authoring | Visualize through the host-registered capability |
+| Audio/video/image authoring, recording, editing and encoding | The relevant creator tool and host; not CreatorNetwork |
+| Creator identity projection, authenticated actor, policy and publish authorization | Trusted host, using approved Profiles disclosure semantics where applicable |
+| Publication contract, immutable publication revisions, finalized-media references | CreatorNetwork |
+| Serving, presentation, discovery and audience interaction | Replaceable host/provider and client |
+
+StoryBuilder remains canonical narrative authority. CreatorNetwork supplies domain facts and publication contracts; it does not invent scene IDs or routes.
+
+## Local proof sequence
+
+1. A trusted host supplies Hermit with an exact StoryBuilder authored-scene/beat manifest or an explicitly non-canonical local outline. The current StoryBuilder consumer is file-mediated; live workspace retrieval remains a separate integration.
+2. Hermit uses the actual available environment/tool evidence to create an evidence-linked production journal and a bounded text creator draft. The journal records what was proposed, invoked, returned and verified; missing tools or unavailable results remain visible.
+3. The host presents the immutable draft revision to the creator. A separate host-attributed review must accept that exact revision.
+4. The creator makes a resource-scoped rights assertion for the exact draft revision and explicitly reviews every attached source reference. This assertion is a claim by the creator, not independent proof of ownership, license, or legal permission.
+5. The trusted host authenticates the actor and authorizes this exact publication. The model cannot call the handoff or grant itself authority.
+6. Hermit's local host adapter converts the reviewed text to Markdown, uploads the finalized bytes through CreatorNetwork's existing PUT /v1/assets/{assetId} route, and verifies the returned asset ID, media type, byte length and SHA-256.
+7. The adapter creates a first creator-network.channel/1 publication through the existing PUT /v1/channels/{publicationId} route with a create-only precondition.
+8. An independent consumer retrieves the publication and exact asset bytes, then checks the reference, length and digest.
+
+No new CreatorNetwork endpoint or public wire schema is required for this bounded proof. The existing channel/media routes and ContentReference are reused.
+
+## Current implementation evidence
+
+### CreatorNetwork
+
+- creator-network.channel/1 is the existing portable publication contract.
+- The local .NET Creator Node supports finalized media upload, descriptor generation, byte-integrity checks, publication-to-media binding, immutable publication revision history, ETags/conditional writes, historical reads and an access-policy seam.
+- Existing museum publisher/consumer samples exercise upload, publication and independent consumption.
+- The Node binds to loopback and uses LoopbackDevelopmentAccessPolicy. It is unauthenticated and is not safe to expose to a network.
+- The publication visibility value is metadata, not an access-control implementation. The current contract's attribution string is not a structured rights decision.
+- The Creator Exchange Pages feed and Resource Observatory remain illustrative fixtures; they are not live discovery or a CreatorNetwork-backed audience service.
+
+The latest verified CreatorNetwork source checkpoint is [dafa7f2](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/dafa7f205e942dc902766ec49b72a5c95f175ddf). Its CI, Sith, Pages-artifact and CiAi exact-head checks passed. Pages deployment was skipped. Later CreatorNetwork commits [96d3848](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/96d384813ed90aced481bc3dfa6a06faa5935bce), [e195760](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/e1957600f6680c92ad9772bcaddbc3af908cd904) and [819fa37](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/819fa37e2ed143914334cac103225c6eddf04005) are documentation-only and do not inherit those source-test results.
+
+### Hermit
+
+- createHermitCreatorWorkflow creates bounded text drafts; creator and rights review remain pending by default.
+- Immutable creator revisions and host-attributed review records are implemented.
+- The content-production journal and StoryBuilder scene/beat consumer preserve exact source revisions and evidence.
+- src/creator-network-local-host-adapter.js provides the host-owned, loopback-only handoff. It requires an accepted review for the exact revision, a creator rights assertion covering the exact draft and every attached source ID, a host-supplied creator identity projection, and a required host authorization callback.
+- The adapter forces declared visibility to private, uses create-only revision 1, and does not mutate the immutable Hermit draft. A successful handoff is returned separately.
+- Hermit unit tests passed on [6bf68fb](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/commit/6bf68fbb3b90089c4d61b386c89a413043231317) in [Verify Hermit run 49187342482](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/49187342482); Sith Policy also passed. The later documentation/workflow edits have not been represented as part of that test result.
+- A live cross-repository integration test and CI job have been added to build the actual Creator Node, publish the Hermit test draft, retrieve the channel and asset independently, and verify exact bytes. Its first successful run has not yet been observed.
+
+## Explicit limits — do not market these as solved
+
+- This is a local single-creator proof, not a public multi-creator network.
+- The Node has no production authentication, identity resolution, multi-user authorization, quotas, abuse controls, remote hosting, or audience access enforcement.
+- The creator rights assertion is not a legal verdict. No independent ownership/license verification, moderation, dispute, appeal, takedown, counter-notice or replica/cache revocation lifecycle is implemented.
+- The adapter does not authenticate the reviewer or creator. The host callback must bind the supplied review, rights assertion and identity projection to a real authenticated host session.
+- The adapter's Markdown publication stores generic attribution; it does not add a structured rights record to the channel contract.
+- The first slice supports create-only revision 1 and private local text assets. It does not support publication updates, unpublish/delete, migration to a second provider, public discovery, feeds, subscriptions, comments, or audience analytics.
+- If media upload succeeds but channel creation fails, the immutable asset remains orphaned because the current Node has no asset-delete operation.
+- Hermit's creator production still lacks live model/search providers, general authoring tools, screen/microphone capture, audio/video authoring and encoding, and a durable authenticated project host. A tutorial script is not a finished video.
+- No CreatorNetwork Pages deployment, package release, public service, payment flow, creator payout, or revenue is established by this proof.
+
+## What makes CreatorNetwork valuable to a creator
+
+The product promise is not "another place to upload a video." It is a creator-controlled origin and publication record that can be served by replaceable providers and discovered through user-directed clients. A creator should be able to keep a canonical home, choose where work is hosted, syndicate selected material to existing platforms, and move compatible publications without rebuilding identity and catalog from scratch.
+
+The near-term demonstration should make those choices tangible before pitching a universal replacement for YouTube. The first pilot should validate that a creator can:
+
+- create or import a work without surrendering the source project;
+- inspect authorship, source lineage, rights assertions and the exact published revision;
+- choose an origin/host and audience declaration;
+- retrieve/export the work independently;
+- syndicate selected excerpts or links to existing platforms while retaining a creator-controlled canonical home.
+
+These are product acceptance goals, not current feature claims.
+
+## Revenue and backing hypotheses
+
+CreatorNetwork should earn from optional services creators knowingly choose, not from secretly controlling reach or ownership. Candidate experiments—not implemented billing features—include:
+
+- paid managed hosting, storage, bandwidth and delivery with clear quotas and portability/export;
+- paid creator workflow tools and production services;
+- direct memberships, subscriptions, tips, commissions or storefront transactions where creators choose the terms;
+- clearly labeled sponsorship or paid placement with transparent ranking rules;
+- provider and discovery services that compete on reliability, reach and creator value rather than locking up identity or audience relationships.
+
+Before building payment infrastructure, recruit a small pilot cohort and measure what creators actually need: reliable origin hosting, migration, discoverability, audience ownership, editing/production tools, analytics, or monetization. Do not promise equal reach, guaranteed revenue, or freedom from every platform policy. A sustainable business must prove creator value and operating costs while keeping export and provider choice real.
+
+## Next gates
+
+1. Observe a green live Hermit → actual Creator Node → independent read-back workflow on exact source revisions.
+2. Review the local first-slice assumptions in CreatorNetwork #7; do not confuse the local proof with production identity, rights, hosting or discovery.
+3. Add a second independent host/provider exercise and a portable export/import test without conflating media storage with executable MicroBundle caching.
+4. Complete the actor/authority, rights, moderation, dispute/takedown, retention, cache, migration and threat-model decisions before remote multi-creator hosting.
+5. Design transparent discovery and user-selected feeds against existing standards and the actual creator/audience workload.
+6. Validate creator willingness to pay and the provider economics before implementing billing or promising revenue.
+7. Ask StoryBuilder to assign the Creator Exchange's canonical destination, scene/beat placement, route and map position. Until then, no destination ID or route is claimed.
+
+**Current decision:** this Hermit-first local text publication is the proposed immediate demonstration workload. The earlier Starbase service-panel GLB remains a separate future media/Visualize proof, not the first creator workflow and not a completed integration.
