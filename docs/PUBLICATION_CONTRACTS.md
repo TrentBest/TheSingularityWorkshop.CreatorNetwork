@@ -102,3 +102,12 @@ Source checkpoint [`60da750`](https://github.com/TrentBest/TheSingularityWorksho
 - [CiAi evidence #47960895345](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/47960895345): **passed** exact-commit observation. This successful run does not exercise or close the inverted skipped-job timestamp regression tracked in [CiAi #126](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/126).
 
 This makes the portable reference shape easier to construct correctly while preserving provider ownership. It still does not fetch artifacts or prove that a source URI is a trusted origin.
+
+
+## Exact-head museum evidence round trip — 2026-12-14
+
+At source 3559431, the museum publisher publishes the actual resource-scoped source/alternative rights declarations, provenance graph, and representation offer inside the existing ChannelPublication. A separate consumer retrieves that same manifest through the local Creator Node, validates its evidence cross-links, checks the sample host's requested action, audience, territory, and validity window, and downloads only the approved alternative. The consumer does not fetch the restricted original.
+
+Exact-head CI run 49217445203 passed the contract/authoring/Node tests, Profiles integration, in-memory museum consumer, separate-process HTTP publisher/consumer exchange, and benchmark build. Manual BenchmarkDotNet execution was skipped. This proves publication-carried evidence transport and read-back through one local Creator Node implementation; it does not prove a second independent provider, export/import, legal rights, production identity verification, or production authorization.
+
+The Node remains loopback-only and unauthenticated. The museum host allow-list is illustrative. Pages artifact, Sith Policy, and CiAi exact-head runs are tracked separately; artifact assembly does not imply public deployment.

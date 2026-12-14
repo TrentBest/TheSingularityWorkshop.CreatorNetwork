@@ -39,26 +39,37 @@ if (errors.Count != 0)
     return 1;
 }
 
-RepresentationOffer? offer = publication.RepresentationOffers.SingleOrDefault(
-    item => string.Equals(item.SemanticRole, requestedRole, StringComparison.Ordinal));
-if (offer is null)
+RepresentationOffer[] matchingOffers = publication.RepresentationOffers
+    .Where(item => string.Equals(item.SemanticRole, requestedRole, StringComparison.Ordinal))
+    .ToArray();
+if (matchingOffers.Length != 1)
 {
-    Console.Error.WriteLine($"The publication contains no unique representation offer for '{requestedRole}'.");
+    Console.Error.WriteLine($"Expected exactly one representation offer for '{requestedRole}', found {matchingOffers.Length}.");
     return 5;
 }
+RepresentationOffer offer = matchingOffers[0];
 
-RightsDeclaration? sourceRights = publication.RightsDeclarations.SingleOrDefault(
-    item => string.Equals(item.ResourceId, offer.SourceContentId, StringComparison.Ordinal));
-RightsDeclaration? alternativeRights = publication.RightsDeclarations.SingleOrDefault(
-    item => string.Equals(item.DeclarationId, offer.RightsDeclarationId, StringComparison.Ordinal));
-ProvenanceRecord? alternativeProvenance = publication.ProvenanceRecords.SingleOrDefault(
-    item => string.Equals(item.RecordId, offer.ProvenanceRecordId, StringComparison.Ordinal));
+RightsDeclaration[] matchingSourceRights = publication.RightsDeclarations
+    .Where(item => string.Equals(item.ResourceId, offer.SourceContentId, StringComparison.Ordinal))
+    .ToArray();
+RightsDeclaration[] matchingAlternativeRights = publication.RightsDeclarations
+    .Where(item => string.Equals(item.DeclarationId, offer.RightsDeclarationId, StringComparison.Ordinal))
+    .ToArray();
+ProvenanceRecord[] matchingAlternativeProvenance = publication.ProvenanceRecords
+    .Where(item => string.Equals(item.RecordId, offer.ProvenanceRecordId, StringComparison.Ordinal))
+    .ToArray();
 
-if (sourceRights is null || alternativeRights is null || alternativeProvenance is null)
+if (matchingSourceRights.Length != 1 ||
+    matchingAlternativeRights.Length != 1 ||
+    matchingAlternativeProvenance.Length != 1)
 {
-    Console.Error.WriteLine("The selected offer is missing its source rights, alternative rights, or provenance record.");
+    Console.Error.WriteLine("The selected offer must resolve to exactly one source rights declaration, alternative rights declaration, and provenance record.");
     return 6;
 }
+
+RightsDeclaration sourceRights = matchingSourceRights[0];
+RightsDeclaration alternativeRights = matchingAlternativeRights[0];
+ProvenanceRecord alternativeProvenance = matchingAlternativeProvenance[0];
 
 DateTimeOffset now = DateTimeOffset.UtcNow;
 bool hostTrustsPublisher =
@@ -95,13 +106,15 @@ if (sourceRights.GrantedActions.Contains(requestedAction) ||
 
 if (client is not null)
 {
-    ContentReference? alternativeReference = publication.Content.SingleOrDefault(
-        reference => string.Equals(reference.Id, offer.AlternativeContentId, StringComparison.Ordinal));
-    if (alternativeReference is null)
+    ContentReference[] matchingAlternatives = publication.Content
+        .Where(reference => string.Equals(reference.Id, offer.AlternativeContentId, StringComparison.Ordinal))
+        .ToArray();
+    if (matchingAlternatives.Length != 1)
     {
-        Console.Error.WriteLine("The selected alternative is not present in the publication.");
+        Console.Error.WriteLine($"Expected exactly one published alternative reference, found {matchingAlternatives.Length}.");
         return 7;
     }
+    ContentReference alternativeReference = matchingAlternatives[0];
 
     await using var verifiedAlternative = new MemoryStream();
     await client.DownloadVerifiedAsync(alternativeReference, verifiedAlternative);
