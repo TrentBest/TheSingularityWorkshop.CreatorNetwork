@@ -70,11 +70,13 @@ Therefore:
 
 Current tests cover media upload persistence across store instances, digest/length mismatch rejection, maximum size, duplicate-ID protection, same-ID upload concurrency, path-like ID containment, verified client download, type/length/digest mismatch, and publication revision history across host restart. The authoring-client tests now also exercise cancellation while streaming an upload source and while consuming a download response.
 
-The new `MediaDeliveryHttpTests` integration test uploads an asset through the real ASP.NET Core route, requests bytes 2–5, checks the 206 response and exact `Content-Range`/payload, then verifies digest-ETag `If-None-Match` revalidation returns 304. The authoring-client tests exercise cancellation during upload-source streaming and download-response streaming.
+The `MediaDeliveryHttpTests` integration test uploads an asset through the real ASP.NET Core route, requests bytes 2–5, checks the 206 response and exact `Content-Range`/payload, then verifies digest-ETag `If-None-Match` revalidation returns 304. The authoring-client tests exercise cancellation during upload-source streaming and download-response streaming. The `FileMediaStoreTests` cancellation regression interrupts an upload after partial bytes have reached the temporary file, then verifies cancellation propagates, no descriptor/content is exposed, and the temporary file is removed.
+
+Exact implementation checkpoint [4a54f5f](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/4a54f5f24bdd6a3d90f382950449b64864dcd8c7) passed [CreatorNetwork CI #49224830434](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49224830434): 69 contract/Node tests and 8 Profiles integration tests passed; manual BenchmarkDotNet execution was skipped. The same checkpoint's [Pages artifact #49224830873](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49224830873) passed build/validation/upload (deploy skipped), and [Sith Policy #49224830440](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49224830440) passed. CiAi #49224830442 again reached report validation and failed on the known external GitHub inverted job-timestamp condition tracked in [CiAi #126](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/126).
 
 Remaining deterministic coverage should include:
 
-1. server-side request-abort cancellation during upload, confirming temporary-file cleanup and no visible descriptor;
+1. an HTTP-level client-abort/request-abort integration test, confirming server cancellation reaches the upload store;
 2. client error/status propagation for upload and download;
 3. the JSON publication operation through FSM_REST only after the exact development dependency source and its semantics have been verified;
 4. independent-provider export/import with revision and evidence preservation.
