@@ -2,55 +2,88 @@
 
 # HTTP and REST Ownership Map
 
-This document records the current source-grounded transport boundary for CreatorNetwork. It is an implementation inventory, not a claim that the complete network or cross-provider workflow is verified.
+This document records the current source-grounded transport boundary for CreatorNetwork. It distinguishes implemented local-provider behavior from cross-provider, production, and host integration that remain unproven.
 
-## Decision
+## Ownership decision
 
-- **FSM_REST** owns reusable REST capability descriptors and transport contracts where its current API fits.
-- **CreatorNetwork** owns publication and media domain contracts, endpoint paths, validation, integrity rules, and publication workflow.
-- **ASP.NET Core / the host** owns incoming HTTP routing, request-body lifecycle, response writing, and platform-specific behavior in the local Creator Node.
-- **Raw media bytes are not REST text bodies.** Keep media ingest and delivery on streaming-capable HTTP paths; do not buffer media or convert it to a string merely to route it through a generic REST abstraction.
-- **HttpClient is an implementation detail, not a second REST framework.** Reuse a host-configured client and avoid adding another generic client abstraction.
+- **FSM_REST** owns reusable REST capability descriptors and text-oriented request/response transport contracts where its current API fits.
+- **CreatorNetwork** owns publication/media domain contracts, endpoint paths, validation, integrity rules, conditional publication semantics, and creator workflows.
+- **ASP.NET Core / the host** owns incoming HTTP routing, request-body lifecycle, response writing, cancellation propagation, and platform-specific behavior in the local Creator Node.
+- **Raw media bytes are not REST text bodies.** Keep media ingest and delivery on streaming-capable HTTP APIs. Do not buffer media or convert it to a string to route it through a generic REST abstraction.
+- **HttpClient is an implementation detail, not a second REST framework.** The current authoring client uses the host-supplied HttpClient for streaming asset calls and JSON publication calls; it does not introduce a new generic HTTP package.
 
 ## Current call-site inventory
 
-| Source path / operation | Current implementation | Classification | Required action |
-|---|---|---|---|
-| `src/CreatorNetwork.Node/Program.cs` — `GET/PUT /v1/channels/{publicationId}` | ASP.NET Core minimal API routes; JSON publication DTO; file-backed store | Host-owned REST endpoint and domain-specific publication API | Keep route, validation, ETag, persistence, and publication semantics here. The provider rejects updates whose revision is not greater than the stored revision (HTTP 409, `publication.revision_conflict`). This is process-local prototype protection, not multi-process compare-and-swap. |
-| `src/CreatorNetwork.Node/Program.cs` — `PUT/GET /v1/assets/{assetId}` | ASP.NET Core request-body stream and `Results.Stream` with range processing | Binary/media transport | Keep streaming, cancellation, integrity, bounded size, and byte-range behavior on stream-capable APIs. Do not pass media through text-only REST bodies. |
-| `src/CreatorNetwork.Authoring/CreatorNodeClient.cs` — `UploadAsync` | `HttpRequestMessage`, `StreamContent`, `ResponseHeadersRead`; reads the small finalized JSON descriptor | Binary upload plus JSON control response | Retain streaming-capable transport. Tests must cover cancellation, non-success responses, and bounded-memory behavior. |
-| `src/CreatorNetwork.Authoring/CreatorNodeClient.cs` — `DownloadVerifiedAsync` | `HttpRequestMessage`, `ResponseHeadersRead`, stream copy with incremental SHA-256 and length checks | Binary/media delivery | Retain streaming-capable transport. Verify cancellation, HTTP errors, type/length/digest mismatches, and that failed output is not treated as verified. |
-| `src/CreatorNetwork.Authoring/CreatorNodeClient.cs` — `PublishAsync` | `HttpClient.PutAsJsonAsync` sends a validated `ChannelPublication` and requires success | JSON REST/control-plane operation | This is the clear FSM_REST integration candidate. The current Authoring project has no FSM_REST project/package reference, so do not claim it already uses FSM_REST. Integrate only through the verified API and the repository's source-integrated dependency workflow; keep the public method's explicit publication boundary. |
-| `src/CreatorNetwork.Authoring/CreatorNodeClient.cs` — base URI validation | Rejects non-loopback plaintext HTTP because the prototype has no authentication | Client-side safety guard | Keep local security policy here; HTTPS alone does not make the unauthenticated Node production-ready. |
+| Source path / operation | Current implementation | Classification and boundary |
+|---|---|---|
+| `src/CreatorNetwork.Node/Program.cs` — `GET /v1/channels/{publicationId}` | ASP.NET Core minimal API; returns the current validated publication and strong ETag; supports exact `If-None-Match` revalidation | Host-owned REST endpoint plus CreatorNetwork publication semantics |
+| `src/CreatorNetwork.Node/Program.cs` — `GET /v1/channels/{publicationId}/revisions/{revision}` | Reads an immutable historical publication snapshot and returns its ETag | CreatorNetwork revision/history endpoint; still guarded by the host access-policy seam |
+| `src/CreatorNetwork.Node/Program.cs` — `PUT /v1/channels/{publicationId}` | Validates schema, route identity, rights/provenance/representation evidence and asset bindings; requires `If-None-Match: *` for creation or one strong `If-Match` for update | CreatorNetwork control-plane operation. Returns 428 for a missing precondition, 400 for malformed/combined conditions, 412 for failed conditions, 409 for non-advancing revision |
+| `src/CreatorNetwork.Node/Program.cs` — `PUT /v1/assets/{assetId}` | Passes ASP.NET Core request-body stream and request cancellation token to `FileMediaStore`; returns a small finalized JSON descriptor | Binary/media ingest; do not route through FSM_REST text-body transport |
+| `src/CreatorNetwork.Node/Program.cs` — `GET /v1/assets/{assetId}` | Returns the finalized media stream with byte-range processing enabled, digest-derived ETag, and conditional `If-None-Match` response | Binary/media delivery; access policy is consulted before opening the file |
+| `src/CreatorNetwork.Authoring/CreatorNodeClient.cs` — `UploadAsync` | `StreamContent`, `ResponseHeadersRead`, cancellation-aware source stream and small JSON descriptor parsing | Streaming upload plus control response; cancellation token flows through the HTTP request and stream |
+| `src/CreatorNetwork.Authoring/CreatorNodeClient.cs` — `DownloadVerifiedAsync` | `ResponseHeadersRead`, response stream copied with a 64 KiB buffer, incremental SHA-256 and exact byte-count checks | Streaming delivery; failed output may contain untrusted partial bytes and must be discarded |
+| `src/CreatorNetwork.Authoring/CreatorNodeClient.cs` — publication reads/writes | JSON manifest operations using the host-supplied `HttpClient`; validates route identity/schema; create-only and strong-ETag update preconditions | JSON REST/control-plane candidate for FSM_REST; not currently integrated with FSM_REST |
+| `src/CreatorNetwork.Authoring/CreatorNodeClient.cs` — base URI validation | Rejects remote plaintext HTTP because the prototype has no authentication | CreatorNetwork local-prototype safety guard; HTTPS alone does not make the unauthenticated Node production-ready |
 
-## Verified FSM_REST fit and limit
+## Media transport behavior verified in source
 
-The FSM_REST development source currently exposes `TheSingularityWorkshop.FSM_REST.IRestTransport`, `RestRequest`, `RestResponse`, and `HttpClientRestTransport`. The concrete HTTP adapter sends with `ResponseHeadersRead`, but it constructs a `StringContent` from `RestRequest.Body` and reads the response body as a string. Therefore:
+`FileMediaStore` currently:
 
-- A small JSON manifest operation can fit this transport after its status/header/body semantics and source-integrated dependency are tested.
-- The current text-body contract is not appropriate for CreatorNetwork's media upload/download path.
-- A successful transport response is not proof that the publication is authorized or that an asset is accessible. CreatorNetwork and the serving host retain domain validation and authorization responsibilities.
-- The current source has not yet been integrated with FSM_REST and no build/test result is claimed here.
+- streams uploads through a fixed 64 KiB buffer and incrementally computes SHA-256;
+- enforces a configurable maximum asset size (512 MiB by default);
+- checks optional declared length and SHA-256 against received bytes;
+- writes to a temporary file and exposes the finalized asset only after integrity checks and descriptor finalization succeed;
+- removes temporary upload files when finalization fails or cancellation interrupts the operation;
+- rejects duplicate finalized asset IDs instead of overwriting prior content;
+- derives storage filenames from a hash of the opaque asset ID rather than treating the ID as a path.
 
-## Required implementation and verification
-
-1. Add the source-integrated FSM_REST reference through the established development workflow, pin and report the exact dependency commit, and keep package-consumer validation separate.
-2. Route the JSON publication operation through the verified FSM_REST transport without moving CreatorNetwork validation or publication policy into FSM_REST.
-3. Keep asset upload/download on streaming-capable APIs; do not add a new generic HTTP-wrapper package.
-4. Add deterministic tests for publication status/error propagation, cancellation, asset upload cancellation, download cancellation, byte-length and SHA-256 mismatches, and non-success responses. Use fake handlers/transports; no live service or credentials.
-5. Execute the test suite and record exact source/dependency SHAs before marking this boundary complete.
+The asset GET route enables HTTP byte-range processing and emits an ETag derived from the finalized SHA-256. This is a single local file-provider implementation, not a public CDN, replication system, or independent-provider protocol. The descriptor and digest establish byte identity/integrity only; neither grants read access or proves creator identity, ownership, or redistribution permission.
 
 ## Publication revision behavior
 
-The HTTP publication write endpoint now requires a conditional request: use `If-None-Match: *` to create a publication that must not already exist, or one strong `If-Match: "<etag>"` value to replace the exact version previously read. Requests without either precondition receive HTTP 428; stale or failed conditions receive HTTP 412; malformed or combined preconditions receive HTTP 400. Successful writes return the new ETag. The store evaluates the precondition while holding its per-publication in-process write gate, before replacing the manifest.
+The local file publication provider retains immutable JSON snapshots for accepted publication revisions under a per-publication revisions directory. The current publication pointer is stored separately. On update, the provider:
 
-The local file provider also enforces strictly increasing revisions for an existing publication. A first stored revision must pass normal positive-revision validation; each subsequent update must have a revision greater than the currently stored revision. Equal or lower revisions are rejected with HTTP 409 and the stable error code `publication.revision_conflict`, including the current and attempted revision values. This prevents a stale writer from silently replacing a newer publication within the supported single-process node.
+1. obtains its per-publication in-process write gate;
+2. checks the create-only or strong-ETag precondition;
+3. requires the new revision number to be strictly greater than the current revision;
+4. preserves the previous current snapshot (including backfilling it when an older store is first upgraded);
+5. writes the new immutable revision snapshot before replacing the current pointer;
+6. serves historical snapshots through `GET /v1/channels/{publicationId}/revisions/{revision}`.
 
-This closes lost updates between cooperating HTTP writers within one Node process. It is not a complete history or distributed concurrency protocol: the provider still stores only the latest manifest, does not retain prior revisions, and does not support multiple node processes sharing one data directory. Authentication and publisher authorization are also still absent. A revision number is ordering metadata, not proof that the caller is entitled to publish.
+The integration test creates revisions 1 and 2, restarts the host/store, reads both historical snapshots, and checks that rights/provenance evidence remains attached to the matching revision. A reused revision number with different serialized content is rejected rather than overwritten.
 
-## Security and deployment
+**Limit:** the gate is process-local. Multiple Node processes sharing one data directory are not supported; this is not a distributed compare-and-swap protocol. The local provider also has no retention/garbage-collection policy, replication, or cross-provider history-import/export protocol. Historical snapshots are not proof that a publisher was authorized to create them.
 
-The Creator Node is an unauthenticated, loopback-only development prototype. Do not expose it to a network. Its media size limit and integrity checks are not a substitute for authentication, authorization, quotas, abuse controls, or a production threat model.
+## Verified FSM_REST fit and limit
+
+The FSM_REST `development` source exposes `IRestTransport`, `RestRequest`, `RestResponse`, and `HttpClientRestTransport`. Its concrete adapter uses `ResponseHeadersRead` at the HTTP layer but constructs `StringContent` from `RestRequest.Body` and materializes response content as a string. Its `RestResponse` also represents the body as text.
+
+Therefore:
+
+- Small JSON publication-manifest reads/writes are a plausible integration candidate, subject to preserving status codes, strong ETags, repeated-header semantics, cancellation, and CreatorNetwork's own validation.
+- Media upload/download, byte-range reads, and arbitrary binary payloads do not fit the current text-body contract.
+- Do not extend FSM_REST with CreatorNetwork-specific publication policy, media storage, rights evaluation, or identity authorization.
+- CreatorNetwork currently has no FSM_REST project/package reference and no source-integrated build proof for this boundary. No integration is claimed.
+
+## Verification inventory and remaining work
+
+Current tests cover media upload persistence across store instances, digest/length mismatch rejection, maximum size, duplicate-ID protection, same-ID upload concurrency, path-like ID containment, verified client download, type/length/digest mismatch, and publication revision history across host restart. The authoring-client tests now also exercise cancellation while streaming an upload source and while consuming a download response.
+
+Remaining deterministic coverage should include:
+
+1. an HTTP-level byte-range request asserting status, `Content-Range`, and exact returned bytes;
+2. an HTTP-level asset `If-None-Match` revalidation test;
+3. server-side request-abort cancellation during upload, confirming temporary-file cleanup and no visible descriptor;
+4. client error/status propagation for upload and download;
+5. the JSON publication operation through FSM_REST only after the exact development dependency source and its semantics have been verified;
+6. independent-provider export/import with revision and evidence preservation.
+
+No live credentials or network services are required for these tests.
+
+## Security and deployment boundary
+
+The Creator Node binds to `127.0.0.1:5080` and is an unauthenticated, loopback-only development prototype. Its access-policy interface is a seam for a trusted host; the current loopback policy is not production identity or authorization. Do not expose this Node to a network. Media limits, ETags, hashes, byte ranges, and immutable revisions do not substitute for authenticated principals, per-creator quotas, authorization, abuse controls, rights review, takedown/appeal processes, or a production threat model.
 
 ---
 
