@@ -126,3 +126,15 @@ The current documentation checkpoint before this evidence refresh is [`64922dc`]
 - [CiAi evidence 49190058801](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49190058801): exact-commit observation, report identity/schema validation, and evidence upload passed.
 
 This is a documentation/evidence checkpoint; it does not expand the CreatorNetwork contract or close [Issue #7](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/issues/7). The Hermit-first private, loopback-only publication and same-implementation two-origin migration remain bounded local proofs, not second-provider interoperability or public hosting. StoryBuilder remains canonical for shared narrative and destination placement. Its latest response to the CreatorNetwork handoff has not yet supplied a destination decision or authored episode/beat roster; the current checked register contains 37 destinations and no CreatorNetwork/Creator Exchange entry. No canonical ID, scene, beat, route, or map position is claimed.
+
+
+## Publication-carried evidence update — 2026-12-14
+
+The Hermit host-owned local adapter now populates the existing `creator-network.channel/1` optional evidence collections after verifying the finalized Markdown asset descriptor:
+
+- One `RightsDeclaration` scopes the creator's assertion to the exact uploaded asset, identifies the host-projected creator as the asserted rights holder, and lists only the local workflow's declared Host and Display actions with private audience scope.
+- One `ProvenanceRecord` identifies Hermit as the assisting actor, the host-projected creator as the claimed originator, the assisted-authoring operation, the exact output asset ID, and source IDs as external-evidence inputs.
+- The creator review and host authorization remain separate prerequisites. The rights declaration is not independent verification, and the Node remains unauthenticated and loopback-only.
+- The two-origin migration integration test now checks that rights and provenance collections are preserved byte-for-byte at the object level while the delivery location hint changes.
+
+Implementation commits: [adapter](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/commit/d81ebb47ce470410f20ecf20b825e9fba20b902b), [unit assertions](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/commit/0d903a0ade6836fe815c5f2577d1f11be7f854b8), [real-Node integration assertions](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/commit/a18e43313126f26d092638586b330a943a71577a), and [migration preservation assertions](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/commit/a33134c9d9d8942e803490550354701e75cf1222). Exact-head workflow results are pending; do not treat the new assertions as passed until the corresponding runs complete.
