@@ -114,7 +114,7 @@ public sealed class PublicationHistoryTests
             "private",
             revision,
             DateTimeOffset.UtcNow,
-            new[] { new ContentReference(resourceId, "application/json", 42, new string('a', 64), resourceKind: ContentReference.TypedResourceKind, version: "1") },
+            new[] { new ContentReference(resourceId, "application/json", 42, new string('a', 64), "https://example.invalid/artifacts/history/" + revision, ContentReference.TypedResourceKind, "1") },
             rightsDeclarations: new[]
             {
                 new RightsDeclaration(
