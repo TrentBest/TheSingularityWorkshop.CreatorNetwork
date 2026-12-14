@@ -978,3 +978,28 @@ The cross-repository publication and same-implementation two-origin migration pr
 
 See [Hermit First Creator Proof](HERMIT_FIRST_CREATOR_PROOF.md), [StoryBuilder Pages Alignment](STORYBUILDER_PAGES_ALIGNMENT.md), and [Hermit #13](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/issues/13).
 
+
+
+## Exact-head and StoryBuilder coordination refresh — 2026-12-14 04:27 UTC
+
+This is a documentation/evidence refresh; it does not approve another feature increment or change the domain decisions above.
+
+### Hermit-first proof and CreatorNetwork validation
+
+The bounded Hermit-first local publication proof and same-implementation two-origin migration are now recorded in [Hermit First Creator Proof](HERMIT_FIRST_CREATOR_PROOF.md). The cross-repository workflow built and exercised the actual .NET Creator Node, independently read back the publication and Markdown asset, and verified byte length/SHA-256. The migration used two isolated loopback instances of the same CreatorNetwork implementation, preserved one private revision-1 publication identity/revision, rewrote its location hint, and verified destination bytes. These results do not establish a live model provider, independent-provider interoperability, revision-history migration, production authentication/authorization, legal rights verification, audience enforcement, public hosting, moderation/takedown, or payments.
+
+CreatorNetwork code/test checkpoint [f2c04a3](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/f2c04a30b3d1c2344ab8a9d2d39f1149129d15a9) passed all four exact-head workflows:
+- [CreatorNetwork CI 49211040685](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49211040685): .NET 10 build/tests, Profiles integration, museum consumer, independent publisher/consumer through the actual Creator Node, and benchmark build passed; manual BenchmarkDotNet execution was skipped.
+- [Sith Policy 49211040586](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49211040586): passed.
+- [Pages artifact 49211041075](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49211041075): source/provenance/page/local-asset validation and artifact upload passed; deployment was skipped by the manual gate.
+- [CiAi evidence 49211040698](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49211040698): exact-commit observation and report validation passed.
+
+The CI correction only aligned a Profiles integration test with the current Profiles constructor contract; valid CreatorNetwork mapper behavior and production implementation were unchanged. Follow-up documentation commit [56530d0](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/56530d0e15d918d79c8679f030e596cc648eea59) records that evidence in the StoryBuilder Pages alignment document. The four workflow results above belong to code/test commit f2c04a3, not to the later documentation-only commit.
+
+### Current StoryBuilder register snapshot
+
+StoryBuilder `development` [site/destinations.json](https://github.com/TrentBest/StoryBuilder/blob/49cf9c29c6b9ca0d812979b12c82de0b990d3146/site/destinations.json) was re-read at blob `49cf9c29c6b9ca0d812979b12c82de0b990d3146`, with checked revision `bfd3d80eedcf23b56e47e7ac1e465e650d3bd886`. It contains 37 destination records and no CreatorNetwork/Creator Exchange entry. The latest relevant CreatorNetwork request in [StoryBuilder #21](https://github.com/TrentBest/StoryBuilder/issues/21) asks StoryBuilder to assign or explicitly defer the Creator Exchange placement and Hermit's canonical first-creator episode/beat plan. No canonical destination ID, place/scene/revision/beat identity, map position, pacing, return route, or episode roster is asserted here. StoryBuilder retains ownership of those decisions.
+
+### Gate remains active
+
+[CreatorNetwork #7](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/issues/7) remains open. The Hermit-first local proof is the current bounded technical demonstration, not approval for remote multi-creator operation or the previously proposed Starbase GLB proof. Do not add endpoints/schemas, enable remote binding, expand cache/storage behavior, publish a real asset, or claim production trust until the maintainer review explicitly approves the next bounded increment and its prerequisites. No release, merge, deployment, master write, branch deletion, or credential change is included in this refresh.
