@@ -2,7 +2,8 @@
 
 **Status:** owner-review draft  
 **Repository:** [TrentBest/TheSingularityWorkshop.CreatorNetwork](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork)  
-**Latest verified implementation/Pages source:** [`9a1c57018ab0951f5f7a906dbea358e608ee906d`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/9a1c57018ab0951f5f7a906dbea358e608ee906d)  
+**Latest verified implementation source:** [`dafa7f205e942dc902766ec49b72a5c95f175ddf`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/dafa7f205e942dc902766ec49b72a5c95f175ddf)  
+**Latest Pages presentation source:** [`9a1c57018ab0951f5f7a906dbea358e608ee906d`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/9a1c57018ab0951f5f7a906dbea358e608ee906d)  
 **Domain/evidence review:** [Domain Review](DOMAIN_REVIEW.md) (current development document)  
 **Latest Pages presentation increment:** [`9a1c57018ab0951f5f7a906dbea358e608ee906d`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/9a1c57018ab0951f5f7a906dbea358e608ee906d) (typed-resource observatory; five-beat opening remains at [`f443403`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/f443403019df9d654ecadf18a9bfd8e60c3d1673))  
 **StoryBuilder coordination:** [StoryBuilder #21](https://github.com/TrentBest/StoryBuilder/issues/21)  
@@ -243,3 +244,14 @@ The underlying implementation now includes local finalized-media reference bindi
 StoryBuilder's current `development` destination register contains 31 records and no CreatorNetwork/Creator Exchange entry. The StoryBuilder roster contains the generic CreatorNetwork ownership statement but no owner-specific destination brief entry. StoryBuilder #21 remains the register owner; StoryBuilder #26 remains the shared Pages-language coordination work item. The Creator Exchange is therefore still an owner-review candidate with no assigned canonical route or destination ID. This repository supplies the brief and evidence; StoryBuilder owns the shared register and narrative placement.
 
 **Current publication state:** the Pages artifact is validated, but the deploy job was skipped. No public deployment or canonical route is claimed. Owner review remains pending, and [CreatorNetwork #7](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/issues/7) remains the domain/trust approval gate.
+
+## Hermit as the first Workshop creator — 2026-12-14
+
+The immediate creator demonstration is now sequenced around Hermit rather than the earlier Starbase GLB proposal. Hermit already has bounded creative sessions, immutable creator drafts/revisions, evidence-linked production journals, a file-mediated StoryBuilder scene/beat consumer, and a narrow Visualize SVG authoring capability. Its new host-owned local adapter maps an accepted exact-revision text draft to CreatorNetwork's existing finalized-media and channel/1 routes.
+
+The proposed first piece is a text tutorial/field note with source and production evidence. It is not a finished video, podcast recording, screen capture, or playable Experience. The adapter is loopback-only and private-only, requires a host authorization callback and an exact-revision creator review, and preserves a creator rights assertion as an assertion—not independent legal verification. It adds no CreatorNetwork endpoint or wire schema.
+
+The adapter's Hermit unit tests passed, but those tests use a fake HTTP transport. A cross-repository CI job has been added to build the actual .NET Creator Node, publish the test draft, independently retrieve the publication and media bytes, and verify the exact length/digest. Its first successful run has not yet been observed. See [Hermit First Creator Proof](HERMIT_FIRST_CREATOR_PROOF.md) for the exact boundary and commercial hypotheses.
+
+This local slice does not solve production authentication, authorization, legal rights, moderation/takedown, remote hosting, public discovery, feed delivery, migration, payment, creator payouts, or revenue. The Creator Exchange Page remains a static explanatory experience with illustrative discovery fixtures. StoryBuilder still owns the canonical Creator Exchange destination and route; no destination ID or route has been assigned. The earlier Starbase service-panel GLB handoff remains a separate future media/Visualize proof, not the first creator workflow.
+
