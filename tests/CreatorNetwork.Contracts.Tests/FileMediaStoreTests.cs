@@ -48,6 +48,30 @@ public sealed class FileMediaStoreTests
     }
 
     [Fact]
+    public async Task UploadCancellationRemovesPartialTemporaryFileAndDoesNotExposeAsset()
+    {
+        string directory = NewDirectory();
+        try
+        {
+            var store = new FileMediaStore(directory);
+            using var cancellation = new CancellationTokenSource(TimeSpan.FromMilliseconds(100));
+
+            await Assert.ThrowsAnyAsync<OperationCanceledException>(() => store.PutAsync(
+                "asset:cancelled", "application/octet-stream", new BlockingAfterPrefixStream(),
+                expectedLength: null, expectedSha256: null, cancellation.Token));
+
+            Assert.Null(await store.GetDescriptorAsync("asset:cancelled", CancellationToken.None));
+            Assert.Null(store.OpenRead("asset:cancelled"));
+            AssertNoTemporaryFiles(directory);
+            Assert.Empty(Directory.GetFiles(directory));
+        }
+        finally
+        {
+            Directory.Delete(directory, recursive: true);
+        }
+    }
+
+    [Fact]
     public async Task DigestMismatchDoesNotFinalizeAsset()
     {
         string directory = NewDirectory();
@@ -197,6 +221,41 @@ public sealed class FileMediaStoreTests
         {
             Directory.Delete(directory, recursive: true);
         }
+    }
+
+    private sealed class BlockingAfterPrefixStream : Stream
+    {
+        private readonly byte[] _prefix = Encoding.UTF8.GetBytes("partial upload");
+        private bool _prefixReturned;
+
+        public override bool CanRead => true;
+        public override bool CanSeek => false;
+        public override bool CanWrite => false;
+        public override long Length => throw new NotSupportedException();
+        public override long Position { get => throw new NotSupportedException(); set => throw new NotSupportedException(); }
+        public override void Flush() => throw new NotSupportedException();
+        public override int Read(byte[] buffer, int offset, int count) => throw new NotSupportedException();
+        public override long Seek(long offset, SeekOrigin origin) => throw new NotSupportedException();
+        public override void SetLength(long value) => throw new NotSupportedException();
+        public override void Write(byte[] buffer, int offset, int count) => throw new NotSupportedException();
+
+        public override async ValueTask<int> ReadAsync(
+            Memory<byte> buffer, CancellationToken cancellationToken = default)
+        {
+            if (!_prefixReturned)
+            {
+                _prefixReturned = true;
+                _prefix.AsMemory().CopyTo(buffer);
+                return _prefix.Length;
+            }
+
+            await Task.Delay(Timeout.InfiniteTimeSpan, cancellationToken);
+            return 0;
+        }
+
+        public override Task<int> ReadAsync(
+            byte[] buffer, int offset, int count, CancellationToken cancellationToken) =>
+            ReadAsync(buffer.AsMemory(offset, count), cancellationToken).AsTask();
     }
 
     private static void AssertNoTemporaryFiles(string directory)
