@@ -174,3 +174,16 @@ The current README/domain-review documentation checkpoint is `cbda1b1c9682ddacba
 - [Sith Policy 49212720265](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49212720265): canonical two-branch policy passed.
 
 These are exact-head results for the documentation checkpoint only. The source-level Hermit proof remains tied to its separately recorded implementation/test revisions. The StoryBuilder destination register still has 37 entries and no CreatorNetwork/Creator Exchange entry; no canonical route, scene, beat, or Hermit episode plan is asserted. CreatorNetwork issue #7 remains open as the domain/risk register. The maintainer explicitly authorized the bounded publication-evidence increment on 2026-12-14; this does not authorize unrestricted feature expansion. No public hosting, deployment, package release, merge, `master` write, branch deletion, or credential change is claimed.
+
+
+## Publication evidence — exact-head validation checkpoint (2026-12-14 04:48 UTC)
+
+The current `development` head is [`ddc17da`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/ddc17daae5a39454e64617c00a01b78fed576e13). The publication-evidence implementation, Hermit adapter, regression tests, and documentation are committed. The exact-head workflows have been dispatched but remain queued; do not infer success from the earlier documentation-only checkpoint:
+
+- [CreatorNetwork CI 49214669582](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49214669582) — queued.
+- [Pages artifact 49214669677](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49214669677) — queued; deployment is separately gated and not authorized.
+- [CiAi evidence 49214669542](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49214669542) — queued.
+- [Sith Policy 49214669588](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49214669588) — pending.
+- Hermit's latest adapter/test head is [`0f40bfd`](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/commit/0f40bfdda3b86b31e7d66d1b437d8b423c27c6d3); its local proof and unit workflows are queued. Hermit's Pages showcase build is still running at [49214534237](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/49214534237).
+
+Both CreatorNetwork and Hermit currently retain only `development` and `master`; their `master` branches are unchanged. StoryBuilder `development` is currently `9ff6fdb`; its checked destination register remains 37 entries with no CreatorNetwork/Creator Exchange entry. StoryBuilder #21 and #26 remain open coordination issues. StoryBuilder's own Sith Policy run [49214315662](https://github.com/TrentBest/StoryBuilder/actions/runs/49214315662) failed because its branch set includes `feature/surps-storybuilder-pages` in addition to `development` and `master`. No branch was deleted or modified; branch cleanup remains owner-controlled.
