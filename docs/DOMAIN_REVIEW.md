@@ -944,3 +944,35 @@ The candidate deliberately adds no model-specific endpoint/schema and no second 
 StoryBuilder issue [#21](https://github.com/TrentBest/StoryBuilder/issues/21) retains canonical narrative/destination ownership. Its current `development` destination register has 33 entries and no CreatorNetwork/Creator Exchange destination. A refreshed handoff asks StoryBuilder to decide whether to add the institution and assign its canonical identity, scene/beat placement, route, pacing, and map position; none has been invented by CreatorNetwork.
 
 The prior CreatorNetwork source checkpoint [`dafa7f2`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/dafa7f205e942dc902766ec49b72a5c95f175ddf) passed exact-head CI, Sith, Pages-artifact, and CiAi evidence. Later README and coordination-doc updates are documentation-only commits; those earlier workflow results are not attributed to the later docs commits. Pages deployment remains manually gated and was not performed.
+
+## 13.23 Hermit-first local creator publication proof — 2026-12-14
+
+The maintainer's current priority is to make CreatorNetwork demonstrable to creators and to use Hermit as the Workshop's first creator, producing tutorials/field notes about actual Workshop work. This changes the **sequencing** of the proposed first consumer workload: the immediate proof is now a reviewed text tutorial/field-note handoff from Hermit, not the previously proposed Starbase service-panel GLB. The GLB remains a separate future media/Visualize proof.
+
+### Existing contracts reused
+
+Hermit's development branch now contains a host-owned local adapter at src/creator-network-local-host-adapter.js. It maps one accepted exact-revision Hermit text draft to:
+- the existing CreatorNetwork PUT /v1/assets/{assetId} finalized-media route, with exact descriptor verification for asset ID, media type, byte length and SHA-256; and
+- the existing PUT /v1/channels/{publicationId} route using the current creator-network.channel/1 publication shape and a create-only precondition.
+
+No CreatorNetwork endpoint, public wire schema, media store, or publication DTO was added. The adapter is intentionally host-invoked rather than model-invoked. It accepts only the unauthenticated development Node over HTTP loopback, forces declared visibility to private, requires an accepted review bound to the exact revision, a creator rights assertion covering the exact draft and all attached source IDs, a host-supplied creator identity projection, and a required host authorization callback.
+
+Hermit's unit tests passed on exact commit [6bf68fbb3b90089c4d61b386c89a413043231317](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/commit/6bf68fbb3b90089c4d61b386c89a413043231317), [Verify Hermit run 49187342482](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/actions/runs/49187342482); Sith Policy also passed. The adapter tests use a fake HTTP transport. A cross-repository integration test and CI job have been added to build the actual .NET Creator Node, publish the test draft, retrieve the channel and media independently, and verify the exact bytes. Its first successful run has not yet been observed.
+
+### What this proof would establish
+
+- A Hermit-produced text draft can pass through a host-controlled review and authorization seam.
+- The exact reviewed bytes can be finalized as a media asset and referenced by a portable channel publication.
+- A separate consumer can retrieve the publication and verify the referenced bytes by length and digest.
+- CreatorNetwork can carry a real creator work item without becoming the editor, capture engine, or media authoring tool.
+
+The first content is a text tutorial/field note with source and production evidence. It is **not** a finished video, podcast recording, screen capture, or playable Experience. Hermit's live model/search providers, broad authoring catalog, capture and audio/video production remain separate missing capabilities.
+
+### Limits and decision
+
+This remains a local single-creator prototype. The Node is unauthenticated and loopback-only. Its private visibility value is metadata, not access-control enforcement. The host callback must be bound to a real authenticated host session; the adapter itself does not authenticate the creator or reviewer. The creator's rights assertion is not independent ownership/license verification, and the channel contract stores only generic attribution rather than a structured rights decision. No moderation, dispute, appeal, takedown, replica/cache revocation, public discovery, feed, remote hosting, provider migration, payment, or creator payout is established. If media upload succeeds but publication creation fails, the immutable asset can remain orphaned because the Node has no asset-delete operation.
+
+The cross-repository proof is therefore a bounded candidate for the small, testable vertical slice required by issue #7—not approval for public hosting or production claims. Issue #7 remains open. Before remote multi-creator operation, the actor/authority model, identity/authentication, audience authorization, rights/provenance, moderation/takedown, storage/cache lifecycle, migration, threat model and standards decisions still require maintainer review. The immediate review decision is whether to accept this Hermit-first local text publication as the first proving workload; do not silently infer that the earlier GLB proposal was approved.
+
+See [Hermit First Creator Proof](HERMIT_FIRST_CREATOR_PROOF.md), [StoryBuilder Pages Alignment](STORYBUILDER_PAGES_ALIGNMENT.md), and [Hermit #13](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/issues/13).
+
