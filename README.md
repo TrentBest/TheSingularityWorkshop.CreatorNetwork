@@ -92,6 +92,7 @@ The current code proves important parts, not the complete platform:
 7. Keep provenance, rights evaluation, artifact storage, and media delivery behind their owning domain/provider boundaries.
 8. Run an in-memory museum consumer that selects a source-approved representation for a requested action.
 9. Exercise the local v1 Creator Node and its host authorization/conditional-write seams.
+10. Define a modality-neutral immutable creator project revision with source/finalized asset references and structurally validated edit lineage; this is a contract, not yet an editor or persisted project workflow.
 
 The existing `creator-network.channel/1` contract and current vertical slice passed in [CI run #46232577203](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/46232577203). The separate-process publisher/consumer proves one local HTTP provider boundary; the default Node remains loopback-only. A second independent provider, two-provider export/import, and production identity/rights/sharing enforcement remain the next proofs—not claims about the current implementation.
 
@@ -105,6 +106,7 @@ The existing `creator-network.channel/1` contract and current vertical slice pas
 - **Integrate profile identity and disclosure safely:** [Profiles Integration](docs/PROFILES_INTEGRATION.md).
 - **Upload and retrieve a local recorded-media asset:** [Local Media Assets](docs/MEDIA_ASSETS.md). This prototype is loopback-only and not production-secure.
 - **Understand authoring, capture, recorded media, and live-stream boundaries:** [Creator Studio, Capture, and Streaming](docs/CREATOR_STUDIO_AND_STREAMING.md).
+- **Understand editable project revisions and modality-neutral edit lineage:** [Creator Project Model](docs/CREATOR_PROJECT_MODEL.md).
 - **Review protocol choices:** [Interoperability](docs/INTEROPERABILITY.md).
 - **Understand trust limits:** [Security and Trust](docs/SECURITY_AND_TRUST.md).
 - **Measure performance:** [Performance](docs/PERFORMANCE.md).
