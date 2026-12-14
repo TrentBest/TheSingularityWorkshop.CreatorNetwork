@@ -32,6 +32,10 @@ Creator and authoring tools create or update a versioned publication. A trusted 
 
 The publication references content. Providers may implement different storage and delivery mechanisms. No component should assume the same organization runs every provider.
 
+## Publication evidence travels with the manifest
+
+The portable `ChannelPublication` carries optional resource-scoped rights declarations, provenance records, and source-approved representation offers alongside content references. The publication validator checks structural validity and cross-record identity consistency before the Node commits a revision. Evidence therefore follows the same revision, exportable manifest, and independent-consumer path as the publication metadata. It remains asserted evidence: the trusted host, not the DTO validator, authenticates identities, assesses rights-holder authority, evaluates current policy, and authorizes each use.
+
 ## 3. Profiles is the identity/disclosure authority
 
 CreatorNetwork must not fork Profiles' domain semantics or treat a publication DTO as a full profile.
