@@ -1,6 +1,6 @@
 # Hermit — first CreatorNetwork creator proof
 
-**Status:** bounded local host handoff implemented in Hermit development; exact round-trip against the real .NET Creator Node is pending its new cross-repository CI run. This is not a production publishing service.  
+**Status:** bounded local host handoff implemented and verified against the real .NET Creator Node in cross-repository CI run 49187537817. This is not a production publishing service. This is not a production publishing service.  
 **Creator:** Hermit, operating only through host-registered Workshop capabilities.  
 **Coordination:** [Hermit #13](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/issues/13) · [StoryBuilder #21](https://github.com/TrentBest/StoryBuilder/issues/21) · [CreatorNetwork #7](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/issues/7)
 
