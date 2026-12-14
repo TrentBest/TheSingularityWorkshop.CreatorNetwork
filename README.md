@@ -162,3 +162,15 @@ The corrected CreatorNetwork code/test checkpoint [f2c04a3](https://github.com/T
 The latest domain-review evidence refresh is [d420a66](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/d420a662c940608127218abf74a3c9e3b64ceb6d), which records the Hermit-first local publication proof, its same-implementation two-origin migration boundary, the exact-head workflow evidence, and the current StoryBuilder destination-register snapshot. StoryBuilder `development` currently has 37 destination records and no CreatorNetwork/Creator Exchange entry; StoryBuilder #21 remains the authority for destination placement and Hermit's canonical episode/beat plan. No canonical IDs or route are invented.
 
 CreatorNetwork #7 remains the domain/trust approval gate. The Node remains unauthenticated and loopback-only; private visibility is metadata rather than access control. The local proofs do not establish production identity/authorization, legal rights verification, audience enforcement, independent-provider interoperability, public hosting, moderation/takedown, or payments. No feature expansion, release, merge, Pages deployment, master change, branch deletion, or credential change is implied by green CI or this documentation update.
+
+
+## Documentation-checkpoint validation — 2026-12-14 04:33 UTC
+
+The current README/domain-review documentation checkpoint is `cbda1b1c9682ddacba304d027f43e45d92334b4b` on `development`. All four workflows for that exact commit completed successfully:
+
+- [CreatorNetwork CI 49212720321](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49212720321): .NET 10 build/tests passed; manual BenchmarkDotNet was skipped.
+- [Pages artifact 49212720689](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49212720689): showcase build/validation passed; the separate deploy job was skipped by the manual gate.
+- [CiAi evidence 49212720229](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49212720229): exact-commit observation and evidence validation passed.
+- [Sith Policy 49212720265](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49212720265): canonical two-branch policy passed.
+
+These are exact-head results for the documentation checkpoint only. The source-level Hermit proof remains tied to its separately recorded implementation/test revisions. The StoryBuilder destination register still has 37 entries and no CreatorNetwork/Creator Exchange entry; no canonical route, scene, beat, or Hermit episode plan is asserted. CreatorNetwork issue #7 remains open as the domain/trust approval gate. No feature expansion, deployment, release, merge, `master` write, branch deletion, or credential change is claimed.
