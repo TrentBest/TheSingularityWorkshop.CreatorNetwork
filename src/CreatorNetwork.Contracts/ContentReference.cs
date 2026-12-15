@@ -13,6 +13,8 @@ public sealed class ContentReference
     public const string ExperienceArtifactResourceKind = "experience-artifact";
     public const string MicroBundleArtifactResourceKind = "microbundle-artifact";
     public const string TypedResourceKind = "typed-resource";
+    public const string CreatorShopCatalogResourceKind = "creator-shop-catalog";
+    public const string CreatorShopCatalogMediaType = "application/vnd.singularityworkshop.economy.creator-shop-catalog.v1+json";
     public const string ExperienceArtifactMediaType = "application/vnd.singularityworkshop.experience-artifact+json";
     public const string MicroBundleArtifactMediaType = "application/vnd.singularityworkshop.microbundle-artifact";
 
@@ -56,6 +58,25 @@ public sealed class ContentReference
             sourceUri,
             MicroBundleArtifactResourceKind,
             version);
+    }
+
+    /// <summary>
+    /// Creates an optional discovery pointer to an Economy-owned creator shop catalog.
+    /// The shop ID remains the Economy identity; the origin URI is only an untrusted location hint.
+    /// This reference does not copy the catalog or imply checkout, stock, payment, or fulfillment capability.
+    /// </summary>
+    public static ContentReference ForCreatorShopCatalog(Guid shopId, string canonicalOriginUri)
+    {
+        if (shopId == Guid.Empty)
+            throw new ArgumentOutOfRangeException(nameof(shopId));
+        if (string.IsNullOrWhiteSpace(canonicalOriginUri))
+            throw new ArgumentException("A creator-selected shop origin URI is required.", nameof(canonicalOriginUri));
+
+        return new ContentReference(
+            shopId.ToString("D"),
+            CreatorShopCatalogMediaType,
+            sourceUri: canonicalOriginUri,
+            resourceKind: CreatorShopCatalogResourceKind);
     }
 
     /// <summary>Creates a reference to one logical resource.</summary>
