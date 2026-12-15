@@ -42,6 +42,11 @@ public sealed class FileCreatorProjectRepository : ICreatorProjectRepository
         string path = GetAggregatePath(owner, project);
         await using FileStream lease = await AcquireLeaseAsync(path + ".lock", cancellationToken).ConfigureAwait(false);
 
+        // A process can be terminated after writing the temporary aggregate but before
+        // the atomic replacement. The exclusive lease proves no repository writer is
+        // currently using this aggregate, so abandoned temp files can be safely removed.
+        RemoveAbandonedTemporaryFiles(path);
+
         StoredProject? aggregate = await ReadAggregateAsync(path, owner, project, cancellationToken).ConfigureAwait(false);
         aggregate ??= new StoredProject { OwnerScopeId = owner, ProjectId = project };
 
@@ -203,6 +208,13 @@ public sealed class FileCreatorProjectRepository : ICreatorProjectRepository
             if (File.Exists(temporary))
                 File.Delete(temporary);
         }
+    }
+
+    private void RemoveAbandonedTemporaryFiles(string aggregatePath)
+    {
+        string pattern = Path.GetFileName(aggregatePath) + ".*.tmp";
+        foreach (string temporary in Directory.EnumerateFiles(_directory, pattern))
+            File.Delete(temporary);
     }
 
     private static async Task<FileStream> AcquireLeaseAsync(string path, CancellationToken cancellationToken)
