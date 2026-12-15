@@ -1,7 +1,7 @@
 # StoryBuilder Pages and Workshop narrative alignment
 
 **Review date:** 2026-12-15  
-**CreatorNetwork current Studio/Pages evidence source:** [`fa978d84829dbcb3237fd0e406a3e5e92ac3c1eb`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/fa978d84829dbcb3237fd0e406a3e5e92ac3c1eb)  
+**CreatorNetwork current Studio/Pages evidence source:** [`de7bf42ae3493106fa8ad17179eddd49c21eb966`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/de7bf42ae3493106fa8ad17179eddd49c21eb966)  
 **StoryBuilder source revision:** [`35090b5d57138cece08557d5c2e66ad841487bee`](https://github.com/TrentBest/StoryBuilder/tree/35090b5d57138cece08557d5c2e66ad841487bee)  
 **Coordination:** [StoryBuilder #26 — shared diegetic Pages language](https://github.com/TrentBest/StoryBuilder/issues/26), [StoryBuilder #21 — unified Workshop universe](https://github.com/TrentBest/StoryBuilder/issues/21), [CreatorNetwork #7 — domain/trust gate](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/issues/7)
 
@@ -586,3 +586,6 @@ Source: [ed79467](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNet
 - [CiAi evidence #49490716667](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49490716667): exact-commit observation and report schema validation passed.
 
 The latest StoryBuilder handoff remains [issue #21 comment 7727554336](https://github.com/TrentBest/StoryBuilder/issues/21#issuecomment-7727554336). The canonical Creator Exchange destination, placement/route, authored place/scene/revision/beat identities, and return passage remain StoryBuilder-owned decisions. CreatorNetwork consumes those identities and does not create parallel canon.
+
+
+The Studio evidence tile was subsequently sharpened at [de7bf42](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/de7bf42ae3493106fa8ad17179eddd49c21eb966) to describe the verified third-process reader explicitly: after competing writer processes exit, a fresh reader process reopens and validates the committed history. Abrupt termination during a write and target-filesystem durability remain open.
