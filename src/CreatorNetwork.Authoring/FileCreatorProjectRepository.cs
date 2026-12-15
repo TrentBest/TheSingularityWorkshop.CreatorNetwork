@@ -39,14 +39,6 @@ public sealed class FileCreatorProjectRepository : ICreatorProjectRepository
         if (validation.Count != 0)
             return new CreatorProjectCommitResult(CreatorProjectCommitStatus.Invalid, Errors: validation);
 
-        IReadOnlyList<string> missing = await _assets.FindMissingAssetsAsync(
-            request.Revision.Assets, cancellationToken).ConfigureAwait(false);
-        if (missing.Count != 0)
-            return new CreatorProjectCommitResult(CreatorProjectCommitStatus.Invalid, Errors: missing
-                .Select(id => new PublicationValidationError(
-                    "project.asset.unavailable", "assets", $"Finalized asset '{id}' is not available."))
-                .ToArray());
-
         string path = GetAggregatePath(owner, project);
         await using FileStream lease = await AcquireLeaseAsync(path + ".lock", cancellationToken).ConfigureAwait(false);
 
@@ -70,6 +62,17 @@ public sealed class FileCreatorProjectRepository : ICreatorProjectRepository
             request.Revision.ParentRevision == currentHead;
         if (!create && !append)
             return new CreatorProjectCommitResult(CreatorProjectCommitStatus.Conflict);
+
+        // An exact retry is a replay of an already committed operation. Resolve its
+        // receipt before consulting current asset availability: assets may have been
+        // retired after the original commit, but that must not erase commit identity.
+        IReadOnlyList<string> missing = await _assets.FindMissingAssetsAsync(
+            request.Revision.Assets, cancellationToken).ConfigureAwait(false);
+        if (missing.Count != 0)
+            return new CreatorProjectCommitResult(CreatorProjectCommitStatus.Invalid, Errors: missing
+                .Select(id => new PublicationValidationError(
+                    "project.asset.unavailable", "assets", $"Finalized asset '{id}' is not available."))
+                .ToArray());
 
         aggregate.Revisions.Add(request.Revision);
         var receipt = new CreatorProjectCommitReceipt(
