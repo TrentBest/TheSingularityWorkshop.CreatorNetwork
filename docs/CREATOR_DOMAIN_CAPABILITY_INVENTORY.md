@@ -1,7 +1,7 @@
 # CreatorNetwork capability inventory — implementation truth
 
 **Review date:** 2026-12-15  
-**Reviewed source:** [development `fffd01e9e816a492a20c3f01701373f4b44922d8`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/fffd01e9e816a492a20c3f01701373f4b44922d8)  
+**Reviewed source:** [development `87148a547f195ee3ba5a275ae591486a549a9a90`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/87148a547f195ee3ba5a275ae591486a549a9a90)  
 **Purpose:** current, source-grounded inventory for [CreatorNetwork issue #7](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/issues/7). This supplements—not replaces—the [ecosystem contract audit](ECOSYSTEM_CONTRACT_AUDIT.md), [domain review](DOMAIN_REVIEW.md), and [project repository design](CREATOR_PROJECT_REPOSITORY_DESIGN.md).
 
 This document uses four evidence labels:
@@ -23,7 +23,7 @@ Specialist engines remain with their owning Workshop repositories. CreatorNetwor
 
 | Modality / workflow | Evidence in this repository or verified integration | Current classification | What is not established |
 |---|---|---|---|
-| Writing, articles, tutorials | Hermit typed draft → creator-reviewed Markdown → local Creator Node publication; exact bytes and metadata independently read back. See [Hermit proof](HERMIT_FIRST_CREATOR_PROOF.md). | **Integrated proof**, narrow text publication path | CreatorNetwork-native source-project editing, durable project revisions, collaborative editing, arbitrary document formats, or a connected browser editor |
+| Writing, articles, tutorials | Hermit typed draft → creator-reviewed Markdown → local Creator Node publication; exact bytes and metadata independently read back. See [Hermit proof](HERMIT_FIRST_CREATOR_PROOF.md). | **Integrated proof**, narrow text publication path | CreatorNetwork-native source-project editing, collaborative editing, arbitrary document formats, or a connected browser editor |
 | Images, illustration, vector graphics | Media asset ingest/delivery and integrity contracts; museum sample includes a creator-approved SVG alternative. | **Implemented** asset transport; **integrated proof** for one approved representation | Image editor, layer model, nondestructive transforms, image-generation workflow, or generic SVG authoring |
 | Audio, music, sound effects | Media asset contracts can represent finalized media; cinematic delivery guidance describes an optional asset handoff. SingularitySFX was not found to expose a verified executable authoring API in the reviewed evidence. | **Prototype / reusable transport** | DAW, composition, synthesis, DSP, mixing, mastering, preview engine, or audio editing capability |
 | Video and recorded media | Media ingest, streamed delivery, byte ranges, and digest-based conditional revalidation are tested. The browser Studio can preview selected external YouTube/direct-media URLs. | **Implemented** media transport; **prototype** preview | Native timeline/editor, capture, codec/transcode pipeline, render/finalize job, or source-project lineage |
@@ -48,7 +48,7 @@ Specialist engines remain with their owning Workshop repositories. CreatorNetwor
 
 ### Explicitly not promoted to production claims
 
-- The project repository port is not a durable store. Its current contract tests use an in-memory adapter.
+- The local `FileCreatorProjectRepository` is durable filesystem persistence within its tested environment; it is not a distributed or multi-host store, backup service, production authorization boundary, or target-filesystem power-loss guarantee.
 - The publication store's process-local coordination is not a multi-process project commit protocol.
 - The local Node's loopback policy is not suitable for remote exposure or private-content hosting.
 - A digest proves byte integrity, not creator identity, ownership, permission, safety, or legal rights.
@@ -68,20 +68,19 @@ The Creator Exchange landing page is an authored static Pages experience with a 
 
 Do not begin with another public endpoint or a modality-specific mock editor. The next valid slice must connect the existing project boundary to a real, owner-provided authoring operation.
 
-### Gate A — durable project history
+### Gate A — local durable history and trusted-host integration
 
-A selected adapter must demonstrate, with independent processes and restart tests:
+The local `FileCreatorProjectRepository` adapter now demonstrates, in the repository test suite:
 
-1. Atomic persistence of the immutable revision, new head, and commit receipt as one aggregate transition.
-2. Exact-head compare-and-swap across independent processes—not merely two objects sharing one process lock.
-3. Stable attempt-ID replay after a simulated lost response, with no duplicate append.
-4. Owner/project isolation using a host-issued opaque owner scope.
-5. Immutable contiguous revision history and exact-parent validation on every read.
-6. Corruption rejection and fail-closed recovery; no silent truncation or history rewriting.
+1. Atomic persistence of immutable revisions and commit receipts in one aggregate replacement.
+2. Exact-head compare-and-swap across separate repository instances sharing a filesystem lock.
+3. Stable attempt-ID replay after adapter recreation, with no duplicate append.
+4. Owner/project isolation using an opaque owner scope supplied by the caller.
+5. Immutable contiguous revision history and exact-parent validation on read.
+6. Corruption rejection without silent truncation or history rewriting.
 7. Explicit incomplete status for unavailable referenced assets.
-8. Durable success is returned only after the selected storage contract's documented commit boundary is met.
 
-The local FileCreatorProjectRepository adapter is implemented with exclusive lock-file writer serialization, same-directory temporary-file flush and atomic replacement, immutable history/receipt validation, and regression tests. The exact-head CI verifies the adapter on GitHub's Linux runner; it does not establish power-loss durability or behavior on the intended desktop/deployment filesystems. Operational validation on the target filesystem remains required. No database or remote storage provider is selected by this inventory.
+The exact-head CI verifies this adapter on GitHub's Linux runner. It does not establish independent-process behavior, power-loss durability, or behavior on the intended desktop/deployment filesystems. The next gate is independent-process contention/restart testing and operational validation on the target filesystem, then integration behind a trusted host that authenticates the caller, resolves the owner scope, and supplies the finalized-asset availability provider. No database or remote storage provider is selected by this inventory.
 
 ### Gate B — one real edit operation
 
@@ -113,18 +112,18 @@ CreatorNetwork's local Pages experience can continue to improve within its own p
 
 ## 7. Exact-head verification
 
-For the current reviewed source [`fffd01e`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/fffd01e9e816a492a20c3f01701373f4b44922d8), all four exact-head workflows completed successfully:
+For the current reviewed source [`87148a5`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/87148a547f195ee3ba5a275ae591486a549a9a90), all four exact-head workflows completed successfully:
 
-- [CreatorNetwork CI 49467717754](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49467717754): 89 contract/authoring/Node tests and 8 Profiles integration tests passed (97 total, zero failures or skips). The museum representation consumer and independent museum publisher/consumer through the actual local Creator Node passed. Benchmark project build passed with 0 warnings and 0 errors; manual BenchmarkDotNet execution was skipped.
-- [Sith Policy 49467717736](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49467717736): passed; exactly `development` and `master` remain.
-- [Pages artifact 49467718214](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49467718214): static site assembly, exact-source provenance, required-page/local-asset validation, and artifact upload passed. The separate deploy job was skipped by the manual gate.
-- [CiAi evidence 49467717741](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49467717741): exact-source observation and report identity/schema validation passed.
+- [CreatorNetwork CI 49468215293](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49468215293): 89 contract/authoring/Node tests and 8 Profiles integration tests passed (97 total, zero failures or skips). The museum representation consumer and independent museum publisher/consumer through the actual local Creator Node passed. Benchmark project build passed with 0 warnings and 0 errors; manual BenchmarkDotNet execution was skipped.
+- [Sith Policy 49468215279](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49468215279): passed; exactly `development` and `master` remain.
+- [Pages artifact 49468215667](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49468215667): static site assembly, exact-source provenance, required-page/local-asset validation, and artifact upload passed. The separate deploy job was skipped by the manual gate.
+- [CiAi evidence 49468215286](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49468215286): exact-source observation and report identity/schema validation passed.
 
-The file-backed project adapter is therefore covered by the passing repository suite on the CI Linux runner. This does not establish target-filesystem power-loss durability, multi-host/distributed consistency, production authorization, or a remote project API. The Hermit publication proof remains private and loopback-only. StoryBuilder's current register contains 38 records and no CreatorNetwork / Creator Exchange destination; see the handoffs in [StoryBuilder #21](https://github.com/TrentBest/StoryBuilder/issues/21#issuecomment-7724036327) and [StoryBuilder #48](https://github.com/TrentBest/StoryBuilder/issues/48#issuecomment-7724170951). No public deployment, release, merge, credential change, project route, production authorization, or `master` mutation is claimed.
+The file-backed project adapter is covered by the passing repository suite on the CI Linux runner. This does not establish target-filesystem power-loss durability, independent-process behavior, multi-host/distributed consistency, production authorization, or a remote project API. The Hermit publication proof remains private and loopback-only. StoryBuilder's inspected register remains at 38 records with no CreatorNetwork / Creator Exchange destination; assignment or explicit deferral is still outstanding in [StoryBuilder #21](https://github.com/TrentBest/StoryBuilder/issues/21). The Hermit first-contact scene/beat proposal remains outstanding in [StoryBuilder #48](https://github.com/TrentBest/StoryBuilder/issues/48). No public deployment, release, merge, credential change, project route, production authorization, or `master` mutation is claimed.
 
 ## 8. Decision summary
 
-The repository has real publication, provenance, media-delivery, and local consumer proofs, plus a durable local project-history adapter. It does not yet deliver the integrated format-independent creator system described by its product domain. The highest-value next engineering increment is to validate this local project-history adapter on its target filesystem, connect it to a trusted host's owner/asset-availability boundaries, and then integrate one specialist-owned edit operation. StoryBuilder's canonical Creator Exchange assignment and the separate Pages deployment approval remain external gates.
+The repository has real publication, provenance, media-delivery, and local consumer proofs, plus a durable local project-history adapter. It does not yet deliver the integrated format-independent creator system described by its product domain. The next engineering increment is to validate the local adapter across independent processes and target filesystems, connect it behind a trusted host's authenticated owner/asset-availability boundaries, and then integrate one specialist-owned edit operation. StoryBuilder's canonical Creator Exchange assignment and the separate Pages deployment approval remain external gates.
 
 ---
 
