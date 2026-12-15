@@ -21,7 +21,8 @@ Use this index to find the right level of explanation. The README introduces the
 | Integrate profile identity and disclosure safely | [Profiles Integration](docs/PROFILES_INTEGRATION.md) |
 | Upload and retrieve a local recorded-media asset | [Local Media Assets](docs/MEDIA_ASSETS.md) |
 | Understand creator authoring, capture, recorded media, and live streaming boundaries | [Creator Studio, Capture, and Streaming](docs/CREATOR_STUDIO_AND_STREAMING.md) |
-| Understand the modality-neutral project/revision and edit-lineage contract | [Creator Project Model](docs/CREATOR_PROJECT_MODEL.md) |\n| Integrate owner-scoped project persistence, compare-and-swap, idempotency, and recovery semantics | [Creator Project Repository Port](docs/CREATOR_PROJECT_REPOSITORY_PORT.md) · [Repository Design](docs/CREATOR_PROJECT_REPOSITORY_DESIGN.md) |
+| Understand the modality-neutral project/revision and edit-lineage contract | [Creator Project Model](docs/CREATOR_PROJECT_MODEL.md) |
+| Integrate owner-scoped project persistence, compare-and-swap, idempotency, and recovery semantics | [Creator Project Repository Port](docs/CREATOR_PROJECT_REPOSITORY_PORT.md) · [Repository Design](docs/CREATOR_PROJECT_REPOSITORY_DESIGN.md) |
 | Plan original audio delivery for cinematic Pages without a CreatorNetwork runtime dependency | [Cinematic Media Delivery](docs/CINEMATIC_MEDIA_DELIVERY.md) |
 | Follow the intended end-to-end proof | [Getting Started](docs/GETTING_STARTED.md) · [Museum Publisher](samples/CreatorNetwork.MuseumPublisher/README.md) · [Museum Consumer](samples/CreatorNetwork.MuseumConsumer/README.md) |
 | Compare interoperability approaches | [Interoperability](docs/INTEROPERABILITY.md) |
