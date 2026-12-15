@@ -9,7 +9,7 @@
 .workflow-map-head>a{font-size:11px;color:var(--accent);white-space:nowrap;}
 .workflow-track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;position:relative;}
 .workflow-step{min-width:0;padding:13px 11px;border:1px solid rgba(164,186,220,.15);border-radius:7px;background:rgba(5,11,20,.42);display:flex;flex-direction:column;gap:7px;position:relative;}
-.workflow-step:not(:last-child):after{content:"";position:absolute;right:-9px;top:24px;width:9px;border-top:1px solid var(--accent);opacity:.65;}
+.workflow-step:last-child:after{display:none}.workflow-step:not(:last-child):after{content:"";position:absolute;right:-9px;top:24px;width:9px;border-top:1px solid var(--accent);opacity:.65;}
 .workflow-step>span,.evidence-state{font:8px ui-monospace,monospace;letter-spacing:.1em;color:#9baec7;}
 .workflow-step>b{font-size:12px;line-height:1.25;}
 .workflow-step>small{font-size:10px;line-height:1.45;color:var(--muted);}
