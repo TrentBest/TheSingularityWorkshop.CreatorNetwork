@@ -1,7 +1,7 @@
 # StoryBuilder Pages and Workshop narrative alignment
 
 **Review date:** 2026-12-15  
-**CreatorNetwork current Studio/Pages evidence source:** [`de7bf42ae3493106fa8ad17179eddd49c21eb966`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/de7bf42ae3493106fa8ad17179eddd49c21eb966)  
+**CreatorNetwork current Studio/Pages evidence source:** [`06ab4db06630f4fbd536345708f3817b923b5ad6`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/06ab4db06630f4fbd536345708f3817b923b5ad6)  
 **StoryBuilder source revision:** [`35090b5d57138cece08557d5c2e66ad841487bee`](https://github.com/TrentBest/StoryBuilder/tree/35090b5d57138cece08557d5c2e66ad841487bee)  
 **Coordination:** [StoryBuilder #26 — shared diegetic Pages language](https://github.com/TrentBest/StoryBuilder/issues/26), [StoryBuilder #21 — unified Workshop universe](https://github.com/TrentBest/StoryBuilder/issues/21), [CreatorNetwork #7 — domain/trust gate](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/issues/7)
 
@@ -589,3 +589,20 @@ The latest StoryBuilder handoff remains [issue #21 comment 7727554336](https://g
 
 
 The Studio evidence tile was subsequently sharpened at [de7bf42](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/de7bf42ae3493106fa8ad17179eddd49c21eb966) to describe the verified third-process reader explicitly: after competing writer processes exit, a fresh reader process reopens and validates the committed history. Abrupt termination during a write and target-filesystem durability remain open.
+
+
+## Interrupted-writer recovery and current Creator Exchange checkpoint — 2026-12-15
+
+The local file-backed project repository now verifies two additional recovery boundaries. [9c3da19](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/9c3da19aaa3ed0cb37c714f7ec30e91ff9f343b8) removes abandoned aggregate temporary files only while holding the aggregate's exclusive writer lease. [6fb5446](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/6fb5446f774c8a1297fad15b80557c939ec0c555) adds tests that (1) forcibly terminate a separate process holding the lock file, then prove a new writer can acquire the OS-released handle and append, and (2) leave an incomplete temporary aggregate beside a valid committed history, then prove the next commit removes the orphan and preserves contiguous history.
+
+Exact-head evidence for source/test checkpoint [6fb5446](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/6fb5446f774c8a1297fad15b80557c939ec0c555):
+- [CreatorNetwork CI #49492722419](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49492722419): 96 contract/authoring/Node tests and 8 Profiles integration tests passed; museum consumer, independent publisher/consumer through the local Node, and benchmark build passed with zero warnings/errors.
+- [Sith Policy #49492722385](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49492722385): passed.
+- [Pages artifact #49492722897](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49492722897): build/provenance/asset validation passed; deployment skipped by the manual gate.
+- [CiAi evidence #49492722451](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49492722451): the observer completed source/Pages observation, but report validation failed because GitHub returned a job completion timestamp earlier than its start timestamp. No CiAi pass is claimed.
+
+These tests establish OS lock release after process termination and cleanup of a leftover temp file on the GitHub-hosted Linux filesystem. They do not kill a writer during the actual temporary-file write/flush/rename sequence, simulate OS crash or power loss, or establish intended desktop/deployment filesystem behavior. The Creator Studio remains browser-local and is not connected to the durable repository port.
+
+The latest Creator Exchange handoff remains [StoryBuilder #21 comment 7727721583](https://github.com/TrentBest/StoryBuilder/issues/21#issuecomment-7727721583). StoryBuilder remains the sole owner of the canonical destination, placement/route, authored place/scene/revision/beat identities, and return passage. CreatorNetwork will consume the assigned identities and will not create a parallel destination or route. No new StoryBuilder assignment/deferral is recorded in the inspected latest comments.
+
+The Creator Exchange visitor concept remains source work → specialist-owned authoring → immutable project history → finalized publication proof → optional outward distribution. This is a CreatorNetwork domain proposal, not StoryBuilder-authored canon. The Pages artifact is not a public deployment.
