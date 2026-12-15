@@ -5,7 +5,7 @@
 **Latest Node-binding source change:** [`8f0adad9222fce702dbb6f81b091d84b4633b018`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/8f0adad9222fce702dbb6f81b091d84b4633b018) (validated in development checkpoint `3769106`)  
 **Latest Pages/Studio evidence correction:** [`06ab4db06630f4fbd536345708f3817b923b5ad6`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/06ab4db06630f4fbd536345708f3817b923b5ad6)  
 **Domain/evidence review:** [Domain Review](DOMAIN_REVIEW.md) (current development document)  
-**Latest Pages presentation increment:** [`9a1c57018ab0951f5f7a906dbea358e608ee906d`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/9a1c57018ab0951f5f7a906dbea358e608ee906d) (typed-resource observatory; five-beat opening remains at [`f443403`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/f443403019df9d654ecadf18a9bfd8e60c3d1673))  
+**Latest Pages presentation increment:** [`85572115e120f475c6ce81a3bef43c0ba94282f0`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/85572115e120f475c6ce81a3bef43c0ba94282f0) (six-station Exchange ownership rail; optional Economy shop doorway; typed-resource observatory includes shop pointer; five-beat opening remains at [`f443403`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/f443403019df9d654ecadf18a9bfd8e60c3d1673)))  
 **StoryBuilder coordination:** [StoryBuilder #21](https://github.com/TrentBest/StoryBuilder/issues/21)  
 **Domain gate:** [CreatorNetwork #7](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/issues/7)
 
@@ -39,6 +39,15 @@ CreatorNetwork now provides a narrow optional publication reference via `Content
 - The CreatorNetwork host still applies its own publication visibility and rights/provenance policy. A public discovery reference does not grant redistribution or transaction permission.
 
 This is a typed cross-domain reference contract, not yet a live Creator Exchange shop directory, catalog-sync consumer, or storefront renderer. Economy does not depend on CreatorNetwork; the CreatorNetwork contract consumes only the stable shop identity and origin pointer. A host may compose both domains without introducing a dependency from Economy core to publication, discovery, or presentation.
+
+### Pages manifestation of the shop boundary
+
+The Creator Exchange portal now exposes the optional shop relationship in two deliberately bounded exhibits:
+
+- The Exchange ownership rail has a sixth **Optional Shop** station. It states that Economy owns shop/product/variant/offer identities and that CreatorNetwork contributes only a typed discovery pointer.
+- The typed-resource observatory has a fourth **Creator Shop** selector. Its fixed sample GUID demonstrates the `creator-shop-catalog` resource kind, schema-v1 media type, unpinned catalog revision, no digest, and creator-selected origin hint.
+
+Both are static contract illustrations, not live shop telemetry. The page does not fetch an Economy catalog or shop origin, and it does not provide checkout, inventory, payment, or fulfillment. The explicit caveat remains visible.
 
 
 
@@ -343,3 +352,12 @@ The local file adapter now covers two additional recovery boundaries:
 Implementation: [9c3da19](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/9c3da19aaa3ed0cb37c714f7ec30e91ff9f343b8). Regression tests: [6fb5446](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/6fb5446f774c8a1297fad15b80557c939ec0c555). Exact-head CI [#49492722419](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49492722419) passed 96 contract/authoring/Node tests and 8 Profiles integration tests, with zero warnings/errors; the museum consumer, independent publisher/consumer through the local Node, and benchmark build also passed. Sith Policy [#49492722385](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49492722385) passed. Pages artifact [#49492722897](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49492722897) passed; deployment was skipped by the manual gate. CiAi [#49492722451](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49492722451) completed its observation but report validation failed on GitHub's inverted job timestamps; no CiAi pass is claimed for this checkpoint.
 
 These tests do not terminate a writer during the actual temporary-file write/flush/rename sequence, simulate OS/power failure, or establish target-filesystem durability. The Creator Studio remains a browser-local prototype and is not connected to the repository port.
+
+
+## Creator shop Pages exhibit — exact-head evidence — 2026-12-15
+
+Exact-head validation for the Pages/source checkpoint [85572115](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/85572115e120f475c6ce81a3bef43c0ba94282f0):
+- [CreatorNetwork CI #49496876845](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49496876845): 99 contract/authoring/Node tests and 8 Profiles integration tests passed; museum consumer, independent publisher/consumer through the local Node, and benchmark build passed with zero warnings/errors.
+- [Sith Policy #49496876833](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49496876833): passed.
+- [Pages artifact #49496877359](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49496877359): site assembly, provenance, and required-asset validation passed; deployment skipped by the manual gate.
+- [CiAi evidence #49496876797](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49496876797): exact-commit observation and report identity/schema validation passed.
