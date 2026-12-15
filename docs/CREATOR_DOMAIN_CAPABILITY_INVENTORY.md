@@ -1,7 +1,7 @@
 # CreatorNetwork capability inventory — implementation truth
 
 **Review date:** 2026-12-15  
-**Reviewed source:** [development `28e823464af60f2bc1d0075df0e0a09e3a0ac5dc`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/28e823464af60f2bc1d0075df0e0a09e3a0ac5dc)  
+**Reviewed source:** [development `a020edb63c092e86923909657334012bff59bc40`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/a020edb63c092e86923909657334012bff59bc40)  
 **Purpose:** current, source-grounded inventory for [CreatorNetwork issue #7](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/issues/7). This supplements—not replaces—the [ecosystem contract audit](ECOSYSTEM_CONTRACT_AUDIT.md), [domain review](DOMAIN_REVIEW.md), and [project repository design](CREATOR_PROJECT_REPOSITORY_DESIGN.md).
 
 This document uses four evidence labels:
@@ -30,7 +30,7 @@ Specialist engines remain with their owning Workshop repositories. CreatorNetwor
 | Live streaming | The studio brief describes future capture/streaming boundaries; no CreatorNetwork live-session implementation was found in the reviewed source. | **Gap** | Session orchestration, ingest, moderation, recording, distribution, or creator-controlled live monetization |
 | 3D assets and scenes | Publication/provenance handoff to Visualize is documented; Visualize has separate CPU/static-SVG and scene-snapshot proofs. | **Prototype / cross-repo handoff** | CreatorNetwork 3D editor, scene authoring, mesh editing, render execution, or an end-to-end creator edit operation |
 | Interactive Experiences and games | CreatorNetwork project contracts can reference finalized assets and declared operations; Experiences owns Experience definitions/composition and specialist runtime boundaries. The Studio can display an Experience link/card. | **Contract / reference integration** | A generic CreatorNetwork Experience editor, game editor, executable preview host, or project revision flow connected to Experiences |
-| Creator project and revision lifecycle | `CreatorProjectRevision`, validator, host-neutral `ICreatorProjectRepository`, and deterministic in-memory contract adapter tests cover create/append semantics, stale heads, retry identity, owner scope, missing assets, and invalid revisions. | **Prototype / contract** | Durable adapter, independent-process atomicity, crash/restart recovery, corruption recovery, production owner binding, project API, or browser editor |
+| Creator project and revision lifecycle | `CreatorProjectRevision`, validator, host-neutral repository port, and `FileCreatorProjectRepository` persist owner-scoped immutable history and idempotency receipts; tests cover adapter recreation, concurrent instances, retry identity, owner isolation, missing assets, and corruption rejection. | **Implemented**, local filesystem adapter | Distributed/multi-host consistency, deployment-filesystem power-loss guarantees, backups, trusted host authorization, project API, and browser editor |
 | Publication, provenance, and finalized-media delivery | Local Creator Node has file-backed publication/media stores, publication revision history, rights/provenance declarations and validators, asset binding, range delivery, and integrity checks. | **Implemented**, local proving slice | Production identity/authorization, independent provider federation, guaranteed takedown/recall, or remote hosting |
 | Portability and independent-provider exchange | Museum publisher/consumer and separate-process local Node exchange verify a narrow provider response and approved representation. | **Integrated proof**, one implementation/provider path | A genuinely independent provider, general export/import, cross-provider revision preservation, or replica/takedown semantics |
 | Creator economics | CreatorNetwork documents creator choice and economic boundaries; Economy owns shop/product/offer and commerce semantics. | **Design / ownership boundary** | CreatorNetwork-owned pricing engine, revenue accounting, licensing transactions, payments, payouts, royalties, tax handling, or a complete Economy integration |
@@ -42,7 +42,7 @@ Specialist engines remain with their owning Workshop repositories. CreatorNetwor
 - Portable publication, media, rights/provenance, representation, and project-revision contracts live in `src/CreatorNetwork.Contracts`.
 - `CreatorNetwork.Node` provides a loopback development host with file-backed media and publication stores, asset binding, and a host-owned access-policy interface.
 - `LoopbackDevelopmentAccessPolicy` authorizes only loopback requests. It is not identity authentication, private-audience enforcement, or a production policy.
-- `CreatorNetwork.Authoring` contains the Creator Node client and project repository port.
+- `CreatorNetwork.Authoring` contains the Creator Node client, project repository port, and local file-backed project-history adapter.
 - `CreatorNetwork.Profiles` maps trusted Profiles publisher identities into publication assertions. Profiles semantics do not authenticate a request or authorize an endpoint.
 - Contract and integration tests cover publication validation/history, rights declaration evaluation, provenance graphs, media delivery, project DTOs, project repository semantics, and Profiles mapping.
 
@@ -113,7 +113,7 @@ CreatorNetwork's local Pages experience can continue to improve within its own p
 
 ## 7. Exact-head verification
 
-For the current reviewed source `28e823464af60f2bc1d0075df0e0a09e3a0ac5dc`, the Studio workflow map and its evidence wording were rechecked against the current HTML/CSS, the project repository port, and the in-memory contract tests. Exact-head workflows are queued at this review checkpoint; earlier green runs are not substituted for these checks:
+For the current reviewed source `a020edb63c092e86923909657334012bff59bc40`, the Studio workflow map and evidence wording were rechecked against the current HTML/CSS, project repository port, file-backed adapter, and regression tests. Exact-head workflows are pending; earlier green runs are not substituted for these checks:
 
 - [CreatorNetwork CI #49460449813](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49460449813): queued at review.
 - [Sith Policy #49460449761](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49460449761): queued at review.
@@ -124,7 +124,7 @@ The prior landing-page checkpoint `9c2129a` passed all four exact-head workflows
 
 ## 8. Decision summary
 
-The repository has real publication, provenance, media-delivery, and local consumer proofs, plus a project/revision vocabulary and repository seam. It does not yet deliver the integrated format-independent creator system described by its product domain. The highest-value next engineering increment is a durable project-history adapter with independent-process and recovery proof, followed by one specialist-owned edit operation. StoryBuilder's canonical Creator Exchange assignment and the separate Pages deployment approval remain external gates.
+The repository has real publication, provenance, media-delivery, and local consumer proofs, plus a durable local project-history adapter. It does not yet deliver the integrated format-independent creator system described by its product domain. The highest-value next engineering increment is to validate this local project-history adapter on its target filesystem, connect it to a trusted host's owner/asset-availability boundaries, and then integrate one specialist-owned edit operation. StoryBuilder's canonical Creator Exchange assignment and the separate Pages deployment approval remain external gates.
 
 ---
 
