@@ -1,7 +1,7 @@
 # StoryBuilder Pages and Workshop narrative alignment
 
 **Review date:** 2026-12-15  
-**CreatorNetwork current Studio/Pages evidence source:** [`00eca857d79f166e46a6d6a3121bad3d59400c79`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/00eca857d79f166e46a6d6a3121bad3d59400c79)  
+**CreatorNetwork current Studio/Pages evidence source:** [`fa978d84829dbcb3237fd0e406a3e5e92ac3c1eb`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/fa978d84829dbcb3237fd0e406a3e5e92ac3c1eb)  
 **StoryBuilder source revision:** [`35090b5d57138cece08557d5c2e66ad841487bee`](https://github.com/TrentBest/StoryBuilder/tree/35090b5d57138cece08557d5c2e66ad841487bee)  
 **Coordination:** [StoryBuilder #26 — shared diegetic Pages language](https://github.com/TrentBest/StoryBuilder/issues/26), [StoryBuilder #21 — unified Workshop universe](https://github.com/TrentBest/StoryBuilder/issues/21), [CreatorNetwork #7 — domain/trust gate](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/issues/7)
 
@@ -558,3 +558,18 @@ The capability inventory and Creator Exchange brief were refreshed in [aa83c7d](
 The latest StoryBuilder coordination handoff is [issue #21 comment 7727431382](https://github.com/TrentBest/StoryBuilder/issues/21#issuecomment-7727431382). CreatorNetwork again requested assignment or explicit deferral of the canonical Creator Exchange destination, placement/route, authored place/scene/revision/beat identities, and departure/return passage. StoryBuilder remains the sole narrative authority; CreatorNetwork will consume its exact IDs and manifest revision rather than inventing a parallel route.
 
 The Pages artifact remains a validated build, not a public deployment. No merge, release, deployment, or `master` mutation is claimed.
+
+
+## Latest Studio evidence tile and exact-head validation — 2026-12-15
+
+The Creator Studio's project-history tile now distinguishes the proven local behavior from remaining operational work: immutable revisions and commit receipts share one local file-backed aggregate; same-process and independent-process writer contention plus parent-process read-back passed on GitHub Linux CI; abrupt-process recovery and target-filesystem durability remain open. The tile still identifies the Studio as a browser-local prototype, not a Creator Node-backed editor. Source: [fa978d8](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/fa978d84829dbcb3237fd0e406a3e5e92ac3c1eb).
+
+Exact-head validation for [fa978d8](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/fa978d84829dbcb3237fd0e406a3e5e92ac3c1eb):
+- [CreatorNetwork CI #49489967276](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49489967276): passed 92 contract/authoring/Node tests and 8 Profiles integration tests; museum consumer, independent publisher/consumer through the local Node, and benchmark build passed.
+- [Sith Policy #49489967325](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49489967325): passed.
+- [Pages artifact #49489967521](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49489967521): build, provenance and asset validation passed; deploy was skipped by the manual gate.
+- [CiAi evidence #49489967304](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49489967304): passed exact-commit observation and report identity/schema validation.
+
+The Creator Exchange visitor concept remains a living production atelier: source work → specialist-owned authoring → immutable project history → finalized publication proof → optional outward distribution. This is a domain-owned experience proposal, not a StoryBuilder-authored route. The canonical destination, placement/route, place/scene/revision/beat identities, and return passage remain StoryBuilder decisions. The latest request is [StoryBuilder #21 comment 7727431382](https://github.com/TrentBest/StoryBuilder/issues/21#issuecomment-7727431382); no competing IDs are created here.
+
+No public Pages deployment, merge, release, or `master` mutation is claimed.
