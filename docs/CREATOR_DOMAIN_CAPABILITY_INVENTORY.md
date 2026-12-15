@@ -1,7 +1,7 @@
 # CreatorNetwork capability inventory — implementation truth
 
 **Review date:** 2026-12-15  
-**Reviewed source:** [development `a020edb63c092e86923909657334012bff59bc40`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/a020edb63c092e86923909657334012bff59bc40)  
+**Reviewed source:** [development `fffd01e9e816a492a20c3f01701373f4b44922d8`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/fffd01e9e816a492a20c3f01701373f4b44922d8)  
 **Purpose:** current, source-grounded inventory for [CreatorNetwork issue #7](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/issues/7). This supplements—not replaces—the [ecosystem contract audit](ECOSYSTEM_CONTRACT_AUDIT.md), [domain review](DOMAIN_REVIEW.md), and [project repository design](CREATOR_PROJECT_REPOSITORY_DESIGN.md).
 
 This document uses four evidence labels:
@@ -81,7 +81,7 @@ A selected adapter must demonstrate, with independent processes and restart test
 7. Explicit incomplete status for unavailable referenced assets.
 8. Durable success is returned only after the selected storage contract's documented commit boundary is met.
 
-A local filesystem adapter may be viable only if its locking, atomic replacement, flush, restart, and platform limitations are explicitly tested. A database dependency may be viable only after provider/version support and its transaction semantics are verified. No storage technology is selected by this inventory.
+The local FileCreatorProjectRepository adapter is implemented with exclusive lock-file writer serialization, same-directory temporary-file flush and atomic replacement, immutable history/receipt validation, and regression tests. The exact-head CI verifies the adapter on GitHub's Linux runner; it does not establish power-loss durability or behavior on the intended desktop/deployment filesystems. Operational validation on the target filesystem remains required. No database or remote storage provider is selected by this inventory.
 
 ### Gate B — one real edit operation
 
@@ -113,14 +113,14 @@ CreatorNetwork's local Pages experience can continue to improve within its own p
 
 ## 7. Exact-head verification
 
-For the current reviewed source `a020edb63c092e86923909657334012bff59bc40`, the Studio workflow map and evidence wording were rechecked against the current HTML/CSS, project repository port, file-backed adapter, and regression tests. Exact-head workflows are pending; earlier green runs are not substituted for these checks:
+For the current reviewed source [`fffd01e`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/fffd01e9e816a492a20c3f01701373f4b44922d8), all four exact-head workflows completed successfully:
 
-- [CreatorNetwork CI #49460449813](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49460449813): queued at review.
-- [Sith Policy #49460449761](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49460449761): queued at review.
-- [Pages artifact #49460450244](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49460450244): queued at review.
-- [CiAi Evidence #49460449787](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49460449787): queued at review.
+- [CreatorNetwork CI 49467717754](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49467717754): 89 contract/authoring/Node tests and 8 Profiles integration tests passed (97 total, zero failures or skips). The museum representation consumer and independent museum publisher/consumer through the actual local Creator Node passed. Benchmark project build passed with 0 warnings and 0 errors; manual BenchmarkDotNet execution was skipped.
+- [Sith Policy 49467717736](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49467717736): passed; exactly `development` and `master` remain.
+- [Pages artifact 49467718214](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49467718214): static site assembly, exact-source provenance, required-page/local-asset validation, and artifact upload passed. The separate deploy job was skipped by the manual gate.
+- [CiAi evidence 49467717741](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49467717741): exact-source observation and report identity/schema validation passed.
 
-The prior landing-page checkpoint `9c2129a` passed all four exact-head workflows, including CiAi evidence. That result does not verify the later Studio source changes. The Pages deploy gate was not bypassed. No deployment, release, merge, credential change, project route, production authorization, or `master` mutation is claimed.
+The file-backed project adapter is therefore covered by the passing repository suite on the CI Linux runner. This does not establish target-filesystem power-loss durability, multi-host/distributed consistency, production authorization, or a remote project API. The Hermit publication proof remains private and loopback-only. StoryBuilder's current register contains 38 records and no CreatorNetwork / Creator Exchange destination; see the handoffs in [StoryBuilder #21](https://github.com/TrentBest/StoryBuilder/issues/21#issuecomment-7724036327) and [StoryBuilder #48](https://github.com/TrentBest/StoryBuilder/issues/48#issuecomment-7724170951). No public deployment, release, merge, credential change, project route, production authorization, or `master` mutation is claimed.
 
 ## 8. Decision summary
 

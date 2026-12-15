@@ -1,8 +1,8 @@
 # StoryBuilder Pages and Workshop narrative alignment
 
 **Review date:** 2026-12-15  
-**CreatorNetwork current Studio/Pages source:** [`28e823464af60f2bc1d0075df0e0a09e3a0ac5dc`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/28e823464af60f2bc1d0075df0e0a09e3a0ac5dc)  
-**StoryBuilder source revision:** [`a458a4357c821f970d95ba29b8d914b7307666e2`](https://github.com/TrentBest/StoryBuilder/tree/development)  
+**CreatorNetwork current Studio/Pages source:** [`fffd01e9e816a492a20c3f01701373f4b44922d8`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/fffd01e9e816a492a20c3f01701373f4b44922d8)  
+**StoryBuilder source revision:** [`35090b5d57138cece08557d5c2e66ad841487bee`](https://github.com/TrentBest/StoryBuilder/tree/35090b5d57138cece08557d5c2e66ad841487bee)  
 **Coordination:** [StoryBuilder #26 — shared diegetic Pages language](https://github.com/TrentBest/StoryBuilder/issues/26), [StoryBuilder #21 — unified Workshop universe](https://github.com/TrentBest/StoryBuilder/issues/21), [CreatorNetwork #7 — domain/trust gate](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/issues/7)
 
 ## Decision
@@ -521,3 +521,14 @@ CreatorNetwork `development` now includes [`FileCreatorProjectRepository`](../sr
 This remains local filesystem persistence—not a distributed or multi-host store, production authorization, remote project endpoint, backup service, or browser-connected editor. The adapter receives an opaque owner scope and an asset-availability provider from its host; it does not authenticate callers or infer identity from creator metadata.
 
 The implementation and documentation update is on CreatorNetwork [`9b7a82f`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/9b7a82fb63f03190cde50d05700ee055853985d0); this alignment refresh is the follow-on documentation commit. Exact-head CreatorNetwork CI was cancelled during rapid successive documentation commits and has been explicitly re-run; the rerun is in progress. Sith Policy passed, Pages artifact validation/upload passed with the deploy job skipped, and CiAi observation is queued. The [StoryBuilder #21 handoff](https://github.com/TrentBest/StoryBuilder/issues/21#issuecomment-7724011098) now records the durable project-store increment and Hermit's documented HeadlessAi host-bridge design. StoryBuilder remains the sole owner of the Creator Exchange destination/route and authored visitor passage; its current inspected development register still has 38 entries and no CreatorNetwork destination. No canonical IDs are invented here, and no Pages deployment is claimed.
+
+
+## Current coordination and evidence — 2026-12-15
+
+CreatorNetwork development is at [`fffd01e`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/fffd01e9e816a492a20c3f01701373f4b44922d8); its exact-head CI, Sith, CiAi, and Pages artifact workflows all passed. The Pages artifact was assembled and validated, but the separate deploy job was skipped. The local Creator Exchange remains a validated static Pages experience, not a public deployment.
+
+StoryBuilder development is at [`35090b5`](https://github.com/TrentBest/StoryBuilder/tree/35090b5d57138cece08557d5c2e66ad841487bee). Its current destination-register blob is [`20bf8eb`](https://github.com/TrentBest/StoryBuilder/blob/20bf8ebbe660abd50ae1c5f2a72800d0bae6826b/site/destinations.json): 38 records, with no CreatorNetwork / Creator Exchange destination. A new handoff is recorded in [StoryBuilder #21 comment 7724036327](https://github.com/TrentBest/StoryBuilder/issues/21#issuecomment-7724036327), requesting canonical destination identity/placement and an approved Hermit episode/beat reference. The first-contact scene proposal is tracked separately in [StoryBuilder #48 comment 7724170951](https://github.com/TrentBest/StoryBuilder/issues/48#issuecomment-7724170951). CreatorNetwork and Hermit will consume exact StoryBuilder IDs/revisions; they will not mint a parallel route or narrative canon.
+
+Hermit's first-creator text workflow is a bounded local proof: exact-revision review, rights assertion, host identity/authorization, private loopback publication, independent read-back, and digest verification. The CI model remains deterministic. A live provider-backed creative session still requires an authenticated .NET host bridge through HeadlessAi. AnyApp is a candidate for local/private hosting, but the host has not been selected; ServerApp remains a separate possible owner for shared/privileged conversations. No provider credential is in browser code or this repository.
+
+The current CreatorNetwork capability inventory is [source-pinned to `fffd01e`](CREATOR_DOMAIN_CAPABILITY_INVENTORY.md). The file-backed project history adapter passed the Linux CI suite, but target-filesystem durability, production owner authentication/authorization, public hosting, independent-provider federation, and a live authoring/editor integration remain distinct gates. No public Pages deployment, package release, merge, or `master` change is claimed.

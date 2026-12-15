@@ -235,3 +235,18 @@ Exact-head source [`737359e`](https://github.com/TrentBest/TheSingularityWorksho
 CiAi observation [#49218279532](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49218279532) failed during report production because the pinned observer encountered GitHub's known inverted start/completion timestamps for the intentionally skipped Pages deploy job (tracked in [CiAi #126](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/126)). The exact-commit onboarding admission was eligible and the pinned observer built successfully; the observer could not serialize its report, so the report schema check failed. This is not a CreatorNetwork CI, Pages artifact, or Sith Policy failure. No public Pages deployment is claimed.
 
 The evaluator does not close the remaining second-provider/export-import, rights-change invalidation, cryptographic evidence, production identity/authorization, or legal adjudication work.
+
+## Current development checkpoint — 2026-12-15
+
+The current source is [`fffd01e`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/fffd01e9e816a492a20c3f01701373f4b44922d8). The local `FileCreatorProjectRepository` adapter now has a passing exact-head regression suite for immutable owner-scoped history, exact-head compare-and-swap, idempotent receipts, repository-instance writer serialization, missing-asset reporting, attempt-ID misuse, and fail-closed corruption handling. This remains a local filesystem adapter—not a remote project API, distributed store, backup service, or production authorization boundary. The browser Creator Studio is not connected to it.
+
+All four exact-head workflows passed:
+
+- [CreatorNetwork CI 49467717754](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49467717754): 89 contract/authoring/Node tests and 8 Profiles integration tests passed (97 total, zero failures or skips); museum consumer and independent publisher/consumer exercises passed; benchmark project build passed with 0 warnings and 0 errors. The manual BenchmarkDotNet run was skipped.
+- [Sith Policy 49467717736](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49467717736): passed; only `development` and `master` remain.
+- [Pages artifact 49467718214](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49467718214): build, provenance/page validation, and artifact upload passed; the deploy job was skipped by the manual gate.
+- [CiAi evidence 49467717741](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49467717741): passed exact-source observation and report validation.
+
+StoryBuilder remains the canonical owner of the Creator Exchange destination and Hermit's first-contact scene/beat plan. Its current development register has 38 records and no CreatorNetwork / Creator Exchange destination. Handoffs are recorded in [StoryBuilder #21](https://github.com/TrentBest/StoryBuilder/issues/21#issuecomment-7724036327) and [StoryBuilder #48](https://github.com/TrentBest/StoryBuilder/issues/48#issuecomment-7724170951).
+
+Hermit's local text-publication proof remains private and loopback-only, with deterministic model fixtures in CI. The authenticated .NET HeadlessAi host bridge is not yet implemented. AnyApp is a candidate local/private host; no host selection or provider credential has been assumed. No public Pages deployment, remote hosting, production identity/authorization, independent-provider federation, package release, merge, or `master` change is claimed.
