@@ -1,7 +1,7 @@
 # CreatorNetwork capability inventory — implementation truth
 
 **Review date:** 2026-12-15  
-**Reviewed source:** [development `6fb5446f774c8a1297fad15b80557c939ec0c555`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/6fb5446f774c8a1297fad15b80557c939ec0c555)  
+**Reviewed source:** [development `f9a0ecb044367c6efebc746ca6845c67df890b0b`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/f9a0ecb044367c6efebc746ca6845c67df890b0b)  
 **Purpose:** current, source-grounded inventory for [CreatorNetwork issue #7](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/issues/7). This supplements—not replaces—the [ecosystem contract audit](ECOSYSTEM_CONTRACT_AUDIT.md), [domain review](DOMAIN_REVIEW.md), and [project repository design](CREATOR_PROJECT_REPOSITORY_DESIGN.md).
 
 This document uses four evidence labels:
@@ -30,6 +30,7 @@ Specialist engines remain with their owning Workshop repositories. CreatorNetwor
 | Live streaming | The studio brief describes future capture/streaming boundaries; no CreatorNetwork live-session implementation was found in the reviewed source. | **Gap** | Session orchestration, ingest, moderation, recording, distribution, or creator-controlled live monetization |
 | 3D assets and scenes | Publication/provenance handoff to Visualize is documented; Visualize has separate CPU/static-SVG and scene-snapshot proofs. | **Prototype / cross-repo handoff** | CreatorNetwork 3D editor, scene authoring, mesh editing, render execution, or an end-to-end creator edit operation |
 | Interactive Experiences and games | CreatorNetwork project contracts can reference finalized assets and declared operations; Experiences owns Experience definitions/composition and specialist runtime boundaries. The Studio can display an Experience link/card. | **Contract / reference integration** | A generic CreatorNetwork Experience editor, game editor, executable preview host, or project revision flow connected to Experiences |
+| Creator-owned shop discovery | Economy owns canonical `EconomyShop`, `CommerceItem`, variants, `MarketplaceOffer`, schema-v1 `CreatorShopCatalog` export/import, and optional `ShopConnectors`. CreatorNetwork now exposes a typed optional `creator-shop-catalog` discovery reference carrying the canonical Economy shop GUID and creator-selected origin, without copying catalog data. | **Implemented cross-domain reference contract** | Durable catalog persistence, a live discovery directory/consumer, catalog retrieval/refresh, offer lifecycle, checkout, inventory mutation, orders, fulfillment, payment, payout, tax, or provider reconciliation |
 | Creator project and revision lifecycle | `CreatorProjectRevision`, validator, host-neutral repository port, and `FileCreatorProjectRepository` persist owner-scoped immutable history and idempotency receipts; tests cover adapter recreation, concurrent instances, retry identity, owner isolation, missing assets, and corruption rejection. | **Implemented**, local filesystem adapter | Distributed/multi-host consistency, deployment-filesystem power-loss guarantees, backups, trusted host authorization, project API, and browser editor |
 | Publication, provenance, and finalized-media delivery | Local Creator Node has file-backed publication/media stores, publication revision history, rights/provenance declarations and validators, asset binding, range delivery, and integrity checks. | **Implemented**, local proving slice | Production identity/authorization, independent provider federation, guaranteed takedown/recall, or remote hosting |
 | Portability and independent-provider exchange | Museum publisher/consumer and separate-process local Node exchange verify a narrow provider response and approved representation. | **Integrated proof**, one implementation/provider path | A genuinely independent provider, general export/import, cross-provider revision preservation, or replica/takedown semantics |
@@ -44,6 +45,7 @@ Specialist engines remain with their owning Workshop repositories. CreatorNetwor
 - `LoopbackDevelopmentAccessPolicy` authorizes only loopback requests. It is not identity authentication, private-audience enforcement, or a production policy.
 - `CreatorNetwork.Authoring` contains the Creator Node client, project repository port, and local file-backed project-history adapter.
 - `CreatorNetwork.Profiles` maps trusted Profiles publisher identities into publication assertions. Profiles semantics do not authenticate a request or authorize an endpoint.
+- `ContentReference.ForCreatorShopCatalog` provides an optional Economy-owned shop discovery pointer. Structural validation requires a canonical non-empty Economy shop GUID, the Economy creator-shop-catalog v1 media type, and a creator-selected HTTP(S) origin hint. The pointer does not retrieve or copy the catalog, prove shop ownership, or grant commerce capability.
 - Contract and integration tests cover publication validation/history, rights declaration evaluation, provenance graphs, media delivery, project DTOs, project repository semantics, and Profiles mapping.
 
 ### Explicitly not promoted to production claims
@@ -55,6 +57,7 @@ Specialist engines remain with their owning Workshop repositories. CreatorNetwor
 - A `CreatorEditOperation` record is declared lineage; it does not prove that a specialist tool executed.
 - Browser-local Studio state is saved in that browser's `localStorage`; export produces a demo JSON snapshot. It is not a server-backed project, authenticated account, or publication.
 - A Pages artifact build is not a Pages deployment.
+- A CreatorNetwork shop-catalog reference is discovery metadata only. Its origin URI is untrusted; it is not a verified shop endpoint, imported catalog, offer acceptance, checkout, inventory reservation, payment, or fulfillment.
 
 ## 4. Creator Studio experience — current truth
 
