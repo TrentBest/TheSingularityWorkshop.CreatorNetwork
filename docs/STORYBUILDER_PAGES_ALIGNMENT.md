@@ -3,7 +3,7 @@
 **Review date:** 2026-12-15  
 **CreatorNetwork current Studio/Pages evidence source:** [`85572115e120f475c6ce81a3bef43c0ba94282f0`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/85572115e120f475c6ce81a3bef43c0ba94282f0)  
 **Latest Economy discovery-reference contract:** [`f9a0ecb044367c6efebc746ca6845c67df890b0b`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/f9a0ecb044367c6efebc746ca6845c67df890b0b)  
-**StoryBuilder source revision:** [`35090b5d57138cece08557d5c2e66ad841487bee`](https://github.com/TrentBest/StoryBuilder/tree/35090b5d57138cece08557d5c2e66ad841487bee)  
+**StoryBuilder source revision:** [`12fd13b0e72b7eee0158e36b9ac4b3522850cb4f`](https://github.com/TrentBest/StoryBuilder/tree/12fd13b0e72b7eee0158e36b9ac4b3522850cb4f)  
 **Coordination:** [StoryBuilder #26 — shared diegetic Pages language](https://github.com/TrentBest/StoryBuilder/issues/26), [StoryBuilder #21 — unified Workshop universe](https://github.com/TrentBest/StoryBuilder/issues/21), [CreatorNetwork #7 — domain/trust gate](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/issues/7)
 
 ## Decision
@@ -639,3 +639,8 @@ The Creator Exchange portal now gives the Economy handoff a visible, maturity-la
 This is an explanatory contract visualization, not a live shop directory or storefront. Source checkpoint [85572115](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/85572115e120f475c6ce81a3bef43c0ba94282f0) passed CreatorNetwork CI [#49496876845](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49496876845) (99 contract/authoring/Node + 8 Profiles tests, zero warnings/errors), Sith [#49496876833](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49496876833), Pages artifact [#49496877359](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49496877359; deploy skipped), and CiAi [#49496876797](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49496876797).
 
 The StoryBuilder-owned narrative choice remains open: should **The Creator's Shop / Studio Storefront** be a distinct canonical destination or a nested place/scene within the Creator Exchange passage? Please assign or explicitly defer that relationship and the corresponding canonical destination/place/scene/revision/beat/map/return identities. CreatorNetwork and Economy will consume the authored decision and will not mint competing IDs.
+
+
+## StoryBuilder register recheck — 2026-12-15
+
+Rechecked `site/destinations.json` against StoryBuilder development head [`12fd13b0e72b7eee0158e36b9ac4b3522850cb4f`](https://github.com/TrentBest/StoryBuilder/tree/12fd13b0e72b7eee0158e36b9ac4b3522850cb4f). The current register contains no entry whose ID, name, or owner identifies CreatorNetwork, Creator Exchange, Creator Shop, or Studio Storefront. No canonical destination/route/place/scene/revision/beat/map/return identity is therefore available to consume yet. The optional shop doorway remains an Economy domain exhibit inside the existing Creator Exchange page, not a new StoryBuilder destination. Do not add a local substitute or infer IDs from page sections. The latest coordination request is [StoryBuilder #21 comment 7728561075](https://github.com/TrentBest/StoryBuilder/issues/21#issuecomment-7728561075).
