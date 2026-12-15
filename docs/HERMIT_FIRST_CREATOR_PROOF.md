@@ -208,3 +208,11 @@ Hermit's local host adapter now verifies the completed publication through the s
 Implementation: Hermit [read-back implementation 79b2766](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/commit/79b276674b5b92e9f51be731c18bac72e82e9405), [read-back tests 39fe41f](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/commit/39fe41f906fe3f3e84635aa6624f687a31b877b0), and [workflow documentation ba61ef8](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/commit/ba61ef816fc6215f80ce91ee3f58a164fce20355). Exact-head Verify, Creator Node integration, Sith Policy, and Pages artifact validation have been queued for the Hermit documentation checkpoint; results are not yet reported as passed.
 
 This strengthens the local transport proof only. The Node remains unauthenticated and loopback-only; publication visibility is not audience access control; rights remain creator assertions; model input in CI remains deterministic; and the two-origin migration still uses the same CreatorNetwork implementation. No public deployment or production publishing service is claimed.
+
+### Interrupted-write recovery semantics — 2026-12-15
+
+Hermit's adapter now distinguishes a confirmed publication from an uncertain write: after a confirmed channel-create response, a later read-back failure reports `publicationCreated: true`; if the channel PUT loses its response, `publicationCreated` is `null` and `publicationState` is `unknown`. This avoids telling a host that publication failed when the server may have committed before the connection was lost. A regression test simulates that exact interruption after the test server stores the channel.
+
+Implementation: [Hermit adapter 4359ea8](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/commit/4359ea8abdda92b418cac32415d80c5e131e77f3), [interrupted-write test 5deba8c](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/commit/5deba8c9e3469ce24d33def314f4ffb5bbfd66cb), and [recovery-state documentation 72b4d3c](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/commit/72b4d3ced078d50da61f0e24da92d5d7021ca77c). Exact-head validation is queued; no pass is claimed yet.
+
+These changes improve the host's recovery signal; they do not add a durable idempotency key, publication update protocol, or production authenticated host.
