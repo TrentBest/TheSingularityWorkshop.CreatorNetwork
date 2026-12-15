@@ -165,7 +165,7 @@ public sealed class FileCreatorProjectRepository : ICreatorProjectRepository
             if (string.IsNullOrWhiteSpace(attemptId) || stored?.Receipt is null ||
                 !string.Equals(stored.Receipt.CommitAttemptId, attemptId, StringComparison.Ordinal) ||
                 !string.Equals(stored.Receipt.ProjectId, project, StringComparison.Ordinal) ||
-                !revisionByNumber.TryGetValue(stored.Receipt.Revision, out CreatorProjectRevision? committedRevision) ||
+                !revisionByNumber.TryGetValue(stored.Receipt.Revision, out CreatorProjectRevision committedRevision) ||
                 !receiptedRevisions.Add(stored.Receipt.Revision) ||
                 stored.Receipt.HeadRevision != stored.Receipt.Revision ||
                 !string.Equals(stored.Fingerprint, Fingerprint(committedRevision), StringComparison.Ordinal))
