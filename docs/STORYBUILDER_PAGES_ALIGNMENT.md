@@ -1,7 +1,7 @@
 # StoryBuilder Pages and Workshop narrative alignment
 
-**Review date:** 2026-12-09  
-**CreatorNetwork verified implementation/Pages source:** [`9a1c57018ab0951f5f7a906dbea358e608ee906d`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/9a1c57018ab0951f5f7a906dbea358e608ee906d)  
+**Review date:** 2026-12-15  
+**CreatorNetwork current Studio/Pages source:** [`28e823464af60f2bc1d0075df0e0a09e3a0ac5dc`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/28e823464af60f2bc1d0075df0e0a09e3a0ac5dc)  
 **StoryBuilder source revision:** [`a458a4357c821f970d95ba29b8d914b7307666e2`](https://github.com/TrentBest/StoryBuilder/tree/development)  
 **Coordination:** [StoryBuilder #26 — shared diegetic Pages language](https://github.com/TrentBest/StoryBuilder/issues/26), [StoryBuilder #21 — unified Workshop universe](https://github.com/TrentBest/StoryBuilder/issues/21), [CreatorNetwork #7 — domain/trust gate](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/issues/7)
 
@@ -497,3 +497,18 @@ Implementation commits:
 - [`0534756`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/053475654ea757c76708230bd6eaa738e3d45bdb) — inventory updated to document the map and its limits.
 
 The previous landing-page checkpoint `9c2129a` has passing CreatorNetwork CI, Sith, Pages artifact, and CiAi evidence. The follow-on Studio source and documentation commits trigger their own exact-head checks; do not reuse the earlier green result as proof for these later commits. Pages deployment remains manual-gated.
+
+
+## Exact-head recheck — 2026-12-15 04:10 UTC
+
+CreatorNetwork `development` currently points to [`28e8234`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/28e823464af60f2bc1d0075df0e0a09e3a0ac5dc). The Creator Studio markup and stylesheet were re-read at this head; the workflow map is inside the Studio stage, before the inspector, and remains an explanatory static panel. The browser script continues to implement local draft interactions only. The [capability inventory](CREATOR_DOMAIN_CAPABILITY_INVENTORY.md) now identifies this exact reviewed source and records its pending exact-head verification separately from the earlier green landing-page checkpoint.
+
+The four workflows attached to `28e8234` were still queued on recheck:
+- [CreatorNetwork CI #49460449813](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49460449813)
+- [Sith Policy #49460449761](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49460449761)
+- [Pages artifact #49460450244](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49460450244)
+- [CiAi evidence #49460449787](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49460449787)
+
+StoryBuilder `development` was rechecked at [`35090b5d`](https://github.com/TrentBest/StoryBuilder/commit/35090b5d57138cece08557d5c2e66ad841487bee). Its destination register remains blob `20bf8ebbe660abd50ae1c5f2a72800d0bae6826b`, with 38 destinations, no CreatorNetwork / Creator Exchange destination, and stale `checkedRevision` `bfd3d80eedcf23b56e47e7ac1e465e650d3bd886`. The latest comments on [StoryBuilder #21](https://github.com/TrentBest/StoryBuilder/issues/21) contain CreatorNetwork's handoff, but no StoryBuilder-authored assignment or explicit deferral was present at this check.
+
+No canonical route or narrative identity has been fabricated. The Pages artifact is still not deployed, and the local Studio is still not a hosted or authenticated editor.
