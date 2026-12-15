@@ -1,7 +1,7 @@
 # CreatorNetwork capability inventory — implementation truth
 
 **Review date:** 2026-12-15  
-**Reviewed source:** [development `74e6b2a8d46e3e978fffa77df64729982b9ace02`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/74e6b2a8d46e3e978fffa77df64729982b9ace02)  
+**Reviewed source:** [development `28e823464af60f2bc1d0075df0e0a09e3a0ac5dc`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/28e823464af60f2bc1d0075df0e0a09e3a0ac5dc)  
 **Purpose:** current, source-grounded inventory for [CreatorNetwork issue #7](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/issues/7). This supplements—not replaces—the [ecosystem contract audit](ECOSYSTEM_CONTRACT_AUDIT.md), [domain review](DOMAIN_REVIEW.md), and [project repository design](CREATOR_PROJECT_REPOSITORY_DESIGN.md).
 
 This document uses four evidence labels:
@@ -113,14 +113,14 @@ CreatorNetwork's local Pages experience can continue to improve within its own p
 
 ## 7. Exact-head verification
 
-For reviewed source `74e6b2a8d46e3e978fffa77df64729982b9ace02`:
+For the current reviewed source `28e823464af60f2bc1d0075df0e0a09e3a0ac5dc`, the Studio workflow map and its evidence wording were rechecked against the current HTML/CSS, the project repository port, and the in-memory contract tests. Exact-head workflows are queued at this review checkpoint; earlier green runs are not substituted for these checks:
 
-- [CreatorNetwork CI #49458959656](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49458959656): **success**.
-- [Sith Policy #49458959633](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49458959633): **success**.
-- [Pages artifact #49458959927](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49458959927): **success**; artifact build/provenance/validation/upload completed, separate deploy job skipped by manual gate.
-- [CiAi Evidence #49458959630](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49458959630): **failure**. The pinned observer rejected a GitHub job record whose completion timestamp preceded its start timestamp. Admission, exact target resolution, pinned observer build, and observation invocation completed; report schema validation failed because no valid observation report was produced. This remains an upstream observer/provider-timing issue tracked in [CiAi #126](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/126), not a CreatorNetwork test or Pages artifact failure.
+- [CreatorNetwork CI #49460449813](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49460449813): queued at review.
+- [Sith Policy #49460449761](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49460449761): queued at review.
+- [Pages artifact #49460450244](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49460450244): queued at review.
+- [CiAi Evidence #49460449787](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49460449787): queued at review.
 
-The Pages deploy gate was not bypassed. No deployment, release, merge, credential change, project route, production authorization, or `master` mutation is claimed.
+The prior landing-page checkpoint `9c2129a` passed all four exact-head workflows, including CiAi evidence. That result does not verify the later Studio source changes. The Pages deploy gate was not bypassed. No deployment, release, merge, credential change, project route, production authorization, or `master` mutation is claimed.
 
 ## 8. Decision summary
 
