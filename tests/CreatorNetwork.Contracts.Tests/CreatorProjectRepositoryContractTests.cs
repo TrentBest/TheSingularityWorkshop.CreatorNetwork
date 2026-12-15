@@ -50,8 +50,8 @@ public sealed class CreatorProjectRepositoryContractTests
             repository.CommitAsync(new("owner:one", "attempt:winner", 1, winner)),
             repository.CommitAsync(new("owner:one", "attempt:stale", 1, stale)));
 
-        Assert.Single(results.Where(x => x.Status == CreatorProjectCommitStatus.Committed));
-        Assert.Single(results.Where(x => x.Status == CreatorProjectCommitStatus.Conflict));
+        Assert.Single(results, x => x.Status == CreatorProjectCommitStatus.Committed);
+        Assert.Single(results, x => x.Status == CreatorProjectCommitStatus.Conflict);
         var history = await repository.ReadAsync("owner:one", "project:one");
         Assert.Equal(2L, history.HeadRevision);
         Assert.Equal(2, history.Revisions.Count);
