@@ -545,7 +545,7 @@ The next CreatorNetwork engineering increment is operational validation of the f
 
 ## Exact-head continuation — independent-process project history and Pages evidence — 2026-12-15
 
-The CreatorNetwork project-history adapter now has an independent-process contention proof. Test commit [096ecd2](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/096ecd2b8aeff1959592bdbd4766c8eaef2a8651) launches two separate `dotnet test` processes against the same owner/project head. The test verifies that exactly one writer commits, the other receives a compare-and-swap conflict, and the parent process can read the persisted two-revision history after both child processes exit. This is evidence on the GitHub-hosted Linux runner's local filesystem; it does not prove abrupt-process recovery, target-filesystem durability, network-share semantics, or distributed consistency.
+The CreatorNetwork project-history adapter now has an independent-process contention and fresh-reader recovery proof. Test commit [ed79467](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/ed79467c49cd4e455e2fe0b162ecb203915dbea2) launches two separate `dotnet test` writer processes against the same owner/project head, verifies exactly one commit and one compare-and-swap conflict, then starts a third, fresh reader process after both writers exit. That reader reopens the repository and validates the persisted two-revision history. This is evidence on the GitHub-hosted Linux runner's local filesystem; it does not prove abrupt-process recovery, target-filesystem durability, network-share semantics, or distributed consistency.
 
 Exact-head source/test evidence for [096ecd2](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/096ecd2b8aeff1959592bdbd4766c8eaef2a8651):
 - [CreatorNetwork CI #49489385015](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49489385015): passed 92 contract/authoring/Node tests and 8 Profiles integration tests; the museum representation consumer, independent publisher/consumer through the local Node, and benchmark build passed.
@@ -573,3 +573,16 @@ Exact-head validation for [fa978d8](https://github.com/TrentBest/TheSingularityW
 The Creator Exchange visitor concept remains a living production atelier: source work → specialist-owned authoring → immutable project history → finalized publication proof → optional outward distribution. This is a domain-owned experience proposal, not a StoryBuilder-authored route. The canonical destination, placement/route, place/scene/revision/beat identities, and return passage remain StoryBuilder decisions. The latest request is [StoryBuilder #21 comment 7727431382](https://github.com/TrentBest/StoryBuilder/issues/21#issuecomment-7727431382); no competing IDs are created here.
 
 No public Pages deployment, merge, release, or `master` mutation is claimed.
+
+
+## Fresh-process recovery proof — exact-head evidence — 2026-12-15
+
+The project-history test now goes one step beyond concurrent writers: after two independent writer processes compete at the same head, a third process starts only after both writers have exited. The new reader constructs a fresh `FileCreatorProjectRepository`, reads the aggregate from disk, and verifies `Found`, head revision 2, and the contiguous revisions `1,2`. This proves a fresh process can reopen the completed local history on the GitHub-hosted Linux runner. It does not simulate a process being killed during a write, an OS crash, power loss, or a different filesystem/provider.
+
+Source: [ed79467](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/ed79467c49cd4e455e2fe0b162ecb203915dbea2). Exact-head validation:
+- [CreatorNetwork CI #49490716807](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49490716807): 93 contract/authoring/Node tests and 8 Profiles integration tests passed; museum consumer, independent publisher/consumer through the local Node, and benchmark build passed with zero warnings/errors.
+- [Sith Policy #49490716742](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49490716742): passed.
+- [Pages artifact #49490717074](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49490717074): build/provenance/asset validation passed; deploy skipped by the manual gate.
+- [CiAi evidence #49490716667](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49490716667): exact-commit observation and report schema validation passed.
+
+The latest StoryBuilder handoff remains [issue #21 comment 7727554336](https://github.com/TrentBest/StoryBuilder/issues/21#issuecomment-7727554336). The canonical Creator Exchange destination, placement/route, authored place/scene/revision/beat identities, and return passage remain StoryBuilder-owned decisions. CreatorNetwork consumes those identities and does not create parallel canon.
