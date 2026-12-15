@@ -122,6 +122,67 @@ public sealed class FileCreatorProjectRepositoryTests
     }
 
     [Fact]
+    public async Task CommitRemovesAbandonedTemporaryAggregateAfterInterruptedWrite()
+    {
+        using var directory = new TemporaryDirectory();
+        var assets = new AvailableAssets("asset:source", "asset:final");
+        var repository = new FileCreatorProjectRepository(directory.Path, assets);
+        await repository.CommitAsync(new CreatorProjectCommitRequest(
+            "owner:one", "attempt:create", null, Revision("project:one", 1, null, "asset:source")));
+
+        string aggregatePath = Directory.GetFiles(directory.Path, "*.project.json").Single();
+        string abandonedTemporary = aggregatePath + ".interrupted.tmp";
+        await File.WriteAllTextAsync(abandonedTemporary, "incomplete aggregate bytes");
+
+        CreatorProjectReadResult beforeRecovery = await repository.ReadAsync("owner:one", "project:one");
+        Assert.Equal(CreatorProjectReadStatus.Found, beforeRecovery.Status);
+        Assert.True(File.Exists(abandonedTemporary));
+
+        CreatorProjectCommitResult appended = await repository.CommitAsync(new CreatorProjectCommitRequest(
+            "owner:one", "attempt:append", 1, Revision("project:one", 2, 1, "asset:final")));
+
+        Assert.Equal(CreatorProjectCommitStatus.Committed, appended.Status);
+        Assert.False(File.Exists(abandonedTemporary));
+        CreatorProjectReadResult history = await repository.ReadAsync("owner:one", "project:one");
+        Assert.Equal(new long[] { 1, 2 }, history.Revisions.Select(revision => revision.Revision));
+    }
+
+    [Fact]
+    public async Task NewWriterRecoversExclusiveLeaseAfterHolderProcessIsTerminated()
+    {
+        using var directory = new TemporaryDirectory();
+        var assets = new AvailableAssets("asset:source", "asset:final");
+        var repository = new FileCreatorProjectRepository(directory.Path, assets);
+        await repository.CommitAsync(new CreatorProjectCommitRequest(
+            "owner:one", "attempt:create", null, Revision("project:one", 1, null, "asset:source")));
+
+        string aggregatePath = Directory.GetFiles(directory.Path, "*.project.json").Single();
+        string readyPath = System.IO.Path.Combine(directory.Path, "holder.ready");
+        using Process holder = StartChildProcessLock(aggregatePath + ".lock", readyPath);
+        Task<string> output = holder.StandardOutput.ReadToEndAsync();
+        Task<string> error = holder.StandardError.ReadToEndAsync();
+
+        for (int attempt = 0; attempt < 200 && !File.Exists(readyPath); attempt++)
+            await Task.Delay(TimeSpan.FromMilliseconds(25));
+
+        if (!File.Exists(readyPath))
+        {
+            string[] diagnostics = await Task.WhenAll(output, error);
+            Assert.Fail($"Lock-holder process did not acquire its lease. stdout: {diagnostics[0]} stderr: {diagnostics[1]}");
+        }
+
+        holder.Kill(entireProcessTree: true);
+        await holder.WaitForExitAsync();
+        await Task.WhenAll(output, error);
+
+        CreatorProjectCommitResult appended = await repository.CommitAsync(new CreatorProjectCommitRequest(
+            "owner:one", "attempt:after-termination", 1, Revision("project:one", 2, 1, "asset:final")));
+        Assert.Equal(CreatorProjectCommitStatus.Committed, appended.Status);
+        CreatorProjectReadResult history = await repository.ReadAsync("owner:one", "project:one");
+        Assert.Equal(new long[] { 1, 2 }, history.Revisions.Select(revision => revision.Revision));
+    }
+
+    [Fact]
     public async Task ChildProcessCommitWorker()
     {
         string? directory = Environment.GetEnvironmentVariable("CREATOR_PROJECT_PROCESS_DIR");
@@ -153,6 +214,46 @@ public sealed class FileCreatorProjectRepositoryTests
         CreatorProjectReadResult history = await repository.ReadAsync("owner:one", "project:one");
         string revisions = string.Join(",", history.Revisions.Select(revision => revision.Revision));
         await File.WriteAllTextAsync(resultPath, $"{history.Status}|{history.HeadRevision}|{revisions}");
+    }
+
+    [Fact]
+    public async Task ChildProcessLockHolderWorker()
+    {
+        string? lockPath = Environment.GetEnvironmentVariable("CREATOR_PROJECT_PROCESS_LOCK_PATH");
+        if (string.IsNullOrWhiteSpace(lockPath))
+            return;
+
+        string readyPath = Environment.GetEnvironmentVariable("CREATOR_PROJECT_PROCESS_LOCK_READY")
+            ?? throw new InvalidOperationException("Lock-holder ready path is missing.");
+        await using var lease = new FileStream(
+            lockPath, FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None, 1, FileOptions.Asynchronous);
+        await File.WriteAllTextAsync(readyPath, "locked");
+        await Task.Delay(Timeout.InfiniteTimeSpan);
+    }
+
+    private static Process StartChildProcessLock(string lockPath, string readyPath)
+    {
+        string project = FindTestProjectPath();
+        string configuration = new DirectoryInfo(AppContext.BaseDirectory).Parent?.Name
+            ?? throw new InvalidOperationException("Unable to determine the active test build configuration.");
+        var start = new ProcessStartInfo("dotnet")
+        {
+            UseShellExecute = false,
+            RedirectStandardOutput = true,
+            RedirectStandardError = true
+        };
+        start.ArgumentList.Add("test");
+        start.ArgumentList.Add(project);
+        start.ArgumentList.Add("--configuration");
+        start.ArgumentList.Add(configuration);
+        start.ArgumentList.Add("--no-build");
+        start.ArgumentList.Add("--no-restore");
+        start.ArgumentList.Add("--filter");
+        start.ArgumentList.Add("FullyQualifiedName~ChildProcessLockHolderWorker");
+        start.Environment["CREATOR_PROJECT_PROCESS_LOCK_PATH"] = lockPath;
+        start.Environment["CREATOR_PROJECT_PROCESS_LOCK_READY"] = readyPath;
+        return Process.Start(start)
+            ?? throw new InvalidOperationException("Unable to start independent lock-holder process.");
     }
 
     private static Process StartChildProcessRead(string directory, string resultPath)
