@@ -1104,3 +1104,17 @@ The current `development` source `489becaa3999cc3c78f5925ac53157a3a0d42056` comp
 The uploaded `github-pages` artifact (ID `16829022461`, 41,615 bytes) was built from this exact source and has SHA-256 `bd87bb40c9ef5c966f2a7c676ca42a8c02777e9b5e7cd17416eca45382464f9d`. It expires 2026-12-16 00:46:40 UTC.
 
 This checkpoint changes validation evidence, not the product capability boundary. The Creator Exchange Pages experience remains a prototype; the project-revision contract is not yet persisted/exposed by Creator Node or connected to a complete editor. The local Node remains loopback-only and unauthenticated. The museum publisher/consumer exercise demonstrates evidence round-trip through one Creator Node implementation, not independent-provider federation or export/import. The next implementation slice still requires a verified first-party editing capability and a jointly designed project store, authorization boundary, immutable revision history, and recovery semantics. StoryBuilder remains the authority for canonical destination, scene, beat, map, and visitor-route identities.
+
+
+## Exact-head documentation checkpoint — 2026-12-15 00:53 UTC
+
+The documentation checkpoint is `5d732cb4c307d79159b4b35d364c757f5749aacf` on `development`. All four workflows for this exact commit completed successfully:
+
+- [CreatorNetwork CI #49433067326](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49433067326): .NET 10 contracts/authoring/Node tests, Profiles integration, museum consumer, independent-process publisher/consumer through Creator Node, and benchmark build passed. Manual BenchmarkDotNet execution was skipped.
+- [Sith Policy #49433067433](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49433067433): passed.
+- [CiAi evidence #49433067437](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49433067437): pinned observer build, exact-commit onboarding, observation, report identity/schema validation, and evidence upload passed.
+- [Pages artifact #49433068103](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49433068103): static showcase assembly, exact-source provenance, required-page/local-asset validation, Pages configuration, and artifact upload passed. The deploy job was skipped by the manual publication gate.
+
+This verifies the documentation-only checkpoint; it does not turn the prototype into a complete creator studio. The project-revision contract remains unpersisted and unexposed by Creator Node; the Node remains unauthenticated and loopback-only; the museum proof remains one provider implementation, not independent-provider federation/export-import. The first-creator proof remains Hermit's bounded text tutorial handoff, not completed video/audio/3D editing. StoryBuilder #21 remains the authority for Creator Exchange destination, route, place/scene/revision/beat identities, map placement, and authored visitor journey; no such canonical assignment has been observed.
+
+No public Pages deployment occurred: the deploy job was skipped. No merge, release, package publication, `master` mutation, branch deletion, or credential change was performed.
