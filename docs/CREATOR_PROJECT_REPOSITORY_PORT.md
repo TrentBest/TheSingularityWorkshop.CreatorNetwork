@@ -1,6 +1,6 @@
 # Creator project repository port
 
-**Status:** implemented host-neutral contract; no durable project-store adapter or project HTTP routes are implemented.
+**Status:** implemented host-neutral contract and durable local file-backed adapter with deterministic recovery/concurrency tests; no project HTTP routes, remote hosting, or production authorization are implemented.
 
 ## Purpose
 
@@ -27,11 +27,11 @@ The owner scope is not the portable `CreatorIdentity`. The host authenticates th
 5. On read, validate the entire contiguous history and receipt-to-revision relationships. Corrupt history fails closed; it is never silently truncated or repaired.
 6. Keep storage concurrency tokens separate from the creator-visible revision number.
 
-Atomicity must hold across processes/instances, not merely under an in-process lock. The interface contract does not claim that a particular storage adapter already satisfies this requirement.
+The `FileCreatorProjectRepository` adapter stores one owner/project aggregate per hashed file and uses an exclusive lock file to serialize writers across repository instances sharing the same local filesystem. It validates the full history and receipt fingerprints on read, persists the revision and receipt together in one JSON aggregate, flushes the temporary file before atomic replacement, and reports missing assets without rewriting history. This is a local durable adapter—not a database, distributed lock, remote multi-host consistency guarantee, backup system, or production authorization boundary. Filesystem and deployment-specific durability still require operational validation.
 
 ## Verification
 
-`tests/CreatorNetwork.Contracts.Tests/CreatorProjectRepositoryContractTests.cs` contains deterministic contract tests backed by a deliberately in-memory test adapter. They specify:
+`tests/CreatorNetwork.Contracts.Tests/CreatorProjectRepositoryContractTests.cs` contains deterministic in-memory port-contract tests. `FileCreatorProjectRepositoryTests.cs` exercises persistence across adapter recreation, idempotent retry, two-instance writer contention, owner isolation, missing assets, attempt-ID misuse, and fail-closed corruption handling. They specify:
 
 - create-only revision 1 and exact-parent append;
 - stale concurrent-writer conflict with no duplicate head advancement;
@@ -41,7 +41,7 @@ Atomicity must hold across processes/instances, not merely under an in-process l
 - invalid revision rejection; and
 - project-history preservation when a later publication operation fails.
 
-These tests exercise the port semantics using a test adapter. They are not evidence of durable storage, cross-process atomicity, production authorization, or crash recovery.
+The in-memory tests specify the port semantics. The file-adapter tests exercise local filesystem persistence and inter-instance lock behavior; they do not establish power-loss guarantees on every filesystem, multi-host/distributed atomicity, production authorization, backups, or a remote service.
 
 ## Next implementation gate
 
