@@ -1,7 +1,7 @@
 # StoryBuilder Pages and Workshop narrative alignment
 
 **Review date:** 2026-12-15  
-**CreatorNetwork current Studio/Pages evidence source:** [`06ab4db06630f4fbd536345708f3817b923b5ad6`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/06ab4db06630f4fbd536345708f3817b923b5ad6)  
+**CreatorNetwork current Studio/Pages evidence source:** [`85572115e120f475c6ce81a3bef43c0ba94282f0`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/85572115e120f475c6ce81a3bef43c0ba94282f0)  
 **Latest Economy discovery-reference contract:** [`f9a0ecb044367c6efebc746ca6845c67df890b0b`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/f9a0ecb044367c6efebc746ca6845c67df890b0b)  
 **StoryBuilder source revision:** [`35090b5d57138cece08557d5c2e66ad841487bee`](https://github.com/TrentBest/StoryBuilder/tree/35090b5d57138cece08557d5c2e66ad841487bee)  
 **Coordination:** [StoryBuilder #26 — shared diegetic Pages language](https://github.com/TrentBest/StoryBuilder/issues/26), [StoryBuilder #21 — unified Workshop universe](https://github.com/TrentBest/StoryBuilder/issues/21), [CreatorNetwork #7 — domain/trust gate](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/issues/7)
@@ -626,3 +626,16 @@ Exact source/test checkpoint [f9a0ecb](https://github.com/TrentBest/TheSingulari
 - [CiAi evidence #49494822428](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49494822428): exact-commit observation and report identity/schema validation passed.
 
 **StoryBuilder decision still needed:** Economy's issue #36 proposes a creator-owned small shop/studio storefront, while CreatorNetwork proposes the Creator Exchange as an optional discovery threshold. Please assign or explicitly defer whether the Creator's Shop is a distinct canonical destination or a nested place/scene within the Creator Exchange journey, with the relevant destination/place/scene/revision/beat/map/return identities. Neither repository will mint narrative IDs or edit the shared register. The domain proposal is not StoryBuilder canon.
+
+
+## Creator shop Pages manifestation — 2026-12-15
+
+The Creator Exchange portal now gives the Economy handoff a visible, maturity-labeled place in the existing Exchange floor:
+
+- The ownership rail adds **06 / Optional Shop**, explaining that Economy owns canonical shop/product/variant/offer identities and CreatorNetwork offers only a discovery pointer.
+- The typed-resource observatory adds a fourth **Creator Shop** selector with a fixed illustrative GUID, creator-shop-catalog resource kind, v1 media type, no pinned catalog revision/digest, and an untrusted creator-selected origin hint.
+- The static exhibit explicitly says it does not contact a repository or shop host and does not mirror catalog data or enable checkout.
+
+This is an explanatory contract visualization, not a live shop directory or storefront. Source checkpoint [85572115](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/85572115e120f475c6ce81a3bef43c0ba94282f0) passed CreatorNetwork CI [#49496876845](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49496876845) (99 contract/authoring/Node + 8 Profiles tests, zero warnings/errors), Sith [#49496876833](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49496876833), Pages artifact [#49496877359](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49496877359; deploy skipped), and CiAi [#49496876797](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49496876797).
+
+The StoryBuilder-owned narrative choice remains open: should **The Creator's Shop / Studio Storefront** be a distinct canonical destination or a nested place/scene within the Creator Exchange passage? Please assign or explicitly defer that relationship and the corresponding canonical destination/place/scene/revision/beat/map/return identities. CreatorNetwork and Economy will consume the authored decision and will not mint competing IDs.
