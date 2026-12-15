@@ -91,10 +91,17 @@ public sealed class FileCreatorProjectRepositoryTests
         using Process left = StartChildProcessCommit(directory.Path, "attempt:left", leftResult);
         using Process right = StartChildProcessCommit(directory.Path, "attempt:right", rightResult);
 
+        Task<string> leftOutput = left.StandardOutput.ReadToEndAsync();
+        Task<string> leftError = left.StandardError.ReadToEndAsync();
+        Task<string> rightOutput = right.StandardOutput.ReadToEndAsync();
+        Task<string> rightError = right.StandardError.ReadToEndAsync();
         await Task.WhenAll(left.WaitForExitAsync(), right.WaitForExitAsync());
+        string[] diagnostics = await Task.WhenAll(leftOutput, leftError, rightOutput, rightError);
 
-        Assert.True(left.ExitCode == 0, $"Left child process failed with exit code {left.ExitCode}.");
-        Assert.True(right.ExitCode == 0, $"Right child process failed with exit code {right.ExitCode}.");
+        Assert.True(left.ExitCode == 0,
+            $"Left child process failed with exit code {left.ExitCode}. stdout: {diagnostics[0]} stderr: {diagnostics[1]}");
+        Assert.True(right.ExitCode == 0,
+            $"Right child process failed with exit code {right.ExitCode}. stdout: {diagnostics[2]} stderr: {diagnostics[3]}");
         string[] outcomes = await Task.WhenAll(
             File.ReadAllTextAsync(leftResult), File.ReadAllTextAsync(rightResult));
         Assert.Single(outcomes, outcome => outcome == CreatorProjectCommitStatus.Committed.ToString());
@@ -125,12 +132,18 @@ public sealed class FileCreatorProjectRepositoryTests
     private static Process StartChildProcessCommit(string directory, string attempt, string resultPath)
     {
         string project = FindTestProjectPath();
+        string configuration = new DirectoryInfo(AppContext.BaseDirectory).Parent?.Name
+            ?? throw new InvalidOperationException("Unable to determine the active test build configuration.");
         var start = new ProcessStartInfo("dotnet")
         {
-            UseShellExecute = false
+            UseShellExecute = false,
+            RedirectStandardOutput = true,
+            RedirectStandardError = true
         };
         start.ArgumentList.Add("test");
         start.ArgumentList.Add(project);
+        start.ArgumentList.Add("--configuration");
+        start.ArgumentList.Add(configuration);
         start.ArgumentList.Add("--no-build");
         start.ArgumentList.Add("--no-restore");
         start.ArgumentList.Add("--filter");
