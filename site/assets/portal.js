@@ -72,6 +72,15 @@
       digest: "SHA-256 · finalized descriptor",
       origin: "Creator-selected provider",
       action: "Bind the publication reference to the provider's finalized descriptor by ID, media type, byte length, and digest before the manifest is committed."
+    },
+    shop: {
+      label: "ECONOMY CREATOR SHOP",
+      id: "4d92a1c8-0f67-4b31-9e52-7c6a0d2f8135",
+      kind: "creator-shop-catalog",
+      version: "Catalog schema v1 · no snapshot revision",
+      digest: "Not pinned · discovery pointer only",
+      origin: "Creator-selected shop origin · untrusted hint",
+      action: "Resolve the canonical Economy shop GUID at the creator-selected origin under host policy. Economy owns the catalog, products, variants, and offers. This pointer does not copy catalog data or authorize checkout, stock mutation, payment, or fulfillment."
     }
   };
   const resourceButtons = [...document.querySelectorAll("[data-resource]")];
