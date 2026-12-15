@@ -78,7 +78,8 @@ The local `FileCreatorProjectRepository` adapter now demonstrates, in the reposi
 4. Owner/project isolation using an opaque owner scope supplied by the caller.
 5. Immutable contiguous revision history and exact-parent validation on read.
 6. Corruption rejection without silent truncation or history rewriting.
-7. Explicit incomplete status for unavailable referenced assets.\n8. A separate reader process can reopen and validate the committed two-revision history after both competing writer processes exit.
+7. Explicit incomplete status for unavailable referenced assets.
+8. A separate reader process can reopen and validate the committed two-revision history after both competing writer processes exit.
 
 The exact-head CI now verifies same-process instance contention and independent-process competing writers on GitHub's Linux runner; after both child writer processes exit, a newly started reader process reopens the repository and verifies the persisted two-revision history. This is process-level evidence on that runner's local filesystem, not a portability or crash-durability guarantee. Remaining Gate A work is abrupt termination during a write, operational validation on the intended desktop/deployment filesystems, and integration behind a trusted host that authenticates the caller, resolves the owner scope, and supplies the finalized-asset availability provider. No database or remote storage provider is selected by this inventory.
 
