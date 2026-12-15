@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using CreatorNetwork.Authoring;
 using CreatorNetwork.Contracts;
 using Xunit;
@@ -73,6 +74,85 @@ public sealed class FileCreatorProjectRepositoryTests
         Assert.Single(results, result => result.Status == CreatorProjectCommitStatus.Conflict);
         CreatorProjectReadResult history = await first.ReadAsync("owner:one", "project:one");
         Assert.Equal(new long[] { 1, 2 }, history.Revisions.Select(revision => revision.Revision));
+    }
+
+
+    [Fact]
+    public async Task IndependentProcessesSerializeConcurrentWritersAtTheSameHead()
+    {
+        using var directory = new TemporaryDirectory();
+        var assets = new AvailableAssets("asset:source", "asset:final");
+        var repository = new FileCreatorProjectRepository(directory.Path, assets);
+        await repository.CommitAsync(new CreatorProjectCommitRequest(
+            "owner:one", "attempt:create", null, Revision("project:one", 1, null, "asset:source")));
+
+        string leftResult = System.IO.Path.Combine(directory.Path, "left.result");
+        string rightResult = System.IO.Path.Combine(directory.Path, "right.result");
+        using Process left = StartChildProcessCommit(directory.Path, "attempt:left", leftResult);
+        using Process right = StartChildProcessCommit(directory.Path, "attempt:right", rightResult);
+
+        await Task.WhenAll(left.WaitForExitAsync(), right.WaitForExitAsync());
+
+        Assert.True(left.ExitCode == 0, $"Left child process failed with exit code {left.ExitCode}.");
+        Assert.True(right.ExitCode == 0, $"Right child process failed with exit code {right.ExitCode}.");
+        string[] outcomes = await Task.WhenAll(
+            File.ReadAllTextAsync(leftResult), File.ReadAllTextAsync(rightResult));
+        Assert.Single(outcomes, outcome => outcome == CreatorProjectCommitStatus.Committed.ToString());
+        Assert.Single(outcomes, outcome => outcome == CreatorProjectCommitStatus.Conflict.ToString());
+
+        CreatorProjectReadResult history = await repository.ReadAsync("owner:one", "project:one");
+        Assert.Equal(new long[] { 1, 2 }, history.Revisions.Select(revision => revision.Revision));
+    }
+
+    [Fact]
+    public async Task ChildProcessCommitWorker()
+    {
+        string? directory = Environment.GetEnvironmentVariable("CREATOR_PROJECT_PROCESS_DIR");
+        if (string.IsNullOrWhiteSpace(directory))
+            return;
+
+        string attempt = Environment.GetEnvironmentVariable("CREATOR_PROJECT_PROCESS_ATTEMPT")
+            ?? throw new InvalidOperationException("Child process attempt ID is missing.");
+        string resultPath = Environment.GetEnvironmentVariable("CREATOR_PROJECT_PROCESS_RESULT")
+            ?? throw new InvalidOperationException("Child process result path is missing.");
+        var repository = new FileCreatorProjectRepository(
+            directory, new AvailableAssets("asset:source", "asset:final"));
+        CreatorProjectCommitResult result = await repository.CommitAsync(new CreatorProjectCommitRequest(
+            "owner:one", attempt, 1, Revision("project:one", 2, 1, "asset:final")));
+        await File.WriteAllTextAsync(resultPath, result.Status.ToString());
+    }
+
+    private static Process StartChildProcessCommit(string directory, string attempt, string resultPath)
+    {
+        string project = FindTestProjectPath();
+        var start = new ProcessStartInfo("dotnet")
+        {
+            UseShellExecute = false
+        };
+        start.ArgumentList.Add("test");
+        start.ArgumentList.Add(project);
+        start.ArgumentList.Add("--no-build");
+        start.ArgumentList.Add("--no-restore");
+        start.ArgumentList.Add("--filter");
+        start.ArgumentList.Add("FullyQualifiedName~ChildProcessCommitWorker");
+        start.Environment["CREATOR_PROJECT_PROCESS_DIR"] = directory;
+        start.Environment["CREATOR_PROJECT_PROCESS_ATTEMPT"] = attempt;
+        start.Environment["CREATOR_PROJECT_PROCESS_RESULT"] = resultPath;
+        return Process.Start(start)
+            ?? throw new InvalidOperationException("Unable to start independent repository writer process.");
+    }
+
+    private static string FindTestProjectPath()
+    {
+        for (DirectoryInfo? current = new(AppContext.BaseDirectory); current is not null; current = current.Parent)
+        {
+            string candidate = System.IO.Path.Combine(
+                current.FullName, "CreatorNetwork.Contracts.Tests.csproj");
+            if (File.Exists(candidate))
+                return candidate;
+        }
+
+        throw new FileNotFoundException("Unable to locate the CreatorNetwork contract test project.");
     }
 
     [Fact]
