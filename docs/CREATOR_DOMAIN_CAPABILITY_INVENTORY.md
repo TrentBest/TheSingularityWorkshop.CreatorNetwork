@@ -1,7 +1,7 @@
 # CreatorNetwork capability inventory — implementation truth
 
 **Review date:** 2026-12-15  
-**Reviewed source:** [development `87148a547f195ee3ba5a275ae591486a549a9a90`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/87148a547f195ee3ba5a275ae591486a549a9a90)  
+**Reviewed source:** [development `096ecd2b8aeff1959592bdbd4766c8eaef2a8651`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/096ecd2b8aeff1959592bdbd4766c8eaef2a8651)  
 **Purpose:** current, source-grounded inventory for [CreatorNetwork issue #7](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/issues/7). This supplements—not replaces—the [ecosystem contract audit](ECOSYSTEM_CONTRACT_AUDIT.md), [domain review](DOMAIN_REVIEW.md), and [project repository design](CREATOR_PROJECT_REPOSITORY_DESIGN.md).
 
 This document uses four evidence labels:
@@ -48,7 +48,7 @@ Specialist engines remain with their owning Workshop repositories. CreatorNetwor
 
 ### Explicitly not promoted to production claims
 
-- The local `FileCreatorProjectRepository` is durable filesystem persistence within its tested environment; it is not a distributed or multi-host store, backup service, production authorization boundary, or target-filesystem power-loss guarantee.
+- The local `FileCreatorProjectRepository` is durable filesystem persistence within its tested environment; it is not a distributed or multi-host store, backup service, production authorization boundary, or target-filesystem power-loss guarantee. Independent-process contention and post-process read-back are now tested on the GitHub-hosted Linux local filesystem only; this does not establish behavior on the intended Windows desktop/deployment filesystems, network shares, or after abrupt power loss.
 - The publication store's process-local coordination is not a multi-process project commit protocol.
 - The local Node's loopback policy is not suitable for remote exposure or private-content hosting.
 - A digest proves byte integrity, not creator identity, ownership, permission, safety, or legal rights.
@@ -80,7 +80,7 @@ The local `FileCreatorProjectRepository` adapter now demonstrates, in the reposi
 6. Corruption rejection without silent truncation or history rewriting.
 7. Explicit incomplete status for unavailable referenced assets.
 
-The exact-head CI verifies this adapter on GitHub's Linux runner. It does not establish independent-process behavior, power-loss durability, or behavior on the intended desktop/deployment filesystems. The next gate is independent-process contention/restart testing and operational validation on the target filesystem, then integration behind a trusted host that authenticates the caller, resolves the owner scope, and supplies the finalized-asset availability provider. No database or remote storage provider is selected by this inventory.
+The exact-head CI now verifies same-process instance contention and independent-process competing writers on GitHub's Linux runner; after both child processes exit, the parent process reads the persisted history and confirms one commit and one compare-and-swap conflict. This is process-level evidence on that runner's local filesystem, not a portability or crash-durability guarantee. Remaining Gate A work is abrupt-process/crash recovery, operational validation on the intended desktop/deployment filesystems, and integration behind a trusted host that authenticates the caller, resolves the owner scope, and supplies the finalized-asset availability provider. No database or remote storage provider is selected by this inventory.
 
 ### Gate B — one real edit operation
 
