@@ -15,7 +15,7 @@ The first project-revision contract is modality-neutral. It does not encode vide
 
 - **Project ID:** stable logical identity across immutable revisions and provider migration.
 - **Creator:** identity assertion associated with the snapshot; the trusted host still verifies identity and authority.
-- **Revision / parent revision:** positive revision number and optional lower parent revision.
+- **Revision / parent revision:** positive revision number; revision 1 has no parent, and every later revision must identify exactly the immediately preceding revision.
 - **Assets:** source, intermediate, and finalized asset references present in the immutable snapshot.
 - **Operations:** ordered declarations with operation identity/kind, actor, UTC time, exact input/output asset IDs, tool capability ID, and optional tool version.
 
@@ -34,7 +34,7 @@ The project contract is not an editor, timeline engine, codec, renderer, executi
 
 ## Current implementation boundary
 
-The contract and structural validator are implemented with focused tests for a multimodal source-to-output lineage, immutable collection snapshots, dangling references, duplicate identities, invalid parent revision, and null input. It is not yet persisted by Creator Node, exposed over HTTP, connected to a project editor, or integrated with export/import. Do not describe the full creator studio as implemented on the strength of this contract alone.
+The contract and structural validator are implemented with focused tests for a multimodal source-to-output lineage, immutable collection snapshots, dangling references, duplicate identities, invalid, missing, and non-adjacent parent revisions, and null input. It is not yet persisted by Creator Node, exposed over HTTP, connected to a project editor, or integrated with export/import. Do not describe the full creator studio as implemented on the strength of this contract alone.
 
 ## Next vertical slice
 
