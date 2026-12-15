@@ -2,6 +2,7 @@
 
 **Review date:** 2026-12-15  
 **CreatorNetwork current Studio/Pages evidence source:** [`06ab4db06630f4fbd536345708f3817b923b5ad6`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/06ab4db06630f4fbd536345708f3817b923b5ad6)  
+**Latest Economy discovery-reference contract:** [`f9a0ecb044367c6efebc746ca6845c67df890b0b`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/f9a0ecb044367c6efebc746ca6845c67df890b0b)  
 **StoryBuilder source revision:** [`35090b5d57138cece08557d5c2e66ad841487bee`](https://github.com/TrentBest/StoryBuilder/tree/35090b5d57138cece08557d5c2e66ad841487bee)  
 **Coordination:** [StoryBuilder #26 — shared diegetic Pages language](https://github.com/TrentBest/StoryBuilder/issues/26), [StoryBuilder #21 — unified Workshop universe](https://github.com/TrentBest/StoryBuilder/issues/21), [CreatorNetwork #7 — domain/trust gate](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/issues/7)
 
@@ -606,3 +607,22 @@ These tests establish OS lock release after process termination and cleanup of a
 The latest Creator Exchange handoff remains [StoryBuilder #21 comment 7727721583](https://github.com/TrentBest/StoryBuilder/issues/21#issuecomment-7727721583). StoryBuilder remains the sole owner of the canonical destination, placement/route, authored place/scene/revision/beat identities, and return passage. CreatorNetwork will consume the assigned identities and will not create a parallel destination or route. No new StoryBuilder assignment/deferral is recorded in the inspected latest comments.
 
 The Creator Exchange visitor concept remains source work → specialist-owned authoring → immutable project history → finalized publication proof → optional outward distribution. This is a CreatorNetwork domain proposal, not StoryBuilder-authored canon. The Pages artifact is not a public deployment.
+
+
+## Economy creator-shop discovery seam — exact-head evidence — 2026-12-15
+
+The creator-commerce overlap is now represented by a narrow typed reference, not a second shop system.
+
+**Economy owns:** canonical `EconomyShop`, `CommerceItem`, variants, `MarketplaceOffer`, immutable shop snapshots, schema-v1 deterministic `CreatorShopCatalog` export/import, and the optional `ShopConnectors` companion. The current connector identity map and native catalog source are in-memory. Economy does not yet provide durable catalog hosting, a production storefront, checkout, payment, inventory mutation, order lifecycle, or fulfillment. See [Economy #36](https://github.com/TrentBest/TheSingularityWorkshop.Economy/issues/36) and its [catalog contract](https://github.com/TrentBest/TheSingularityWorkshop.Economy/blob/development/docs/CREATOR_SHOP_CATALOG_CONTRACT.md).
+
+**CreatorNetwork's contribution:** [`ContentReference.ForCreatorShopCatalog`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/blob/development/src/CreatorNetwork.Contracts/ContentReference.cs) carries the canonical Economy shop GUID, the Economy creator-shop-catalog v1 media type, and a creator-selected origin URI. The publication validator checks the canonical shop identity, expected media type, and required origin. The URI remains an untrusted location hint. The pointer neither copies the catalog nor proves shop ownership, stock, price, checkout authority, payment, or fulfillment.
+
+This avoids a dependency from Economy core to CreatorNetwork and avoids duplicating Economy's product, variant, offer, or catalog models. CreatorNetwork remains an optional publication/discovery path; Experiences and the selected host own storefront presentation and interaction. The new reference contract is not yet a live shop directory, catalog synchronization client, or storefront renderer.
+
+Exact source/test checkpoint [f9a0ecb](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/f9a0ecb044367c6efebc746ca6845c67df890b0b) passed all four exact-head workflows:
+- [CreatorNetwork CI #49494822338](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49494822338): 99 contract/authoring/Node tests and 8 Profiles integration tests passed; museum consumer, independent publisher/consumer through the local Node, and benchmark build passed with zero warnings/errors.
+- [Sith Policy #49494822332](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49494822332): passed.
+- [Pages artifact #49494822680](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49494822680): build/provenance/asset validation passed; deployment skipped by the manual gate.
+- [CiAi evidence #49494822428](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49494822428): exact-commit observation and report identity/schema validation passed.
+
+**StoryBuilder decision still needed:** Economy's issue #36 proposes a creator-owned small shop/studio storefront, while CreatorNetwork proposes the Creator Exchange as an optional discovery threshold. Please assign or explicitly defer whether the Creator's Shop is a distinct canonical destination or a nested place/scene within the Creator Exchange journey, with the relevant destination/place/scene/revision/beat/map/return identities. Neither repository will mint narrative IDs or edit the shared register. The domain proposal is not StoryBuilder canon.
