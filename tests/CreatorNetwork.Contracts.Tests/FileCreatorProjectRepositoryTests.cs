@@ -168,7 +168,8 @@ public sealed class FileCreatorProjectRepositoryTests
         if (!File.Exists(readyPath))
         {
             string[] diagnostics = await Task.WhenAll(output, error);
-            Assert.Fail($"Lock-holder process did not acquire its lease. stdout: {diagnostics[0]} stderr: {diagnostics[1]}");
+            throw new InvalidOperationException(
+                $"Lock-holder process did not acquire its lease. stdout: {diagnostics[0]} stderr: {diagnostics[1]}");
         }
 
         holder.Kill(entireProcessTree: true);
