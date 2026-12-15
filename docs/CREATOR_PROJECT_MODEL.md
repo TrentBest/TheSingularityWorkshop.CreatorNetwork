@@ -34,7 +34,7 @@ The project contract is not an editor, timeline engine, codec, renderer, executi
 
 ## Current implementation boundary
 
-The contract and structural validator are implemented with focused tests for a multimodal source-to-output lineage, immutable collection snapshots, dangling references, duplicate identities, invalid, missing, and non-adjacent parent revisions, and null input. It is not yet persisted by Creator Node, exposed over HTTP, connected to a project editor, or integrated with export/import. Do not describe the full creator studio as implemented on the strength of this contract alone.
+The contract and structural validator are implemented with focused tests for a multimodal source-to-output lineage, immutable collection snapshots, dangling references, duplicate identities, invalid, missing, and non-adjacent parent revisions, and null input. A host-neutral [project repository port](CREATOR_PROJECT_REPOSITORY_PORT.md) now defines owner-scoped create/append, compare-and-swap, idempotent commit receipts, history reads, and explicit missing-asset status; deterministic tests use an in-memory test adapter. No durable project-store adapter, crash-recovery proof, project HTTP route, project editor, or export/import workflow is implemented. Do not describe the full creator studio as implemented on the strength of these contracts alone.
 
 ## Next vertical slice
 
