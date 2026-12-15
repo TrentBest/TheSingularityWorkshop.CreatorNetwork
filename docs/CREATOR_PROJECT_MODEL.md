@@ -34,14 +34,14 @@ The project contract is not an editor, timeline engine, codec, renderer, executi
 
 ## Current implementation boundary
 
-The contract and structural validator are implemented with focused tests for a multimodal source-to-output lineage, immutable collection snapshots, dangling references, duplicate identities, invalid, missing, and non-adjacent parent revisions, and null input. A host-neutral [project repository port](CREATOR_PROJECT_REPOSITORY_PORT.md) now defines owner-scoped create/append, compare-and-swap, idempotent commit receipts, history reads, and explicit missing-asset status; deterministic tests use an in-memory test adapter. No durable project-store adapter, crash-recovery proof, project HTTP route, project editor, or export/import workflow is implemented. Do not describe the full creator studio as implemented on the strength of these contracts alone.
+The contract and structural validator are implemented with focused tests for multimodal source-to-output lineage, immutable collection snapshots, dangling references, duplicate identities, invalid or non-adjacent parent revisions, and null input. The host-neutral [project repository port](CREATOR_PROJECT_REPOSITORY_PORT.md) defines owner-scoped create/append, exact-head compare-and-swap, idempotent commit receipts, history reads, and explicit missing-asset status. `FileCreatorProjectRepository` now provides durable local filesystem persistence: one hashed owner/project aggregate contains immutable revisions and commit receipts, an exclusive lock file serializes writers sharing the filesystem, and atomic replacement publishes the aggregate. Tests cover adapter recreation/replay, competing repository instances, owner isolation, missing assets, attempt-ID misuse, and corruption rejection. This does not establish power-loss guarantees on every target filesystem, multi-host consistency, backups, a trusted host, project HTTP routes, a connected editor, or export/import. Do not describe the full creator studio as implemented on the strength of these contracts alone.
 
 ## Next vertical slice
 
-1. A trusted host creates an initial project revision referencing a source asset.
-2. A first-party editing capability produces a new finalized asset and declares exact input/output lineage.
-3. A new immutable project revision references both source and output plus the operation record.
-4. A consumer validates and displays the project revision without needing the originating editor.
-5. Tests prove source preservation, output integrity, revision advancement, and graceful handling of a missing tool or asset.
+1. Validate the local file adapter on the actual intended desktop/deployment filesystems, including independent-process contention, restart/recovery, and the documented durability boundary.
+2. Integrate the repository behind a trusted host that supplies authenticated owner scope and a finalized-asset availability provider; the repository must never derive authority from portable creator metadata.
+3. Add host-level tests proving unauthorized callers cannot select another owner scope and that missing assets remain visible as incomplete history.
+4. Select one specialist-owned authoring operation only after its current development branch exposes an executable, testable source-to-finalized-output contract.
+5. Persist the operation and exact source/output references as a new immutable project revision, then prove a separate consumer can inspect it without the originating editor.
 
 The first real modality should be selected from verified Workshop capabilities, not assumed from this generic contract.
