@@ -1,6 +1,6 @@
 # Creator project repository — persistence and recovery design
 
-**Status:** design decision record plus implemented host-neutral repository port and deterministic test adapter; no durable project-store adapter, project HTTP endpoint, remote hosting, or production authorization is claimed.
+**Status:** design decision record plus implemented host-neutral repository port, deterministic in-memory contract adapter, and durable local file-backed adapter. No project HTTP endpoint, remote hosting, distributed consistency, backup service, or production authorization is claimed.
 
 **Related contracts:** [project revision model](CREATOR_PROJECT_MODEL.md), `CreatorProjectRevision`, `CreatorProjectRevisionValidator`, the existing publication/media stores, and the [domain review](DOMAIN_REVIEW.md).
 
@@ -109,9 +109,9 @@ The existing loopback-only Creator Node's development access policy is not a sub
 
 ## 8. First implementation boundary
 
-**Checkpoint — 2026-12-15:** the host-neutral port and deterministic contract tests are now implemented in [Creator Project Repository Port](CREATOR_PROJECT_REPOSITORY_PORT.md). The tests use an in-memory test adapter and specify the semantics below; they do not prove durable storage or cross-process atomicity.
+**Checkpoint — 2026-12-15:** `FileCreatorProjectRepository` now persists each owner/project aggregate as one atomically replaced JSON document. An exclusive lock file serializes writers across repository instances sharing the local filesystem; revision snapshots and idempotency receipts are committed together. Reads validate the full linear history, receipt-to-revision identity, and candidate fingerprints. Asset availability is checked independently, and missing assets return Incomplete without rewriting history. The adapter requires an injected `ICreatorProjectAssetAvailability` provider and never derives owner scope from creator metadata.
 
-The remaining storage slice must prove:
+The file-adapter regression suite now exercises:
 
 - create-only initial revision;
 - append-only exact-parent revision;
@@ -123,7 +123,7 @@ The remaining storage slice must prove:
 - explicit incomplete status for missing referenced assets;
 - project history remains unchanged when publication subsequently fails.
 
-The adapter contract must require atomic compare-and-swap across processes/instances and durable commit before reporting success. An in-memory map is test-only. Do not label a process-local lock as multi-process atomicity.
+The file adapter's lock is local-filesystem coordination: it is not a distributed lock or multi-host consensus mechanism. Its atomic replacement and flush behavior must be validated on the actual deployment filesystem before stronger durability claims. The adapter is not yet wired to a trusted host, Creator Node HTTP route, or production authorization policy.
 
 See [Creator Project Repository Port](CREATOR_PROJECT_REPOSITORY_PORT.md) for the implemented host-neutral API and its test-only adapter boundary.
 
