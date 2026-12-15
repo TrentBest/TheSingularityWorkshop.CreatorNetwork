@@ -1,6 +1,6 @@
 # Creator project repository — persistence and recovery design
 
-**Status:** design decision record; no project repository implementation, HTTP endpoint, remote hosting, or production authorization is claimed.
+**Status:** design decision record plus implemented host-neutral repository port and deterministic test adapter; no durable project-store adapter, project HTTP endpoint, remote hosting, or production authorization is claimed.
 
 **Related contracts:** [project revision model](CREATOR_PROJECT_MODEL.md), `CreatorProjectRevision`, `CreatorProjectRevisionValidator`, the existing publication/media stores, and the [domain review](DOMAIN_REVIEW.md).
 
@@ -109,7 +109,9 @@ The existing loopback-only Creator Node's development access policy is not a sub
 
 ## 8. First implementation boundary
 
-The first code slice should be a host-neutral repository port and deterministic adapter tests, not HTTP endpoints or a new database dependency. It should prove:
+**Checkpoint — 2026-12-15:** the host-neutral port and deterministic contract tests are now implemented in [Creator Project Repository Port](CREATOR_PROJECT_REPOSITORY_PORT.md). The tests use an in-memory test adapter and specify the semantics below; they do not prove durable storage or cross-process atomicity.
+
+The remaining storage slice must prove:
 
 - create-only initial revision;
 - append-only exact-parent revision;
@@ -123,7 +125,7 @@ The first code slice should be a host-neutral repository port and deterministic 
 
 The adapter contract must require atomic compare-and-swap across processes/instances and durable commit before reporting success. An in-memory map is test-only. Do not label a process-local lock as multi-process atomicity.
 
-## 9. Modality selection gate
+See [Creator Project Repository Port](CREATOR_PROJECT_REPOSITORY_PORT.md) for the implemented host-neutral API and its test-only adapter boundary.\n\n## 9. Modality selection gate
 
 Do not select an editor by the richness of a Pages mockup or by a planned specialist roadmap. Before the first project edit vertical slice, inspect the current `development` contracts and executable tests of the proposed capability owner.
 
