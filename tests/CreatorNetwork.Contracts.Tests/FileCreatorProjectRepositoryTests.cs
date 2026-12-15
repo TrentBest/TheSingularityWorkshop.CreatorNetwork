@@ -27,7 +27,7 @@ public sealed class FileCreatorProjectRepositoryTests
         Assert.Equal(CreatorProjectCommitStatus.Committed, committed.Status);
         Assert.Equal(CreatorProjectCommitStatus.Replayed, replay!.Status);
         Assert.Equal(CreatorProjectCommitStatus.Replayed, duplicate.Status);
-        Assert.Equal(1, history.Revisions.Count);
+        Assert.Single(history.Revisions);
         Assert.Equal(1L, history.HeadRevision);
     }
 
@@ -47,8 +47,8 @@ public sealed class FileCreatorProjectRepositoryTests
             second.CommitAsync(new CreatorProjectCommitRequest(
                 "owner:one", "attempt:right", 1, Revision("project:one", 2, 1, "asset:final"))));
 
-        Assert.Single(results.Where(result => result.Status == CreatorProjectCommitStatus.Committed));
-        Assert.Single(results.Where(result => result.Status == CreatorProjectCommitStatus.Conflict));
+        Assert.Single(results, result => result.Status == CreatorProjectCommitStatus.Committed);
+        Assert.Single(results, result => result.Status == CreatorProjectCommitStatus.Conflict);
         CreatorProjectReadResult history = await first.ReadAsync("owner:one", "project:one");
         Assert.Equal(new long[] { 1, 2 }, history.Revisions.Select(revision => revision.Revision));
     }
@@ -85,7 +85,7 @@ public sealed class FileCreatorProjectRepositoryTests
             "owner:one", "attempt:one", null, Revision("project:one", 1, null, "asset:other")));
 
         Assert.Equal(CreatorProjectCommitStatus.Conflict, conflict.Status);
-        Assert.Equal(1, (await repository.ReadAsync("owner:one", "project:one")).Revisions.Count);
+        Assert.Single((await repository.ReadAsync("owner:one", "project:one")).Revisions);
     }
 
     [Fact]
