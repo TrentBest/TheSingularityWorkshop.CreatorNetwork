@@ -1,0 +1,142 @@
+using CreatorNetwork.Authoring;
+using CreatorNetwork.Contracts;
+using Xunit;
+
+namespace CreatorNetwork.Contracts.Tests;
+
+public sealed class FileCreatorProjectRepositoryTests
+{
+    [Fact]
+    public async Task CommitPersistsHistoryAndResolvesInterruptedRetryAcrossInstances()
+    {
+        using var directory = new TemporaryDirectory();
+        var assets = new AvailableAssets("asset:source");
+        var firstRepository = new FileCreatorProjectRepository(directory.Path, assets);
+        var revision = Revision("project:one", 1, null, "asset:source");
+
+        CreatorProjectCommitResult committed = await firstRepository.CommitAsync(
+            new CreatorProjectCommitRequest("owner:one", "attempt:one", null, revision));
+        var reopened = new FileCreatorProjectRepository(directory.Path, assets);
+
+        CreatorProjectCommitResult? replay = await reopened.FindCommitAsync(
+            "owner:one", "project:one", "attempt:one");
+        CreatorProjectCommitResult duplicate = await reopened.CommitAsync(
+            new CreatorProjectCommitRequest("owner:one", "attempt:one", null, revision));
+        CreatorProjectReadResult history = await reopened.ReadAsync("owner:one", "project:one");
+
+        Assert.Equal(CreatorProjectCommitStatus.Committed, committed.Status);
+        Assert.Equal(CreatorProjectCommitStatus.Replayed, replay!.Status);
+        Assert.Equal(CreatorProjectCommitStatus.Replayed, duplicate.Status);
+        Assert.Equal(1, history.Revisions.Count);
+        Assert.Equal(1L, history.HeadRevision);
+    }
+
+    [Fact]
+    public async Task SeparateRepositoryInstancesSerializeConcurrentWritersAtTheSameHead()
+    {
+        using var directory = new TemporaryDirectory();
+        var assets = new AvailableAssets("asset:source", "asset:final");
+        var first = new FileCreatorProjectRepository(directory.Path, assets);
+        var second = new FileCreatorProjectRepository(directory.Path, assets);
+        await first.CommitAsync(new CreatorProjectCommitRequest(
+            "owner:one", "attempt:create", null, Revision("project:one", 1, null, "asset:source")));
+
+        CreatorProjectCommitResult[] results = await Task.WhenAll(
+            first.CommitAsync(new CreatorProjectCommitRequest(
+                "owner:one", "attempt:left", 1, Revision("project:one", 2, 1, "asset:final"))),
+            second.CommitAsync(new CreatorProjectCommitRequest(
+                "owner:one", "attempt:right", 1, Revision("project:one", 2, 1, "asset:final"))));
+
+        Assert.Single(results.Where(result => result.Status == CreatorProjectCommitStatus.Committed));
+        Assert.Single(results.Where(result => result.Status == CreatorProjectCommitStatus.Conflict));
+        CreatorProjectReadResult history = await first.ReadAsync("owner:one", "project:one");
+        Assert.Equal(new long[] { 1, 2 }, history.Revisions.Select(revision => revision.Revision));
+    }
+
+    [Fact]
+    public async Task OwnerScopesAreIsolatedAndMissingAssetsDoNotRewriteHistory()
+    {
+        using var directory = new TemporaryDirectory();
+        var assets = new AvailableAssets("asset:source");
+        var repository = new FileCreatorProjectRepository(directory.Path, assets);
+        await repository.CommitAsync(new CreatorProjectCommitRequest(
+            "owner:one", "attempt:one", null, Revision("project:shared", 1, null, "asset:source")));
+
+        Assert.Equal(CreatorProjectReadStatus.NotFound,
+            (await repository.ReadAsync("owner:two", "project:shared")).Status);
+
+        assets.Remove("asset:source");
+        CreatorProjectReadResult incomplete = await repository.ReadAsync("owner:one", "project:shared");
+        Assert.Equal(CreatorProjectReadStatus.Incomplete, incomplete.Status);
+        Assert.Contains("asset:source", incomplete.MissingAssetIds);
+        Assert.Single(incomplete.Revisions);
+        Assert.Equal(1L, incomplete.HeadRevision);
+    }
+
+    [Fact]
+    public async Task ReusingAttemptIdWithDifferentContentConflictsWithoutAdvancingHistory()
+    {
+        using var directory = new TemporaryDirectory();
+        var repository = new FileCreatorProjectRepository(directory.Path, new AvailableAssets("asset:source", "asset:other"));
+        await repository.CommitAsync(new CreatorProjectCommitRequest(
+            "owner:one", "attempt:one", null, Revision("project:one", 1, null, "asset:source")));
+
+        CreatorProjectCommitResult conflict = await repository.CommitAsync(new CreatorProjectCommitRequest(
+            "owner:one", "attempt:one", null, Revision("project:one", 1, null, "asset:other")));
+
+        Assert.Equal(CreatorProjectCommitStatus.Conflict, conflict.Status);
+        Assert.Equal(1, (await repository.ReadAsync("owner:one", "project:one")).Revisions.Count);
+    }
+
+    [Fact]
+    public async Task CorruptStoredAggregateFailsClosedAndIsNotSilentlyRepaired()
+    {
+        using var directory = new TemporaryDirectory();
+        var repository = new FileCreatorProjectRepository(directory.Path, new AvailableAssets("asset:source"));
+        await repository.CommitAsync(new CreatorProjectCommitRequest(
+            "owner:one", "attempt:one", null, Revision("project:one", 1, null, "asset:source")));
+        string aggregate = Directory.GetFiles(directory.Path, "*.project.json").Single();
+        await File.WriteAllTextAsync(aggregate, "{ definitely not json");
+
+        await Assert.ThrowsAsync<InvalidDataException>(() => repository.ReadAsync("owner:one", "project:one"));
+        Assert.Equal("{ definitely not json", await File.ReadAllTextAsync(aggregate));
+    }
+
+    private static CreatorProjectRevision Revision(string id, long number, long? parent, string assetId) =>
+        new(CreatorProjectRevision.CurrentSchema, id, new CreatorIdentity("creator:assertion"),
+            "Creator project", number, parent, DateTimeOffset.UtcNow,
+            new[] { new ContentReference(assetId, "text/plain") });
+
+    private sealed class AvailableAssets(params string[] available) : ICreatorProjectAssetAvailability
+    {
+        private readonly HashSet<string> _available = new(available, StringComparer.Ordinal);
+
+        public Task<IReadOnlyList<string>> FindMissingAssetsAsync(
+            IReadOnlyList<ContentReference> assets, CancellationToken cancellationToken = default)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            IReadOnlyList<string> missing = assets.Select(asset => asset.Id)
+                .Where(id => !_available.Contains(id)).Distinct(StringComparer.Ordinal).ToArray();
+            return Task.FromResult(missing);
+        }
+
+        public void Remove(string assetId) => _available.Remove(assetId);
+    }
+
+    private sealed class TemporaryDirectory : IDisposable
+    {
+        public TemporaryDirectory()
+        {
+            Path = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "creator-project-tests-" + Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(Path);
+        }
+
+        public string Path { get; }
+
+        public void Dispose()
+        {
+            if (Directory.Exists(Path))
+                Directory.Delete(Path, recursive: true);
+        }
+    }
+}
