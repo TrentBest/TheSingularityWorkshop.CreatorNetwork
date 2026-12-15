@@ -3,7 +3,7 @@
 **Status:** owner-review draft  
 **Repository:** [TrentBest/TheSingularityWorkshop.CreatorNetwork](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork)  
 **Latest Node-binding source change:** [`8f0adad9222fce702dbb6f81b091d84b4633b018`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/8f0adad9222fce702dbb6f81b091d84b4633b018) (validated in development checkpoint `3769106`)  
-**Latest Pages/Studio evidence correction:** [`fa978d84829dbcb3237fd0e406a3e5e92ac3c1eb`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/fa978d84829dbcb3237fd0e406a3e5e92ac3c1eb)  
+**Latest Pages/Studio evidence correction:** [`de7bf42ae3493106fa8ad17179eddd49c21eb966`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/de7bf42ae3493106fa8ad17179eddd49c21eb966)  
 **Domain/evidence review:** [Domain Review](DOMAIN_REVIEW.md) (current development document)  
 **Latest Pages presentation increment:** [`9a1c57018ab0951f5f7a906dbea358e608ee906d`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/9a1c57018ab0951f5f7a906dbea358e608ee906d) (typed-resource observatory; five-beat opening remains at [`f443403`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/f443403019df9d654ecadf18a9bfd8e60c3d1673))  
 **StoryBuilder coordination:** [StoryBuilder #21](https://github.com/TrentBest/StoryBuilder/issues/21)  
