@@ -195,3 +195,16 @@ Hermit development has since advanced to [384b0dc](https://github.com/TrentBest/
 CreatorNetwork [9640c7c](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/9640c7c2fb9f27b3c42dd243dfd573924319f644) passed [CI 49222373660](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49222373660), [Sith 49222373550](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49222373550), and [Pages artifact 49222373963](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49222373963). CiAi [49222373573](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49222373573) and its retry reproduced the known GitHub inverted job-timestamp issue tracked in [CiAi #126](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/126); CreatorNetwork CI, Sith, and Pages artifact remain independently green. The CreatorNetwork deploy job was skipped by its manual gate.
 
 These checks prove the typed private local text tutorial handoff and exact-byte retrieval. They do not prove finished video/podcast media, a public Creator Node, a production identity/rights authority, independent-provider federation, or public Pages deployment.
+
+## Host-adapter read-back verification — 2026-12-15
+
+Hermit's local host adapter now verifies the completed publication through the same consumer-facing read routes after a successful create-only channel write:
+
+- It retrieves the created channel and checks the channel schema, publication identity, revision, private visibility, exact asset reference, and the presence of the matching resource-scoped rights and provenance records.
+- It retrieves the finalized Markdown asset and checks the returned media type, byte length, and SHA-256 against the exact bytes Hermit uploaded.
+- The adapter reports `readbackVerified: true` only after both reads match. If read-back fails after the channel has been created, the typed handoff error records `publicationCreated: true` and `assetUploaded: true` so the host does not mistake an uncertain response for a failed create.
+- Unit coverage includes a deliberately tampered asset read-back and requires a fail-closed mismatch result.
+
+Implementation: Hermit [read-back implementation 79b2766](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/commit/79b276674b5b92e9f51be731c18bac72e82e9405), [read-back tests 39fe41f](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/commit/39fe41f906fe3f3e84635aa6624f687a31b877b0), and [workflow documentation ba61ef8](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/commit/ba61ef816fc6215f80ce91ee3f58a164fce20355). Exact-head Verify, Creator Node integration, Sith Policy, and Pages artifact validation have been queued for the Hermit documentation checkpoint; results are not yet reported as passed.
+
+This strengthens the local transport proof only. The Node remains unauthenticated and loopback-only; publication visibility is not audience access control; rights remain creator assertions; model input in CI remains deterministic; and the two-origin migration still uses the same CreatorNetwork implementation. No public deployment or production publishing service is claimed.
