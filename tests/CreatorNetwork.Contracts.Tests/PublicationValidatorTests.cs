@@ -282,6 +282,67 @@ public sealed class PublicationValidatorTests
         Assert.Single(publication.RightsDeclarations);
     }
 
+    [Fact]
+    public void EconomyCreatorShopCatalogReferencePreservesCanonicalShopIdentityAndOrigin()
+    {
+        Guid shopId = Guid.NewGuid();
+        ContentReference reference = ContentReference.ForCreatorShopCatalog(
+            shopId, "https://creator.example/shop/catalog");
+
+        var publication = new ChannelPublication(
+            ChannelPublication.CurrentSchema,
+            "publication:creator-shop",
+            new CreatorIdentity("creator:shop-owner"),
+            "Creator shop",
+            "Optional discovery pointer to the creator's canonical Economy shop.",
+            "public",
+            1,
+            DateTimeOffset.UtcNow,
+            new[] { reference });
+
+        Assert.Equal(shopId.ToString("D"), reference.Id);
+        Assert.Equal(ContentReference.CreatorShopCatalogResourceKind, reference.ResourceKind);
+        Assert.Equal(ContentReference.CreatorShopCatalogMediaType, reference.MediaType);
+        Assert.Equal("https://creator.example/shop/catalog", reference.SourceUri);
+        Assert.Null(reference.Version);
+        Assert.Null(reference.Sha256);
+        Assert.Empty(PublicationValidator.Validate(publication));
+    }
+
+    [Fact]
+    public void EconomyCreatorShopCatalogReferenceRejectsMalformedIdentityTypeAndMissingOrigin()
+    {
+        var reference = new ContentReference(
+            "not-a-guid",
+            "application/json",
+            resourceKind: ContentReference.CreatorShopCatalogResourceKind);
+        var publication = new ChannelPublication(
+            ChannelPublication.CurrentSchema,
+            "publication:creator-shop-invalid",
+            new CreatorIdentity("creator:shop-owner"),
+            "Invalid creator shop",
+            null,
+            "public",
+            1,
+            DateTimeOffset.UtcNow,
+            new[] { reference });
+
+        IReadOnlyList<PublicationValidationError> errors = PublicationValidator.Validate(publication);
+
+        Assert.Contains(errors, error => error.Code == "content.creator_shop_id.invalid");
+        Assert.Contains(errors, error => error.Code == "content.creator_shop_media_type.invalid");
+        Assert.Contains(errors, error => error.Code == "content.creator_shop_origin.required");
+    }
+
+    [Fact]
+    public void EconomyCreatorShopCatalogFactoryRejectsEmptyIdentityAndOrigin()
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            ContentReference.ForCreatorShopCatalog(Guid.Empty, "https://creator.example/shop"));
+        Assert.Throws<ArgumentException>(() =>
+            ContentReference.ForCreatorShopCatalog(Guid.NewGuid(), " "));
+    }
+
     private static ChannelPublication ValidPublication(string? schema = null) =>
         new(
             schema ?? ChannelPublication.CurrentSchema,
