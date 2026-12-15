@@ -87,6 +87,30 @@ public sealed class CreatorProjectRevisionTests
     }
 
     [Fact]
+    public void ValidatorRequiresImmediateParentForEveryRevisionAfterTheInitialRevision()
+    {
+        var revision = new CreatorProjectRevision(
+            CreatorProjectRevision.CurrentSchema, "project:missing-parent", new CreatorIdentity("creator:one"),
+            "Missing parent", 2, null, DateTimeOffset.UtcNow);
+
+        var errors = CreatorProjectRevisionValidator.Validate(revision);
+
+        Assert.Contains(errors, x => x.Code == "project.parent_revision.required");
+    }
+
+    [Fact]
+    public void ValidatorRejectsNonAdjacentParentRevision()
+    {
+        var revision = new CreatorProjectRevision(
+            CreatorProjectRevision.CurrentSchema, "project:skipped-parent", new CreatorIdentity("creator:one"),
+            "Skipped parent", 4, 1, DateTimeOffset.UtcNow);
+
+        var errors = CreatorProjectRevisionValidator.Validate(revision);
+
+        Assert.Contains(errors, x => x.Code == "project.parent_revision.not_immediate");
+    }
+
+    [Fact]
     public void NullRevisionProducesActionableError()
     {
         var error = Assert.Single(CreatorProjectRevisionValidator.Validate(null));
