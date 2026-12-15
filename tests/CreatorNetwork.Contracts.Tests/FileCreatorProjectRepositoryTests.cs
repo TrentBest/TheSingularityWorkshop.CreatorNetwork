@@ -107,6 +107,16 @@ public sealed class FileCreatorProjectRepositoryTests
         Assert.Single(outcomes, outcome => outcome == CreatorProjectCommitStatus.Committed.ToString());
         Assert.Single(outcomes, outcome => outcome == CreatorProjectCommitStatus.Conflict.ToString());
 
+        string readerResult = System.IO.Path.Combine(directory.Path, "reader.result");
+        using Process reader = StartChildProcessRead(directory.Path, readerResult);
+        Task<string> readerOutput = reader.StandardOutput.ReadToEndAsync();
+        Task<string> readerError = reader.StandardError.ReadToEndAsync();
+        await reader.WaitForExitAsync();
+        string[] readerDiagnostics = await Task.WhenAll(readerOutput, readerError);
+        Assert.True(reader.ExitCode == 0,
+            $"Reader child process failed with exit code {reader.ExitCode}. stdout: {readerDiagnostics[0]} stderr: {readerDiagnostics[1]}");
+        Assert.Equal("Found|2|1,2", await File.ReadAllTextAsync(readerResult));
+
         CreatorProjectReadResult history = await repository.ReadAsync("owner:one", "project:one");
         Assert.Equal(new long[] { 1, 2 }, history.Revisions.Select(revision => revision.Revision));
     }
@@ -127,6 +137,47 @@ public sealed class FileCreatorProjectRepositoryTests
         CreatorProjectCommitResult result = await repository.CommitAsync(new CreatorProjectCommitRequest(
             "owner:one", attempt, 1, Revision("project:one", 2, 1, "asset:final")));
         await File.WriteAllTextAsync(resultPath, result.Status.ToString());
+    }
+
+    [Fact]
+    public async Task ChildProcessReadWorker()
+    {
+        string? directory = Environment.GetEnvironmentVariable("CREATOR_PROJECT_PROCESS_DIR");
+        if (string.IsNullOrWhiteSpace(directory))
+            return;
+
+        string resultPath = Environment.GetEnvironmentVariable("CREATOR_PROJECT_PROCESS_READ_RESULT")
+            ?? throw new InvalidOperationException("Reader child process result path is missing.");
+        var repository = new FileCreatorProjectRepository(
+            directory, new AvailableAssets("asset:source", "asset:final"));
+        CreatorProjectReadResult history = await repository.ReadAsync("owner:one", "project:one");
+        string revisions = string.Join(",", history.Revisions.Select(revision => revision.Revision));
+        await File.WriteAllTextAsync(resultPath, $"{history.Status}|{history.HeadRevision}|{revisions}");
+    }
+
+    private static Process StartChildProcessRead(string directory, string resultPath)
+    {
+        string project = FindTestProjectPath();
+        string configuration = new DirectoryInfo(AppContext.BaseDirectory).Parent?.Name
+            ?? throw new InvalidOperationException("Unable to determine the active test build configuration.");
+        var start = new ProcessStartInfo("dotnet")
+        {
+            UseShellExecute = false,
+            RedirectStandardOutput = true,
+            RedirectStandardError = true
+        };
+        start.ArgumentList.Add("test");
+        start.ArgumentList.Add(project);
+        start.ArgumentList.Add("--configuration");
+        start.ArgumentList.Add(configuration);
+        start.ArgumentList.Add("--no-build");
+        start.ArgumentList.Add("--no-restore");
+        start.ArgumentList.Add("--filter");
+        start.ArgumentList.Add("FullyQualifiedName~ChildProcessReadWorker");
+        start.Environment["CREATOR_PROJECT_PROCESS_DIR"] = directory;
+        start.Environment["CREATOR_PROJECT_PROCESS_READ_RESULT"] = resultPath;
+        return Process.Start(start)
+            ?? throw new InvalidOperationException("Unable to start independent repository reader process.");
     }
 
     private static Process StartChildProcessCommit(string directory, string attempt, string resultPath)
