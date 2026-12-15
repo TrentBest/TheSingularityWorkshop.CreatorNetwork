@@ -45,4 +45,6 @@ The in-memory tests specify the port semantics. The file-adapter tests exercise 
 
 ## Next implementation gate
 
-The next storage increment must choose an actual persistence mechanism only after it can demonstrate durable atomic compare-and-swap across independent processes, crash-safe revision/receipt recovery, corruption rejection, and owner-scope isolation. Do not add project HTTP routes or remote binding until those aggregate and authorization semantics are implemented and tested together. No database, hosted service, or public project endpoint is implied by this port.
+The local file-backed adapter now satisfies the repository's single-filesystem persistence contract within its tested environment. The next gate is not another speculative storage abstraction: it is operational validation on the intended filesystems plus independent-process contention/restart tests, followed by integration behind a trusted host that supplies authenticated owner scope and the asset-availability provider. Host-level tests must prove that callers cannot choose or spoof another owner's scope and that a project commit cannot bypass finalized-asset validation.
+
+Do not add project HTTP routes or remote binding until the trusted host's authentication, authorization, asset-provider, recovery, and audit boundaries are implemented and tested together. No database, hosted service, or public project endpoint is implied by this port.
