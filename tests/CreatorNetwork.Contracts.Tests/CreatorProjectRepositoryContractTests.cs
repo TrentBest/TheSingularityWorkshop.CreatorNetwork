@@ -24,7 +24,7 @@ public sealed class CreatorProjectRepositoryContractTests
         var created = await repository.CommitAsync(new("owner:one", "attempt:one", null, first));
 
         Assert.Equal(CreatorProjectCommitStatus.Committed, created.Status);
-        Assert.Equal(1, created.Receipt!.HeadRevision);
+        Assert.Equal(1L, created.Receipt!.HeadRevision);
 
         var second = Revision("project:one", 2, 1, "asset:source", "asset:final");
         var appended = await repository.CommitAsync(new("owner:one", "attempt:two", 1, second));
@@ -53,7 +53,7 @@ public sealed class CreatorProjectRepositoryContractTests
         Assert.Single(results.Where(x => x.Status == CreatorProjectCommitStatus.Committed));
         Assert.Single(results.Where(x => x.Status == CreatorProjectCommitStatus.Conflict));
         var history = await repository.ReadAsync("owner:one", "project:one");
-        Assert.Equal(2, history.HeadRevision);
+        Assert.Equal(2L, history.HeadRevision);
         Assert.Equal(2, history.Revisions.Count);
     }
 
@@ -132,7 +132,7 @@ public sealed class CreatorProjectRepositoryContractTests
         {
             var history = await repository.ReadAsync("owner:one", "project:one");
             Assert.Single(history.Revisions);
-            Assert.Equal(1, history.HeadRevision);
+            Assert.Equal(1L, history.HeadRevision);
         }
     }
 
