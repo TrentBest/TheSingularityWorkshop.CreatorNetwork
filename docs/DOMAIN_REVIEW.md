@@ -1118,3 +1118,21 @@ The documentation checkpoint is `5d732cb4c307d79159b4b35d364c757f5749aacf` on `d
 This verifies the documentation-only checkpoint; it does not turn the prototype into a complete creator studio. The project-revision contract remains unpersisted and unexposed by Creator Node; the Node remains unauthenticated and loopback-only; the museum proof remains one provider implementation, not independent-provider federation/export-import. The first-creator proof remains Hermit's bounded text tutorial handoff, not completed video/audio/3D editing. StoryBuilder #21 remains the authority for Creator Exchange destination, route, place/scene/revision/beat identities, map placement, and authored visitor journey; no such canonical assignment has been observed.
 
 No public Pages deployment occurred: the deploy job was skipped. No merge, release, package publication, `master` mutation, branch deletion, or credential change was performed.
+
+
+## Exact-head documentation and showcase checkpoint — 2026-12-15 00:58 UTC
+
+The documentation head `ca4ea5a37503260109d85fe1bb7f3f50375c92e0` completed all four exact-head validation workflows:
+
+- [CreatorNetwork CI #49433441930](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49433441930): .NET 10 contracts/authoring/Node tests, Profiles integration, museum representation consumer, independent-process publisher/consumer through Creator Node, benchmark build, and test-result upload passed. The separate BenchmarkDotNet execution was skipped because it is manually triggered.
+- [Sith Policy #49433441904](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49433441904): passed.
+- [CiAi evidence #49433441880](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49433441880): pinned observer build, exact-commit onboarding, observation, report identity/schema validation, and evidence upload passed.
+- [Pages artifact #49433442466](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49433442466): static showcase assembly, exact-source provenance, required-page/local-asset validation, Pages configuration, and artifact upload passed. The deploy job was skipped by the manual publication gate; no public deployment is claimed.
+
+This remains an evidence checkpoint, not a capability expansion. CreatorProjectRevision is still a validated contract rather than a persisted/exposed Creator Node lifecycle. The Creator Node remains loopback-only and unauthenticated. The museum proof exercises one provider implementation, not independent-provider federation or export/import. The Creator Exchange Pages experience remains a browser-local prototype, not an integrated server-backed editor. No modality editor or production-safe remote project API is inferred from these checks.
+
+The next implementation slice remains a genuine creator operation connected to a coherent project store, authorization boundary, immutable revision history, and recovery semantics. Select the first modality only after verifying its owner repository's implemented capability. CreatorNetwork coordinates; specialist audio, capture, rendering, visualization, and runtime responsibilities remain with their owning repositories.
+
+StoryBuilder #21 handoff remains open. CreatorNetwork still requires StoryBuilder's canonical destination/route/place/scene/revision/beat assignments, authored visitor journey, and map placement. No narrative identities have been minted or destination register modified here.
+
+No public Pages deployment, merge, release, package publication, `master` mutation, branch deletion, or credential change occurred.
