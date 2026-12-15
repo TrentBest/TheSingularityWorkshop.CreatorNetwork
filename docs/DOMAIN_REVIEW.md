@@ -1151,3 +1151,21 @@ Cross-repository capability inspection used the owners' current `development` br
 **Decision:** no first-party modality currently passes the full first-project-edit gate: an owner-provided executable authoring operation that transforms an identified source project, returns a finalized output and exact input/output lineage, and supplies tool/version evidence. Hermit's text handoff is the closest real end-to-end creation/publication proof, but it is not that edit operation. Keep the modality selection open; next code work should begin with the host-neutral project repository port and deterministic adapter tests defined by the design record, not speculative media endpoints or duplicated specialist engines.
 
 StoryBuilder remains the authority for Creator Exchange canonical destination, route, place/scene/revision/beat identities and authored visitor journey. No narrative identifiers or map placement were minted during this audit.
+
+## Host-neutral project repository port — exact-head checkpoint (2026-12-15)
+
+The project-revision work has advanced from a design-only record to a source-level repository port and deterministic contract-test adapter. The current `development` source is [`64460825c7368f5c00cfb31f89aa2a2f18f58ce9`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/64460825c7368f5c00cfb31f89aa2a2f18f58ce9).
+
+- [`ICreatorProjectRepository`](../src/CreatorNetwork.Authoring/ICreatorProjectRepository.cs) defines create/read/commit-receipt operations over an opaque host-issued owner scope.
+- The contract specifies create-only revision 1, exact-parent append, compare-and-swap head conflict, stable attempt-ID idempotency, immutable history, and explicit incomplete reads when referenced assets are unavailable.
+- [Contract tests](../tests/CreatorNetwork.Contracts.Tests/CreatorProjectRepositoryContractTests.cs) cover concurrent stale writers, retry identity, owner-scope isolation, missing assets, invalid revisions, and publication-failure isolation.
+- [Port documentation](CREATOR_PROJECT_REPOSITORY_PORT.md) specifies the adapter obligations, including atomic durable head/receipt persistence and fail-closed history validation.
+
+Exact-head validation completed:
+- [CreatorNetwork CI #49442287985](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49442287985): passed .NET 10 build and tests; the manual BenchmarkDotNet job was skipped.
+- [Sith Policy #49442287973](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49442287973): passed.
+- [Pages artifact #49442288402](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49442288402): showcase build, validation, and artifact upload passed; the separately gated deploy job was skipped.
+
+**Capability boundary remains unchanged:** the tested adapter is in-memory. There is no durable project-store adapter, cross-process atomicity proof, crash recovery, project HTTP endpoint, or production authorization. The existing Creator Node remains unauthenticated and loopback-only. This port creates a testable persistence seam; it does not close the production trust or persistence gates in Issue #7.
+
+The next implementation decision is still constrained by the domain review: choose a storage mechanism only when the adapter can prove durable compare-and-swap across independent processes, crash-safe revision/receipt recovery, corrupt-history rejection, and owner-scope isolation. Do not expose project routes before the aggregate and host authorization semantics are implemented together. StoryBuilder remains the owner of Creator Exchange destination and visitor-canon assignments.
