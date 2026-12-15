@@ -125,7 +125,9 @@ The remaining storage slice must prove:
 
 The adapter contract must require atomic compare-and-swap across processes/instances and durable commit before reporting success. An in-memory map is test-only. Do not label a process-local lock as multi-process atomicity.
 
-See [Creator Project Repository Port](CREATOR_PROJECT_REPOSITORY_PORT.md) for the implemented host-neutral API and its test-only adapter boundary.\n\n## 9. Modality selection gate
+See [Creator Project Repository Port](CREATOR_PROJECT_REPOSITORY_PORT.md) for the implemented host-neutral API and its test-only adapter boundary.
+
+## 9. Modality selection gate
 
 Do not select an editor by the richness of a Pages mockup or by a planned specialist roadmap. Before the first project edit vertical slice, inspect the current `development` contracts and executable tests of the proposed capability owner.
 
