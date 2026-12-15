@@ -1,0 +1,131 @@
+# CreatorNetwork capability inventory — implementation truth
+
+**Review date:** 2026-12-15  
+**Reviewed source:** [development `74e6b2a8d46e3e978fffa77df64729982b9ace02`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/74e6b2a8d46e3e978fffa77df64729982b9ace02)  
+**Purpose:** current, source-grounded inventory for [CreatorNetwork issue #7](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/issues/7). This supplements—not replaces—the [ecosystem contract audit](ECOSYSTEM_CONTRACT_AUDIT.md), [domain review](DOMAIN_REVIEW.md), and [project repository design](CREATOR_PROJECT_REPOSITORY_DESIGN.md).
+
+This document uses four evidence labels:
+
+- **Implemented:** executable repository code and tests establish the behavior within the stated boundary.
+- **Integrated proof:** a real cross-component workflow has been exercised; the named scope is intentionally narrow.
+- **Prototype / contract:** a UI, DTO, interface, design, or test adapter exists, but the production workflow is not established.
+- **Gap:** no qualifying implementation was found in this review.
+
+A capability can be useful without being production-ready. “Can store finalized bytes” is not “can edit that modality”; a declared operation is not proof that an editor executed it.
+
+## 1. Product boundary
+
+CreatorNetwork is the creator-owned, format-independent Content Creator system. It owns the integrated creator workflow and the product-level project/workspace lifecycle, source inventory, non-destructive revision lineage, preview/finalization handoff, publication/distribution choices, portability, and creator economics.
+
+Specialist engines remain with their owning Workshop repositories. CreatorNetwork composes their capabilities behind explicit contracts; it does not absorb their implementation or pretend a reference to a specialist is an integrated workflow. External platforms may be optional destinations, but they are not required editors, hosts, format authorities, discovery authorities, or pricing authorities.
+
+## 2. Modality and workflow inventory
+
+| Modality / workflow | Evidence in this repository or verified integration | Current classification | What is not established |
+|---|---|---|---|
+| Writing, articles, tutorials | Hermit typed draft → creator-reviewed Markdown → local Creator Node publication; exact bytes and metadata independently read back. See [Hermit proof](HERMIT_FIRST_CREATOR_PROOF.md). | **Integrated proof**, narrow text publication path | CreatorNetwork-native source-project editing, durable project revisions, collaborative editing, arbitrary document formats, or a connected browser editor |
+| Images, illustration, vector graphics | Media asset ingest/delivery and integrity contracts; museum sample includes a creator-approved SVG alternative. | **Implemented** asset transport; **integrated proof** for one approved representation | Image editor, layer model, nondestructive transforms, image-generation workflow, or generic SVG authoring |
+| Audio, music, sound effects | Media asset contracts can represent finalized media; cinematic delivery guidance describes an optional asset handoff. SingularitySFX was not found to expose a verified executable authoring API in the reviewed evidence. | **Prototype / reusable transport** | DAW, composition, synthesis, DSP, mixing, mastering, preview engine, or audio editing capability |
+| Video and recorded media | Media ingest, streamed delivery, byte ranges, and digest-based conditional revalidation are tested. The browser Studio can preview selected external YouTube/direct-media URLs. | **Implemented** media transport; **prototype** preview | Native timeline/editor, capture, codec/transcode pipeline, render/finalize job, or source-project lineage |
+| Live streaming | The studio brief describes future capture/streaming boundaries; no CreatorNetwork live-session implementation was found in the reviewed source. | **Gap** | Session orchestration, ingest, moderation, recording, distribution, or creator-controlled live monetization |
+| 3D assets and scenes | Publication/provenance handoff to Visualize is documented; Visualize has separate CPU/static-SVG and scene-snapshot proofs. | **Prototype / cross-repo handoff** | CreatorNetwork 3D editor, scene authoring, mesh editing, render execution, or an end-to-end creator edit operation |
+| Interactive Experiences and games | CreatorNetwork project contracts can reference finalized assets and declared operations; Experiences owns Experience definitions/composition and specialist runtime boundaries. The Studio can display an Experience link/card. | **Contract / reference integration** | A generic CreatorNetwork Experience editor, game editor, executable preview host, or project revision flow connected to Experiences |
+| Creator project and revision lifecycle | `CreatorProjectRevision`, validator, host-neutral `ICreatorProjectRepository`, and deterministic in-memory contract adapter tests cover create/append semantics, stale heads, retry identity, owner scope, missing assets, and invalid revisions. | **Prototype / contract** | Durable adapter, independent-process atomicity, crash/restart recovery, corruption recovery, production owner binding, project API, or browser editor |
+| Publication, provenance, and finalized-media delivery | Local Creator Node has file-backed publication/media stores, publication revision history, rights/provenance declarations and validators, asset binding, range delivery, and integrity checks. | **Implemented**, local proving slice | Production identity/authorization, independent provider federation, guaranteed takedown/recall, or remote hosting |
+| Portability and independent-provider exchange | Museum publisher/consumer and separate-process local Node exchange verify a narrow provider response and approved representation. | **Integrated proof**, one implementation/provider path | A genuinely independent provider, general export/import, cross-provider revision preservation, or replica/takedown semantics |
+| Creator economics | CreatorNetwork documents creator choice and economic boundaries; Economy owns shop/product/offer and commerce semantics. | **Design / ownership boundary** | CreatorNetwork-owned pricing engine, revenue accounting, licensing transactions, payments, payouts, royalties, tax handling, or a complete Economy integration |
+
+## 3. Cross-cutting platform evidence
+
+### Implemented local foundations
+
+- Portable publication, media, rights/provenance, representation, and project-revision contracts live in `src/CreatorNetwork.Contracts`.
+- `CreatorNetwork.Node` provides a loopback development host with file-backed media and publication stores, asset binding, and a host-owned access-policy interface.
+- `LoopbackDevelopmentAccessPolicy` authorizes only loopback requests. It is not identity authentication, private-audience enforcement, or a production policy.
+- `CreatorNetwork.Authoring` contains the Creator Node client and project repository port.
+- `CreatorNetwork.Profiles` maps trusted Profiles publisher identities into publication assertions. Profiles semantics do not authenticate a request or authorize an endpoint.
+- Contract and integration tests cover publication validation/history, rights declaration evaluation, provenance graphs, media delivery, project DTOs, project repository semantics, and Profiles mapping.
+
+### Explicitly not promoted to production claims
+
+- The project repository port is not a durable store. Its current contract tests use an in-memory adapter.
+- The publication store's process-local coordination is not a multi-process project commit protocol.
+- The local Node's loopback policy is not suitable for remote exposure or private-content hosting.
+- A digest proves byte integrity, not creator identity, ownership, permission, safety, or legal rights.
+- A `CreatorEditOperation` record is declared lineage; it does not prove that a specialist tool executed.
+- Browser-local Studio state is saved in that browser's `localStorage`; export produces a demo JSON snapshot. It is not a server-backed project, authenticated account, or publication.
+- A Pages artifact build is not a Pages deployment.
+
+## 4. Creator Studio experience — current truth
+
+The current `site/experience/` Studio is a useful interaction prototype: it lets a visitor change a creator-space name/tagline/accent, add cards for writing/video/Experiences/art, preview external media URLs, save the draft in browser storage, and export a JSON snapshot.
+
+It does **not** call Creator Node, persist a `CreatorProjectRevision`, invoke a specialist editor, upload a source project, create a publication, or authenticate a creator. Its visible “save” and “export” affordances are intentionally local prototype actions.
+
+The Creator Exchange landing page is an authored static Pages experience with a cinematic opening, studio directory, evidence/status rail, and links into the local prototype. It is not a live creator network, hosted studio, social feed, or spatial runtime.
+
+## 5. Required next vertical slice
+
+Do not begin with another public endpoint or a modality-specific mock editor. The next valid slice must connect the existing project boundary to a real, owner-provided authoring operation.
+
+### Gate A — durable project history
+
+A selected adapter must demonstrate, with independent processes and restart tests:
+
+1. Atomic persistence of the immutable revision, new head, and commit receipt as one aggregate transition.
+2. Exact-head compare-and-swap across independent processes—not merely two objects sharing one process lock.
+3. Stable attempt-ID replay after a simulated lost response, with no duplicate append.
+4. Owner/project isolation using a host-issued opaque owner scope.
+5. Immutable contiguous revision history and exact-parent validation on every read.
+6. Corruption rejection and fail-closed recovery; no silent truncation or history rewriting.
+7. Explicit incomplete status for unavailable referenced assets.
+8. Durable success is returned only after the selected storage contract's documented commit boundary is met.
+
+A local filesystem adapter may be viable only if its locking, atomic replacement, flush, restart, and platform limitations are explicitly tested. A database dependency may be viable only after provider/version support and its transaction semantics are verified. No storage technology is selected by this inventory.
+
+### Gate B — one real edit operation
+
+Select a specialist only after its current development branch exposes an executable authoring operation that:
+
+- accepts an identified source project or immutable input asset;
+- returns a finalized output asset;
+- reports exact input/output identities and tool capability/version evidence;
+- has deterministic or explicitly bounded behavior and runnable tests;
+- can be invoked by a trusted host with user-authorized inputs.
+
+CreatorNetwork then records the resulting operation and assets in a new project revision. It does not implement the specialist editor itself. The first modality should be chosen by executable evidence, not by visual ambition or a Pages mockup.
+
+### Gate C — portable export/import
+
+After Gate A and one edit vertical slice, prove export/import with a separate provider implementation. Preserve project identity, immutable revision sequence, source/final asset inventory, digests, provenance, rights declarations, and importer authorization. A second instance of the same Node implementation is not independent-provider federation.
+
+### Gate D — creator-controlled economics
+
+Keep commerce semantics in Economy. Define CreatorNetwork's product boundary for creator choice, pricing/licensing intent, revenue attribution, and portability; then integrate only through an evidenced Economy contract. Do not invent a payment or payout implementation in CreatorNetwork.
+
+## 6. StoryBuilder coordination and Pages readiness
+
+StoryBuilder owns canonical destination/place/scene/revision/beat identities, authored order, route, map placement, and visitor journey. CreatorNetwork must not mint these identities or edit StoryBuilder's destination register.
+
+At the latest inspected StoryBuilder `development` snapshot on 2026-12-15, the destination register had 38 entries and no CreatorNetwork / Creator Exchange record. The current StoryBuilder head and register revision were not aligned in that snapshot. A handoff was posted to [StoryBuilder issue #21](https://github.com/TrentBest/StoryBuilder/issues/21); assignment or explicit deferral remains outstanding. The proposed destination is a creator-owned production atelier, not a generic feed.
+
+CreatorNetwork's local Pages experience can continue to improve within its own product truth. A canonical route, map placement, or claim of public availability must wait for StoryBuilder assignment and the separately authorized deployment/observation process.
+
+## 7. Exact-head verification
+
+For reviewed source `74e6b2a8d46e3e978fffa77df64729982b9ace02`:
+
+- [CreatorNetwork CI #49458959656](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49458959656): **success**.
+- [Sith Policy #49458959633](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49458959633): **success**.
+- [Pages artifact #49458959927](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49458959927): **success**; artifact build/provenance/validation/upload completed, separate deploy job skipped by manual gate.
+- [CiAi Evidence #49458959630](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49458959630): **failure**. The pinned observer rejected a GitHub job record whose completion timestamp preceded its start timestamp. Admission, exact target resolution, pinned observer build, and observation invocation completed; report schema validation failed because no valid observation report was produced. This remains an upstream observer/provider-timing issue tracked in [CiAi #126](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/126), not a CreatorNetwork test or Pages artifact failure.
+
+The Pages deploy gate was not bypassed. No deployment, release, merge, credential change, project route, production authorization, or `master` mutation is claimed.
+
+## 8. Decision summary
+
+The repository has real publication, provenance, media-delivery, and local consumer proofs, plus a project/revision vocabulary and repository seam. It does not yet deliver the integrated format-independent creator system described by its product domain. The highest-value next engineering increment is a durable project-history adapter with independent-process and recovery proof, followed by one specialist-owned edit operation. StoryBuilder's canonical Creator Exchange assignment and the separate Pages deployment approval remain external gates.
+
+---
+
+*This inventory is deliberately conservative. Update each status only when source code, runnable tests, and exact-head evidence change.*
