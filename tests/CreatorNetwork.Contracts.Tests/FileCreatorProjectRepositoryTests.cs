@@ -32,6 +32,28 @@ public sealed class FileCreatorProjectRepositoryTests
     }
 
     [Fact]
+    public async Task ExactRetryReplaysCommittedReceiptAfterAssetBecomesUnavailable()
+    {
+        using var directory = new TemporaryDirectory();
+        var assets = new AvailableAssets("asset:source");
+        var repository = new FileCreatorProjectRepository(directory.Path, assets);
+        var request = new CreatorProjectCommitRequest(
+            "owner:one", "attempt:one", null, Revision("project:one", 1, null, "asset:source"));
+
+        CreatorProjectCommitResult committed = await repository.CommitAsync(request);
+        assets.Remove("asset:source");
+        CreatorProjectCommitResult replay = await repository.CommitAsync(request);
+        CreatorProjectReadResult history = await repository.ReadAsync("owner:one", "project:one");
+
+        Assert.Equal(CreatorProjectCommitStatus.Committed, committed.Status);
+        Assert.Equal(CreatorProjectCommitStatus.Replayed, replay.Status);
+        Assert.Equal(committed.Receipt, replay.Receipt);
+        Assert.Equal(CreatorProjectReadStatus.Incomplete, history.Status);
+        Assert.Single(history.Revisions);
+        Assert.Equal(1L, history.HeadRevision);
+    }
+
+    [Fact]
     public async Task SeparateRepositoryInstancesSerializeConcurrentWritersAtTheSameHead()
     {
         using var directory = new TemporaryDirectory();
