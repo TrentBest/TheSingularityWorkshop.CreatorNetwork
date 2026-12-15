@@ -1076,3 +1076,18 @@ Exact-head source [`737359e`](https://github.com/TrentBest/TheSingularityWorksho
 CiAi observation [#49218279532](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49218279532) failed during report production because the pinned observer encountered GitHub's known inverted start/completion timestamps for the intentionally skipped Pages deploy job (tracked in [CiAi #126](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/126)). The exact-commit onboarding admission was eligible and the pinned observer built successfully; the observer could not serialize its report, so the report schema check failed. This is not a CreatorNetwork CI, Pages artifact, or Sith Policy failure. No public Pages deployment is claimed.
 
 The evaluator does not close the remaining second-provider/export-import, rights-change invalidation, cryptographic evidence, production identity/authorization, or legal adjudication work.
+
+## Exact-head Creator Exchange documentation and evidence checkpoint — 2026-12-14 16:41 Pacific
+
+The documentation correction at [`fefe65d`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/fefe65daf22fbfd32f682da5b278c74c82c19b19) is confirmed as the current `development` head. A direct ref comparison reports no commits or file differences between that SHA and `development`.
+
+All four exact-head workflow runs completed successfully:
+
+- [CreatorNetwork CI #49228932108](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49228932108): contract, authoring, Node, Profiles integration, museum representation consumer, independent-process museum publisher/consumer, and benchmark build passed. The separately manual BenchmarkDotNet execution was skipped.
+- [Sith Policy #49228932068](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49228932068): passed.
+- [CiAi evidence #49228932114](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49228932114): passed exact-head observation.
+- [Pages artifact #49228932403](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49228932403): showcase build, validation, and artifact upload passed. The manual publication guard and deploy job were skipped; this is not a public Pages deployment.
+
+The evidence confirms the documentation accurately describes the current boundaries: the project-revision contract remains validated vocabulary, not persisted project lifecycle; the local Creator Node remains loopback-only; the museum consumer exercises one Node implementation, not independent-provider federation; and the Creator Exchange Pages experience remains a prototype rather than a completed integrated editor/atelier.
+
+The next implementation decision remains the smallest real creator-project lifecycle slice. It must reuse the existing project contract, preserve immutable source/revision lineage, and select its first editing capability from verified Workshop contracts. Do not add a speculative editor, media engine, or generalized workflow layer. StoryBuilder retains canonical destination/route/scene/beat authority; no CreatorNetwork narrative identifiers are minted here.
