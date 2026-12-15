@@ -159,16 +159,20 @@ public sealed class FileCreatorProjectRepository : ICreatorProjectRepository
         }
 
         var revisionByNumber = aggregate.Revisions.ToDictionary(item => item.Revision);
+        var receiptedRevisions = new HashSet<long>();
         foreach ((string attemptId, StoredAttempt? stored) in aggregate.Attempts)
         {
             if (string.IsNullOrWhiteSpace(attemptId) || stored?.Receipt is null ||
                 !string.Equals(stored.Receipt.CommitAttemptId, attemptId, StringComparison.Ordinal) ||
                 !string.Equals(stored.Receipt.ProjectId, project, StringComparison.Ordinal) ||
-                !revisionByNumber.ContainsKey(stored.Receipt.Revision) ||
+                !revisionByNumber.TryGetValue(stored.Receipt.Revision, out CreatorProjectRevision? committedRevision) ||
+                !receiptedRevisions.Add(stored.Receipt.Revision) ||
                 stored.Receipt.HeadRevision != stored.Receipt.Revision ||
-                string.IsNullOrWhiteSpace(stored.Fingerprint))
-                throw new InvalidDataException("Stored creator project commit receipt is invalid.");
+                !string.Equals(stored.Fingerprint, Fingerprint(committedRevision), StringComparison.Ordinal))
+                throw new InvalidDataException("Stored creator project commit receipt or candidate fingerprint is invalid.");
         }
+        if (receiptedRevisions.Count != aggregate.Revisions.Count)
+            throw new InvalidDataException("Stored creator project history is missing a commit receipt.");
 
         return aggregate;
     }
