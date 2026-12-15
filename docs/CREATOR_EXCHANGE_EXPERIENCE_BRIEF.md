@@ -28,6 +28,19 @@ StoryBuilder's current [Cinematic Pages Experience Contract](https://github.com/
 
 The existing Page remains a section-based portal with a simulated discovery feed and local authoring prototype. It is not yet the spatial/FPS/RPG creator atelier, a live federated network, or a server-backed studio. Preserve those distinctions in every visual and narrative claim.
 
+### Economy-owned creator shops — optional discovery integration
+
+Economy remains the commerce authority. Its current source-backed slice includes canonical `EconomyShop` / `CommerceItem` / variant identities, `MarketplaceOffer` as a descriptive offer record, immutable shop snapshots, `CreatorShopCatalog` schema-v1 deterministic export/import, and optional provider-neutral `ShopConnectors`. The existing connector's identity map and native source are in-memory; the catalog is not durably hosted, and the connector does not implement checkout, payment, inventory mutation, orders, or fulfillment. See [Economy #36 — Creator-owned merch shops](https://github.com/TrentBest/TheSingularityWorkshop.Economy/issues/36).
+
+CreatorNetwork now provides a narrow optional publication reference via `ContentReference.ForCreatorShopCatalog`:
+- It carries the canonical Economy shop GUID, the Economy creator-shop-catalog v1 media type, and the creator-selected origin URI.
+- It does not copy the catalog, duplicate product/variant/offer identities, or fetch the origin.
+- The origin URI is an untrusted location hint, not proof of shop ownership, authentication, authorization, stock, price, or purchase capability.
+- The CreatorNetwork host still applies its own publication visibility and rights/provenance policy. A public discovery reference does not grant redistribution or transaction permission.
+
+This is a typed cross-domain reference contract, not yet a live Creator Exchange shop directory, catalog-sync consumer, or storefront renderer. Economy does not depend on CreatorNetwork; the CreatorNetwork contract consumes only the stable shop identity and origin pointer. A host may compose both domains without introducing a dependency from Economy core to publication, discovery, or presentation.
+
+
 
 ## Project repository port checkpoint — 2026-12-15
 
