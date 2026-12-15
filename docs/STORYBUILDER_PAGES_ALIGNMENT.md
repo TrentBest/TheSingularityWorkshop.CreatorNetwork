@@ -1,7 +1,7 @@
 # StoryBuilder Pages and Workshop narrative alignment
 
 **Review date:** 2026-12-15  
-**CreatorNetwork current Studio/Pages source:** [`fffd01e9e816a492a20c3f01701373f4b44922d8`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/fffd01e9e816a492a20c3f01701373f4b44922d8)  
+**CreatorNetwork current Studio/Pages evidence source:** [`00eca857d79f166e46a6d6a3121bad3d59400c79`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/00eca857d79f166e46a6d6a3121bad3d59400c79)  
 **StoryBuilder source revision:** [`35090b5d57138cece08557d5c2e66ad841487bee`](https://github.com/TrentBest/StoryBuilder/tree/35090b5d57138cece08557d5c2e66ad841487bee)  
 **Coordination:** [StoryBuilder #26 — shared diegetic Pages language](https://github.com/TrentBest/StoryBuilder/issues/26), [StoryBuilder #21 — unified Workshop universe](https://github.com/TrentBest/StoryBuilder/issues/21), [CreatorNetwork #7 — domain/trust gate](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/issues/7)
 
@@ -541,3 +541,20 @@ CreatorNetwork `development` is at [`5bd53a6`](https://github.com/TrentBest/TheS
 The StoryBuilder `development` destination register was freshly fetched at blob [`20bf8eb`](https://github.com/TrentBest/StoryBuilder/blob/development/site/destinations.json). It contains 38 records and no CreatorNetwork / Creator Exchange entry; its `checkedRevision` is `bfd3d80eedcf23b56e47e7ac1e465e650d3bd886`, which does not match the current StoryBuilder development head. The latest handoff remains [StoryBuilder #21 comment 7725132122](https://github.com/TrentBest/StoryBuilder/issues/21#issuecomment-7725132122). StoryBuilder retains sole authority over destination, route, place/scene/revision/beat identities, authored order, map placement, and return passage. CreatorNetwork supplies domain truth and evidence and will not edit the shared register or invent narrative IDs.
 
 The next CreatorNetwork engineering increment is operational validation of the file-backed project repository on intended filesystems and independent-process restart/contention tests, then integration behind a trusted host that supplies authenticated owner scope and finalized-asset availability. The Creator Studio remains a browser-local prototype; the Pages artifact is validated but not publicly deployed.
+
+
+## Exact-head continuation — independent-process project history and Pages evidence — 2026-12-15
+
+The CreatorNetwork project-history adapter now has an independent-process contention proof. Test commit [096ecd2](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/096ecd2b8aeff1959592bdbd4766c8eaef2a8651) launches two separate `dotnet test` processes against the same owner/project head. The test verifies that exactly one writer commits, the other receives a compare-and-swap conflict, and the parent process can read the persisted two-revision history after both child processes exit. This is evidence on the GitHub-hosted Linux runner's local filesystem; it does not prove abrupt-process recovery, target-filesystem durability, network-share semantics, or distributed consistency.
+
+Exact-head source/test evidence for [096ecd2](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/096ecd2b8aeff1959592bdbd4766c8eaef2a8651):
+- [CreatorNetwork CI #49489385015](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49489385015): passed 92 contract/authoring/Node tests and 8 Profiles integration tests; the museum representation consumer, independent publisher/consumer through the local Node, and benchmark build passed.
+- [Sith Policy #49489384999](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49489384999): passed.
+- [Pages artifact #49489385418](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49489385418): static artifact build, provenance and required-asset validation passed; deploy was skipped by the manual gate.
+- [CiAi evidence #49489385027](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49489385027): the read-only observer completed its source/Pages observation, but report validation failed after GitHub returned an inverted job start/completion timestamp. This is not reported as a CiAi pass.
+
+The capability inventory and Creator Exchange brief were refreshed in [aa83c7d](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/aa83c7d1af5cfda568e37563e8a676d181b21b3f) and [5c5912b](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/5c5912bf11f4d3599e96aac393331dbc281dd151). Those documentation commits update the exact evidence boundary and retain the browser Studio's local-prototype classification. Their exact-head workflows were queued/pending at the time of this refresh; do not substitute the preceding source run as proof for the documentation head.
+
+The latest StoryBuilder coordination handoff is [issue #21 comment 7727431382](https://github.com/TrentBest/StoryBuilder/issues/21#issuecomment-7727431382). CreatorNetwork again requested assignment or explicit deferral of the canonical Creator Exchange destination, placement/route, authored place/scene/revision/beat identities, and departure/return passage. StoryBuilder remains the sole narrative authority; CreatorNetwork will consume its exact IDs and manifest revision rather than inventing a parallel route.
+
+The Pages artifact remains a validated build, not a public deployment. No merge, release, deployment, or `master` mutation is claimed.
