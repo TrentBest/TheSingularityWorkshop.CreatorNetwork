@@ -25,9 +25,13 @@ public static class CreatorProjectRevisionValidator
             Add(errors, "project.title.required", "title", "Provide a project title.");
         if (revision.Revision <= 0)
             Add(errors, "project.revision.invalid", "revision", "Project revision must be positive.");
-        if (revision.ParentRevision.HasValue &&
-            (revision.ParentRevision.Value <= 0 || revision.ParentRevision.Value >= revision.Revision))
-            Add(errors, "project.parent_revision.invalid", "parentRevision", "Parent revision must be positive and lower than the current revision.");
+        if (revision.Revision == 1 && revision.ParentRevision.HasValue)
+            Add(errors, "project.parent_revision.invalid", "parentRevision", "The initial project revision cannot have a parent.");
+        else if (revision.Revision > 1 && !revision.ParentRevision.HasValue)
+            Add(errors, "project.parent_revision.required", "parentRevision", "Every revision after the initial revision must identify its immediate parent.");
+        else if (revision.ParentRevision.HasValue &&
+                 revision.ParentRevision.Value != revision.Revision - 1)
+            Add(errors, "project.parent_revision.not_immediate", "parentRevision", "A project revision must identify the immediately preceding revision as its parent.");
         if (revision.UpdatedAt.Offset != TimeSpan.Zero)
             Add(errors, "project.timestamp.not_utc", "updatedAt", "Project revision timestamp must be UTC.");
 
