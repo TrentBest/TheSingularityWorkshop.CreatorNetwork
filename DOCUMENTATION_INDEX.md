@@ -13,6 +13,7 @@ Use this index to find the right level of explanation. The README introduces the
 | Understand the problem CreatorNetwork solves | [Theory learning path](docs/theory/README.md) · [Theory overview](docs/THEORY.md) |
 | See who owns each responsibility | [Architecture](docs/ARCHITECTURE.md) |
 | Review actual Workshop ecosystem contracts, cache reuse, trust boundaries and open risks | [Ecosystem Contract Audit](docs/ECOSYSTEM_CONTRACT_AUDIT.md) |
+| See which creator modalities and end-to-end workflows are implemented, integrated, prototype-only, or still missing | [Creator Domain Capability Inventory](docs/CREATOR_DOMAIN_CAPABILITY_INVENTORY.md) |
 | Align CreatorNetwork's Creator Exchange Pages, media boundaries and evidence with StoryBuilder's shared Workshop narrative | [StoryBuilder Pages Alignment](docs/STORYBUILDER_PAGES_ALIGNMENT.md) · [Creator Exchange Experience Brief](docs/CREATOR_EXCHANGE_EXPERIENCE_BRIEF.md) |
 | Follow Hermit's first creator workflow through a reviewed local publication and independent byte-verifying consumer | [Hermit First Creator Proof](docs/HERMIT_FIRST_CREATOR_PROOF.md) |
 | Plan the creator-approved 3D asset handoff from publication/provenance to Visualize model inspection | [CreatorNetwork to Visualize 3D Asset Handoff](docs/VISUALIZE_ASSET_HANDOFF.md) |
