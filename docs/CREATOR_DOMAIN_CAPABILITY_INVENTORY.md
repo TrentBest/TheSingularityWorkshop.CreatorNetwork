@@ -58,9 +58,9 @@ Specialist engines remain with their owning Workshop repositories. CreatorNetwor
 
 ## 4. Creator Studio experience — current truth
 
-The current `site/experience/` Studio is a useful interaction prototype: it lets a visitor change a creator-space name/tagline/accent, add cards for writing/video/Experiences/art, preview external media URLs, save the draft in browser storage, and export a JSON snapshot.
+The current `site/experience/` Studio is a useful interaction prototype: it lets a visitor change a creator-space name/tagline/accent, add cards for writing/video/Experiences/art, preview external media URLs, save the draft in browser storage, and export a JSON snapshot. It now also presents a static creator-workflow map (source → specialist authoring → revision history → final representation → creator-directed release) and evidence tiles distinguishing the local publication/media foundation, narrow Hermit text-publication integration, project-repository contract, and open specialist-edit integration.
 
-It does **not** call Creator Node, persist a `CreatorProjectRevision`, invoke a specialist editor, upload a source project, create a publication, or authenticate a creator. Its visible “save” and “export” affordances are intentionally local prototype actions.
+The workflow map is explanatory, not an executable pipeline. The Studio does **not** call Creator Node, persist a `CreatorProjectRevision`, invoke a specialist editor, upload a source project, create a publication, or authenticate a creator. Its visible “save” and “export” affordances remain local prototype actions.
 
 The Creator Exchange landing page is an authored static Pages experience with a cinematic opening, studio directory, evidence/status rail, and links into the local prototype. It is not a live creator network, hosted studio, social feed, or spatial runtime.
 
