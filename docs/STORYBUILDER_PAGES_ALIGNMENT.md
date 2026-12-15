@@ -485,3 +485,15 @@ StoryBuilder's latest inspected `development` head is [`755a5cfc`](https://githu
 The Creator Exchange request remains open in [StoryBuilder issue #21](https://github.com/TrentBest/StoryBuilder/issues/21). The current handoff asks StoryBuilder to assign or explicitly defer the canonical destination/route, place/logical-scene/revision/beat identities, visitor-map placement, and arrival → atelier → departure/return passage. CreatorNetwork will consume those identities and will not create competing narrative IDs or edit the register.
 
 The landing page is now better aligned to the actual product domain, but its Studio is still a browser-local prototype. The Pages artifact is validated; it is not publicly deployed. No public route, production editor, durable project store, project API, remote authorization, release, or deployment is claimed.
+
+## Creator Studio workflow map and evidence boundary — 2026-12-15
+
+The Creator Studio prototype now includes a static workflow map for source work → specialist authoring → project revision history → finalized representations → creator-directed release, plus evidence tiles for the local publication/media foundation, the narrow Hermit text-publication path, the project repository contract, and the open specialist-edit integration. The map links to the [Creator Domain Capability Inventory](CREATOR_DOMAIN_CAPABILITY_INVENTORY.md). It is explanatory UI only: no workflow execution, project persistence, specialist invocation, upload, publication, or creator authentication is implied.
+
+Implementation commits:
+- [`3cd9144`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/3cd9144654ea7aad328c638546c79d5cea534666) — Studio workflow/evidence markup.
+- [`b51d487`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/b51d487de59fdeae3fe6a868e70f5486a654a89c) — responsive workflow/evidence styling.
+- [`a1a2d54`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/a1a2d548c0aad3f69b17c24bc1b1851a9688d602) — normalize two literal escaped newline sequences in the Studio stylesheet.
+- [`0534756`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/053475654ea757c76708230bd6eaa738e3d45bdb) — inventory updated to document the map and its limits.
+
+The previous landing-page checkpoint `9c2129a` has passing CreatorNetwork CI, Sith, Pages artifact, and CiAi evidence. The follow-on Studio source and documentation commits trigger their own exact-head checks; do not reuse the earlier green result as proof for these later commits. Pages deployment remains manual-gated.
