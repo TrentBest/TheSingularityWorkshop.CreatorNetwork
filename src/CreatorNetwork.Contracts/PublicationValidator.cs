@@ -77,6 +77,21 @@ public static class PublicationValidator
                     Add(ref errors, "content.source_uri.required", field + ".sourceUri",
                         "Immutable Experience and MicroBundle artifact references require an origin location hint.");
             }
+
+            if (string.Equals(item.ResourceKind, ContentReference.CreatorShopCatalogResourceKind, StringComparison.Ordinal))
+            {
+                if (!Guid.TryParseExact(item.Id, "D", out Guid shopId) ||
+                    shopId == Guid.Empty ||
+                    !string.Equals(item.Id, shopId.ToString("D"), StringComparison.Ordinal))
+                    Add(ref errors, "content.creator_shop_id.invalid", field + ".id",
+                        "Creator shop catalog references must use the canonical non-empty Economy shop GUID.");
+                if (!string.Equals(item.MediaType, ContentReference.CreatorShopCatalogMediaType, StringComparison.Ordinal))
+                    Add(ref errors, "content.creator_shop_media_type.invalid", field + ".mediaType",
+                        "Creator shop catalog references must use the Economy creator-shop-catalog v1 media type.");
+                if (string.IsNullOrWhiteSpace(item.SourceUri))
+                    Add(ref errors, "content.creator_shop_origin.required", field + ".sourceUri",
+                        "A creator-selected canonical shop origin is required for discovery.");
+            }
         }
 
         if (errors is null)
