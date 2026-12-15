@@ -1,7 +1,7 @@
 # CreatorNetwork capability inventory — implementation truth
 
 **Review date:** 2026-12-15  
-**Reviewed source:** [development `ed79467c49cd4e455e2fe0b162ecb203915dbea2`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/ed79467c49cd4e455e2fe0b162ecb203915dbea2)  
+**Reviewed source:** [development `6fb5446f774c8a1297fad15b80557c939ec0c555`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/6fb5446f774c8a1297fad15b80557c939ec0c555)  
 **Purpose:** current, source-grounded inventory for [CreatorNetwork issue #7](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/issues/7). This supplements—not replaces—the [ecosystem contract audit](ECOSYSTEM_CONTRACT_AUDIT.md), [domain review](DOMAIN_REVIEW.md), and [project repository design](CREATOR_PROJECT_REPOSITORY_DESIGN.md).
 
 This document uses four evidence labels:
@@ -79,9 +79,9 @@ The local `FileCreatorProjectRepository` adapter now demonstrates, in the reposi
 5. Immutable contiguous revision history and exact-parent validation on read.
 6. Corruption rejection without silent truncation or history rewriting.
 7. Explicit incomplete status for unavailable referenced assets.
-8. A separate reader process can reopen and validate the committed two-revision history after both competing writer processes exit.
+8. A separate reader process can reopen and validate the committed two-revision history after both competing writer processes exit.\n9. A new writer process can acquire the exclusive lease after the process holding that lease is forcibly terminated.\n10. A subsequent commit removes an abandoned temporary aggregate left by an interrupted write, without changing the prior committed history.
 
-The exact-head CI now verifies same-process instance contention and independent-process competing writers on GitHub's Linux runner; after both child writer processes exit, a newly started reader process reopens the repository and verifies the persisted two-revision history. This is process-level evidence on that runner's local filesystem, not a portability or crash-durability guarantee. Remaining Gate A work is abrupt termination during a write, operational validation on the intended desktop/deployment filesystems, and integration behind a trusted host that authenticates the caller, resolves the owner scope, and supplies the finalized-asset availability provider. No database or remote storage provider is selected by this inventory.
+The exact-head CI now verifies same-process instance contention, independent-process competing writers, and a fresh reader process on GitHub's Linux runner. It also forcibly terminates a separate process while that process holds the exclusive lock file, then proves a new commit can acquire the released OS handle. A separate recovery test leaves an incomplete `*.tmp` aggregate beside an existing committed aggregate; the next writer removes that abandoned temporary file under the exclusive lease and appends revision 2 while preserving the existing revision 1. These tests establish lease-release and orphan-temp recovery on that runner's local filesystem. They do not kill a writer during the actual temporary-file write/flush/rename sequence, establish power-loss durability, or prove behavior on other filesystems. Remaining Gate A work is controlled termination at each write boundary, operational validation on intended desktop/deployment filesystems, and integration behind a trusted host that authenticates the caller, resolves owner scope, and supplies finalized-asset availability. No database or remote storage provider is selected by this inventory.
 
 ### Gate B — one real edit operation
 
