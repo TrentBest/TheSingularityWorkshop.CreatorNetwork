@@ -187,3 +187,12 @@ The finalized-asset/project-revision composition proof is documented in [the rep
 [Security and Trust](SECURITY_AND_TRUST.md) now includes an actor/authority matrix, lifecycle-state disposition, and minimal trust-sensitive flow. The matrix distinguishes implemented local contracts from missing production host authentication, remote import controls, moderation/takedown, live capture, and independent discovery. Issue #7 remains open; the matrix does not close its standards, threat-model, legal-review, or acceptance requirements.
 
 StoryBuilder's checked development roster at revision [93da2533](https://github.com/TrentBest/StoryBuilder/tree/93da25338bf8d684d6b11d06109cc4e327eaa87b) still has no CreatorNetwork / Creator Exchange destination. Canonical destination and authored scene/beat identity remain StoryBuilder-owned and pending.
+
+
+## Access-policy verification expansion — 2026-12-16
+
+The loopback development-policy regression suite now exercises all four decisions exposed by `ICreatorNetworkAccessPolicy`: publication read, publication write, asset read, and asset write. Each decision is checked against IPv4 loopback, IPv6 loopback, IPv4 non-loopback, IPv6 non-loopback, and a missing peer address. A separate test supplies spoofed `X-Forwarded-For` and `Forwarded` headers while the actual transport peer is remote; all four decisions remain denied.
+
+This is a regression guarantee for the current local development policy only. It is not an authenticated-host test, trusted-proxy configuration, owner-scope authorization test, or production security certification. The implementation remains in `ICreatorNetworkAccessPolicy.cs`; the regression suite deliberately does not create a new policy abstraction.
+
+The capability inventory must continue to distinguish a loopback-only local node from a creator network: the host still owns authentication, identity-to-owner-scope mapping, resource/audience authorization, trusted proxy configuration, and operational controls. Issue #7 remains open for the ecosystem contract audit, standards/threat evaluation, rights/dispute process, and trusted-host acceptance.
