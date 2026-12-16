@@ -693,3 +693,6 @@ Cross-domain ownership is now explicit: Experiences authors Sound Experience/sco
 ## Audio artifact boundary follow-up — 2026-12-16
 
 The SFX slice now includes a mono PCM16 RIFF/WAVE encoder in addition to the offline float32 sine renderer. The encoded artifact exposes sample rate, channel count, bit depth, frame count, duration, content type/extension, bytes, and SHA-256 digest. Tests cover canonical RIFF/WAVE headers, positive/negative full-scale PCM16 quantization, silence, and stable bytes/digest. This is a useful handoff candidate, but there is still no CreatorNetwork trusted-host integration or immutable project-revision read-back. The next cross-domain proof must exercise render → encode → authorized asset registration → CreatorProjectRevision commit → independent read-back and digest verification. No public audio preview or deployment is implied.
+
+
+The first SFX CI attempt failed in `actions/checkout` before build/test because the repository uses Git's SHA-256 object format and the runner initialized a SHA-1 worktree. CI now configures `init.defaultObjectFormat=sha256` and asserts the checked-out object format; the corrected-head run is not yet visible, so no successful build/test is claimed.
