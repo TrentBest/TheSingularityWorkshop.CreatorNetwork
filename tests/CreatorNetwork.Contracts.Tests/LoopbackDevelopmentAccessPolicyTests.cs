@@ -16,12 +16,17 @@ public sealed class LoopbackDevelopmentAccessPolicyTests
     [InlineData("::1", true)]
     [InlineData("192.0.2.10", false)]
     [InlineData("2001:db8::10", false)]
-    public async Task AssetAccessDependsOnlyOnLoopbackPeerAddress(string? address, bool expected)
+    public async Task EveryResourceDecisionDependsOnlyOnLoopbackPeerAddress(
+        string? address, bool expected)
     {
         var context = new DefaultHttpContext();
         context.Connection.RemoteIpAddress = address is null ? null : IPAddress.Parse(address);
         var policy = new LoopbackDevelopmentAccessPolicy();
 
+        Assert.Equal(expected, await policy.CanReadPublicationAsync(
+            context, "publication:policy-test", CancellationToken.None));
+        Assert.Equal(expected, await policy.CanWritePublicationAsync(
+            context, null!, CancellationToken.None));
         Assert.Equal(expected, await policy.CanReadAssetAsync(
             context, "asset:policy-test", CancellationToken.None));
         Assert.Equal(expected, await policy.CanWriteAssetAsync(
@@ -37,6 +42,10 @@ public sealed class LoopbackDevelopmentAccessPolicyTests
         context.Request.Headers["Forwarded"] = "for=127.0.0.1";
         var policy = new LoopbackDevelopmentAccessPolicy();
 
+        Assert.False(await policy.CanReadPublicationAsync(
+            context, "publication:spoofed-peer", CancellationToken.None));
+        Assert.False(await policy.CanWritePublicationAsync(
+            context, null!, CancellationToken.None));
         Assert.False(await policy.CanReadAssetAsync(
             context, "asset:spoofed-peer", CancellationToken.None));
         Assert.False(await policy.CanWriteAssetAsync(
@@ -49,6 +58,10 @@ public sealed class LoopbackDevelopmentAccessPolicyTests
         var context = new DefaultHttpContext();
         var policy = new LoopbackDevelopmentAccessPolicy();
 
+        Assert.False(await policy.CanReadPublicationAsync(
+            context, "publication:unknown-peer", CancellationToken.None));
+        Assert.False(await policy.CanWritePublicationAsync(
+            context, null!, CancellationToken.None));
         Assert.False(await policy.CanReadAssetAsync(
             context, "asset:unknown-peer", CancellationToken.None));
         Assert.False(await policy.CanWriteAssetAsync(
