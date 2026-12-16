@@ -684,14 +684,18 @@ This is a specialist-owned offline signal and audio-artifact primitive. It is no
 
 ## Creator Exchange Pages source and exact-head evidence
 
-CreatorNetwork development head at this review is [`f2aa62b`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/f2aa62ba5da72a399a4f083159242a524031b1c0). Its Pages source now presents a Sound Core exhibit in the status rail and Recording & Production room, linking to the specialist implementation. The exhibit describes the verified offline renderer/PCM16 artifact and explicitly disclaims recording, mixing, device preview, and CreatorNetwork integration.
+CreatorNetwork's Pages source was updated at [commit f2aa62b](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/f2aa62ba5da72a399a4f083159242a524031b1c0). It presents a Sound Core exhibit in the status rail and Recording & Production room, linking to the specialist implementation. The exhibit describes the verified offline renderer/PCM16 artifact and explicitly disclaims recording, mixing, device preview, and CreatorNetwork integration.
 
-- [CreatorNetwork CI 49694811938](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49694811938): passed.
-- [Pages artifact validation 49694812336](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49694812336): build and validation passed; deploy job skipped by the manual gate.
-- [Sith Policy 49694811786](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49694811786): passed.
-- The earlier [CiAi observer run 49694811700](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49694811700) encountered an inverted provider job timestamp; the later exact-head [CiAi run 49714415265](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49714415265) passed. CiAi `development` also has a separate hardening change in progress to preserve inverted timestamps as explicit diagnostics without discarding valid provider job status/conclusion facts.
+The later exact-head validation snapshot [85f0ebf](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/85f0ebfe488e1b7efdb30ac879eb43c91c104084) produced:
+- [CreatorNetwork CI 49714793475](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49714793475): passed.
+- [Pages artifact validation 49714793884](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49714793884): build and validation passed; deploy job skipped by the manual gate.
+- [Sith Policy 49714793492](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49714793492): passed.
+- [CiAi observer 49714793476](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49714793476): failed against the pinned older CiAi observer because GitHub returned a job completion timestamp earlier than its start timestamp.
 
-No public Pages deployment is claimed. The Pages artifact exists and passed validation, while the deploy job was skipped.
+The observer dependency has since been advanced in [CreatorNetwork commit 5fc7f0d](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/5fc7f0d3db0b4be49f6632ab4b39e9e2a8557356) to the validated CiAi revision [d40530d](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/commit/d40530dc5b1b7627e4c4258b8618ee828047af59). CiAi [Contract Verification 49714751433](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/actions/runs/49714751433), [Exact Commit Evidence 49714751555](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/actions/runs/49714751555), and [Sith evaluation 49714751506](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/actions/runs/49714751506) passed. The new collector preserves inverted provider timestamps as flagged diagnostics and retains the provider's independent job status/conclusion. CreatorNetwork exact-head checks for the new pin are pending at this documentation snapshot.
+
+No public Pages deployment is claimed. Artifact validation and deployment remain separate; the deploy job was skipped by the manual gate.
+
 
 ## Canonical narrative assignment remains pending
 
