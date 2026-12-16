@@ -671,3 +671,13 @@ This addendum supersedes the 2026-12-15 register and branch snapshot above.
 - **Pages and exact-head validation for the port-guide correction:** [Pages run 49692808640](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49692808640) passed artifact assembly/validation and skipped deployment by the manual gate; [Sith run 49692808115](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49692808115) passed. CreatorNetwork CI [49692808195](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49692808195) and CiAi evidence [49692808175](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49692808175) were still running at this documentation snapshot.
 
 The Creator Exchange remains a domain-owned static Pages experience, not a public deployment or a StoryBuilder-authored canonical destination. Do not create local substitute narrative IDs, claim a specialist integration that has not run, or infer public availability from artifact validation.
+
+## SingularitySFX development-lane initialization — 2026-12-16
+
+The prior statement that SingularitySFX had only `master` is superseded. A `development` branch has now been created from the existing `master` baseline, preserving `master` unchanged. Its first commit establishes a domain README that describes the intended specialist boundary and labels implementation truth explicitly: no executable source, project file, build, test, synthesis engine, venue model, or public authoring API was verified at branch creation. The README is a domain charter and staged implementation plan, not evidence of a working audio authoring capability.
+
+- [SingularitySFX development branch](https://github.com/TrentBest/TheSingularityWorkshop.SingularitySFX/tree/development)
+- [Initial domain charter commit](https://github.com/TrentBest/TheSingularityWorkshop.SingularitySFX/commit/690c113c50581913fbe9bc75d89c213f57c54953ea431f786cac78fee9983945)
+- [Open real-world venue research issue #3](https://github.com/TrentBest/TheSingularityWorkshop.SingularitySFX/issues/3)
+
+CreatorNetwork must continue to classify audio as finalized-asset transport until a tested SingularitySFX operation exists and is integrated through a trusted host. Do not promote a README, proposed domain model, or generated sample into a claimed editor, DSP engine, recording pipeline, spatial-acoustics simulator, or production integration.
