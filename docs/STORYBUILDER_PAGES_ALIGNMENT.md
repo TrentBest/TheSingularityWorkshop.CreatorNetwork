@@ -743,3 +743,12 @@ The new [`CreatorAssetProjectLifecycleTests`](https://github.com/TrentBest/TheSi
 StoryBuilder `development` was checked at [`93da25338bf8d684d6b11d06109cc4e327eaa87b`](https://github.com/TrentBest/StoryBuilder/tree/93da25338bf8d684d6b11d06109cc4e327eaa87b). Its current Repository Experience Roster contains no CreatorNetwork / Creator Exchange row. The outstanding assignment remains with StoryBuilder; CreatorNetwork will not mint substitute destination, route, place, scene, or beat identities. The coordination request remains open in [StoryBuilder #21](https://github.com/TrentBest/StoryBuilder/issues/21) and [#26](https://github.com/TrentBest/StoryBuilder/issues/26).
 
 No deployment, public hosting, merge, release, package publication, credential change, branch deletion, or `master` mutation was performed.
+
+
+## Access-policy evidence continuation — 2026-12-16
+
+CreatorNetwork expanded the loopback development-policy regression suite to cover every `ICreatorNetworkAccessPolicy` operation (publication read/write and asset read/write), including IPv4/IPv6 loopback, IPv4/IPv6 non-loopback, missing transport peer, and spoofed forwarded-header cases. The implementation remains a local development boundary; no authenticated creator session, trusted reverse-proxy policy, or production owner-scope authorization is claimed.
+
+The CreatorNetwork source checkpoint for this test/documentation increment is [`7cff06ce`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/7cff06ce7e8db5acea9b343ca35f6df4ed8cb85b). Validation is pending on the resulting exact development head; prior queued/pending workflow states must not be represented as a pass.
+
+StoryBuilder remains the owner of the shared atlas, canonical destination, scene/route/beat identities, and visitor continuity. The roster checkpoint previously inspected contained no CreatorNetwork / Creator Exchange assignment. CreatorNetwork's static Pages artifact may accurately demonstrate the creator domain and local evidence, but it must not imply a canonical StoryBuilder destination or live hosted network before those are explicitly assigned and separately authorized.
