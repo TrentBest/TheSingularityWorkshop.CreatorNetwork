@@ -686,15 +686,15 @@ This is a specialist-owned offline signal and audio-artifact primitive. It is no
 
 CreatorNetwork's Pages source was updated at [commit f2aa62b](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/f2aa62ba5da72a399a4f083159242a524031b1c0). It presents a Sound Core exhibit in the status rail and Recording & Production room, linking to the specialist implementation. The exhibit describes the verified offline renderer/PCM16 artifact and explicitly disclaims recording, mixing, device preview, and CreatorNetwork integration.
 
-The later exact-head validation snapshot [85f0ebf](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/85f0ebfe488e1b7efdb30ac879eb43c91c104084) produced:
-- [CreatorNetwork CI 49714793475](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49714793475): passed.
-- [Pages artifact validation 49714793884](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49714793884): build and validation passed; deploy job skipped by the manual gate.
-- [Sith Policy 49714793492](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49714793492): passed.
-- [CiAi observer 49714793476](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49714793476): failed against the pinned older CiAi observer because GitHub returned a job completion timestamp earlier than its start timestamp.
+The current exact-head CreatorNetwork validation snapshot is [`b453c26`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/b453c26905ed5d2573c915c9f5946d16d3bd7e0d):
+- [CreatorNetwork CI 49715255685](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49715255685): passed.
+- [Pages artifact validation 49715255963](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49715255963): build and validation passed; deploy job skipped by the manual gate.
+- [Sith Policy 49715255693](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49715255693): passed.
+- [CiAi exact evidence 49715255682](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49715255682): passed.
 
-The observer dependency has since been advanced in [CreatorNetwork commit 5fc7f0d](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/5fc7f0d3db0b4be49f6632ab4b39e9e2a8557356) to the validated CiAi revision [d40530d](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/commit/d40530dc5b1b7627e4c4258b8618ee828047af59). CiAi [Contract Verification 49714751433](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/actions/runs/49714751433), [Exact Commit Evidence 49714751555](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/actions/runs/49714751555), and [Sith evaluation 49714751506](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/actions/runs/49714751506) passed. The new collector preserves inverted provider timestamps as flagged diagnostics and retains the provider's independent job status/conclusion. CreatorNetwork exact-head checks for the new pin are pending at this documentation snapshot.
+The observer dependency is pinned to validated CiAi revision [`d40530d`](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/commit/d40530dc5b1b7627e4c4258b8618ee828047af59). It preserves inverted provider timestamps as flagged diagnostics without discarding independent job status/conclusion facts. CreatorNetwork's report gate validates the exact Pages run ID, current report schema, required workflow identity, passed state, complete evidence, terminality, and success. The earlier timestamp rejection and intermediate schema mismatch are resolved.
 
-No public Pages deployment is claimed. Artifact validation and deployment remain separate; the deploy job was skipped by the manual gate.
+No public Pages deployment is claimed. Artifact validation passed; the deploy job was skipped by the manual gate.
 
 
 ## Canonical narrative assignment remains pending
