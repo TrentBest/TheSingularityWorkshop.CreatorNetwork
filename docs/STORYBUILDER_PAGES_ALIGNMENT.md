@@ -708,3 +708,22 @@ The existing handoff in [StoryBuilder #21](https://github.com/TrentBest/StoryBui
 The next implementation milestone is a trusted-host test that performs render → encode → authorized asset registration → immutable `CreatorProjectRevision` commit → independent read-back with digest verification. The current project repository port and local file adapter do not themselves register media bytes, authenticate creators, authorize actions, or prove a specialist operation executed. The browser Creator Studio remains localStorage-backed and is not yet connected to the project repository.
 
 No merge, release, `master` mutation, public project endpoint, or Pages deployment was performed.
+
+
+## Exact-head continuation — 2026-12-16 04:11 UTC
+
+This checkpoint supersedes the earlier CreatorNetwork Pages evidence snapshot above.
+
+- **CreatorNetwork development:** `81fbd9bd9ee9c74c24c69a9db089457c557ff068`.
+- **CreatorNetwork CI:** [run 49715572904](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49715572904) passed. The .NET 10 build/test job passed; the manual BenchmarkDotNet job was skipped.
+- **Sith Policy:** [run 49715572838](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49715572838) passed.
+- **CiAi exact evidence:** [run 49715572873](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49715572873) passed, including exact target resolution, authoritative Pages-run resolution, pinned observer build, report identity/schema validation, and evidence upload.
+- **Pages artifact:** [run 49715573424](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49715573424) passed source checkout, static site assembly, exact source/run provenance generation and validation, required entry-point/asset validation, and artifact upload. Its deploy job was skipped because this was a push event and deployment remains explicitly manual-gated. No public route or deployment is claimed.
+
+The Creator Exchange Pages source now includes the specialist-owned Sound Core exhibit. SingularitySFX development is at [`1e91b21`](https://github.com/TrentBest/TheSingularityWorkshop.SingularitySFX/commit/1e91b21f4d1d04336751e5793d92855a1092c8f48f16b5803e636f1065622d99), with exact-head CI [49694753045](https://github.com/TrentBest/TheSingularityWorkshop.SingularitySFX/actions/runs/49694753045) and Sith Policy [49694753061](https://github.com/TrentBest/TheSingularityWorkshop.SingularitySFX/actions/runs/49694753061) passed. Its verified scope is offline mono float32 sine rendering and PCM16 RIFF/WAVE encoding with sample metadata and SHA-256; it is not a DAW, recorder, mixer, device preview, or spatial renderer.
+
+CreatorNetwork's next cross-domain proof remains: specialist render → encode → trusted-host-authorized finalized asset registration → immutable `CreatorProjectRevision` commit → independent read-back and digest verification. No existing contract or Pages exhibit is evidence that this end-to-end integration has already happened. The browser Studio remains a local prototype and is not connected to the project repository.
+
+**StoryBuilder coordination:** the current evidence handoff was posted to [StoryBuilder #26 comment 7758936330](https://github.com/TrentBest/StoryBuilder/issues/26#issuecomment-7758936330). StoryBuilder retains ownership of the destination register and canonical place/route/scene/beat identities. The Creator Exchange destination assignment or explicit deferral remains pending; CreatorNetwork does not mint substitute narrative identities.
+
+No merge, release, `master` mutation, credential change, public hosting, deployment, or branch cleanup was performed.
