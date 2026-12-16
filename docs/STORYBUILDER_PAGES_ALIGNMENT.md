@@ -1,9 +1,9 @@
 # StoryBuilder Pages and Workshop narrative alignment
 
 **Review date:** 2026-12-16  
-**CreatorNetwork current Studio/Pages evidence source:** [`60ed74bc81d356d2ca39233a39f064c99c75808b`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/60ed74bc81d356d2ca39233a39f064c99c75808b)  
+**CreatorNetwork current Studio/Pages evidence source:** [`cda61a54f9462ce15e20598010b162cbe34f730f`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/cda61a54f9462ce15e20598010b162cbe34f730f)  
 **Latest Economy discovery-reference contract:** [`f9a0ecb044367c6efebc746ca6845c67df890b0b`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/f9a0ecb044367c6efebc746ca6845c67df890b0b)  
-**StoryBuilder source revision checked:** [`93da25338bf8d684d6b11d06109cc4e327eaa87b`](https://github.com/TrentBest/StoryBuilder/tree/93da25338bf8d684d6b11d06109cc4e327eaa87b)  
+**StoryBuilder source revision checked:** [`b2e5b324bf448705df43e662141d2a7998e15308`](https://github.com/TrentBest/StoryBuilder/tree/b2e5b324bf448705df43e662141d2a7998e15308)  
 **Coordination:** [StoryBuilder #26 — shared diegetic Pages language](https://github.com/TrentBest/StoryBuilder/issues/26), [StoryBuilder #21 — unified Workshop universe](https://github.com/TrentBest/StoryBuilder/issues/21), [CreatorNetwork #7 — domain/trust gate](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/issues/7)
 
 ## Decision
@@ -752,3 +752,19 @@ CreatorNetwork expanded the loopback development-policy regression suite to cove
 The CreatorNetwork source checkpoint for this test/documentation increment is [`7cff06ce`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/7cff06ce7e8db5acea9b343ca35f6df4ed8cb85b). Validation is pending on the resulting exact development head; prior queued/pending workflow states must not be represented as a pass.
 
 StoryBuilder remains the owner of the shared atlas, canonical destination, scene/route/beat identities, and visitor continuity. The roster checkpoint previously inspected contained no CreatorNetwork / Creator Exchange assignment. CreatorNetwork's static Pages artifact may accurately demonstrate the creator domain and local evidence, but it must not imply a canonical StoryBuilder destination or live hosted network before those are explicitly assigned and separately authorized.
+
+
+## Exact-head evidence refresh — 2026-12-16
+
+CreatorNetwork's current `development` head is `cda61a54f9462ce15e20598010b162cbe34f730f`. At this exact source revision:
+
+- [CreatorNetwork CI #49717912446](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49717912446) completed successfully, including .NET 10 contract/authoring/Node tests, Profiles integration, museum consumer, independent publisher/consumer exchange through the local Creator Node, and benchmark build. Full BenchmarkDotNet execution was skipped by design.
+- [Sith Policy #49717912382](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49717912382) completed successfully.
+- [CiAi evidence #49717912425](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49717912425) completed successfully.
+- [Pages artifact build #49717912775](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49717912775) completed successfully. The uploaded `github-pages` artifact is 43,639 bytes with SHA-256 `1160d85dc793560b7eb4c6faf568873b5d1bddcf358ce7b61fe086ee1452db3e`. The deploy job was skipped; no public deployment or live route is claimed.
+
+The latest inspected StoryBuilder `development` revision is `b2e5b324bf448705df43e662141d2a7998e15308`. Its [repository experience roster](https://github.com/TrentBest/StoryBuilder/blob/development/docs/REPOSITORY_EXPERIENCE_ROSTER.md) still has no CreatorNetwork / Creator Exchange row, and its [destination register](https://github.com/TrentBest/StoryBuilder/blob/development/site/destinations.json) has no CreatorNetwork destination entry. The handoff remains pending canonical destination and visitor-continuity assignment. CreatorNetwork must not invent a competing destination ID or route.
+
+SingularitySFX has advanced to `development` source `1e91b21f4d1d04336751e5793d92855a1092c8f48f16b5803e636f1065622d99`; its [CI #49694753045](https://github.com/TrentBest/TheSingularityWorkshop.SingularitySFX/actions/runs/49694753045) and [Sith Policy #49694753061](https://github.com/TrentBest/TheSingularityWorkshop.SingularitySFX/actions/runs/49694753061) both completed successfully. This confirms the bounded offline synthesis/encoding library builds and passes its tests under the corrected SHA-256 checkout workflow. It does not establish a CreatorNetwork integration, device playback, recording, a DAW, or room acoustics.
+
+**Current integration milestone:** a trusted host must invoke the real SingularitySFX renderer/encoder, authenticate and authorize the creator, register the finalized media bytes, and commit an immutable CreatorNetwork project revision with independent digest read-back. The existing CreatorNetwork lifecycle test uses deterministic fixture bytes; it is not yet this specialist-to-project workflow.
