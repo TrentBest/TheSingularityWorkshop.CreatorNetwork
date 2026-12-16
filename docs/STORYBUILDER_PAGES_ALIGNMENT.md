@@ -1,9 +1,9 @@
 # StoryBuilder Pages and Workshop narrative alignment
 
 **Review date:** 2026-12-16  
-**CreatorNetwork current Studio/Pages evidence source:** [`f2aa62ba5da72a399a4f083159242a524031b1c0`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/f2aa62ba5da72a399a4f083159242a524031b1c0)  
+**CreatorNetwork current Studio/Pages evidence source:** [`60ed74bc81d356d2ca39233a39f064c99c75808b`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/60ed74bc81d356d2ca39233a39f064c99c75808b)  
 **Latest Economy discovery-reference contract:** [`f9a0ecb044367c6efebc746ca6845c67df890b0b`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/f9a0ecb044367c6efebc746ca6845c67df890b0b)  
-**StoryBuilder source revision:** [`12fd13b0e72b7eee0158e36b9ac4b3522850cb4f`](https://github.com/TrentBest/StoryBuilder/tree/12fd13b0e72b7eee0158e36b9ac4b3522850cb4f)  
+**StoryBuilder source revision checked:** [`93da25338bf8d684d6b11d06109cc4e327eaa87b`](https://github.com/TrentBest/StoryBuilder/tree/93da25338bf8d684d6b11d06109cc4e327eaa87b)  
 **Coordination:** [StoryBuilder #26 — shared diegetic Pages language](https://github.com/TrentBest/StoryBuilder/issues/26), [StoryBuilder #21 — unified Workshop universe](https://github.com/TrentBest/StoryBuilder/issues/21), [CreatorNetwork #7 — domain/trust gate](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/issues/7)
 
 ## Decision
@@ -56,7 +56,7 @@ StoryBuilder's cinematic contract calls for original, appropriately licensed mat
 
 The responsibility split is:
 
-- [SingularitySFX](https://github.com/TrentBest/TheSingularityWorkshop.SingularitySFX): authoritative Workshop home for composing, synthesizing, editing, mixing, processing, rendering, and exporting original SFX/audio. The repository now exists, but its only branch is `master`, whose README is still only a repository-title placeholder; no engine/API is yet verified.
+- [SingularitySFX](https://github.com/TrentBest/TheSingularityWorkshop.SingularitySFX): specialist owner of signal generation and encoding. Its `development` branch now contains a bounded .NET 10 offline mono float32 sine renderer and PCM16 RIFF/WAVE encoder with metadata, SHA-256 digest, and focused tests. This is not a DAW, recording/capture pipeline, mixing/mastering system, DSP graph, real-time device adapter, spatial renderer, or venue solver. Experiences owns score/ensemble intent; Physics owns physical propagation; hosts own device lifecycle and authorization.
 - Experiences: authored scene/cue intent and Experience composition. The actual Pages/AnyApp/WebApp host owns cue scheduling, playback initiation, focus, accessibility behavior, and runtime permission.
 - CreatorNetwork: only a future approved path for finalized media references, creator assertions, provenance/rights metadata, publication revisions, and provider coordination.
 - Static Pages: may play its own immutable, versioned static assets directly after a user gesture. It must not need a CreatorNetwork runtime call merely to play a local cinematic cue.
@@ -727,3 +727,19 @@ CreatorNetwork's next cross-domain proof remains: specialist render → encode �
 **StoryBuilder coordination:** the current evidence handoff was posted to [StoryBuilder #26 comment 7758936330](https://github.com/TrentBest/StoryBuilder/issues/26#issuecomment-7758936330). StoryBuilder retains ownership of the destination register and canonical place/route/scene/beat identities. The Creator Exchange destination assignment or explicit deferral remains pending; CreatorNetwork does not mint substitute narrative identities.
 
 No merge, release, `master` mutation, credential change, public hosting, deployment, or branch cleanup was performed.
+
+
+## Exact-head continuation — 2026-12-16 04:16 UTC
+
+CreatorNetwork development is now [`60ed74bc81d356d2ca39233a39f064c99c75808b`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/60ed74bc81d356d2ca39233a39f064c99c75808b).
+
+- [CreatorNetwork CI #49716661610](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49716661610): passed. The .NET 10 restore/test job, Profiles integration, museum consumer, independent publisher/consumer through the Creator Node, and benchmark build all passed; manual BenchmarkDotNet execution was skipped.
+- [Pages artifact #49716662074](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49716662074): site assembly, exact-source provenance, required-page/local-asset validation, and artifact upload passed. Artifact `github-pages` ID `16962536536` is 43,734 bytes. The deploy job was skipped; no public deployment is claimed.
+- [CiAi evidence #49716661628](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49716661628) remained queued at this review.
+- [Sith Policy #49716661964](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49716661964) remained pending at this review.
+
+The new [`CreatorAssetProjectLifecycleTests`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/blob/development/tests/CreatorNetwork.Contracts.Tests/CreatorAssetProjectLifecycleTests.cs) composes the local finalized-media store and immutable project repository: deterministic fixture bytes are finalized, referenced by a project revision, persisted, reopened through recreated adapters, and independently re-hashed. This does not yet invoke the SingularitySFX renderer, authenticate a creator, or prove production host authorization.
+
+StoryBuilder `development` was checked at [`93da25338bf8d684d6b11d06109cc4e327eaa87b`](https://github.com/TrentBest/StoryBuilder/tree/93da25338bf8d684d6b11d06109cc4e327eaa87b). Its current Repository Experience Roster contains no CreatorNetwork / Creator Exchange row. The outstanding assignment remains with StoryBuilder; CreatorNetwork will not mint substitute destination, route, place, scene, or beat identities. The coordination request remains open in [StoryBuilder #21](https://github.com/TrentBest/StoryBuilder/issues/21) and [#26](https://github.com/TrentBest/StoryBuilder/issues/26).
+
+No deployment, public hosting, merge, release, package publication, credential change, branch deletion, or `master` mutation was performed.
