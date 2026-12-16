@@ -180,7 +180,7 @@ No deployment is claimed: the exact-head Pages build succeeded, and its deploy j
 
 ## Exact-head continuation — 2026-12-16 04:18 UTC
 
-The current development source is [c2f0291f](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/c2f0291fdf632ea0d57dc72669eb93b7ddbc789b). The latest exact-head CI #49716688185 and CiAi #49716688145 were queued; Sith #49716688168 and Pages #49716688645 were pending at the time this inventory update began. Do not infer their outcome from earlier runs.
+At the start of this inventory refresh, the development source was [c2f0291f](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/c2f0291fdf632ea0d57dc72669eb93b7ddbc789b). The latest exact-head CI #49716688185 and CiAi #49716688145 were queued; Sith #49716688168 and Pages #49716688645 were pending at the time this inventory update began. Do not infer their outcome from earlier runs.
 
 The finalized-asset/project-revision composition proof is documented in [the repository port note](CREATOR_PROJECT_REPOSITORY_PORT.md) and tested by [CreatorAssetProjectLifecycleTests](../tests/CreatorNetwork.Contracts.Tests/CreatorAssetProjectLifecycleTests.cs). It uses deterministic local fixture bytes, a test-only owner scope, adapter recreation, independent SHA-256 read-back, and project-history reopening. It is not a SingularitySFX invocation, trusted-host integration, authenticated creator session, or production media lifecycle.
 
