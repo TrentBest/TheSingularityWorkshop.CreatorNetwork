@@ -188,19 +188,33 @@ jobs:
         env:
           TARGET_SHA: ${{ steps.target.outputs.sha }}
           REQUIRED_WORKFLOW: ${{ steps.source-run.outputs.required_workflow }}
+          SOURCE_RUN_ID: ${{ steps.source-run.outputs.source_run_id }}
+          OBSERVER_EXIT_CODE: ${{ steps.observe.outputs.observer_exit_code }}
         shell: bash
         run: |
           set -euo pipefail
           report="artifacts/ciai-creator-network-evidence.json"
           test -s "$report"
-          jq -e --arg sha "$TARGET_SHA" --arg workflow "$REQUIRED_WORKFLOW" '
-            .schema == "ciai.commit-observation.v2" and
+          test "$OBSERVER_EXIT_CODE" = "0"
+          test "$SOURCE_RUN_ID" -gt 0
+          # CiAi d40530d emits commit-observation.v1. Validate the exact required run,
+          # not merely a report with the expected repository and commit identifiers.
+          jq -e --arg sha "$TARGET_SHA" --arg workflow "$REQUIRED_WORKFLOW" --argjson run_id "$SOURCE_RUN_ID" '
+            .schema == "ciai.commit-observation.v1" and
             .reportType == "read-only-workflow-observation" and
             .repository == "TrentBest/TheSingularityWorkshop.CreatorNetwork" and
             .headSha == $sha and
+            .discoveryComplete == true and
             .requiredWorkflowPolicy.configured == true and
+            .requiredWorkflowPolicy.workflowIdentities == [$workflow] and
             (.requiredWorkflowResults | length) == 1 and
-            .requiredWorkflowResults[0].WorkflowPath == $workflow
+            .requiredWorkflowResults[0].WorkflowPath == $workflow and
+            .requiredWorkflowResults[0].State == "passed" and
+            .requiredWorkflowResults[0].EvidenceComplete == true and
+            .requiredWorkflowResults[0].Terminal == true and
+            .requiredWorkflowResults[0].Successful == true and
+            (.requiredWorkflowResults[0].MatchingRunIds | length) == 1 and
+            .requiredWorkflowResults[0].MatchingRunIds[0] == $run_id
           ' "$report" >/dev/null
 
       - name: Publish evidence summary
