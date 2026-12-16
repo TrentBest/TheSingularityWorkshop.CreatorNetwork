@@ -1,7 +1,7 @@
 # StoryBuilder Pages and Workshop narrative alignment
 
-**Review date:** 2026-12-15  
-**CreatorNetwork current Studio/Pages evidence source:** [`85572115e120f475c6ce81a3bef43c0ba94282f0`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/85572115e120f475c6ce81a3bef43c0ba94282f0)  
+**Review date:** 2026-12-16  
+**CreatorNetwork current Studio/Pages evidence source:** [`f2aa62ba5da72a399a4f083159242a524031b1c0`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/f2aa62ba5da72a399a4f083159242a524031b1c0)  
 **Latest Economy discovery-reference contract:** [`f9a0ecb044367c6efebc746ca6845c67df890b0b`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/f9a0ecb044367c6efebc746ca6845c67df890b0b)  
 **StoryBuilder source revision:** [`12fd13b0e72b7eee0158e36b9ac4b3522850cb4f`](https://github.com/TrentBest/StoryBuilder/tree/12fd13b0e72b7eee0158e36b9ac4b3522850cb4f)  
 **Coordination:** [StoryBuilder #26 — shared diegetic Pages language](https://github.com/TrentBest/StoryBuilder/issues/26), [StoryBuilder #21 — unified Workshop universe](https://github.com/TrentBest/StoryBuilder/issues/21), [CreatorNetwork #7 — domain/trust gate](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/issues/7)
@@ -672,27 +672,35 @@ This addendum supersedes the 2026-12-15 register and branch snapshot above.
 
 The Creator Exchange remains a domain-owned static Pages experience, not a public deployment or a StoryBuilder-authored canonical destination. Do not create local substitute narrative IDs, claim a specialist integration that has not run, or infer public availability from artifact validation.
 
-## SingularitySFX development-lane initialization — 2026-12-16
+## SingularitySFX specialist exhibit — implementation and validation verified
 
-The prior statement that SingularitySFX had only `master` is superseded. A `development` branch has now been created from the existing `master` baseline, preserving `master` unchanged. Its first commit establishes a domain README that describes the intended specialist boundary and labels implementation truth explicitly: no executable source, project file, build, test, synthesis engine, venue model, or public authoring API was verified at branch creation. The README is a domain charter and staged implementation plan, not evidence of a working audio authoring capability.
+The earlier SFX initialization and pending-validation notes below this point have been superseded by the current exact-head evidence.
 
-- [SingularitySFX development branch](https://github.com/TrentBest/TheSingularityWorkshop.SingularitySFX/tree/development)
-- [Initial domain charter commit](https://github.com/TrentBest/TheSingularityWorkshop.SingularitySFX/commit/690c113c50581913fbe9bc75d89c213f57c54953ea431f786cac78fee9983945)
-- [Open real-world venue research issue #3](https://github.com/TrentBest/TheSingularityWorkshop.SingularitySFX/issues/3)
+SingularitySFX [development](https://github.com/TrentBest/TheSingularityWorkshop.SingularitySFX/tree/development) now contains a bounded .NET 10 offline mono float32 sine renderer and PCM16 RIFF/WAVE encoder. The encoded artifact exposes sample metadata and a SHA-256 digest. Focused tests cover parameter validation, repeatability, amplitude bounds, silence, canonical WAVE headers, signed full-scale quantization, and stable artifact bytes/digest.
 
-CreatorNetwork must continue to classify audio as finalized-asset transport until a tested SingularitySFX operation exists and is integrated through a trusted host. Do not promote a README, proposed domain model, or generated sample into a claimed editor, DSP engine, recording pipeline, spatial-acoustics simulator, or production integration.
+Current SFX head: [`1e91b21`](https://github.com/TrentBest/TheSingularityWorkshop.SingularitySFX/commit/1e91b21f4d1d04336751e5793d92855a1092c8f48f16b5803e636f1065622d99). Exact-head [CI 49694753045](https://github.com/TrentBest/TheSingularityWorkshop.SingularitySFX/actions/runs/49694753045) and [Sith Policy 49694753061](https://github.com/TrentBest/TheSingularityWorkshop.SingularitySFX/actions/runs/49694753061) passed. The repository has exactly `development` and `master`; the published branch was not changed.
 
-## SingularitySFX implementation milestone — 2026-12-16
+This is a specialist-owned offline signal and audio-artifact primitive. It is not a DAW, recording/capture pipeline, mixing/mastering system, DSP graph, real-time device adapter, spatial renderer, or venue solver. Experiences owns score/ensemble intent; SingularitySFX owns signal generation and encoding; Physics owns physical propagation; hosts own device lifecycle and authorization; CreatorNetwork owns creator projects, revisions, publication, and distribution.
 
-The earlier development-lane initialization note is superseded by a first executable implementation milestone. SingularitySFX `development` now contains a .NET 10 `SingularitySFX.Core` library and a bounded offline mono float32 `SineToneRenderer` accepting explicit sample rate, frequency, duration, amplitude, and phase. Its xUnit suite covers output frame count/metadata, repeatability for identical requests, amplitude bounds, silence, and invalid parameter rejection. The README now documents this capability and its explicit limits, and maps ownership to Experiences' authored Sound taxonomy and Physics' acoustic propagation model.
+## Creator Exchange Pages source and exact-head evidence
 
-Current SingularitySFX head: [`807401c`](https://github.com/TrentBest/TheSingularityWorkshop.SingularitySFX/commit/807401cb5441b43d0f1a456f9298be233e0a9355954a821136f24d8a50094ee3). CI and Sith workflows have been added, but the GitHub workflow-run lookup returned no runs for this head at the latest check; no pass is claimed. This is a specialist engine seed, not yet an editor, file encoder, real-time/device adapter, acoustic venue solver, or CreatorNetwork integration.
+CreatorNetwork development head at this review is [`f2aa62b`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/f2aa62ba5da72a399a4f083159242a524031b1c0). Its Pages source now presents a Sound Core exhibit in the status rail and Recording & Production room, linking to the specialist implementation. The exhibit describes the verified offline renderer/PCM16 artifact and explicitly disclaims recording, mixing, device preview, and CreatorNetwork integration.
 
-Cross-domain ownership is now explicit: Experiences authors Sound Experience/score/ensemble intent; SingularitySFX generates source signals; Physics owns physical propagation calculations; hosts own device output/capture lifecycle; CreatorNetwork owns project revisions and publication. CreatorNetwork must not claim an integrated authoring workflow until a trusted host commits a real generated artifact into an immutable project revision.
+- [CreatorNetwork CI 49694811938](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49694811938): passed.
+- [Pages artifact validation 49694812336](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49694812336): build and validation passed; deploy job skipped by the manual gate.
+- [Sith Policy 49694811786](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49694811786): passed.
+- [CiAi observer 49694811700](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49694811700): failed because the read-only collector rejected a provider job whose completion timestamp preceded its start timestamp. GitHub Actions remains authoritative for the successful CreatorNetwork CI, Pages artifact, and Sith runs; the observer anomaly remains a separate pipeline issue.
 
-## Audio artifact boundary follow-up — 2026-12-16
+No public Pages deployment is claimed. The Pages artifact exists and passed validation, while the deploy job was skipped.
 
-The SFX slice now includes a mono PCM16 RIFF/WAVE encoder in addition to the offline float32 sine renderer. The encoded artifact exposes sample rate, channel count, bit depth, frame count, duration, content type/extension, bytes, and SHA-256 digest. Tests cover canonical RIFF/WAVE headers, positive/negative full-scale PCM16 quantization, silence, and stable bytes/digest. This is a useful handoff candidate, but there is still no CreatorNetwork trusted-host integration or immutable project-revision read-back. The next cross-domain proof must exercise render → encode → authorized asset registration → CreatorProjectRevision commit → independent read-back and digest verification. No public audio preview or deployment is implied.
+## Canonical narrative assignment remains pending
 
+The inspected StoryBuilder destination register still contains 38 records and no Creator Exchange destination. StoryBuilder owns the canonical destination, route, scene, beat, map, and continuity identities. CreatorNetwork supplies the verified domain capabilities and implementation evidence; it will not invent local substitute narrative identities or claim a canonical visitor journey before StoryBuilder assigns or explicitly defers it.
 
-The first SFX CI attempt failed in `actions/checkout` before build/test because the repository uses Git's SHA-256 object format and the runner initialized a SHA-1 worktree. CI now configures `init.defaultObjectFormat=sha256` and asserts the checked-out object format; the corrected-head run is not yet visible, so no successful build/test is claimed.
+The existing handoff in [StoryBuilder #21](https://github.com/TrentBest/StoryBuilder/issues/21#issuecomment-7755735939) has been updated with the current specialist and Pages evidence. [StoryBuilder #26](https://github.com/TrentBest/StoryBuilder/issues/26) remains the shared Pages grammar coordination point.
+
+## Next cross-domain proof
+
+The next implementation milestone is a trusted-host test that performs render → encode → authorized asset registration → immutable `CreatorProjectRevision` commit → independent read-back with digest verification. The current project repository port and local file adapter do not themselves register media bytes, authenticate creators, authorize actions, or prove a specialist operation executed. The browser Creator Studio remains localStorage-backed and is not yet connected to the project repository.
+
+No merge, release, `master` mutation, public project endpoint, or Pages deployment was performed.
