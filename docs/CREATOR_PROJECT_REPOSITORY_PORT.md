@@ -51,6 +51,12 @@ The independent-process contention, fresh-reader recovery, lock-release, and orp
 
 The in-memory tests specify the port semantics. The file-adapter tests exercise local filesystem persistence and the listed concurrency/recovery cases. Neither set establishes production authorization or a remote service.
 
+### Finalized asset → project revision composition proof
+
+`tests/CreatorNetwork.Contracts.Tests/CreatorAssetProjectLifecycleTests.cs` now composes the existing local `FileMediaStore` and `FileCreatorProjectRepository` adapters in one end-to-end test. It uploads deterministic fixture bytes, takes the finalized descriptor produced by the media store, commits a project revision referencing that exact media type/length/SHA-256, recreates both adapters to discard process-local caches, independently reads the stored bytes, recomputes their SHA-256, and reopens the project history through the repository port.
+
+This closes a narrow local composition-test gap between asset finalization and immutable project persistence. The fixture is not output from SingularitySFX or another specialist tool; it does not establish a live CreatorNetwork editor, host authentication/authorization, a project HTTP endpoint, independent-provider interoperability, or a production asset lifecycle. The test uses a test-only owner scope and a test adapter that resolves project asset availability against the local media store.
+
 ## Remaining implementation gate
 
 The next work is not another speculative storage abstraction or a premature project HTTP route. It is:
