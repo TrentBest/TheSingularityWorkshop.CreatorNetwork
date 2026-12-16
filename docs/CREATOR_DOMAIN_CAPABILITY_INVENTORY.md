@@ -157,7 +157,7 @@ CreatorNetwork development head at this review is [`f2aa62b`](https://github.com
 - [CreatorNetwork CI 49694811938](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49694811938): passed.
 - [Pages artifact validation 49694812336](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49694812336): build and validation passed; deploy job skipped by the manual gate.
 - [Sith Policy 49694811786](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49694811786): passed.
-- [CiAi evidence observer 49694811700](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49694811700): failed in read-only observation because the CiAi collector rejected a provider job timestamp pair whose completion preceded its start. This does not invalidate the authoritative successful CreatorNetwork CI, Pages artifact validation, or Sith result, but the observer issue remains open.
+- The earlier observer run [49694811700](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49694811700) encountered an inverted provider job timestamp. On the later exact-head snapshot [1eeaf8f](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/1eeaf8ff6cfa958c2c5203546efd66e0f7cc0e1c), the latest [CiAi evidence run 49714415265](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49714415265) passed; the anomaly did not recur. CiAi `development` also has a separate hardening change in progress to preserve inverted timestamps as explicit diagnostics instead of rejecting otherwise valid provider job identity/status/conclusion.
 
 ### Remaining integration proof
 
