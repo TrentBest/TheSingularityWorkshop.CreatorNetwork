@@ -176,3 +176,14 @@ The existing `ICreatorProjectRepository` and `FileCreatorProjectRepository` prov
 The Creator Exchange remains a CreatorNetwork-authored static Pages artifact, not a StoryBuilder-assigned canonical destination. StoryBuilder's destination register still has 38 entries and no Creator Exchange record at the inspected development revision. The canonical destination, scene/route/beat/map identities, and continuity handoff remain StoryBuilder decisions. CreatorNetwork will not mint substitute canonical identities.
 
 No deployment is claimed: the exact-head Pages build succeeded, and its deploy job was skipped. No release, merge, `master` change, or public project endpoint was created.
+
+
+## Exact-head continuation — 2026-12-16 04:18 UTC
+
+The current development source is [c2f0291f](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/c2f0291fdf632ea0d57dc72669eb93b7ddbc789b). The latest exact-head CI #49716688185 and CiAi #49716688145 were queued; Sith #49716688168 and Pages #49716688645 were pending at the time this inventory update began. Do not infer their outcome from earlier runs.
+
+The finalized-asset/project-revision composition proof is documented in [the repository port note](CREATOR_PROJECT_REPOSITORY_PORT.md) and tested by [CreatorAssetProjectLifecycleTests](../tests/CreatorNetwork.Contracts.Tests/CreatorAssetProjectLifecycleTests.cs). It uses deterministic local fixture bytes, a test-only owner scope, adapter recreation, independent SHA-256 read-back, and project-history reopening. It is not a SingularitySFX invocation, trusted-host integration, authenticated creator session, or production media lifecycle.
+
+[Security and Trust](SECURITY_AND_TRUST.md) now includes an actor/authority matrix, lifecycle-state disposition, and minimal trust-sensitive flow. The matrix distinguishes implemented local contracts from missing production host authentication, remote import controls, moderation/takedown, live capture, and independent discovery. Issue #7 remains open; the matrix does not close its standards, threat-model, legal-review, or acceptance requirements.
+
+StoryBuilder's checked development roster at revision [93da2533](https://github.com/TrentBest/StoryBuilder/tree/93da25338bf8d684d6b11d06109cc4e327eaa87b) still has no CreatorNetwork / Creator Exchange destination. Canonical destination and authored scene/beat identity remain StoryBuilder-owned and pending.
