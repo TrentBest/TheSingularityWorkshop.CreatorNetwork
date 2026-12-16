@@ -62,3 +62,58 @@ The binding check proves that the publication references the exact finalized byt
 Historical publication reads use `GET /v1/channels/{publicationId}/revisions/{revision}`. The route calls the same host-provided `CanReadPublicationAsync` decision before reading the revision store or returning an ETag/body. A host that has different rules for historical disclosure, legal holds, deleted content, or audience changes must implement that distinction in its policy or extend the policy contract before production use. The local prototype does not infer authorization from a revision number or from the fact that a snapshot exists.
 
 The revision store writes immutable snapshots before atomically replacing the current manifest pointer. This protects accepted local history from ordinary subsequent updates, but it is not a tamper-evident audit log, distributed transaction, backup strategy, or retention/legal-hold system. Writes remain serialized only within one process.
+
+
+## Actor authority and lifecycle disposition — 2026-12-16
+
+The following matrix separates domain responsibility from what the current code actually enforces. A role name or declaration is not an authorization grant.
+
+| Actor | Authority / responsibility | Current CreatorNetwork boundary |
+|---|---|---|
+| Creator / uploader | Initiates a draft, selects what to finalize, supplies declarations, and requests publication or withdrawal. | Project/revision and publication contracts exist. The browser Studio remains localStorage-backed; no authenticated creator session is connected to it. |
+| Identity / persona owner | Controls the identity or persona represented by a publication and any trusted identity links. | Profiles adapter maps identity data into publication identity. Profiles projection is not authentication or authorization; proof of identity control remains host-owned. |
+| Specialist authoring tool | Owns creation semantics and the provenance of its generated output. | SingularitySFX owns offline signal generation and PCM16 encoding. CreatorNetwork accepts finalized media descriptors; no trusted host currently invokes SFX and binds its operation record to a project revision. |
+| Publisher | Submits a publication revision and declares its intended audience, rights, and provenance. | Channel manifest, structural evidence validation, immutable publication revisions, and local asset binding are implemented. The declaration remains asserted metadata. |
+| Viewer / consumer | Requests a publication or finalized asset under a chosen audience context. | HTTP read routes delegate to ICreatorNetworkAccessPolicy; the built-in policy is loopback-only and does not authenticate an identity or enforce private audiences. |
+| Host / operator | Authenticates the principal, resolves opaque owner scope, authorizes each action, applies audience/provider policy, and operates the service. | ICreatorNetworkAccessPolicy is an injectable route-level authorization seam. The local default is development-only. There is no production host/authentication implementation in this repository. |
+| Storage provider | Persists bytes and descriptors, enforces storage limits, and supplies stable reads. | FileMediaStore streams bounded uploads, hashes while writing, finalizes bytes plus descriptor, and serves descriptor/byte reads. It is a local file adapter, not a distributed or backed-up service. |
+| Discovery provider | Indexes publication references and exposes explainable ordering/source information. | Current browser feed and Resource Observatory are illustrative fixtures. No live federation or production discovery provider is implemented. |
+| Moderator / rightsholder | Submits reports or disputes and participates in provider-specific takedown/appeal processes. | No report/dispute/takedown or appeal workflow is implemented. Rights-holder fields and declarations are assertions, not verified authority. |
+| Importing destination | Decides whether it may fetch, retain, transform, or republish an external resource. | External SourceUri is an untrusted location hint and is not fetched by the local binding validator. No general remote importer or cross-provider authorization workflow is implemented. |
+
+### Lifecycle states and current implementation
+
+| State / artifact | Meaning | Current status |
+|---|---|---|
+| Draft project | Mutable creator workspace before an immutable revision is committed. | Browser-local draft/export prototype; not connected to ICreatorProjectRepository. |
+| Finalized media asset | Immutable byte sequence with media type, length, and SHA-256 descriptor. | Local FileMediaStore implemented and tested; no production host, quotas per authenticated identity, or distributed storage. |
+| Creator project revision | Immutable snapshot of project content and referenced assets, scoped to an opaque owner key. | Contract, validator, port, and local file adapter implemented; host must authenticate and resolve owner scope. |
+| Publication revision | Immutable channel-manifest snapshot with typed resources and optional rights/provenance/representation evidence. | Implemented through the local Node and exercised by independent publisher/consumer samples; still loopback-only. |
+| Derived representation | A distinct output with its own source lineage and resource/action rights scope. | Contract/evaluator and museum sample exist; general transformation pipeline and rights-change invalidation are not implemented. |
+| Live session / capture | Device-backed recording, preview, editing, or collaboration session. | Not a CreatorNetwork responsibility; UserIO and the host own acquisition/device lifecycle. CreatorNetwork has no live capture or DAW session. |
+
+### Minimal trust-sensitive flow
+
+```text
+Specialist tool -> finalized bytes + operation provenance
+                 -> trusted host authenticates creator
+                 -> host authorizes owner scope and asset registration
+                 -> asset provider stores bytes + descriptor
+                 -> project repository commits immutable revision
+                 -> independent reader reopens revision and asset
+                 -> digest and lineage are checked again
+                 -> optional publication revision references the finalized asset
+                 -> viewer access is decided by the serving host
+```
+
+Only portions of this flow are currently implemented. The local media-store/project-repository composition test uses deterministic fixture bytes and a test-only owner scope; it does not authenticate a creator, invoke a specialist tool, or prove a production authorization decision.
+
+### Explicit open decisions
+
+- Define report, dispute, takedown, counter-notice/appeal, retention, and replica/cache invalidation behavior before public hosting.
+- Select and validate a host authentication and owner-scope mapping contract; do not assume Profiles supplies authentication.
+- Define remote-origin import controls before any importer follows SourceUri.
+- Evaluate provider-neutral standards and threat mitigations before introducing federation or new protocol surfaces.
+- Obtain qualified legal review for unresolved rights and notice-process questions; this document makes no legal conclusion.
+
+This matrix is a domain boundary and implementation inventory, not a security certification. Issue #7 remains open until the remaining discovery and review deliverables are accepted.
