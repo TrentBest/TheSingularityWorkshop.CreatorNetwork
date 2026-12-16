@@ -56,7 +56,7 @@ StoryBuilder's cinematic contract calls for original, appropriately licensed mat
 
 The responsibility split is:
 
-- [SingularitySFX](https://github.com/TrentBest/TheSingularityWorkshop.SingularitySFX): authoritative Workshop home for composing, synthesizing, editing, mixing, processing, rendering, and exporting original SFX/audio. The repository now exists, but its current `main` branch contains only a placeholder README; no engine/API is yet verified.
+- [SingularitySFX](https://github.com/TrentBest/TheSingularityWorkshop.SingularitySFX): authoritative Workshop home for composing, synthesizing, editing, mixing, processing, rendering, and exporting original SFX/audio. The repository now exists, but its only branch is `master`, whose README is still only a repository-title placeholder; no engine/API is yet verified.
 - Experiences: authored scene/cue intent and Experience composition. The actual Pages/AnyApp/WebApp host owns cue scheduling, playback initiation, focus, accessibility behavior, and runtime permission.
 - CreatorNetwork: only a future approved path for finalized media references, creator assertions, provenance/rights metadata, publication revisions, and provider coordination.
 - Static Pages: may play its own immutable, versioned static assets directly after a user gesture. It must not need a CreatorNetwork runtime call merely to play a local cinematic cue.
@@ -239,7 +239,7 @@ Exact-head provider evidence:
 
 The Creator Exchange Resource Observatory is implemented in the Pages source, but its identities remain illustrative fixtures and it does not fetch live artifact metadata. The Creator Exchange brief remains an owner-review draft. A source-grounded contribution has been posted to [StoryBuilder #21](https://github.com/TrentBest/StoryBuilder/issues/21); StoryBuilder retains authority over the destination register and canonical narrative route. No register edit or Pages deployment is claimed.
 
-The authoring-provider discovery has been superseded: [TheSingularityWorkshop.SingularitySFX](https://github.com/TrentBest/TheSingularityWorkshop.SingularitySFX) now exists as the designated Workshop SFX/audio-authoring repository. It currently has only a placeholder README on `main`, so implementation/API readiness is not claimed. [Experiences #72](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/issues/72) remains the first-audible-proof coordination issue, not the engine's implementation home. CreatorNetwork's Studio remains a local draft/export prototype.
+The authoring-provider discovery has been superseded: [TheSingularityWorkshop.SingularitySFX](https://github.com/TrentBest/TheSingularityWorkshop.SingularitySFX) now exists as the designated Workshop SFX/audio-authoring repository. It currently has only a placeholder README on its sole `master` branch, so implementation/API readiness is not claimed. [Experiences #72](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/issues/72) remains the first-audible-proof coordination issue, not the engine's implementation home. CreatorNetwork's Studio remains a local draft/export prototype.
 
 No public deployment, merge, release, package publication, master change, or branch deletion occurred.
 
@@ -644,3 +644,16 @@ The StoryBuilder-owned narrative choice remains open: should **The Creator's Sho
 ## StoryBuilder register recheck — 2026-12-15
 
 Rechecked `site/destinations.json` against StoryBuilder development head [`12fd13b0e72b7eee0158e36b9ac4b3522850cb4f`](https://github.com/TrentBest/StoryBuilder/tree/12fd13b0e72b7eee0158e36b9ac4b3522850cb4f). The current register contains no entry whose ID, name, or owner identifies CreatorNetwork, Creator Exchange, Creator Shop, or Studio Storefront. No canonical destination/route/place/scene/revision/beat/map/return identity is therefore available to consume yet. The optional shop doorway remains an Economy domain exhibit inside the existing Creator Exchange page, not a new StoryBuilder destination. Do not add a local substitute or infer IDs from page sections. The latest coordination request is [StoryBuilder #21 comment 7728561075](https://github.com/TrentBest/StoryBuilder/issues/21#issuecomment-7728561075).
+
+
+## Current cross-repository audit — 2026-12-15
+
+This addendum supersedes older register counts and branch descriptions in the historical review notes above.
+
+- **StoryBuilder development head:** [`12fd13b0e72b7eee0158e36b9ac4b3522850cb4f`](https://github.com/TrentBest/StoryBuilder/commit/12fd13b0e72b7eee0158e36b9ac4b3522850cb4f).
+- **Destination register:** the current `site/destinations.json` contains 38 destination records. It has no record for CreatorNetwork or Creator Exchange. StoryBuilder therefore has not assigned the canonical destination identity, route, scene, beat, or map placement. CreatorNetwork's portal remains a repository-owned design/prototype surface, not canonical StoryBuilder narrative.
+- **Coordination:** [StoryBuilder #21](https://github.com/TrentBest/StoryBuilder/issues/21) and [#26](https://github.com/TrentBest/StoryBuilder/issues/26) remain the shared handoff points. CreatorNetwork's current implementation/evidence update and request for canonical destination/visitor-journey assignment was posted to #21 on 2026-12-15.
+- **SingularitySFX:** the repository currently exposes only the `master` branch (head `0c8bed5172`); its README contains only the repository title. No `development` branch, executable audio-authoring contract, engine, or API was verified in this audit. It remains the designated domain owner for audio authoring; CreatorNetwork must not fill that implementation gap by duplicating DSP, synthesis, mixing, or rendering.
+- **CreatorNetwork Pages:** the Creator Exchange is a static repository-owned artifact with a local Studio prototype. The current browser Studio remains localStorage-backed and disconnected from `FileCreatorProjectRepository`. A Pages artifact build is not deployment; the deploy job remained skipped on the exact-head artifact run cited in the current domain review.
+
+The next audio milestone remains a real, specialist-owned, testable authoring operation and a separately verified original asset. Until then, CreatorNetwork may document the intended handoff and publish references to finalized media only when the asset and rights/provenance evidence exist.
