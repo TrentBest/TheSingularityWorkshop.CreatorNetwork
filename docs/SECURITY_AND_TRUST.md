@@ -121,7 +121,7 @@ This matrix is a domain boundary and implementation inventory, not a security ce
 
 ## Loopback development-policy regression tests — 2026-12-16
 
-`tests/CreatorNetwork.Contracts.Tests/LoopbackDevelopmentAccessPolicyTests.cs` locks down the built-in `LoopbackDevelopmentAccessPolicy` behavior:
+`tests/CreatorNetwork.Contracts.Tests/LoopbackDevelopmentAccessPolicyTests.cs` locks down all four built-in `LoopbackDevelopmentAccessPolicy` decisions: publication read/write and asset read/write.
 
 - IPv4 and IPv6 loopback peer addresses are accepted by the local development policy.
 - IPv4 and IPv6 non-loopback peer addresses are rejected.
