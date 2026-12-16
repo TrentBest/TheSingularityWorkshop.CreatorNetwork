@@ -681,3 +681,11 @@ The prior statement that SingularitySFX had only `master` is superseded. A `deve
 - [Open real-world venue research issue #3](https://github.com/TrentBest/TheSingularityWorkshop.SingularitySFX/issues/3)
 
 CreatorNetwork must continue to classify audio as finalized-asset transport until a tested SingularitySFX operation exists and is integrated through a trusted host. Do not promote a README, proposed domain model, or generated sample into a claimed editor, DSP engine, recording pipeline, spatial-acoustics simulator, or production integration.
+
+## SingularitySFX implementation milestone — 2026-12-16
+
+The earlier development-lane initialization note is superseded by a first executable implementation milestone. SingularitySFX `development` now contains a .NET 10 `SingularitySFX.Core` library and a bounded offline mono float32 `SineToneRenderer` accepting explicit sample rate, frequency, duration, amplitude, and phase. Its xUnit suite covers output frame count/metadata, repeatability for identical requests, amplitude bounds, silence, and invalid parameter rejection. The README now documents this capability and its explicit limits, and maps ownership to Experiences' authored Sound taxonomy and Physics' acoustic propagation model.
+
+Current SingularitySFX head: [`807401c`](https://github.com/TrentBest/TheSingularityWorkshop.SingularitySFX/commit/807401cb5441b43d0f1a456f9298be233e0a9355954a821136f24d8a50094ee3). CI and Sith workflows have been added, but the GitHub workflow-run lookup returned no runs for this head at the latest check; no pass is claimed. This is a specialist engine seed, not yet an editor, file encoder, real-time/device adapter, acoustic venue solver, or CreatorNetwork integration.
+
+Cross-domain ownership is now explicit: Experiences authors Sound Experience/score/ensemble intent; SingularitySFX generates source signals; Physics owns physical propagation calculations; hosts own device output/capture lifecycle; CreatorNetwork owns project revisions and publication. CreatorNetwork must not claim an integrated authoring workflow until a trusted host commits a real generated artifact into an immutable project revision.
