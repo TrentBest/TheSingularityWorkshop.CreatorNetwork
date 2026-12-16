@@ -117,3 +117,15 @@ Only portions of this flow are currently implemented. The local media-store/proj
 - Obtain qualified legal review for unresolved rights and notice-process questions; this document makes no legal conclusion.
 
 This matrix is a domain boundary and implementation inventory, not a security certification. Issue #7 remains open until the remaining discovery and review deliverables are accepted.
+
+
+## Loopback development-policy regression tests — 2026-12-16
+
+`tests/CreatorNetwork.Contracts.Tests/LoopbackDevelopmentAccessPolicyTests.cs` locks down the built-in `LoopbackDevelopmentAccessPolicy` behavior:
+
+- IPv4 and IPv6 loopback peer addresses are accepted by the local development policy.
+- IPv4 and IPv6 non-loopback peer addresses are rejected.
+- Missing peer address is rejected.
+- Client-supplied `X-Forwarded-For` and `Forwarded` headers cannot turn a remote transport peer into a loopback peer.
+
+These tests protect the current development-only boundary; they do not make the policy suitable for network exposure. A production reverse-proxy/host integration must explicitly establish trusted proxy handling, authenticate the principal, and authorize the resource and owner scope. Do not enable forwarded-header trust by simply broadening this policy.
