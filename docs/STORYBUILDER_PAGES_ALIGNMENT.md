@@ -689,7 +689,7 @@ CreatorNetwork development head at this review is [`f2aa62b`](https://github.com
 - [CreatorNetwork CI 49694811938](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49694811938): passed.
 - [Pages artifact validation 49694812336](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49694812336): build and validation passed; deploy job skipped by the manual gate.
 - [Sith Policy 49694811786](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49694811786): passed.
-- [CiAi observer 49694811700](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49694811700): failed because the read-only collector rejected a provider job whose completion timestamp preceded its start timestamp. GitHub Actions remains authoritative for the successful CreatorNetwork CI, Pages artifact, and Sith runs; the observer anomaly remains a separate pipeline issue.
+- The earlier [CiAi observer run 49694811700](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49694811700) encountered an inverted provider job timestamp; the later exact-head [CiAi run 49714415265](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49714415265) passed. CiAi `development` also has a separate hardening change in progress to preserve inverted timestamps as explicit diagnostics without discarding valid provider job status/conclusion facts.
 
 No public Pages deployment is claimed. The Pages artifact exists and passed validation, while the deploy job was skipped.
 
