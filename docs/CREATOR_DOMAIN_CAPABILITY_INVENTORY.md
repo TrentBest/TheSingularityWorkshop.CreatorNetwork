@@ -1,7 +1,7 @@
 # CreatorNetwork capability inventory — implementation truth
 
-**Review date:** 2026-12-15  
-**Reviewed source:** [development `f9a0ecb044367c6efebc746ca6845c67df890b0b`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/f9a0ecb044367c6efebc746ca6845c67df890b0b)  
+**Review date:** 2026-12-16  
+**Reviewed source:** [development `f2aa62ba5da72a399a4f083159242a524031b1c0`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/f2aa62ba5da72a399a4f083159242a524031b1c0)  
 **Purpose:** current, source-grounded inventory for [CreatorNetwork issue #7](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/issues/7). This supplements—not replaces—the [ecosystem contract audit](ECOSYSTEM_CONTRACT_AUDIT.md), [domain review](DOMAIN_REVIEW.md), and [project repository design](CREATOR_PROJECT_REPOSITORY_DESIGN.md).
 
 This document uses four evidence labels:
@@ -25,7 +25,7 @@ Specialist engines remain with their owning Workshop repositories. CreatorNetwor
 |---|---|---|---|
 | Writing, articles, tutorials | Hermit typed draft → creator-reviewed Markdown → local Creator Node publication; exact bytes and metadata independently read back. See [Hermit proof](HERMIT_FIRST_CREATOR_PROOF.md). | **Integrated proof**, narrow text publication path | CreatorNetwork-native source-project editing, collaborative editing, arbitrary document formats, or a connected browser editor |
 | Images, illustration, vector graphics | Media asset ingest/delivery and integrity contracts; museum sample includes a creator-approved SVG alternative. | **Implemented** asset transport; **integrated proof** for one approved representation | Image editor, layer model, nondestructive transforms, image-generation workflow, or generic SVG authoring |
-| Audio, music, sound effects | Media asset contracts can represent finalized media; cinematic delivery guidance describes an optional asset handoff. SingularitySFX was not found to expose a verified executable authoring API in the reviewed evidence. | **Prototype / reusable transport** | DAW, composition, synthesis, DSP, mixing, mastering, preview engine, or audio editing capability |
+| Audio, music, sound effects | SingularitySFX `development` contains a tested .NET 10 offline mono float32 sine renderer and PCM16 RIFF/WAVE encoder. CI and exact-two-branch Sith Policy pass at the current SFX head. CreatorNetwork media contracts can represent the resulting finalized bytes. | **Specialist authoring primitive implemented; CreatorNetwork transport reusable; integrated creator workflow not yet proven** | DAW/timeline, composition system, DSP graph, mixing/mastering, real-time/device preview, recording/capture, and trusted-host asset-to-project-revision integration |
 | Video and recorded media | Media ingest, streamed delivery, byte ranges, and digest-based conditional revalidation are tested. The browser Studio can preview selected external YouTube/direct-media URLs. | **Implemented** media transport; **prototype** preview | Native timeline/editor, capture, codec/transcode pipeline, render/finalize job, or source-project lineage |
 | Live streaming | The studio brief describes future capture/streaming boundaries; no CreatorNetwork live-session implementation was found in the reviewed source. | **Gap** | Session orchestration, ingest, moderation, recording, distribution, or creator-controlled live monetization |
 | 3D assets and scenes | Publication/provenance handoff to Visualize is documented; Visualize has separate CPU/static-SVG and scene-snapshot proofs. | **Prototype / cross-repo handoff** | CreatorNetwork 3D editor, scene authoring, mesh editing, render execution, or an end-to-end creator edit operation |
@@ -129,27 +129,50 @@ The file-backed project adapter is covered by the passing repository suite on th
 
 ## 8. Decision summary
 
-The repository has real publication, provenance, media-delivery, and local consumer proofs, plus a durable local project-history adapter. It does not yet deliver the integrated format-independent creator system described by its product domain. The next engineering increment is to validate the local adapter across independent processes and target filesystems, connect it behind a trusted host's authenticated owner/asset-availability boundaries, and then integrate one specialist-owned edit operation. StoryBuilder's canonical Creator Exchange assignment and the separate Pages deployment approval remain external gates.
+The repository has real publication, provenance, media-delivery, and local consumer proofs, plus a durable local project-history adapter whose independent-process contention/recovery tests pass on the GitHub-hosted Linux local filesystem. It does not yet deliver the integrated format-independent creator system described by its product domain. The next engineering increment is target-filesystem durability validation, a trusted host with authenticated owner and finalized-asset availability boundaries, and an end-to-end specialist artifact → asset registration → immutable project revision → independent digest read-back proof. StoryBuilder's canonical Creator Exchange assignment and the separate Pages deployment approval remain external gates.
 
 ---
 
 *This inventory is deliberately conservative. Update each status only when source code, runnable tests, and exact-head evidence change.*
 
-## Satellite recheck — 2026-12-16
+## Cross-repository recheck — 2026-12-16
 
-SingularitySFX now has a governed `development` branch created from its existing `master` baseline. The initial development commit is a domain README/implementation charter only; it records the intended precision synthesis/recording and volumetric acoustic-venue domains, host/specialist boundaries, evidence rules, and staged first implementation. No executable audio authoring capability, project/build/test setup, or public API was verified at initialization. Therefore the audio row in this inventory remains **Prototype / reusable transport** for CreatorNetwork: media transport can carry finalized audio bytes, but CreatorNetwork still has no integrated audio editor or synthesis workflow. The next qualifying milestone is a deterministic, tested offline generator owned by SingularitySFX, followed by a trusted-host artifact handoff.
+### SingularitySFX: implementation and validation now verified
 
-## SingularitySFX first executable capability — 2026-12-16
+The current [SingularitySFX development head](https://github.com/TrentBest/TheSingularityWorkshop.SingularitySFX/tree/development) is `1e91b21f4d1d04336751e5793d92855a1092c8f48f16b5803e636f1065622d99`. Its implementation includes:
 
-The SingularitySFX `development` lane has progressed beyond the initial README-only charter. It now contains a .NET 10 `SingularitySFX.Core` library with a bounded offline mono float32 `SineToneRenderer`, plus focused xUnit coverage for frame count/metadata, repeatability for an identical request, amplitude bounds, silence, and parameter validation. A CI workflow and exact-two-branch Sith policy workflow have been added. The current branch head is [`807401c`](https://github.com/TrentBest/TheSingularityWorkshop.SingularitySFX/commit/807401cb5441b43d0f1a456f9298be233e0a9355954a821136f24d8a50094ee3).
+- `SineToneRenderer`: bounded offline mono float32 signal generation with explicit sample rate, frequency, duration, amplitude, and phase.
+- `Pcm16WaveEncoder`: PCM16 RIFF/WAVE artifact encoding with format metadata and SHA-256 content digest.
+- Focused tests for parameter validation, deterministic samples, amplitude bounds, silence, WAVE headers, full-scale quantization, and stable encoded bytes/digest.
+- SHA-256-aware GitHub Actions checkout initialization and an explicit object-format assertion.
 
-This establishes one executable specialist synthesis primitive, not a complete audio authoring studio, recording/capture engine, composable DSP graph, file encoder, spatial audio renderer, venue solver, live playback adapter, or CreatorNetwork integration. The repository workflow API returned no runs for the new SFX commit at this check, so build/test and Sith pass status are **not yet verified**. CreatorNetwork's audio classification remains **finalized-asset transport / specialist exists, integration gap** until a trusted host connects the generator to an immutable CreatorProjectRevision and proves artifact lineage.
+Exact-head [SFX CI run 49694753045](https://github.com/TrentBest/TheSingularityWorkshop.SingularitySFX/actions/runs/49694753045) and [Sith Policy run 49694753061](https://github.com/TrentBest/TheSingularityWorkshop.SingularitySFX/actions/runs/49694753061) both passed. The branch inventory is exactly `development` and `master`; `master` remains unchanged.
 
-## Audio artifact handoff readiness — 2026-12-16
+This is a genuine specialist-owned offline audio artifact operation. It is not a DAW, recording/capture system, composable DSP graph, real-time device adapter, spatial renderer, venue solver, or CreatorNetwork integration.
 
-SingularitySFX's first offline slice now includes both `SineToneRenderer` and `Pcm16WaveEncoder`: the former emits bounded mono float32 samples; the latter encodes mono PCM16 RIFF/WAVE bytes and returns sample metadata plus a SHA-256 digest. Tests cover WAVE headers, full-scale PCM quantization, silence, and repeatable artifact bytes/digest in addition to renderer validation. The current SFX development tree contains the core library, tests, CI workflow, and exact-two-branch Sith workflow. The repository workflow-run lookup still returned no run for the newest SFX commits, so test pass and policy pass remain unverified.
+### CreatorNetwork Pages and exact-head validation
 
-This makes a concrete finalized-audio byte artifact available from the specialist core, but CreatorNetwork has not yet connected it to a trusted host, asset availability provider, or immutable `CreatorProjectRevision`. Do not classify the cross-repository authoring path as integrated until an end-to-end test proves render → encode → host authorization/asset registration → project revision commit → independent read-back with matching digest.
+CreatorNetwork development head at this review is [`f2aa62b`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/f2aa62ba5da72a399a4f083159242a524031b1c0). The Pages source now exposes the Sound Core specialist exhibit and links directly to SingularitySFX development. The card correctly limits its claim to offline rendering and PCM16 artifact generation.
 
+- [CreatorNetwork CI 49694811938](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49694811938): passed.
+- [Pages artifact validation 49694812336](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49694812336): build and validation passed; deploy job skipped by the manual gate.
+- [Sith Policy 49694811786](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49694811786): passed.
+- [CiAi evidence observer 49694811700](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49694811700): failed in read-only observation because the CiAi collector rejected a provider job timestamp pair whose completion preceded its start. This does not invalidate the authoritative successful CreatorNetwork CI, Pages artifact validation, or Sith result, but the observer issue remains open.
 
-**Latest SFX validation correction:** the first exact-head CI attempt did not reach compilation/tests. GitHub Actions checkout initialized a SHA-1 worktree and could not fetch this repository's SHA-256-format commit ref. The workflow now sets `init.defaultObjectFormat=sha256` before checkout and asserts the resulting object format. The corrected-head CI run [49694614462](https://github.com/TrentBest/TheSingularityWorkshop.SingularitySFX/actions/runs/49694614462) is queued/pending; build/test remains unverified.
+### Remaining integration proof
+
+The specialist artifact must not be treated as an integrated creator workflow until a trusted host can:
+
+1. Generate and encode the audio artifact through the specialist-owned implementation.
+2. Authenticate and authorize the creator action and resolve an opaque owner scope.
+3. Register the exact finalized bytes with the trusted asset provider and verify media type, byte length, and SHA-256.
+4. Commit a `CreatorProjectRevision` containing the exact asset reference and a lineage record that identifies the specialist operation and version.
+5. Read the revision and asset independently and verify the digest again.
+
+The existing `ICreatorProjectRepository` and `FileCreatorProjectRepository` provide the local immutable-history boundary; they do not themselves register media bytes, authenticate users, authorize operations, or prove the specialist tool executed. The browser Creator Studio remains localStorage-backed and disconnected from the repository port.
+
+### StoryBuilder and Pages authority
+
+The Creator Exchange remains a CreatorNetwork-authored static Pages artifact, not a StoryBuilder-assigned canonical destination. StoryBuilder's destination register still has 38 entries and no Creator Exchange record at the inspected development revision. The canonical destination, scene/route/beat/map identities, and continuity handoff remain StoryBuilder decisions. CreatorNetwork will not mint substitute canonical identities.
+
+No deployment is claimed: the exact-head Pages build succeeded, and its deploy job was skipped. No release, merge, `master` change, or public project endpoint was created.
