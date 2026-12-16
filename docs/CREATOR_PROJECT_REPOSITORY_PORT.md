@@ -1,6 +1,6 @@
 # Creator project repository port
 
-**Status:** implemented host-neutral contract and durable local file-backed adapter with deterministic recovery/concurrency tests; no project HTTP routes, remote hosting, or production authorization are implemented.
+**Status:** implemented host-neutral contract and durable local file-backed adapter with same-process and independent-process persistence, contention, retry, and recovery tests. No project HTTP routes, remote hosting, or production authorization are implemented.
 
 ## Purpose
 
@@ -31,20 +31,36 @@ The `FileCreatorProjectRepository` adapter stores one owner/project aggregate pe
 
 ## Verification
 
-`tests/CreatorNetwork.Contracts.Tests/CreatorProjectRepositoryContractTests.cs` contains deterministic in-memory port-contract tests. `FileCreatorProjectRepositoryTests.cs` exercises persistence across adapter recreation, idempotent retry, two-instance writer contention, owner isolation, missing assets, attempt-ID misuse, and fail-closed corruption handling. They specify:
+`tests/CreatorNetwork.Contracts.Tests/CreatorProjectRepositoryContractTests.cs` contains deterministic in-memory port-contract tests. File-adapter tests exercise:
 
 - create-only revision 1 and exact-parent append;
+- persistence across adapter recreation;
 - stale concurrent-writer conflict with no duplicate head advancement;
-- idempotent retry and rejection of attempt-ID reuse with different content;
+- idempotent retry after a simulated lost response and rejection of attempt-ID reuse with different content;
 - owner-scope isolation;
 - explicit incomplete status when a referenced asset disappears;
-- invalid revision rejection; and
-- project-history preservation when a later publication operation fails.
+- invalid revision rejection and fail-closed corruption handling;
+- project-history preservation when a later publication operation fails;
+- competing writers using separate repository instances;
+- competing writer processes against the same project head, with exactly one commit and one compare-and-swap conflict;
+- a fresh reader process reopening and validating the committed contiguous history after both writer processes exit;
+- termination of a separate process while it holds the exclusive lock, followed by successful lock acquisition and commit by a new writer process; and
+- removal of an abandoned temporary aggregate under the exclusive writer lease while preserving the previously committed history.
 
-The in-memory tests specify the port semantics. The file-adapter tests exercise local filesystem persistence and inter-instance lock behavior; they do not establish power-loss guarantees on every filesystem, multi-host/distributed atomicity, production authorization, backups, or a remote service.
+The independent-process contention, fresh-reader recovery, lock-release, and orphan-temporary-file tests have been exercised on the GitHub-hosted Linux runner's local filesystem. They establish those specific behaviors in that environment. They do **not** establish Windows or other target-filesystem semantics, network-share behavior, multi-host/distributed atomicity, backup/restore, power-loss durability, or recovery when a writer is terminated during the actual temporary-file write/flush/rename sequence.
 
-## Next implementation gate
+The in-memory tests specify the port semantics. The file-adapter tests exercise local filesystem persistence and the listed concurrency/recovery cases. Neither set establishes production authorization or a remote service.
 
-The local file-backed adapter now satisfies the repository's single-filesystem persistence contract within its tested environment. The next gate is not another speculative storage abstraction: it is operational validation on the intended filesystems plus independent-process contention/restart tests, followed by integration behind a trusted host that supplies authenticated owner scope and the asset-availability provider. Host-level tests must prove that callers cannot choose or spoof another owner's scope and that a project commit cannot bypass finalized-asset validation.
+## Remaining implementation gate
 
-Do not add project HTTP routes or remote binding until the trusted host's authentication, authorization, asset-provider, recovery, and audit boundaries are implemented and tested together. No database, hosted service, or public project endpoint is implied by this port.
+The next work is not another speculative storage abstraction or a premature project HTTP route. It is:
+
+1. Test interruption at the actual temporary-file write, flush, and atomic-replacement boundaries, without corrupting or silently rewriting the last committed history.
+2. Validate the adapter on the intended Windows desktop/deployment filesystems before making stronger durability claims.
+3. Integrate the repository behind a trusted host that authenticates the caller, resolves an opaque owner scope, authorizes each project action, and supplies finalized-asset availability.
+4. Add host-level tests proving callers cannot choose or spoof another owner's scope and cannot commit references to unavailable or unfinalized assets.
+5. Connect one real, specialist-owned authoring operation to a project revision only after that specialist exposes a runnable contract and exact input/output/tool-version evidence.
+
+The browser Creator Studio remains a localStorage-backed prototype and is not connected to this repository port. The local Creator Node remains loopback-only and unauthenticated. Do not add project HTTP routes or remote binding until the trusted host's authentication, authorization, asset-provider, recovery, and audit boundaries are implemented and tested together.
+
+No database, hosted service, production trust claim, or public project endpoint is implied by this port.
