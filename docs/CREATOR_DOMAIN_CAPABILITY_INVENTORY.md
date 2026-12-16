@@ -1,7 +1,7 @@
 # CreatorNetwork capability inventory — implementation truth
 
 **Review date:** 2026-12-16  
-**Reviewed source:** [development `f2aa62ba5da72a399a4f083159242a524031b1c0`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/f2aa62ba5da72a399a4f083159242a524031b1c0)  
+**Reviewed source:** [development `86a053f2689d661ce0bc3585c16e65227d19cd01`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/86a053f2689d661ce0bc3585c16e65227d19cd01) (complete loopback-policy regression suite; documentation checkpoint [`4f9b428`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/4f9b428d51a6b2595423fb2882d78119030640ab))  
 **Purpose:** current, source-grounded inventory for [CreatorNetwork issue #7](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/issues/7). This supplements—not replaces—the [ecosystem contract audit](ECOSYSTEM_CONTRACT_AUDIT.md), [domain review](DOMAIN_REVIEW.md), and [project repository design](CREATOR_PROJECT_REPOSITORY_DESIGN.md).
 
 This document uses four evidence labels:
