@@ -216,3 +216,27 @@ Hermit's adapter now distinguishes a confirmed publication from an uncertain wri
 Implementation: [Hermit adapter 4359ea8](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/commit/4359ea8abdda92b418cac32415d80c5e131e77f3), [interrupted-write test 5deba8c](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/commit/5deba8c9e3469ce24d33def314f4ffb5bbfd66cb), and [recovery-state documentation 72b4d3c](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/commit/72b4d3ced078d50da61f0e24da92d5d7021ca77c). Exact-head validation is queued; no pass is claimed yet.
 
 These changes improve the host's recovery signal; they do not add a durable idempotency key, publication update protocol, or production authenticated host.
+
+## Optional external creative source — OpenClaw exploration (2026-12-16)
+
+OpenClaw is being considered as **one optional upstream source of creative proposals for Hermit**, not as a replacement for Hermit, CreatorNetwork, StoryBuilder, or the Workshop's specialist authoring tools. This is an interoperability experiment only: no OpenClaw adapter, connection, provider contract, deployment, or end-to-end evidence is currently claimed by this repository.
+
+The intended authority flow is:
+
+1. **OpenClaw proposes.** It may contribute ideas, research leads, draft material, or bounded creative suggestions through an explicitly selected adapter. Its output is untrusted input, not a tool result or an authoritative fact.
+2. **The trusted host mediates.** The host owns process/network access, credentials, tool registration, context selection, budgets, timeouts, cancellation, and audit records. OpenClaw must not receive ambient CreatorNetwork, project-repository, StoryBuilder-canon, or publication credentials.
+3. **Hermit directs the creative work.** Hermit owns the creative objective, bounded orchestration, focus selection, narration, provenance aggregation, and immutable draft/revision lifecycle. It evaluates candidate output against the accepted objective and any exact StoryBuilder-authored plan; it does not silently promote model output to canon.
+4. **Specialist tools make artifacts.** Actual media or Experience outputs must come from the owning Workshop capability and carry its own execution evidence, version, input lineage, and finalized artifact identity. A model's statement that it created or verified something is not evidence that a tool ran.
+5. **CreatorNetwork receives only the reviewed handoff.** The existing local handoff remains the boundary: exact immutable draft review, resource-scoped rights assertion, host-supplied creator identity projection, explicit host authorization, finalized asset upload, immutable publication creation, and independent read-back. OpenClaw cannot approve, assert rights, authenticate a creator, or publish.
+
+### Required acceptance before calling this an integration
+
+- Select and inspect the actual OpenClaw interface and deployment model; do not invent an endpoint or assume its permissions model.
+- Use an explicit, bounded host adapter with request/response correlation, strict payload limits, timeout/cancellation, and a deterministic fake for tests.
+- Treat prompts, retrieved material, and OpenClaw responses as untrusted; test prompt-injection attempts, malformed/oversized output, replay or correlation mismatch, attempted tool-scope escalation, and provider failure.
+- Keep credentials out of browser code, repository content, logs, publication metadata, and model-visible context unless a specific capability explicitly requires a host-mediated secret operation.
+- Preserve provider/adapter/model identifiers and relevant non-secret configuration, request correlation, input references, timestamps, output digest, and subsequent specialist-tool evidence in Hermit's production journal.
+- Prove that OpenClaw cannot mutate StoryBuilder canon, register or widen capabilities, write CreatorNetwork projects, satisfy review, assert rights, or trigger publication.
+- Retain the deterministic existing path as the baseline and compare the external-source path against the same creator review and publication gates.
+
+The desired result is not “OpenClaw runs Hermit.” It is a replaceable creative input that can collaborate with Hermit while the Workshop retains authority over context, tools, identity, execution, artifacts, narrative continuity, and publication. A successful experiment would validate interoperability at those boundaries; it would not by itself establish production security, a public creator network, or a complete streaming pipeline.
