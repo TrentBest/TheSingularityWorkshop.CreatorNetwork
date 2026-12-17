@@ -43,9 +43,11 @@ jobs:
           GIT_CONFIG_VALUE_0: sha256
         with:
           repository: TrentBest/TheSingularityWorkshop.SingularitySFX
-          ref: 0c8bed5172f12271bdab562d84be126913c44128d6ab0ca6fa625b2ba9688e21
+          ref: development
           path: dependencies/TheSingularityWorkshop.SingularitySFX
           persist-credentials: false
+      - name: Verify pinned SingularitySFX source revision
+        run: test "$(git -C dependencies/TheSingularityWorkshop.SingularitySFX rev-parse HEAD)" = "0c8bed5172f12271bdab562d84be126913c44128d6ab0ca6fa625b2ba9688e21"
       - name: Set up .NET
         uses: actions/setup-dotnet@v4
         with:
