@@ -46,7 +46,7 @@ The same immutable media references can later be consumed by AnyApp/WebApp throu
 
 ## What the repository actually implements
 
-Inspected on **development** at CreatorNetwork integration checkpoint [**aaac629**](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/aaac62912d9ae3259df0effe2396b2af458d6d3d), with SingularitySFX pinned at [**1e91b21**](https://github.com/TrentBest/TheSingularityWorkshop.SingularitySFX/commit/1e91b21f4d1d04336751e5793d92855a1092c8f48f16b5803e636f1065622d99):
+Inspected on **development** at CreatorNetwork integration checkpoint [**aaac629**](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/aaac62912d9ae3259df0effe2396b2af458d6d3d), with SingularitySFX pinned at [**1e91b21**](https://github.com/TrentBest/TheSingularityWorkshop.SingularitySFX/commit/1e91b21f4d1d04336751e5793d92855a1092c8f48f16b5803e636f1065622d99): The revision record's `ToolVersion` identifies implementation commit [`0c8bed5`](https://github.com/TrentBest/TheSingularityWorkshop.SingularitySFX/commit/0c8bed5172f12271bdab562d84be126913c44128d6ab0ca6fa625b2ba9688e21); `1e91b21` is the exact source-tree checkout pin verified by CI.
 
 - **src/CreatorNetwork.Node/Program.cs** binds the Node to **127.0.0.1:5080**. It exposes local asset upload and read routes. Reads support HTTP byte ranges and a SHA-256-derived ETag.
 - **src/CreatorNetwork.Node/FileMediaStore.cs** streams uploads through a 64 KiB buffer, computes SHA-256, checks optional expected length/digest, limits one asset to 512 MiB by default, rejects duplicate finalized IDs, and finalizes temporary files before exposing the descriptor.
