@@ -163,17 +163,20 @@ CreatorNetwork development head at this evidence snapshot is [`b453c26`](https:/
 - [Sith Policy 49715255693](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49715255693): passed.
 - [CiAi exact evidence 49715255682](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49715255682): passed. The workflow pins CiAi [`d40530d`](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/commit/d40530dc5b1b7627e4c4258b8618ee828047af59), preserves inverted provider job timestamps as an explicit anomaly flag, and validates the exact Pages run ID, report schema, required workflow identity, passed state, complete evidence, terminality, and success. This resolves the earlier observer rejection and the intermediate report-schema mismatch.
 
-### Remaining integration proof
+### Remaining integration proof: production host and creator session
 
-The specialist artifact must not be treated as an integrated creator workflow until a trusted host can:
+The test-level specialist artifact → Creator Node asset → immutable project revision composition is now proven by [SfxToCreatorProjectRevisionTests](../tests/CreatorNetwork.SingularitySFX.Integration.Tests/SfxToCreatorProjectRevisionTests.cs) at checkpoint [`aaac629`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/aaac62912d9ae3259df0effe2396b2af458d6d3d). It uses the actual pinned SingularitySFX renderer/encoder, actual local Node HTTP routes, independent digest read-back, operation/version lineage, and idempotent commit replay. Its access policy and owner scope are test fixtures.
 
-1. Generate and encode the audio artifact through the specialist-owned implementation.
-2. Authenticate and authorize the creator action and resolve an opaque owner scope.
-3. Register the exact finalized bytes with the trusted asset provider and verify media type, byte length, and SHA-256.
-4. Commit a `CreatorProjectRevision` containing the exact asset reference and a lineage record that identifies the specialist operation and version.
-5. Read the revision and asset independently and verify the digest again.
+The remaining production integration must:
 
-The existing `ICreatorProjectRepository` and `FileCreatorProjectRepository` provide the local immutable-history boundary; they do not themselves register media bytes, authenticate users, authorize operations, or prove the specialist tool executed. The browser Creator Studio remains localStorage-backed and disconnected from the repository port.
+1. Authenticate the real creator session and map it to an opaque owner scope that the caller cannot choose or spoof.
+2. Authorize the requested specialist operation and all source/output resources before execution.
+3. Run the specialist through a trusted host with explicit capability, resource, budget, cancellation, and audit boundaries.
+4. Register finalized bytes with the selected trusted asset provider and preserve media type, length, digest, and immutable identity.
+5. Commit the exact asset and operation lineage through the project repository, then independently read the revision and asset back.
+6. Connect the browser Creator Studio to that trusted host boundary without treating localStorage or portable creator metadata as authority.
+
+The existing `ICreatorProjectRepository` and `FileCreatorProjectRepository` provide the local immutable-history boundary. They do not authenticate users, authorize operations, or provide a production project API.
 
 ### StoryBuilder and Pages authority
 
