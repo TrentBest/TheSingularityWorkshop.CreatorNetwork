@@ -60,22 +60,20 @@ public static class PublicationValidator
                 Add(ref errors, "content.source_uri.invalid", field + ".sourceUri",
                     "Source URI must be an absolute HTTP(S) location without embedded user information.");
 
-            if (string.Equals(item.ResourceKind, ContentReference.ExperienceArtifactResourceKind, StringComparison.Ordinal) ||
-                string.Equals(item.ResourceKind, ContentReference.MicroBundleArtifactResourceKind, StringComparison.Ordinal))
+            if (string.Equals(item.ResourceKind, ContentReference.ExperienceArtifactResourceKind, StringComparison.Ordinal))
             {
                 if (!ulong.TryParse(item.Id, System.Globalization.NumberStyles.None,
-                        System.Globalization.CultureInfo.InvariantCulture, out ulong artifactId) || artifactId == 0)
+                        System.Globalization.CultureInfo.InvariantCulture, out ulong experienceId) || experienceId == 0)
                     Add(ref errors, "content.artifact_id.invalid", field + ".id",
-                        "Experience and MicroBundle artifact IDs must be non-zero unsigned integer identities.");
-                if (string.IsNullOrWhiteSpace(item.Version))
-                    Add(ref errors, "content.version.required", field + ".version",
-                        "Immutable Experience and MicroBundle artifact references require an exact version.");
-                if (item.Sha256 is null || !IsSha256(item.Sha256))
-                    Add(ref errors, "content.sha256.required", field + ".sha256",
-                        "Immutable Experience and MicroBundle artifact references require a valid SHA-256 digest.");
-                if (string.IsNullOrWhiteSpace(item.SourceUri))
-                    Add(ref errors, "content.source_uri.required", field + ".sourceUri",
-                        "Immutable Experience and MicroBundle artifact references require an origin location hint.");
+                        "Experience artifact IDs must be non-zero unsigned integer identities.");
+                ValidateImmutableArtifactLocation(item, field, ref errors);
+            }
+            else if (string.Equals(item.ResourceKind, ContentReference.MicroBundleArtifactResourceKind, StringComparison.Ordinal))
+            {
+                if (!IsCanonicalMicroBundleOntology(item.Id))
+                    Add(ref errors, "content.artifact_id.invalid", field + ".id",
+                        "MicroBundle artifact IDs must use the canonical portable ontology string, not a repository handle or runtime slot.");
+                ValidateImmutableArtifactLocation(item, field, ref errors);
             }
 
             if (string.Equals(item.ResourceKind, ContentReference.CreatorShopCatalogResourceKind, StringComparison.Ordinal))
@@ -98,6 +96,37 @@ public static class PublicationValidator
             errors = new List<PublicationValidationError>();
         errors.AddRange(PublicationEvidenceValidator.Validate(publication));
         return errors.Count == 0 ? Array.Empty<PublicationValidationError>() : errors;
+    }
+
+    private static void ValidateImmutableArtifactLocation(
+        ContentReference item,
+        string field,
+        ref List<PublicationValidationError>? errors)
+    {
+        if (string.IsNullOrWhiteSpace(item.Version))
+            Add(ref errors, "content.version.required", field + ".version",
+                "Immutable artifact references require an exact version.");
+        if (item.Sha256 is null || !IsSha256(item.Sha256))
+            Add(ref errors, "content.sha256.required", field + ".sha256",
+                "Immutable artifact references require a valid SHA-256 digest.");
+        if (string.IsNullOrWhiteSpace(item.SourceUri))
+            Add(ref errors, "content.source_uri.required", field + ".sourceUri",
+                "Immutable artifact references require an origin location hint.");
+    }
+
+    private static bool IsCanonicalMicroBundleOntology(string? value)
+    {
+        if (string.IsNullOrWhiteSpace(value) ||
+            !string.Equals(value, value.Trim(), StringComparison.Ordinal) ||
+            !string.Equals(value, value.Normalize(System.Text.NormalizationForm.FormC), StringComparison.Ordinal))
+            return false;
+
+        if (value.Any(character => char.IsWhiteSpace(character) || char.IsControl(character) ||
+                                   character is '?' or '#' or '%' or (char)92))
+            return false;
+
+        return value.Split('/').All(segment =>
+            segment.Length > 0 && segment is not "." and not "..");
     }
 
     private static bool IsSafeVersion(string value)
