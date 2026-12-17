@@ -73,7 +73,7 @@ No StoryBuilder source changes are made by this review. No Pages deployment, pac
 
 - StoryBuilder's shared contract is proposed; each destination still needs owner-reviewed briefs and exact-revision evidence.
 - The/Architect's repository identity and consumer contracts could not be established from the accessible TrentBest repository search. Do not assign it a CreatorNetwork integration until identified.
-- StoryBuilder currently has `development`, `master`, and `feature/surps-storybuilder-pages`. No branch was changed; cleanup remains owner-controlled.
+- StoryBuilder was rechecked on 2026-12-16: it now has exactly `development` and `master`; the previously observed `feature/surps-storybuilder-pages` branch is no longer present. Its `site/destinations.json` contains 38 destination records, but none identifies CreatorNetwork or Creator Exchange. Its Repository Experience Roster likewise has no CreatorNetwork / Creator Exchange row. No StoryBuilder branch was changed by this work.
 - The source-backed Pages status/proof surface is now implemented at `abb59822ba64fc31cb1a5ec4a0531598d7237058`; a reviewed destination declaration remains future coordination work. A shared destination schema should be adopted only after its owner and contract version are agreed in StoryBuilder.
 
 
@@ -727,6 +727,13 @@ CreatorNetwork's next cross-domain proof remains: specialist render → encode �
 **StoryBuilder coordination:** the current evidence handoff was posted to [StoryBuilder #26 comment 7758936330](https://github.com/TrentBest/StoryBuilder/issues/26#issuecomment-7758936330). StoryBuilder retains ownership of the destination register and canonical place/route/scene/beat identities. The Creator Exchange destination assignment or explicit deferral remains pending; CreatorNetwork does not mint substitute narrative identities.
 
 No merge, release, `master` mutation, credential change, public hosting, deployment, or branch cleanup was performed.
+
+
+## StoryBuilder coordination refresh — 2026-12-16 16:41 PST
+
+CreatorNetwork has posted the explicit Creator Exchange handoff to [StoryBuilder issue #21, comment 7790794873](https://github.com/TrentBest/StoryBuilder/issues/21#issuecomment-7790794873). The request is for StoryBuilder to assign or explicitly defer the canonical destination identity, add the destination/roster record, and define the authored place/scene/beat references and visitor return continuity. CreatorNetwork will not mint substitute narrative identities. The StoryBuilder `development` revision remains [`b2e5b324`](https://github.com/TrentBest/StoryBuilder/tree/b2e5b324bf448705df43e662141d2a7998e15308); its destination register has 38 records and no CreatorNetwork entry. Its live branch set is exactly `development` and `master`.
+
+The Creator Exchange's `canonicalRoute` remains unset. Deployment authorization, successful deployment, and independent public-route observation are separate requirements; a validated static artifact does not satisfy them. The StoryBuilder handoff is coordination only and does not create a runtime dependency or claim that the CreatorNetwork destination is ready.
 
 
 ## Exact-head continuation — 2026-12-16 04:16 UTC
