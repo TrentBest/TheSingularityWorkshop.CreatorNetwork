@@ -46,7 +46,10 @@ public static class PublicationValidator
             if (!IsResourceKind(item.ResourceKind))
                 Add(ref errors, "content.resource_kind.invalid", field + ".resourceKind",
                     "Resource kind must be a lowercase token containing only letters, digits, dots, or hyphens.");
-            if (item.Version is not null && !IsSafeVersion(item.Version))
+            bool isTypedArtifact =
+                string.Equals(item.ResourceKind, ContentReference.ExperienceArtifactResourceKind, StringComparison.Ordinal) ||
+                string.Equals(item.ResourceKind, ContentReference.MicroBundleArtifactResourceKind);
+            if (item.Version is not null && !isTypedArtifact && !IsSafeVersion(item.Version))
                 Add(ref errors, "content.version.invalid", field + ".version",
                     "Resource version must be a non-empty safe identity segment of at most 128 characters.");
             if (item.LengthBytes < 0)
@@ -67,14 +70,14 @@ public static class PublicationValidator
                         System.Globalization.CultureInfo.InvariantCulture, out ulong experienceId) || experienceId == 0)
                     Add(ref errors, "content.artifact_id.invalid", field + ".id",
                         "Experience artifact IDs must be non-zero unsigned integer identities.");
-                ValidateImmutableArtifactLocation(item, field, ref errors);
+                ValidateImmutableArtifactLocation(item, field, ref errors, allowHashInVersion: true);
             }
             else if (string.Equals(item.ResourceKind, ContentReference.MicroBundleArtifactResourceKind, StringComparison.Ordinal))
             {
                 if (!IsCanonicalMicroBundleOntology(item.Id))
                     Add(ref errors, "content.artifact_id.invalid", field + ".id",
                         "MicroBundle artifact IDs must use the canonical portable ontology string, not a repository handle or runtime slot.");
-                ValidateImmutableArtifactLocation(item, field, ref errors);
+                ValidateImmutableArtifactLocation(item, field, ref errors, allowHashInVersion: false);
             }
 
             if (string.Equals(item.ResourceKind, ContentReference.CreatorShopCatalogResourceKind, StringComparison.Ordinal))
@@ -102,17 +105,39 @@ public static class PublicationValidator
     private static void ValidateImmutableArtifactLocation(
         ContentReference item,
         string field,
-        ref List<PublicationValidationError>? errors)
+        ref List<PublicationValidationError>? errors,
+        bool allowHashInVersion)
     {
         if (string.IsNullOrWhiteSpace(item.Version))
             Add(ref errors, "content.version.required", field + ".version",
                 "Immutable artifact references require an exact version.");
+        else if (!IsValidTypedArtifactVersion(item.Version, allowHashInVersion))
+            Add(ref errors, "content.version.invalid", field + ".version",
+                "Artifact version contains whitespace, controls, or characters disallowed by its owning portable identity contract.");
         if (item.Sha256 is null || !IsSha256(item.Sha256))
             Add(ref errors, "content.sha256.required", field + ".sha256",
                 "Immutable artifact references require a valid SHA-256 digest.");
         if (string.IsNullOrWhiteSpace(item.SourceUri))
             Add(ref errors, "content.source_uri.required", field + ".sourceUri",
                 "Immutable artifact references require an origin location hint.");
+    }
+
+    private static bool IsValidTypedArtifactVersion(string value, bool allowHash)
+    {
+        if (value is "." or ".." ||
+            !string.Equals(value, value.Trim(), StringComparison.Ordinal))
+            return false;
+
+        foreach (char character in value)
+        {
+            if (char.IsWhiteSpace(character) || char.IsControl(character) ||
+                character is '<' or '>' or ':' or '"' or '/' or '|' or '?' or '*' or '%' ||
+                character == (char)92 ||
+                (!allowHash && character == '#'))
+                return false;
+        }
+
+        return value.Length > 0;
     }
 
     private static bool IsCanonicalMicroBundleOntology(string? value)
