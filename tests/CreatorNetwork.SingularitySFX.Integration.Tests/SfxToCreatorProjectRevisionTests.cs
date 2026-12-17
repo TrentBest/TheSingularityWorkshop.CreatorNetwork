@@ -21,7 +21,7 @@ namespace CreatorNetwork.SingularitySFX.Integration.Tests;
 public sealed class SfxToCreatorProjectRevisionTests
 {
     private const string SingularitySfxSourceRevision =
-        "2e674684e48077dd13b3d0d6b6371cebe42811e45b434e41b6ed6c50f33d1cb3";
+        "758b9b02ae4a8de0add4924b2e19d55561a57b5d18d4f4e10f614416da7cd0df";
 
     [Fact]
     public async Task RenderedWave_IsUploadedVerifiedAndCommittedAsImmutableProjectRevision()
@@ -54,6 +54,21 @@ public sealed class SfxToCreatorProjectRevisionTests
             signal = new LinearGainProcessor().Apply(
                 signal,
                 new LinearGainRequest(AmplitudeRatio: 0.8));
+            signal = new TremoloProcessor().Apply(
+                signal,
+                new TremoloRequest(RateHz: 5.0, Depth: 0.15));
+            signal = new LowPassFilterProcessor().Apply(
+                signal,
+                new LowPassFilterRequest(CutoffHz: 8_000.0));
+            signal = new HighPassFilterProcessor().Apply(
+                signal,
+                new HighPassFilterRequest(CutoffHz: 40.0));
+            signal = new BandPassFilterProcessor().Apply(
+                signal,
+                new BandPassFilterRequest(CenterFrequencyHz: 440.0, Q: 1.0));
+            signal = new NotchFilterProcessor().Apply(
+                signal,
+                new NotchFilterRequest(CenterFrequencyHz: 60.0, Q: 2.0));
             WaveAudioArtifact wave = new Pcm16WaveEncoder().Encode(signal);
             byte[] expectedBytes = wave.Bytes.ToArray();
 
@@ -81,7 +96,7 @@ public sealed class SfxToCreatorProjectRevisionTests
                 occurredAt: DateTimeOffset.UtcNow,
                 inputAssetIds: Array.Empty<string>(),
                 outputAssetIds: new[] { assetId },
-                toolId: "SingularitySFX.Core.SineToneRenderer+LinearAdsrEnvelopeProcessor+LinearGainProcessor+Pcm16WaveEncoder",
+                toolId: "SingularitySFX.Core.SineToneRenderer+LinearAdsrEnvelopeProcessor+LinearGainProcessor+TremoloProcessor+LowPassFilterProcessor+HighPassFilterProcessor+BandPassFilterProcessor+NotchFilterProcessor+Pcm16WaveEncoder",
                 toolVersion: SingularitySfxSourceRevision);
             var revision = new CreatorProjectRevision(
                 CreatorProjectRevision.CurrentSchema,
