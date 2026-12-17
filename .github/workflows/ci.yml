@@ -34,6 +34,18 @@ jobs:
           repository: TrentBest/TheSingularityWorkshop.Profiles
           ref: development
           path: dependencies/TheSingularityWorkshop.Profiles
+      - name: Checkout pinned SingularitySFX source
+        # SingularitySFX uses Git's SHA-256 object format; configure only this checkout.
+        uses: actions/checkout@v4
+        env:
+          GIT_CONFIG_COUNT: 1
+          GIT_CONFIG_KEY_0: init.defaultObjectFormat
+          GIT_CONFIG_VALUE_0: sha256
+        with:
+          repository: TrentBest/TheSingularityWorkshop.SingularitySFX
+          ref: 0c8bed5172f12271bdab562d84be126913c44128d6ab0ca6fa625b2ba9688e21
+          path: dependencies/TheSingularityWorkshop.SingularitySFX
+          persist-credentials: false
       - name: Set up .NET
         uses: actions/setup-dotnet@v4
         with:
@@ -43,6 +55,8 @@ jobs:
       - name: Restore and test Profiles integration
         # MSBuild resolves ProjectReference paths relative to the referencing project directory.
         run: dotnet test tests/CreatorNetwork.Profiles.Tests/CreatorNetwork.Profiles.Tests.csproj --configuration Release -p:ProfilesProjectPath=../../dependencies/TheSingularityWorkshop.Profiles/TheSingularityWorkshop.Profiles.csproj --logger "trx;LogFileName=profiles-tests.trx"
+      - name: Test real SingularitySFX to CreatorNetwork project revision
+        run: dotnet test tests/CreatorNetwork.SingularitySFX.Integration.Tests/CreatorNetwork.SingularitySFX.Integration.Tests.csproj --configuration Release --logger "trx;LogFileName=sfx-creator-project-integration.trx"
       - name: Run museum representation consumer sample
         run: dotnet run --project samples/CreatorNetwork.MuseumConsumer/CreatorNetwork.MuseumConsumer.csproj --configuration Release
       - name: Run independent museum publisher and consumer through the Creator Node
