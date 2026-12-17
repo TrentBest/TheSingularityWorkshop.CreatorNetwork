@@ -43,7 +43,7 @@ jobs:
           GIT_CONFIG_VALUE_0: sha256
         with:
           repository: TrentBest/TheSingularityWorkshop.SingularitySFX
-          ref: development
+          ref: 12f78103f2e021371b492f57941fa15206114d603f71f58e178d2b4dff585ec8
           path: dependencies/TheSingularityWorkshop.SingularitySFX
           persist-credentials: false
       - name: Verify pinned SingularitySFX source revision
