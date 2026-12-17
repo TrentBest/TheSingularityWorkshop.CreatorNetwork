@@ -196,3 +196,22 @@ The loopback development-policy regression suite now exercises all four decision
 This is a regression guarantee for the current local development policy only. It is not an authenticated-host test, trusted-proxy configuration, owner-scope authorization test, or production security certification. The implementation remains in `ICreatorNetworkAccessPolicy.cs`; the regression suite deliberately does not create a new policy abstraction.
 
 The capability inventory must continue to distinguish a loopback-only local node from a creator network: the host still owns authentication, identity-to-owner-scope mapping, resource/audience authorization, trusted proxy configuration, and operational controls. Issue #7 remains open for the ecosystem contract audit, standards/threat evaluation, rights/dispute process, and trusted-host acceptance.
+
+
+## Exact-head continuation — 2026-12-16 23:55 UTC
+
+The current CreatorNetwork `development` source is [`ed20f1d91da74a0a438ebabc67bc41f0a1aa2f4c`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/ed20f1d91da74a0a438ebabc67bc41f0a1aa2f4c). This is a documentation-only refresh over code checkpoint `cda61a54f9462ce15e20598010b162cbe34f730f`; it does not claim a new runtime capability.
+
+All four exact-head workflows completed successfully:
+- [CreatorNetwork CI #49936018157](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49936018157).
+- [Sith Policy #49936018147](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49936018147).
+- [CiAi CreatorNetwork Evidence #49936018216](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49936018216).
+- [Pages artifact build #49936018587](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49936018587).
+
+The Pages workflow produced the `github-pages` artifact (43,733 bytes; artifact ID `17062513615`). Its deploy job was skipped by the manual deployment gate. This is a validated build artifact, not a public deployment or verified live route.
+
+StoryBuilder's current `development` roster now includes a generic CreatorNetwork responsibility note—approved media assets and their rights/provenance/delivery—but still has no dedicated CreatorNetwork / Creator Exchange experience row. Its destination register still contains no CreatorNetwork / Creator Exchange destination. The prior handoff remains unresolved: StoryBuilder must assign or explicitly defer canonical destination, scene/route/beat identity, and visitor continuity. CreatorNetwork must not create substitute IDs.
+
+The next domain implementation milestone remains unchanged: execute the actual SingularitySFX renderer/encoder through a trusted host boundary, resolve authenticated creator identity to an opaque owner scope, register the exact finalized media bytes, commit the asset reference and specialist-operation lineage in an immutable CreatorProjectRevision, then independently read back and verify the digest. The existing lifecycle test's deterministic fixture bytes are not evidence of that integration. Do not introduce a package dependency until the actual host/reference boundary is inspected and the required package release is available under maintainer control.
+
+Issue [#7](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/issues/7) remains open. This refresh does not satisfy its ecosystem audit, standards/threat evaluation, rights/dispute workflow, legal-review questions, or trusted-host acceptance criteria.
