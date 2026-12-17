@@ -117,7 +117,7 @@ public static class PublicationValidator
 
     private static bool IsCanonicalMicroBundleOntology(string? value)
     {
-        if (string.IsNullOrWhiteSpace(value) ||
+        if (value is null || string.IsNullOrWhiteSpace(value) ||
             !string.Equals(value, value.Trim(), StringComparison.Ordinal) ||
             !string.Equals(value, value.Normalize(System.Text.NormalizationForm.FormC), StringComparison.Ordinal))
             return false;
