@@ -226,6 +226,63 @@ public sealed class PublicationValidatorTests
             error => error.Code == "content.artifact_id.invalid");
     }
 
+
+    [Theory]
+    [InlineData(" 1.2.0")]
+    [InlineData("1.2.0 ")]
+    [InlineData("1.2.0 beta")]
+    [InlineData("1:2.0")]
+    [InlineData("1?2.0")]
+    [InlineData("1#2.0")]
+    [InlineData("1%2F0")]
+    public void TypedMicroBundleArtifactRejectsVersionsOutsidePortableIdentityContract(string version)
+    {
+        var reference = new ContentReference(
+            "TheSingularityWorkshop.Renderer",
+            ContentReference.MicroBundleArtifactMediaType,
+            8192,
+            new string('c', 64),
+            "https://repository.example/artifact",
+            ContentReference.MicroBundleArtifactResourceKind,
+            version);
+        var publication = new ChannelPublication(
+            ChannelPublication.CurrentSchema,
+            "publication:invalid-microbundle-version",
+            new CreatorIdentity("creator:microbundle-reference"),
+            "Invalid MicroBundle version",
+            null,
+            "public",
+            1,
+            DateTimeOffset.UtcNow,
+            new[] { reference });
+
+        Assert.Contains(PublicationValidator.Validate(publication),
+            error => error.Code == "content.version.invalid");
+    }
+
+    [Fact]
+    public void TypedExperienceArtifactKeepsItsOwningVersionCharacterRules()
+    {
+        var reference = ContentReference.ForExperienceArtifact(
+            42,
+            "1#2.0",
+            new string('b', 64),
+            "https://repository.example/api/experiences/42/1#2.0/" + new string('b', 64),
+            4096);
+        var publication = new ChannelPublication(
+            ChannelPublication.CurrentSchema,
+            "publication:experience-version",
+            new CreatorIdentity("creator:experience-reference"),
+            "Experience reference",
+            null,
+            "public",
+            1,
+            DateTimeOffset.UtcNow,
+            new[] { reference });
+
+        Assert.Empty(PublicationValidator.Validate(publication));
+    }
+
     [Fact]
     public void SourceUriRejectsNonHttpSchemesAndEmbeddedCredentials()
     {
