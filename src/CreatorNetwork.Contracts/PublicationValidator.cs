@@ -108,7 +108,7 @@ public static class PublicationValidator
         ref List<PublicationValidationError>? errors,
         bool allowHashInVersion)
     {
-        if (string.IsNullOrWhiteSpace(item.Version))
+        if (item.Version is null || string.IsNullOrWhiteSpace(item.Version))
             Add(ref errors, "content.version.required", field + ".version",
                 "Immutable artifact references require an exact version.");
         else if (!IsValidTypedArtifactVersion(item.Version, allowHashInVersion))
