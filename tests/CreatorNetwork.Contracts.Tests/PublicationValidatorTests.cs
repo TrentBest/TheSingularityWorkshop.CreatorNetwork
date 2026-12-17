@@ -168,6 +168,64 @@ public sealed class PublicationValidatorTests
             x => x.Code == "content.artifact_id.invalid");
     }
 
+
+    [Fact]
+    public void TypedMicroBundleArtifactUsesCanonicalPortableOntologyIdentity()
+    {
+        var reference = ContentReference.ForMicroBundleArtifact(
+            "TheSingularityWorkshop.Renderer",
+            "1.2.0",
+            new string('c', 64),
+            "https://repository.example/api/bundles/TheSingularityWorkshop.Renderer/1.2.0/" + new string('c', 64),
+            8192);
+        var publication = new ChannelPublication(
+            ChannelPublication.CurrentSchema,
+            "publication:microbundle-reference",
+            new CreatorIdentity("creator:microbundle-reference"),
+            "MicroBundle reference",
+            null,
+            "public",
+            1,
+            DateTimeOffset.UtcNow,
+            new[] { reference });
+
+        Assert.Equal("TheSingularityWorkshop.Renderer", reference.Id);
+        Assert.Empty(PublicationValidator.Validate(publication));
+    }
+
+    [Theory]
+    [InlineData(" leading")]
+    [InlineData("/leading")]
+    [InlineData("trailing/")]
+    [InlineData("double//segment")]
+    [InlineData("bundle/../other")]
+    [InlineData("bundle?query")]
+    [InlineData("cafe\\u0301")]
+    public void TypedMicroBundleArtifactRejectsNonCanonicalOntologyIdentity(string ontology)
+    {
+        var reference = new ContentReference(
+            ontology,
+            ContentReference.MicroBundleArtifactMediaType,
+            8192,
+            new string('c', 64),
+            "https://repository.example/artifact",
+            ContentReference.MicroBundleArtifactResourceKind,
+            "1.2.0");
+        var publication = new ChannelPublication(
+            ChannelPublication.CurrentSchema,
+            "publication:invalid-microbundle-reference",
+            new CreatorIdentity("creator:microbundle-reference"),
+            "Invalid MicroBundle reference",
+            null,
+            "public",
+            1,
+            DateTimeOffset.UtcNow,
+            new[] { reference });
+
+        Assert.Contains(PublicationValidator.Validate(publication),
+            error => error.Code == "content.artifact_id.invalid");
+    }
+
     [Fact]
     public void SourceUriRejectsNonHttpSchemesAndEmbeddedCredentials()
     {
