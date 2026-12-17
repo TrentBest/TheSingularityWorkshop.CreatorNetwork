@@ -63,6 +63,15 @@ This closes a narrow local composition-test gap between asset finalization and i
 
 The test replaces the Node access policy with a test-only policy and supplies a test-only owner scope. It proves the real specialist/media/revision composition, not creator authentication, production authorization, a trusted remote host, or a connected browser editor.
 
+To reproduce locally, check out SingularitySFX at the pinned commit into `dependencies/TheSingularityWorkshop.SingularitySFX` so the integration project's default `SingularitySfxProjectPath` resolves, then run:
+
+```bash
+dotnet test dependencies/TheSingularityWorkshop.SingularitySFX/tests/SingularitySFX.Core.Tests/SingularitySFX.Core.Tests.csproj --configuration Release -p:EnableSourceControlManagerQueries=false -p:PublishRepositoryUrl=false
+dotnet test tests/CreatorNetwork.SingularitySFX.Integration.Tests/CreatorNetwork.SingularitySFX.Integration.Tests.csproj --configuration Release -p:EnableSourceControlManagerQueries=false -p:PublishRepositoryUrl=false
+```
+
+The CI workflow checks out the SFX `development` branch using its SHA-256 Git object format and then asserts the exact pinned commit before running either test project. The SourceLink metadata switches apply only to these cross-repository test invocations; the explicit Git revision assertion is the source identity evidence.
+
 ## Remaining implementation gate
 
 The next work is not another speculative storage abstraction or a premature project HTTP route. It is:
