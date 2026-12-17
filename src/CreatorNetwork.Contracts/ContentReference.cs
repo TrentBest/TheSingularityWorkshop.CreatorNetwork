@@ -39,7 +39,34 @@ public sealed class ContentReference
             version);
     }
 
-    /// <summary>Creates a reference to one immutable MicroBundle artifact using its owning domain identity.</summary>
+    /// <summary>
+    /// Creates a reference to one immutable MicroBundle artifact using its portable canonical ontology identity.
+    /// Repository storage handles and platform-local runtime IDs must never be supplied here.
+    /// </summary>
+    public static ContentReference ForMicroBundleArtifact(
+        string ontology,
+        string version,
+        string sha256,
+        string sourceUri,
+        long? lengthBytes = null)
+    {
+        if (!IsCanonicalOntology(ontology))
+            throw new ArgumentException("A canonical portable MicroBundle ontology identifier is required.", nameof(ontology));
+
+        return new ContentReference(
+            ontology,
+            MicroBundleArtifactMediaType,
+            lengthBytes,
+            sha256,
+            sourceUri,
+            MicroBundleArtifactResourceKind,
+            version);
+    }
+
+    /// <summary>
+    /// Creates a legacy numeric-string MicroBundle reference. Prefer the ontology-string overload
+    /// for portable references; this overload remains for source compatibility with earlier callers.
+    /// </summary>
     public static ContentReference ForMicroBundleArtifact(
         ulong bundleId,
         string version,
@@ -50,14 +77,27 @@ public sealed class ContentReference
         if (bundleId == 0)
             throw new ArgumentOutOfRangeException(nameof(bundleId));
 
-        return new ContentReference(
+        return ForMicroBundleArtifact(
             bundleId.ToString(CultureInfo.InvariantCulture),
-            MicroBundleArtifactMediaType,
-            lengthBytes,
+            version,
             sha256,
             sourceUri,
-            MicroBundleArtifactResourceKind,
-            version);
+            lengthBytes);
+    }
+
+    private static bool IsCanonicalOntology(string? value)
+    {
+        if (string.IsNullOrWhiteSpace(value) ||
+            !string.Equals(value, value.Trim(), StringComparison.Ordinal) ||
+            !string.Equals(value, value.Normalize(System.Text.NormalizationForm.FormC), StringComparison.Ordinal))
+            return false;
+
+        if (value.Any(character => char.IsWhiteSpace(character) || char.IsControl(character) ||
+                                   character is '?' or '#' or '%' or (char)92))
+            return false;
+
+        return value.Split('/').All(segment =>
+            segment.Length > 0 && segment is not "." and not "..");
     }
 
     /// <summary>
