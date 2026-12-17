@@ -1,6 +1,6 @@
 # Creator project repository port
 
-**Status:** implemented host-neutral contract and durable local file-backed adapter with same-process and independent-process persistence, contention, retry, and recovery tests. No project HTTP routes, remote hosting, or production authorization are implemented.
+**Status:** implemented host-neutral contract and durable local file-backed adapter with same-process and independent-process persistence, contention, retry, and recovery tests. A pinned SingularitySFX-to-local-Creator-Node-to-immutable-project-revision integration test now passes in CI; its host access policy/owner scope are fixtures only. No project HTTP routes, remote hosting, or production authorization are implemented.
 
 ## Purpose
 
@@ -57,6 +57,12 @@ The in-memory tests specify the port semantics. The file-adapter tests exercise 
 
 This closes a narrow local composition-test gap between asset finalization and immutable project persistence. The fixture is not output from SingularitySFX or another specialist tool; it does not establish a live CreatorNetwork editor, host authentication/authorization, a project HTTP endpoint, independent-provider interoperability, or a production asset lifecycle. The test uses a test-only owner scope and a test adapter that resolves project asset availability against the local media store.
 
+### Specialist-owned artifact → project revision proof
+
+`tests/CreatorNetwork.SingularitySFX.Integration.Tests/SfxToCreatorProjectRevisionTests.cs` is a separate cross-repository integration test. It pins SingularitySFX [`1e91b21`](https://github.com/TrentBest/TheSingularityWorkshop.SingularitySFX/commit/1e91b21f4d1d04336751e5793d92855a1092c8f48f16b5803e636f1065622d99), invokes the actual `SineToneRenderer` and `Pcm16WaveEncoder`, uploads the resulting WAV through the actual local Creator Node HTTP routes, verifies the finalized descriptor and an independent download/digest, commits the exact asset and tool/version lineage through `FileCreatorProjectRepository`, and proves same-attempt idempotent replay plus project-history read-back. The exact-head [CreatorNetwork CI run 49963465880](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49963465880) passed this test and the pinned SFX core suite.
+
+The test replaces the Node access policy with a test-only policy and supplies a test-only owner scope. It proves the real specialist/media/revision composition, not creator authentication, production authorization, a trusted remote host, or a connected browser editor.
+
 ## Remaining implementation gate
 
 The next work is not another speculative storage abstraction or a premature project HTTP route. It is:
@@ -65,7 +71,7 @@ The next work is not another speculative storage abstraction or a premature proj
 2. Validate the adapter on the intended Windows desktop/deployment filesystems before making stronger durability claims.
 3. Integrate the repository behind a trusted host that authenticates the caller, resolves an opaque owner scope, authorizes each project action, and supplies finalized-asset availability.
 4. Add host-level tests proving callers cannot choose or spoof another owner's scope and cannot commit references to unavailable or unfinalized assets.
-5. Connect one real, specialist-owned authoring operation to a project revision only after that specialist exposes a runnable contract and exact input/output/tool-version evidence.
+5. Replace the integration test's fixture policy/owner scope with a trusted host that authenticates the creator, resolves and protects the opaque owner scope, authorizes the specialist operation, and supplies audited capability/resource/budget/cancellation boundaries.
 
 The browser Creator Studio remains a localStorage-backed prototype and is not connected to this repository port. The local Creator Node remains loopback-only and unauthenticated. Do not add project HTTP routes or remote binding until the trusted host's authentication, authorization, asset-provider, recovery, and audit boundaries are implemented and tested together.
 
