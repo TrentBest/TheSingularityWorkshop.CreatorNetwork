@@ -85,3 +85,16 @@ CreatorNetwork's implementation correction is [\`dc73a761bc33ff399e8aced9401f64f
 - [Pages artifact #49942395152](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49942395152): passed and uploaded artifact \`github-pages\` ID \`17065107001\` (43,735 bytes). Deployment was skipped.
 
 This is local contract and publication-reference validation. It does not claim a second-provider Experience exchange, remote artifact retrieval, trusted-host authorization, MicroBundle materialization, or runtime activation.
+
+
+### Follow-up: owner-specific exact-version validation
+
+A second source review found that the portable identity owners also have different exact-version character rules. CreatorNetwork now enforces those owner-specific rules rather than applying one generic version grammar to both artifact kinds:
+
+- MicroBundle artifact versions reject whitespace, controls, path separators, and the reserved characters rejected by \`PortableMicroBundleReference\`, including \`#\`.
+- Experience artifact versions follow Experiences' \`ArtifactIdentity\` rules; notably, \`#\` is permitted there while whitespace, controls, path separators, and its other reserved characters are rejected.
+- Ordinary non-artifact resource versions retain CreatorNetwork's existing generic safe-segment rule.
+
+Regression tests cover rejected MicroBundle versions and the Experience-specific \`#\` distinction. The implementation checkpoint is [\`3fcdd3fe6c6b7b14dfef5c81a7e50f272fa097be\`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/3fcdd3fe6c6b7b14dfef5c81a7e50f272fa097be). Exact-head CI [#49943071253](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49943071253), Sith Policy [#49943071252](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49943071252), CiAi evidence [#49943071254](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49943071254), and Pages artifact [#49943071565](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49943071565) all passed. The Pages deploy job was skipped.
+
+The crosswalk is still a publication-reference contract only; it does not implement remote artifact resolution, a trusted host, or runtime activation.
