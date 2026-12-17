@@ -55,6 +55,8 @@ jobs:
       - name: Restore and test Profiles integration
         # MSBuild resolves ProjectReference paths relative to the referencing project directory.
         run: dotnet test tests/CreatorNetwork.Profiles.Tests/CreatorNetwork.Profiles.Tests.csproj --configuration Release -p:ProfilesProjectPath=../../dependencies/TheSingularityWorkshop.Profiles/TheSingularityWorkshop.Profiles.csproj --logger "trx;LogFileName=profiles-tests.trx"
+      - name: Test pinned SingularitySFX core
+        run: dotnet test dependencies/TheSingularityWorkshop.SingularitySFX/tests/SingularitySFX.Core.Tests/SingularitySFX.Core.Tests.csproj --configuration Release --logger "trx;LogFileName=singularity-sfx-core-tests.trx"
       - name: Test real SingularitySFX to CreatorNetwork project revision
         run: dotnet test tests/CreatorNetwork.SingularitySFX.Integration.Tests/CreatorNetwork.SingularitySFX.Integration.Tests.csproj --configuration Release --logger "trx;LogFileName=sfx-creator-project-integration.trx"
       - name: Run museum representation consumer sample
