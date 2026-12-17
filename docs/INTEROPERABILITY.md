@@ -30,3 +30,46 @@ A protocol is useful when independent implementations exchange real data. Prefer
 
 <!-- THE SINGULARITY WORKSHOP FOOTER -->
 <p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/Avatar.jpg" alt="The Singularity Workshop avatar" width="180" /></p>
+
+
+## Workshop Experience and MicroBundle artifact handoff — source audit (2026-12-17)
+
+The current upstream contracts use two different portable identity shapes, and CreatorNetwork must preserve that distinction:
+
+- **Experience artifact:** Experiences manifest v1 uses a non-zero numeric `ExperienceId`, an authored key/version, and immutable artifact roots. Its manifest source is [`ExperienceManifest.cs`](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/blob/0eb99537ac8215c7d5b7198efd1a48a3d267e0b1/src/Contracts/ExperienceManifest.cs) at Experiences development revision [`0eb99537`](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/commit/0eb99537ac8215c7d5b7198efd1a48a3d267e0b1).
+- **MicroBundle artifact:** the portable identity is canonical ontology string + exact version + optional SHA-256, not a repository-private numeric handle or platform-local runtime slot. This is defined by [`PortableMicroBundleReference`](https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleDomain/blob/fdd45a1ba460b246b673c18d43534aa5aa4dabb3/PortableMicroBundleReference.cs) and its [identity model](https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleDomain/blob/fdd45a1ba460b246b673c18d43534aa5aa4dabb3/docs/IDENTITY_MODEL.md) at MicroBundleDomain development revision [`fdd45a1b`](https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleDomain/commit/fdd45a1ba460b246b673c18d43534aa5aa4dabb3).
+
+### CreatorNetwork alignment
+
+CreatorNetwork's portable publication reference now reflects those owners:
+
+- `ContentReference.ForExperienceArtifact` retains the Experiences-owned numeric identity.
+- `ContentReference.ForMicroBundleArtifact(string ontology, ...)` records the canonical portable ontology string. The prior numeric overload remains for source compatibility; new portable references should use the ontology overload.
+- `PublicationValidator` validates Experience IDs as non-zero unsigned integers, but validates MicroBundle IDs as canonical ontology strings (trimmed, Unicode Form C, no whitespace/control/query/fragment/percent/backslash characters, and no empty, dot, or dot-dot path segments).
+- Both immutable artifact reference kinds require an exact version, SHA-256 digest, and HTTP(S) origin hint. The origin is untrusted location metadata, not identity or authorization.
+
+This corrects the previous validator's conflation of MicroBundle portable identity with a numeric runtime/storage handle. It does not change the `creator-network.channel/1` wire schema or add a runtime dependency on MicroBundleDomain.
+
+### What the cross-repository path does—and does not—prove
+
+Experiences' `ExperienceManifestResolver` validates the manifest, selects declared semantic providers, and resolves metadata dependency closure. It is intentionally pure: it does not fetch bytes, materialize executable code, select a host, or activate a runtime. Experiences has a separate Repository integration adapter for resolving and verifying immutable artifact bytes. FSM_COS and the host own later composition/materialization/activation stages.
+
+CreatorNetwork can publish stable references to an Experience artifact and its MicroBundle artifacts. Its current publication validator does not resolve the Experience's dependency closure, fetch `SourceUri`, verify remote bytes, materialize MicroBundles, or invoke FSM_COS. A valid publication reference is therefore not proof that an Experience is executable or enterable.
+
+The intended handoff is:
+
+1. Experiences authors and validates the exact Experience manifest and immutable artifact roots.
+2. The Experiences/Repository path resolves and verifies the exact dependency byte closure.
+3. A trusted host authenticates the publisher, applies owner/audience policy, and decides whether this exact artifact set may be published.
+4. CreatorNetwork records the immutable publication revision and exact portable references, including the origin hint and digest.
+5. A consumer independently retrieves from the authorized origin and verifies the returned bytes before any host materialization or activation.
+
+Do not copy Repository handles or FSM_COS runtime slots into CreatorNetwork references. Do not treat a digest as publisher authentication, license evidence, or executable safety.
+
+### Regression evidence and remaining coordination
+
+CreatorNetwork adds regression coverage for canonical MicroBundle ontology publication references and malformed identity rejection in `PublicationValidatorTests`. Exact-head validation is tracked by the workflow links in the current commit history; the full test matrix remains the authority for a green claim.
+
+The upstream Sound Experience still tracks its audible specialist integration separately in [Experiences issue #72](https://github.com/TrentBest/TheSingularityWorkshop.Experiences/issues/72). SingularitySFX's renderer/encoder is not yet an Experiences MicroBundle provider or a CreatorNetwork project-edit integration. Do not claim otherwise.
+
+StoryBuilder remains the authority for Creator Exchange destination and visitor continuity. Its current roster has a general CreatorNetwork responsibility note, but the destination register has no CreatorNetwork / Creator Exchange destination entry. The existing [StoryBuilder coordination issue #26](https://github.com/TrentBest/StoryBuilder/issues/26) remains the handoff; CreatorNetwork must not mint replacement route, scene, or beat identifiers.
