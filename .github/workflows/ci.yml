@@ -47,7 +47,7 @@ jobs:
           path: dependencies/TheSingularityWorkshop.SingularitySFX
           persist-credentials: false
       - name: Verify pinned SingularitySFX source revision
-        run: test "$(git -C dependencies/TheSingularityWorkshop.SingularitySFX rev-parse HEAD)" = "1e91b21f4d1d04336751e5793d92855a1092c8f48f16b5803e636f1065622d99"
+        run: test "$(git -C dependencies/TheSingularityWorkshop.SingularitySFX rev-parse HEAD)" = "12f78103f2e021371b492f57941fa15206114d603f71f58e178d2b4dff585ec8"
       - name: Set up .NET
         uses: actions/setup-dotnet@v4
         with:

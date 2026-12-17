@@ -21,7 +21,7 @@ namespace CreatorNetwork.SingularitySFX.Integration.Tests;
 public sealed class SfxToCreatorProjectRevisionTests
 {
     private const string SingularitySfxSourceRevision =
-        "0c8bed5172f12271bdab562d84be126913c44128d6ab0ca6fa625b2ba9688e21";
+        "12f78103f2e021371b492f57941fa15206114d603f71f58e178d2b4dff585ec8";
 
     [Fact]
     public async Task RenderedWave_IsUploadedVerifiedAndCommittedAsImmutableProjectRevision()
@@ -44,6 +44,13 @@ public sealed class SfxToCreatorProjectRevisionTests
                 Amplitude: 0.35,
                 PhaseRadians: 0.0);
             RenderedSignal signal = new SineToneRenderer().Render(request);
+            signal = new LinearAdsrEnvelopeProcessor().Apply(
+                signal,
+                new LinearAdsrEnvelopeRequest(
+                    AttackSeconds: 0.01,
+                    DecaySeconds: 0.015,
+                    SustainLevel: 0.65,
+                    ReleaseSeconds: 0.02));
             WaveAudioArtifact wave = new Pcm16WaveEncoder().Encode(signal);
             byte[] expectedBytes = wave.Bytes.ToArray();
 
@@ -71,7 +78,7 @@ public sealed class SfxToCreatorProjectRevisionTests
                 occurredAt: DateTimeOffset.UtcNow,
                 inputAssetIds: Array.Empty<string>(),
                 outputAssetIds: new[] { assetId },
-                toolId: "SingularitySFX.Core.SineToneRenderer+Pcm16WaveEncoder",
+                toolId: "SingularitySFX.Core.SineToneRenderer+LinearAdsrEnvelopeProcessor+Pcm16WaveEncoder",
                 toolVersion: SingularitySfxSourceRevision);
             var revision = new CreatorProjectRevision(
                 CreatorProjectRevision.CurrentSchema,
