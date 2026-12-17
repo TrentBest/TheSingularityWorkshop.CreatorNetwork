@@ -1,6 +1,7 @@
 using System.Net.Http;
 using CreatorNetwork.Authoring;
 using CreatorNetwork.Contracts;
+using CreatorNetwork.Node;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Extensions.Configuration;
