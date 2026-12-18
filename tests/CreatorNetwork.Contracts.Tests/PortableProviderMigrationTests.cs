@@ -100,8 +100,8 @@ public sealed class PortableProviderMigrationTests
             Assert.Equal(publication.ProvenanceRecords.Single().RecordId,
                 importedManifest.ProvenanceRecords.Single().RecordId);
 
-            byte[] importedSource = await reopenedDestination.ReadAssetAsync(importedManifest.Content.Single(item => item.Id == sourceReference.Id));
-            byte[] importedFinal = await reopenedDestination.ReadAssetAsync(importedManifest.Content.Single(item => item.Id == finalReference.Id));
+            byte[] importedSource = await reopenedDestination.ReadAssetAsync(importedManifest.PublicationId, importedManifest.Content.Single(item => item.Id == sourceReference.Id));
+            byte[] importedFinal = await reopenedDestination.ReadAssetAsync(importedManifest.PublicationId, importedManifest.Content.Single(item => item.Id == finalReference.Id));
             Assert.Equal(sourceBytes, importedSource);
             Assert.Equal(finalBytes, importedFinal);
             Assert.Equal(sourceDescriptor.Sha256, Digest(importedSource));
@@ -197,13 +197,13 @@ public sealed class PortableProviderMigrationTests
             return publication;
         }
 
-        public async Task<byte[]> ReadAssetAsync(ContentReference reference)
+        public async Task<byte[]> ReadAssetAsync(string publicationId, ContentReference reference)
         {
             if (!reference.LengthBytes.HasValue || string.IsNullOrWhiteSpace(reference.Sha256))
                 throw new InvalidDataException("The imported content reference lacks finalized integrity metadata.");
 
             string path = Path.Combine(
-                GetPublicationDirectory("publication:portable-migration"),
+                GetPublicationDirectory(publicationId),
                 "assets",
                 reference.Sha256.ToLowerInvariant() + ".blob");
             byte[] bytes = await File.ReadAllBytesAsync(path);
