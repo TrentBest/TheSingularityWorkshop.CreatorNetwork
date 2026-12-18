@@ -72,6 +72,12 @@ dotnet test tests/CreatorNetwork.SingularitySFX.Integration.Tests/CreatorNetwork
 
 The CI workflow checks out the SFX `development` branch using its SHA-256 Git object format and then asserts the exact pinned commit before running either test project. The SourceLink metadata switches apply only to these cross-repository test invocations; the explicit Git revision assertion is the source identity evidence.
 
+## Independent-provider migration probe
+
+The first separate-provider migration probe now lives in `tests/CreatorNetwork.Contracts.Tests/PortableProviderMigrationTests.cs`. It publishes a manifest and finalized media through the loopback Creator Node, then imports the manifest and verified bytes into a deliberately separate test-only archive provider. The destination uses only the portable contract types and verified byte stream; it does not reuse Creator Node's publication/media stores or disk layout. A fresh destination instance reopens the manifest and independently verifies content identity, length, SHA-256, rights declaration identity, and provenance identity.
+
+See [Portable Provider Migration](PORTABLE_PROVIDER_MIGRATION.md) for the exact proof boundary. This closes an independent-provider *test probe* gap; it does not yet satisfy the complete portable export/import product contract. A reusable versioned export inventory, import receipt, creator-authorized transfer workflow, third-party provider implementation, and source-unavailable destination-serving test remain outstanding.
+
 ## Remaining implementation gate
 
 The next work is not another speculative storage abstraction or a premature project HTTP route. It is:
