@@ -136,6 +136,9 @@ jobs:
           test -s _site/assets/favicon.svg
           echo "Static Pages entry points and required local assets validated."
 
+      - name: Validate every local Pages route and anchor
+        run: python tools/validate-pages-links.py _site
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
 
