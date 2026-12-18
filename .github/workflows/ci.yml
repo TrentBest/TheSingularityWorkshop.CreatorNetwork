@@ -97,7 +97,7 @@ jobs:
               ],
           }
           Path("dependencies-source-lock.json").write_text(
-              json.dumps(lock, indent=2) + "\\n",
+              json.dumps(lock, indent=2) + "\n",
               encoding="utf-8",
           )
           summary = [
@@ -111,7 +111,7 @@ jobs:
               "",
           ]
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as output:
-              output.write("\\n".join(summary))
+              output.write("\n".join(summary))
           PY
       - name: Set up .NET
         uses: actions/setup-dotnet@v4
