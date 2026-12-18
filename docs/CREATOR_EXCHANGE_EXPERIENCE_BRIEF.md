@@ -365,3 +365,8 @@ Exact-head validation for the Pages/source checkpoint [85572115](https://github.
 - [Sith Policy #49496876833](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49496876833): passed.
 - [Pages artifact #49496877359](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49496877359): site assembly, provenance, and required-asset validation passed; deployment skipped by the manual gate.
 - [CiAi evidence #49496876797](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49496876797): exact-commit observation and report identity/schema validation passed.
+
+
+## SingularitySFX integration refresh — 2026-12-18
+
+The CreatorNetwork integration test and CI source pin have been updated to SingularitySFX `0815610c272538e10a158c0378c426eb17bb0c13f18ad4775a816cff54af32e1`. The test now executes seven named stages through the specialist's immutable `SignalProcessorPipeline` before PCM16 encoding and the existing local Creator Node → digest read-back → immutable project revision path. SingularitySFX .NET 10 CI and Sith Policy passed at the pinned revision. CreatorNetwork exact-head integration CI is pending; do not promote this new pipeline handoff to verified until that run passes. The previous integration checkpoint remains a valid but narrower proof at its own pinned revision.
