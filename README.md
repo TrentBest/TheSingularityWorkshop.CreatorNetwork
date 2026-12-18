@@ -288,3 +288,6 @@ The repository still has exactly `development` and `master`; no PR is open. The 
 
 
 The subsequent StoryBuilder coordination refresh is recorded in [CreatorNetwork commit `bb1d4ea7`](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/commit/bb1d4ea7326db11cb4ca1ddabb971c63b3909eec) and [StoryBuilder issue #21 comment](https://github.com/TrentBest/StoryBuilder/issues/21#issuecomment-7790794873). StoryBuilder's live branch set is exactly `development` and `master`; its 38-record destination register and Repository Experience Roster still contain no CreatorNetwork / Creator Exchange destination. The request for a canonical assignment or explicit deferral is now recorded with StoryBuilder. The Creator Exchange route remains unset.
+
+
+Independent-provider migration proof and remaining portability contract: [Portable Provider Migration](docs/PORTABLE_PROVIDER_MIGRATION.md).
