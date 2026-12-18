@@ -21,7 +21,7 @@ namespace CreatorNetwork.SingularitySFX.Integration.Tests;
 public sealed class SfxToCreatorProjectRevisionTests
 {
     private const string SingularitySfxSourceRevision =
-        "758b9b02ae4a8de0add4924b2e19d55561a57b5d18d4f4e10f614416da7cd0df";
+        "0815610c272538e10a158c0378c426eb17bb0c13f18ad4775a816cff54af32e1";
 
     [Fact]
     public async Task RenderedWave_IsUploadedVerifiedAndCommittedAsImmutableProjectRevision()
@@ -44,31 +44,45 @@ public sealed class SfxToCreatorProjectRevisionTests
                 Amplitude: 0.35,
                 PhaseRadians: 0.0);
             RenderedSignal signal = new SineToneRenderer().Render(request);
-            signal = new LinearAdsrEnvelopeProcessor().Apply(
-                signal,
-                new LinearAdsrEnvelopeRequest(
-                    AttackSeconds: 0.01,
-                    DecaySeconds: 0.015,
-                    SustainLevel: 0.65,
-                    ReleaseSeconds: 0.02));
-            signal = new LinearGainProcessor().Apply(
-                signal,
-                new LinearGainRequest(AmplitudeRatio: 0.8));
-            signal = new TremoloProcessor().Apply(
-                signal,
-                new TremoloRequest(RateHz: 5.0, Depth: 0.15));
-            signal = new LowPassFilterProcessor().Apply(
-                signal,
-                new LowPassFilterRequest(CutoffHz: 8_000.0));
-            signal = new HighPassFilterProcessor().Apply(
-                signal,
-                new HighPassFilterRequest(CutoffHz: 40.0));
-            signal = new BandPassFilterProcessor().Apply(
-                signal,
-                new BandPassFilterRequest(CenterFrequencyHz: 440.0, Q: 1.0));
-            signal = new NotchFilterProcessor().Apply(
-                signal,
-                new NotchFilterRequest(CenterFrequencyHz: 60.0, Q: 2.0));
+            var pipeline = new SignalProcessorPipeline(
+            [
+                new SignalProcessorStage("adsr-envelope", input =>
+                    new LinearAdsrEnvelopeProcessor().Apply(
+                        input,
+                        new LinearAdsrEnvelopeRequest(
+                            AttackSeconds: 0.01,
+                            DecaySeconds: 0.015,
+                            SustainLevel: 0.65,
+                            ReleaseSeconds: 0.02))),
+                new SignalProcessorStage("linear-gain", input =>
+                    new LinearGainProcessor().Apply(
+                        input,
+                        new LinearGainRequest(AmplitudeRatio: 0.8))),
+                new SignalProcessorStage("tremolo", input =>
+                    new TremoloProcessor().Apply(
+                        input,
+                        new TremoloRequest(RateHz: 5.0, Depth: 0.15))),
+                new SignalProcessorStage("low-pass", input =>
+                    new LowPassFilterProcessor().Apply(
+                        input,
+                        new LowPassFilterRequest(CutoffHz: 8_000.0))),
+                new SignalProcessorStage("high-pass", input =>
+                    new HighPassFilterProcessor().Apply(
+                        input,
+                        new HighPassFilterRequest(CutoffHz: 40.0))),
+                new SignalProcessorStage("band-pass", input =>
+                    new BandPassFilterProcessor().Apply(
+                        input,
+                        new BandPassFilterRequest(CenterFrequencyHz: 440.0, Q: 1.0))),
+                new SignalProcessorStage("notch", input =>
+                    new NotchFilterProcessor().Apply(
+                        input,
+                        new NotchFilterRequest(CenterFrequencyHz: 60.0, Q: 2.0)))
+            ]);
+            signal = pipeline.Apply(signal);
+            Assert.Equal(
+                new[] { "adsr-envelope", "linear-gain", "tremolo", "low-pass", "high-pass", "band-pass", "notch" },
+                pipeline.StageIds);
             WaveAudioArtifact wave = new Pcm16WaveEncoder().Encode(signal);
             byte[] expectedBytes = wave.Bytes.ToArray();
 
@@ -96,7 +110,7 @@ public sealed class SfxToCreatorProjectRevisionTests
                 occurredAt: DateTimeOffset.UtcNow,
                 inputAssetIds: Array.Empty<string>(),
                 outputAssetIds: new[] { assetId },
-                toolId: "SingularitySFX.Core.SineToneRenderer+LinearAdsrEnvelopeProcessor+LinearGainProcessor+TremoloProcessor+LowPassFilterProcessor+HighPassFilterProcessor+BandPassFilterProcessor+NotchFilterProcessor+Pcm16WaveEncoder",
+                toolId: "SingularitySFX.Core.SineToneRenderer+SignalProcessorPipeline+LinearAdsrEnvelopeProcessor+LinearGainProcessor+TremoloProcessor+LowPassFilterProcessor+HighPassFilterProcessor+BandPassFilterProcessor+NotchFilterProcessor+Pcm16WaveEncoder",
                 toolVersion: SingularitySfxSourceRevision);
             var revision = new CreatorProjectRevision(
                 CreatorProjectRevision.CurrentSchema,
