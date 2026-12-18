@@ -52,7 +52,7 @@ $profilesProject = (Resolve-Path ..\TheSingularityWorkshop.Profiles\TheSingulari
 dotnet test .\tests\CreatorNetwork.Profiles.Tests\CreatorNetwork.Profiles.Tests.csproj -c Release -p:ProfilesProjectPath="$profilesProject"
 ```
 
-CI must record the exact dependency commit SHA alongside the test evidence. Source-integrated validation does not prove that a downstream package can restore published NuGet dependencies. CiAi orchestration is tracked in [CiAi issue #13](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/13); until the supported integration is in place, do not claim a green CiAi-driven run.
+CI records the exact Profiles and pinned SingularitySFX source revisions in `dependencies-source-lock.json`, included with the test-results artifact and job summary. See [CI source dependency provenance](CI_DEPENDENCY_PROVENANCE.md). Source-integrated validation does not prove that a downstream package can restore published NuGet dependencies. CiAi orchestration is tracked in [CiAi issue #13](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/13); until the supported integration is in place, do not claim a green CiAi-driven run.
 
 To run the prototype and benchmarks, see [Local Media Assets](MEDIA_ASSETS.md) for upload/download examples. The media store is loopback-only and must not be exposed to a network.
 
