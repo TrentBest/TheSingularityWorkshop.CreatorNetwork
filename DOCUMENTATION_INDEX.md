@@ -44,3 +44,5 @@ Documentation explains the user problem and payoff first, then practical use, ex
 
 <!-- THE SINGULARITY WORKSHOP FOOTER -->
 <p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/Avatar.jpg" alt="The Singularity Workshop avatar" width="180" /></p>
+
+- [Independent-provider portability probe](docs/PORTABLE_PROVIDER_MIGRATION.md) — cross-provider publication and finalized-media migration evidence and limits.
