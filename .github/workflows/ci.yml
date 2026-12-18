@@ -56,6 +56,63 @@ jobs:
           git -C "$repo" checkout --detach FETCH_HEAD
           actual="$(git -C "$repo" rev-parse HEAD)"
           test "$actual" = "$SINGULARITY_SFX_PIN"
+      - name: Record exact source dependency revisions
+        env:
+          REPOSITORY: ${{ github.repository }}
+          SOURCE_SHA: ${{ github.sha }}
+          PROFILES_REQUESTED_REF: refs/heads/development
+          SINGULARITY_SFX_PIN: 758b9b02ae4a8de0add4924b2e19d55561a57b5d18d4f4e10f614416da7cd0df
+          GITHUB_STEP_SUMMARY: ${{ github.step_summary }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          profiles_repo="dependencies/TheSingularityWorkshop.Profiles"
+          sfx_repo="dependencies/TheSingularityWorkshop.SingularitySFX"
+          profiles_sha="$(git -C "$profiles_repo" rev-parse HEAD)"
+          sfx_sha="$(git -C "$sfx_repo" rev-parse HEAD)"
+          test "$sfx_sha" = "$SINGULARITY_SFX_PIN"
+          [[ "$profiles_sha" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$sfx_sha" =~ ^[0-9a-f]{64}$ ]]
+          export PROFILES_SHA="$profiles_sha" SFX_SHA="$sfx_sha"
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          lock = {
+              "schema": "creatornetwork.ci-dependency-lock.v1",
+              "repository": os.environ["REPOSITORY"],
+              "sourceCommit": os.environ["SOURCE_SHA"],
+              "dependencies": [
+                  {
+                      "repository": "TrentBest/TheSingularityWorkshop.Profiles",
+                      "requestedRef": os.environ["PROFILES_REQUESTED_REF"],
+                      "resolvedCommit": os.environ["PROFILES_SHA"],
+                  },
+                  {
+                      "repository": "TrentBest/TheSingularityWorkshop.SingularitySFX",
+                      "requestedRef": os.environ["SINGULARITY_SFX_PIN"],
+                      "resolvedCommit": os.environ["SFX_SHA"],
+                  },
+              ],
+          }
+          Path("dependencies-source-lock.json").write_text(
+              json.dumps(lock, indent=2) + "\\n",
+              encoding="utf-8",
+          )
+          summary = [
+              "## CreatorNetwork source dependency revisions",
+              "",
+              f"- CreatorNetwork: `{lock['sourceCommit']}`",
+              f"- Profiles (`{lock['dependencies'][0]['requestedRef']}`): `{lock['dependencies'][0]['resolvedCommit']}`",
+              f"- SingularitySFX (pinned): `{lock['dependencies'][1]['resolvedCommit']}`",
+              "",
+              "The Profiles branch is resolved at checkout time; this record makes the exact tested source revision auditable.",
+              "",
+          ]
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as output:
+              output.write("\\n".join(summary))
+          PY
       - name: Set up .NET
         uses: actions/setup-dotnet@v4
         with:
@@ -110,6 +167,7 @@ jobs:
           name: creator-network-test-results
           path: |
             **/TestResults/*.trx
+            dependencies-source-lock.json
           if-no-files-found: warn
 
   benchmarks:
