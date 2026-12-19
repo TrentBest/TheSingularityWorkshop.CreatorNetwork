@@ -42,6 +42,39 @@ var app = builder.Build();
 
 app.MapGet("/health", () => Results.Ok(new { status = "local-demo", storage = "file-backed" }));
 
+// Loopback-development export only. The manifest is caller-supplied metadata; this
+// endpoint proves the referenced finalized bytes exist and match, not that the revision
+// was committed under an authenticated creator identity or approved by a destination.
+app.MapPost("/v1/world-contributions/packages", async Task<IResult> (
+    WorldContributionManifest manifest,
+    HttpContext context,
+    ICreatorNetworkAccessPolicy accessPolicy,
+    FileMediaStore mediaStore,
+    CancellationToken cancellationToken) =>
+{
+    IReadOnlyList<PublicationValidationError> manifestErrors =
+        WorldContributionManifestValidator.Validate(manifest);
+    if (manifestErrors.Count != 0)
+        return Results.BadRequest(new { error = "world_contribution.manifest_invalid", details = manifestErrors });
+
+    foreach (ContentReference asset in manifest.ProjectRevision.Assets)
+    {
+        if (!await accessPolicy.CanReadAssetAsync(context, asset.Id, cancellationToken))
+            return Results.NotFound(new { error = "world_contribution.asset_not_found", assetId = asset.Id });
+    }
+
+    try
+    {
+        var packageBuilder = new WorldContributionPackageBuilder(mediaStore);
+        WorldContributionPackage package = await packageBuilder.BuildAsync(manifest, cancellationToken);
+        return Results.Ok(package);
+    }
+    catch (WorldContributionPackageBuildException exception)
+    {
+        return Results.BadRequest(new { error = "world_contribution.export_failed", details = exception.Errors });
+    }
+});
+
 app.MapGet("/v1/channels/{publicationId}", async Task<IResult> (
     string publicationId,
     HttpContext context,
