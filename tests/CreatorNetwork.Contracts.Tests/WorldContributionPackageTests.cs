@@ -37,7 +37,7 @@ public sealed class WorldContributionPackageTests
     {
         byte[] source = { 1, 2, 3, 4 };
         WorldContributionManifest manifest = CreateManifest(source);
-        var payload = new WorldContributionAssetPayload("asset:prop", "image/png", new byte[] { 1, 2, 3, 5 });
+        var payload = new WorldContributionAssetPayload("asset:prop", "image/png", new byte[] { 1, 2, 5 });
         var package = new WorldContributionPackage(WorldContributionPackage.CurrentSchema, manifest, new[] { payload });
 
         IReadOnlyList<PublicationValidationError> errors = WorldContributionPackageValidator.Validate(package);
