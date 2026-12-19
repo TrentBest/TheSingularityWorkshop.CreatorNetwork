@@ -104,7 +104,7 @@ public static class WorldContributionPackageValidator
                     "Payload byte length does not match the immutable asset reference.");
             if (!IsSha256(reference.Sha256) ||
                 !string.Equals(
-                    BitConverter.ToString(SHA256.Create().ComputeHash(bytes)).Replace("-", string.Empty),
+                    ComputeSha256Hex(bytes),
                     reference.Sha256,
                     StringComparison.OrdinalIgnoreCase))
                 Add(errors, "world_contribution.package.asset.digest_mismatch", "assets." + reference.Id + ".bytes",
@@ -118,6 +118,12 @@ public static class WorldContributionPackageValidator
                 "Package contains bytes not referenced by the immutable manifest.");
 
         return errors.Count == 0 ? Array.Empty<PublicationValidationError>() : errors;
+    }
+
+    private static string ComputeSha256Hex(byte[] bytes)
+    {
+        using (SHA256 algorithm = SHA256.Create())
+            return BitConverter.ToString(algorithm.ComputeHash(bytes)).Replace("-", string.Empty);
     }
 
     private static bool IsSha256(string? value) =>
