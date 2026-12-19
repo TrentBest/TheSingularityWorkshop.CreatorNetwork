@@ -23,6 +23,7 @@ Use this index to find the right level of explanation. The README introduces the
 | Upload and retrieve a local recorded-media asset | [Local Media Assets](docs/MEDIA_ASSETS.md) |
 | Understand creator authoring, capture, recorded media, and live streaming boundaries | [Creator Studio, Capture, and Streaming](docs/CREATOR_STUDIO_AND_STREAMING.md) |
 | Understand the modality-neutral project/revision and edit-lineage contract | [Creator Project Model](docs/CREATOR_PROJECT_MODEL.md) |
+| Understand the declarative creator-to-world contribution manifest, validation limits, and remaining host-owned staging work | [World Contributions](docs/WORLD_CONTRIBUTIONS.md) |
 | Understand owner-scoped project persistence, compare-and-swap, idempotency, and local file-backed recovery semantics | [Creator Project Repository Port](docs/CREATOR_PROJECT_REPOSITORY_PORT.md) · [Repository Design](docs/CREATOR_PROJECT_REPOSITORY_DESIGN.md) |
 | Plan original audio delivery for cinematic Pages without a CreatorNetwork runtime dependency | [Cinematic Media Delivery](docs/CINEMATIC_MEDIA_DELIVERY.md) |
 | Follow the intended end-to-end proof | [Getting Started](docs/GETTING_STARTED.md) · [Museum Publisher](samples/CreatorNetwork.MuseumPublisher/README.md) · [Museum Consumer](samples/CreatorNetwork.MuseumConsumer/README.md) |
