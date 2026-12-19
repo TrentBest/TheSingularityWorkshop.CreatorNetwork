@@ -39,7 +39,7 @@ public sealed class WorldContributionAssetPayload
 {
     private readonly byte[] _bytes;
 
-    public WorldContributionAssetPayload(string assetId, string mediaType, ReadOnlyMemory<byte> bytes)
+    public WorldContributionAssetPayload(string assetId, string mediaType, byte[] bytes)
     {
         AssetId = assetId ?? string.Empty;
         MediaType = mediaType ?? string.Empty;
@@ -48,7 +48,7 @@ public sealed class WorldContributionAssetPayload
 
     public string AssetId { get; }
     public string MediaType { get; }
-    public ReadOnlyMemory<byte> Bytes => _bytes;
+    public byte[] Bytes => _bytes.ToArray();
 }
 
 /// <summary>
@@ -93,7 +93,7 @@ public static class WorldContributionPackageValidator
                 continue;
             }
 
-            ReadOnlySpan<byte> bytes = payload.Bytes.Span;
+            byte[] bytes = payload.Bytes;
             if (!string.Equals(payload.MediaType, reference.MediaType, StringComparison.Ordinal))
                 Add(errors, "world_contribution.package.asset.media_type_mismatch", "assets." + reference.Id + ".mediaType",
                     "Payload media type does not match the immutable asset reference.");
