@@ -100,10 +100,10 @@ public static class WorldContributionPackageValidator
             if (!reference.LengthBytes.HasValue || reference.LengthBytes.Value != bytes.Length)
                 Add(errors, "world_contribution.package.asset.length_mismatch", "assets." + reference.Id + ".bytes",
                     "Payload byte length does not match the immutable asset reference.");
-            if (reference.Sha256 is null || reference.Sha256.Length != 64 ||
+            if (!IsSha256(reference.Sha256) ||
                 !CryptographicOperations.FixedTimeEquals(
                     SHA256.HashData(bytes),
-                    Convert.FromHexString(reference.Sha256)))
+                    Convert.FromHexString(reference.Sha256!)))
                 Add(errors, "world_contribution.package.asset.digest_mismatch", "assets." + reference.Id + ".bytes",
                     "Payload bytes do not match the immutable asset SHA-256 digest.");
 
@@ -116,6 +116,9 @@ public static class WorldContributionPackageValidator
 
         return errors.Count == 0 ? Array.Empty<PublicationValidationError>() : errors;
     }
+
+    private static bool IsSha256(string? value) =>
+        value is not null && value.Length == 64 && value.All(Uri.IsHexDigit);
 
     private static void Add(List<PublicationValidationError> errors, string code, string field, string message) =>
         errors.Add(new PublicationValidationError(code, field, message));
