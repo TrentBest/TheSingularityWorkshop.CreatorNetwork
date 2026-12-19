@@ -78,8 +78,10 @@ public static class WorldContributionPackageValidator
                 continue;
             }
 
-            if (!payloads.TryAdd(payload.AssetId, payload))
+            if (payloads.ContainsKey(payload.AssetId))
                 Add(errors, "world_contribution.package.asset.duplicate", field + ".assetId", "Package asset identifiers must be unique.");
+            else
+                payloads.Add(payload.AssetId, payload);
         }
 
         foreach (ContentReference reference in package.Manifest.ProjectRevision.Assets)
@@ -101,9 +103,10 @@ public static class WorldContributionPackageValidator
                 Add(errors, "world_contribution.package.asset.length_mismatch", "assets." + reference.Id + ".bytes",
                     "Payload byte length does not match the immutable asset reference.");
             if (!IsSha256(reference.Sha256) ||
-                !CryptographicOperations.FixedTimeEquals(
-                    SHA256.HashData(bytes),
-                    Convert.FromHexString(reference.Sha256!)))
+                !string.Equals(
+                    BitConverter.ToString(SHA256.Create().ComputeHash(bytes)).Replace("-", string.Empty),
+                    reference.Sha256,
+                    StringComparison.OrdinalIgnoreCase))
                 Add(errors, "world_contribution.package.asset.digest_mismatch", "assets." + reference.Id + ".bytes",
                     "Payload bytes do not match the immutable asset SHA-256 digest.");
 
