@@ -43,6 +43,7 @@ public sealed class WorldContributionPackageTests
         IReadOnlyList<PublicationValidationError> errors = WorldContributionPackageValidator.Validate(package);
 
         Assert.Contains(errors, error => error.Code == "world_contribution.package.asset.media_type_mismatch");
+        Assert.Contains(errors, error => error.Code == "world_contribution.package.asset.length_mismatch");
         Assert.Contains(errors, error => error.Code == "world_contribution.package.asset.digest_mismatch");
     }
 
