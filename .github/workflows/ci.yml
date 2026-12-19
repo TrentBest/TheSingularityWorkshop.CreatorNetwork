@@ -48,7 +48,7 @@ jobs:
           persist-credentials: false
       - name: Checkout and verify pinned SingularitySFX source revision
         env:
-          SINGULARITY_SFX_PIN: 0815610c272538e10a158c0378c426eb17bb0c13f18ad4775a816cff54af32e1
+          SINGULARITY_SFX_PIN: 60ee8490294638ee2ebbdf1e2bc25bb1442ea85217800234c9f691a08465a75a
         run: |
           set -euo pipefail
           repo="dependencies/TheSingularityWorkshop.SingularitySFX"
@@ -61,7 +61,7 @@ jobs:
           REPOSITORY: ${{ github.repository }}
           SOURCE_SHA: ${{ github.sha }}
           PROFILES_REQUESTED_REF: refs/heads/development
-          SINGULARITY_SFX_PIN: 0815610c272538e10a158c0378c426eb17bb0c13f18ad4775a816cff54af32e1
+          SINGULARITY_SFX_PIN: 60ee8490294638ee2ebbdf1e2bc25bb1442ea85217800234c9f691a08465a75a
           GITHUB_STEP_SUMMARY: ${{ github.step_summary }}
         shell: bash
         run: |
