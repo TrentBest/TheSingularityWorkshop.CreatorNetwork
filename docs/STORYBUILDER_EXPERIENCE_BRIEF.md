@@ -86,3 +86,10 @@ The current site must not be described as a live hosted CreatorNetwork service. 
 **Review date (UTC):** Pending
 **Source revision:** `1585fe1fb27e8d5526d2f5a19df0550163f1bcd1` (candidate; exact-head checks pending)
 **Outstanding decisions:** StoryBuilder canonical destination/route/scene/beat/map/return IDs; production authentication boundary; repository-backed Studio workflow; approval for public deployment.
+
+
+## StoryBuilder coordination — 2026-12-18
+
+Canonical narrative and visitor-route coordination is tracked in [StoryBuilder issue #60 — The Creator's Studio and Exchange](https://github.com/TrentBest/StoryBuilder/issues/60). StoryBuilder owns canonical destination/place/route/scene/beat identities, campaign continuity, and the Workshop return passage; this repository must not mint parallel canonical IDs. The issue coordinates the creator journey with [CreatorNetwork #10](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/issues/10) and [Hermit #13](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/issues/13) / [Hermit #16](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/issues/16).
+
+Until StoryBuilder assigns those identities and the owner verifies the final experience, this brief remains an implementation-owned proposal. The existing Pages artifact and local Creator Node must not be represented as a deployed production creator network.
