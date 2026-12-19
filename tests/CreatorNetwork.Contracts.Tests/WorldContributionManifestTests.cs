@@ -12,7 +12,6 @@ public sealed class WorldContributionManifestTests
             new ContentReference("asset:wooden-crate", "model/gltf-binary", 4096, new string('a', 64)));
 
         Assert.Empty(WorldContributionManifestValidator.Validate(manifest));
-        Assert.Same(manifest.ProjectRevision, manifest.ProjectRevision);
     }
 
     [Theory]
@@ -61,7 +60,7 @@ public sealed class WorldContributionManifestTests
     public void RejectsUnknownContributionKindsAndMissingDestination()
     {
         WorldContributionManifest manifest = CreateManifest(
-            new ContentReference("asset:one", "image/png", 1, new string('e', 64)),
+            new[] { new ContentReference("asset:one", "image/png", 1, new string('e', 64)) },
             kind: "arbitrary-behavior",
             destinationWorldId: "");
 
