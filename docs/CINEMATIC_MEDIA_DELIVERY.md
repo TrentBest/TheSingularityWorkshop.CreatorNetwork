@@ -59,6 +59,12 @@ Inspected on **development** at CreatorNetwork integration checkpoint [**aaac629
 
 The local Node has no authentication or authorization, no per-creator quotas, no replication, and no production public-network safety. It must remain loopback-only. The existing independent publisher/consumer CI proof is local HTTP transport, not public hosting, browser playback, multi-host migration, or a rights determination.
 
+## Updated SingularitySFX instrument and evidence boundary
+
+SingularitySFX development has expanded beyond the original sine-tone proof. Its current source includes additive harmonic, seeded-noise, and swept-sine excitation; offline envelope/gain/modulation/filter stages; versioned performance-control streams; and a deterministic ideal-string plucked-instrument model. The plucked-string consumer accepts exact-frame, named position/displacement/amplitude/trigger controls and preserves overlapping response tails. Instrument definitions retain stable identity/revision, SI-unit parameters, estimated/measured/calibrated provenance, optional measurement context, and declared parameter uncertainty. A first-order uncertainty helper and Hann-windowed targeted modal-projection analyzer provide bounded analytical evidence; neither claims calibrated acoustic output or measured modal peaks.
+
+CreatorNetwork's integration remains deliberately narrower: its automated SFX-to-project test exercises the pinned offline renderer/ADSR/gain/PCM16 path, then uploads the resulting WAV through the local Creator Node and verifies immutable project-revision lineage and byte/digest read-back. The new instrument/control/analysis capabilities are SFX-owned and are **not** yet claimed as CreatorNetwork-recorded performance sessions, device captures, or published media. CI pins SingularitySFX at [\u006060ee849\u0060](https://github.com/TrentBest/TheSingularityWorkshop.SingularitySFX/commit/60ee8490294638ee2ebbdf1e2bc25bb1442ea85217800234c9f691a08465a75a) so the tested dependency is explicit and reproducible.
+
 ## Proposed proof sequence
 
 1. Produce three short original stems outside CreatorNetwork, initially with an existing creator audio tool. Record source/work identity, creator attribution, declared rights/license basis, allowed audience/use, and revision. Do not use unlicensed recordings.
