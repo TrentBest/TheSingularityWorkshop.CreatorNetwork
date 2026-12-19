@@ -48,8 +48,8 @@ The current site must not be described as a live hosted CreatorNetwork service. 
 |---|---|---|---|---|
 | Creator project revisions preserve creator/project identity, ordered assets, and edit-operation lineage | Live | `src/CreatorNetwork.Contracts/CreatorProjectRevision.cs` | Contract and repository test suites | `0c2b28c7a6d3fd97a7a09d431acc4973a3864cc2` baseline |
 | Creator Node stores finalized media and serves verified asset bytes | Live | `src/CreatorNetwork.Node`, `src/CreatorNetwork.Authoring/CreatorNodeClient.cs` | Media delivery, asset binding, and project repository tests | `0c2b28c7a6d3fd97a7a09d431acc4973a3864cc2` baseline |
-| SingularitySFX offline pipeline creates a WAV and CreatorNetwork records it in an immutable project revision with idempotent replay and independent digest read-back | Live in automated local integration test | `tests/CreatorNetwork.SingularitySFX.Integration.Tests/SfxToCreatorProjectRevisionTests.cs` | Exact-source integration test; dependency pin updated and exact-head CI validation pending | CreatorNetwork source at the CI run SHA; SingularitySFX pin `60ee8490294638ee2ebbdf1e2bc25bb1442ea85217800234c9f691a08465a75a` |
-| Pages artifact assembly, provenance, local links, and required assets validate | Live at prior exact head | `.github/workflows/pages.yml`, `site/` | [Pages run #49972757547](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49972757547) passed artifact validation; deploy job was skipped | `0c2b28c7a6d3fd97a7a09d431acc4973a3864cc2` |
+| SingularitySFX offline pipeline creates a WAV and CreatorNetwork records it in an immutable project revision with idempotent replay and independent digest read-back | Live in automated local integration test | `tests/CreatorNetwork.SingularitySFX.Integration.Tests/SfxToCreatorProjectRevisionTests.cs` | Exact-source integration test; CreatorNetwork development checkpoint `0fc6380e55d37d120ef5543042e12306155ae7f0` passed the .NET 10 CI workflow #50445948393, Sith Policy #50445948456, CiAi evidence #50445948465, and Pages workflow #50445948642. The SFX source pin remains `60ee8490294638ee2ebbdf1e2bc25bb1442ea85217800234c9f691a08465a75a`. | CreatorNetwork source at the CI run SHA; SingularitySFX pin `60ee8490294638ee2ebbdf1e2bc25bb1442ea85217800234c9f691a08465a75a` |
+| Pages artifact assembly, provenance, local links, and required assets validate | Live at exact development checkpoint | `.github/workflows/pages.yml`, `site/` | [Pages workflow #50445948642](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/50445948642) completed successfully for `0fc6380e55d37d120ef5543042e12306155ae7f0`; this is workflow/artifact evidence, not by itself proof of a public production service | `0fc6380e55d37d120ef5543042e12306155ae7f0` |
 | Public CreatorNetwork route is deployed and connected to a live creator service | Not claimed | — | No deployment or production service proof | — |
 
 ## Visual and audio ownership
@@ -65,7 +65,7 @@ The current site must not be described as a live hosted CreatorNetwork service. 
 
 - **Build status source:** [CreatorNetwork CI](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/workflows/ci.yml)
 - **Test status source:** [CreatorNetwork CI](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/workflows/ci.yml)
-- **Pages artifact / workflow evidence:** [Pages workflow](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/workflows/pages.yml); prior exact artifact passed at #49972757547, while the current candidate's run is pending.
+- **Pages artifact / workflow evidence:** [Pages workflow](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/workflows/pages.yml); exact development checkpoint `0fc6380e55d37d120ef5543042e12306155ae7f0` completed successfully in workflow #50445948642.
 - **Known limitations:** Creator Node's default local host is unauthenticated; the integration test substitutes a permissive test-only access policy. Browser Studio state is not yet a repository-backed production authoring session. Publication/distribution and external channels remain bounded by the implemented contracts and authorization gates.
 - **Next meaningful action for the visitor:** Inspect a project revision and trace a finalized asset to its specialist operation and byte digest.
 - **Related repository handoffs and why they matter:** SingularitySFX generates and processes sound; StoryBuilder assigns shared narrative destination and visitor continuity; Visualize/Renderer provide future presentation capabilities without taking ownership of creator records.
@@ -84,7 +84,7 @@ The current site must not be described as a live hosted CreatorNetwork service. 
 
 **Reviewed by repository owner:** Pending
 **Review date (UTC):** Pending
-**Source revision:** `1585fe1fb27e8d5526d2f5a19df0550163f1bcd1` (candidate; exact-head checks pending)
+**Source revision:** `0fc6380e55d37d120ef5543042e12306155ae7f0` (exact-head CI, Sith Policy, CiAi evidence, and Pages workflow passed)
 **Outstanding decisions:** StoryBuilder canonical destination/route/scene/beat/map/return IDs; production authentication boundary; repository-backed Studio workflow; approval for public deployment.
 
 
