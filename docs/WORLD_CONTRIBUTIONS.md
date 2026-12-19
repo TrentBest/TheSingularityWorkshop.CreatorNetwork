@@ -14,7 +14,7 @@ The .NET 10 contracts project defines `WorldContributionManifest` and `WorldCont
 - The validator limits a manifest to 64 assets and a 64 MiB aggregate declared asset budget.
 - Unknown categories, unsupported resource kinds, missing integrity metadata, unsupported project revisions, and malformed project lineage are rejected with stable validation errors.
 
-The contract deliberately does not accept executable scripts, plugins, native code, or runtime behavior resources. A typed-resource reference is still only a reference; it is not permission to execute the referenced content.
+The contract deliberately does not accept executable scripts, plugins, native code, or runtime behavior resources. A typed-resource reference is still only a reference; it is not permission to execute the referenced content.\n\nThe contracts project also defines `WorldContributionPackage` and `WorldContributionPackageValidator`. A package carries one manifest plus the exact byte payloads for its referenced assets. Construction snapshots the supplied payload bytes; validation requires a one-to-one match between manifest references and payload identities, exact media-type and byte-length agreement, and SHA-256 agreement. Missing, duplicate, unreferenced, altered, or mismatched payloads are rejected. This is an in-memory portable package/integrity contract; it is not yet a network export endpoint, durable transfer store, or destination staging service.
 
 ## Trust and ownership boundaries
 
