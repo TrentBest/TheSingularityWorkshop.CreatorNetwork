@@ -15,7 +15,7 @@
 <main class="wrap">
 <p class="eyebrow">THE RECORDING SUITE / IMMUTABLE PROJECT REVISION</p>
 <h1>A sound, <em>with its receipts.</em></h1>
-<p class="lead">This room presents the exact WAV bytes that the CreatorNetwork integration test read back from the local Creator Node after committing an immutable project revision. CI verifies the exact WAV bytes against both recorded digests and the recorded length. The public review projection exposes the evidence metadata only; the WAV itself remains in the CI Actions artifact.</p>
+<p class="lead">This room presents the exact WAV bytes that the CreatorNetwork integration test read back from the local Creator Node after committing an immutable project revision. CI verifies the exact WAV bytes against both recorded digests and the recorded length. The public review projection exposes the evidence metadata only; the WAV itself remains in a GitHub Actions artifact, separate from the Pages site. Because this repository is public, artifact access follows GitHub's repository and artifact access rules; it is not a private-media boundary.</p>
 <section class="panel" aria-labelledby="review-title">
 <span id="verification" class="status">WAITING FOR REVIEW PACKAGE</span>
 <h2 id="review-title">Hermit's 440 Hz reference tone</h2>
@@ -35,7 +35,7 @@
 <div class="gate"><b>Rights / provenance review</b><span>PENDING HUMAN REVIEW</span></div>
 <div class="gate"><b>Publication authorization</b><span>NOT GRANTED · NOT PUBLISHED</span></div>
 </div></section>
-<p class="fine">Read-only static package. This page does not contact Creator Node, upload media, persist edits, authorize rights, or publish anything. If the package is absent, the latest Pages build may have preceded successful CI; a successful CI completion triggers a second validation build.</p>
+<p class="fine">Read-only static package. This page does not contact Creator Node, upload media, persist edits, authorize rights, or publish anything. If the package is absent, the latest Pages build may have preceded successful CI; a successful CI completion can trigger a validation build. A manual review-run projection is also available through the workflow's dispatch inputs.</p>
 <a class="back" href="../">← Return to the Creator's Desk</a>
 </main>
 <script>
@@ -53,7 +53,7 @@
   set("length",Number(proof.byteLength).toLocaleString()+" bytes · "+proof.durationSeconds+" seconds");
   set("digest",proof.readBackDigest);set("replay",proof.replayStatus);
   el("verification").textContent="CI MEDIA + REVISION EVIDENCE VERIFIED";el("verification").classList.add("ok");
-  el("message").textContent="CI verified the exact WAV read-back bytes, SHA-256, length, and immutable revision replay. Audio bytes remain outside the Pages site.";
+  el("message").textContent="CI verified the exact WAV read-back bytes, SHA-256, length, and immutable revision replay. Audio bytes remain outside the Pages site, in the GitHub Actions artifact.";
  }catch(error){el("verification").textContent="EVIDENCE NOT VERIFIED";el("message").textContent=error.message||"Evidence could not be verified.";}
 })();
 </script>
