@@ -15,12 +15,12 @@
 <main class="wrap">
 <p class="eyebrow">THE RECORDING SUITE / IMMUTABLE PROJECT REVISION</p>
 <h1>A sound, <em>with its receipts.</em></h1>
-<p class="lead">This room presents the exact WAV bytes that the CreatorNetwork integration test read back from the local Creator Node after committing an immutable project revision. The browser independently checks the packaged bytes against the recorded digest and length before enabling playback.</p>
+<p class="lead">This room presents the exact WAV bytes that the CreatorNetwork integration test read back from the local Creator Node after committing an immutable project revision. CI verifies the exact WAV bytes against both recorded digests and the recorded length. The public review projection exposes the evidence metadata only; the WAV itself remains in the private CI artifact.</p>
 <section class="panel" aria-labelledby="review-title">
 <span id="verification" class="status">WAITING FOR REVIEW PACKAGE</span>
 <h2 id="review-title">Hermit's 440 Hz reference tone</h2>
 <p id="message" role="status" aria-live="polite">Looking for the CI-produced, revision-bound review package…</p>
-<audio id="player" controls preload="none" hidden></audio>
+<p class="fine">Playback is intentionally withheld from this public Pages projection. The exact WAV bytes remain in the private CI review artifact until a separate creator publication decision.</p>
 <div class="grid">
 <div class="fact"><small>PROJECT</small><strong id="project">—</strong></div><div class="fact"><small>REVISION</small><strong id="revision">—</strong></div>
 <div class="fact"><small>CREATORNETWORK SOURCE</small><strong id="creator-source">—</strong></div><div class="fact"><small>SINGULARITYSFX SOURCE</small><strong id="sfx-source">—</strong></div>
@@ -41,24 +41,20 @@
 <script>
 (async()=>{
  const el=id=>document.getElementById(id), set=(id,value)=>{el(id).textContent=value??"—"};
- const fail=message=>{el("verification").textContent="PACKAGE NOT VERIFIED";el("message").textContent=message};
  try{
-  const [proofResponse,waveResponse]=await Promise.all([fetch("review-package/sfx-creator-proof.json",{cache:"no-store"}),fetch("review-package/hermit-tone-440hz.wav",{cache:"no-store"})]);
-  if(!proofResponse.ok||!waveResponse.ok)throw new Error("No verified review package is attached to this Pages build yet. Wait for the successful CreatorNetwork CI follow-up build.");
-  const proof=await proofResponse.json(), bytes=await waveResponse.arrayBuffer();
+  const response=await fetch("evidence.json",{cache:"no-store"});
+  if(!response.ok)throw new Error("Evidence metadata is not attached to this Pages build yet. Wait for the successful CreatorNetwork CI follow-up build.");
+  const proof=await response.json();
   if(proof.schema!=="singularitysfx.creator-project-proof/1")throw new Error("Unrecognized evidence schema.");
-  const hex=[...new Uint8Array(await crypto.subtle.digest("SHA-256",bytes))].map(x=>x.toString(16).padStart(2,"0")).join(""), digest="sha-256:"+hex;
-  if(bytes.byteLength!==proof.byteLength)throw new Error("WAV byte length does not match evidence.");
-  if(digest!==proof.artifactDigest||digest!==proof.readBackDigest)throw new Error("WAV SHA-256 does not match both evidence digests.");
-  if(proof.replayStatus!=="Replayed")throw new Error("Immutable revision replay was not confirmed.");
+  if(proof.readBackDigest!==proof.artifactDigest||proof.replayStatus!=="Replayed")throw new Error("CI evidence does not confirm the exact media digest and immutable revision replay.");
   if(!/^[0-9a-f]{40}$/.test(proof.creatorNetworkSourceRevision)||!/^[0-9a-f]{64}$/.test(proof.sourceRevision))throw new Error("Source revision pins are incomplete.");
   set("project",proof.projectId);set("revision",proof.projectRevision);set("creator-source",proof.creatorNetworkSourceRevision);set("sfx-source",proof.sourceRevision);
   set("media",proof.contentType+" · "+proof.sampleRateHz+" Hz · "+proof.frequencyHz+" Hz tone");
-  set("length",bytes.byteLength.toLocaleString()+" bytes · "+proof.durationSeconds+" seconds");set("digest",digest);set("replay",proof.replayStatus);
-  el("player").src=URL.createObjectURL(new Blob([bytes],{type:proof.contentType||"audio/wav"}));el("player").hidden=false;
-  el("verification").textContent="BYTE + REVISION EVIDENCE VERIFIED";el("verification").classList.add("ok");
-  el("message").textContent="Verified in this browser. Playback is enabled for the exact packaged WAV bytes.";
- }catch(error){fail(error.message||"Review package could not be verified.");}
+  set("length",Number(proof.byteLength).toLocaleString()+" bytes · "+proof.durationSeconds+" seconds");
+  set("digest",proof.readBackDigest);set("replay",proof.replayStatus);
+  el("verification").textContent="CI MEDIA + REVISION EVIDENCE VERIFIED";el("verification").classList.add("ok");
+  el("message").textContent="CI verified the exact WAV read-back bytes, SHA-256, length, and immutable revision replay. Audio bytes remain private.";
+ }catch(error){el("verification").textContent="EVIDENCE NOT VERIFIED";el("message").textContent=error.message||"Evidence could not be verified.";}
 })();
 </script>
 </body></html>
