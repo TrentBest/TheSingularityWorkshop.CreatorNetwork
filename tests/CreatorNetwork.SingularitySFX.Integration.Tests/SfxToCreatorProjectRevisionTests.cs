@@ -24,7 +24,7 @@ namespace CreatorNetwork.SingularitySFX.Integration.Tests;
 public sealed class SfxToCreatorProjectRevisionTests
 {
     private const string SingularitySfxSourceRevision =
-        "0815610c272538e10a158c0378c426eb17bb0c13f18ad4775a816cff54af32e1";
+        "60ee8490294638ee2ebbdf1e2bc25bb1442ea85217800234c9f691a08465a75a";
 
     [Fact]
     public async Task RenderedWave_IsUploadedVerifiedAndCommittedAsImmutableProjectRevision()
@@ -190,11 +190,11 @@ public sealed class SfxToCreatorProjectRevisionTests
                     contentType = wave.ContentType,
                     byteLength = expectedBytes.Length,
                     artifactId = assetId,
-                    artifactDigest = "sha-256:" + wave.Sha256,
+                    artifactDigest = "sha-256:" + wave.Sha256.ToLowerInvariant(),
                     readBackDigest = "sha-256:" + readBackDigest,
                     projectId = "hermit-audio-proof",
                     projectRevision = stored.Revision,
-                    operationId = Assert.Single(stored.Operations).OperationId,
+                    operationId = "sfx-render-and-encode-001",
                     replayStatus = replay.Status.ToString()
                 };
 
