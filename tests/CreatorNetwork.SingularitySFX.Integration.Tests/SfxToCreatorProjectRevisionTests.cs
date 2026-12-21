@@ -160,6 +160,17 @@ public sealed class SfxToCreatorProjectRevisionTests
             byte[] readBackBytes = downloaded.ToArray();
             Assert.Equal(expectedBytes, readBackBytes);
 
+            // Optional CI export: retain the exact bytes that passed independent
+            // Creator Node read-back so downstream static review packaging never
+            // regenerates or substitutes media from metadata alone.
+            string? wavePath = Environment.GetEnvironmentVariable("SINGULARITY_SFX_WAV_PATH");
+            if (!string.IsNullOrWhiteSpace(wavePath))
+            {
+                string fullWavePath = Path.GetFullPath(wavePath);
+                Directory.CreateDirectory(Path.GetDirectoryName(fullWavePath)!);
+                await File.WriteAllBytesAsync(fullWavePath, readBackBytes);
+            }
+
             // Hermit can consume this evidence only after the integration test has
             // independently verified the stored bytes, immutable revision, and replay.
             // The report contains metadata and digests, never the media bytes or credentials.
