@@ -125,7 +125,19 @@ jobs:
       - name: Test pinned SingularitySFX core
         run: dotnet test dependencies/TheSingularityWorkshop.SingularitySFX/tests/SingularitySFX.Core.Tests/SingularitySFX.Core.Tests.csproj --configuration Release -p:EnableSourceControlManagerQueries=false -p:PublishRepositoryUrl=false --logger "trx;LogFileName=singularity-sfx-core-tests.trx"
       - name: Test real SingularitySFX to CreatorNetwork project revision
+        env:
+          CREATORNETWORK_SOURCE_REVISION: ${{ github.sha }}
+          SINGULARITY_SFX_EVIDENCE_PATH: ${{ runner.temp }}/creatornetwork-sfx-review/sfx-creator-proof.json
+          SINGULARITY_SFX_WAV_PATH: ${{ runner.temp }}/creatornetwork-sfx-review/hermit-tone-440hz.wav
         run: dotnet test tests/CreatorNetwork.SingularitySFX.Integration.Tests/CreatorNetwork.SingularitySFX.Integration.Tests.csproj --configuration Release -p:EnableSourceControlManagerQueries=false -p:PublishRepositoryUrl=false --logger "trx;LogFileName=sfx-creator-project-integration.trx"
+      - name: Upload verified SFX revision review package
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: creator-network-sfx-review-package
+          path: ${{ runner.temp }}/creatornetwork-sfx-review/
+          if-no-files-found: error
+          retention-days: 30
       - name: Run museum representation consumer sample
         run: dotnet run --project samples/CreatorNetwork.MuseumConsumer/CreatorNetwork.MuseumConsumer.csproj --configuration Release
       - name: Run independent museum publisher and consumer through the Creator Node
