@@ -5,6 +5,9 @@ on:
     branches: [development]
   pull_request:
     branches: [development]
+  workflow_run:
+    workflows: [CreatorNetwork CI]
+    types: [completed]
   workflow_dispatch:
     inputs:
       deploy:
@@ -14,6 +17,7 @@ on:
         type: boolean
 
 permissions:
+  actions: read
   contents: read
 
 concurrency:
@@ -24,6 +28,7 @@ jobs:
   build:
     name: Build and validate showcase
     runs-on: ubuntu-24.04
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'development' && github.event.workflow_run.head_repository.full_name == github.repository)
     steps:
       - name: Enforce development ref for manual publication
         if: github.event_name == 'workflow_dispatch'
@@ -42,6 +47,39 @@ jobs:
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # pinned checkout
         with:
           persist-credentials: false
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+      - name: Download exact verified SFX package from successful CI
+        if: github.event_name == 'workflow_run'
+        uses: actions/download-artifact@v4
+        with:
+          name: creator-network-sfx-review-package
+          path: site/experience/review-package
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+
+      - name: Verify review package against immutable evidence
+        if: github.event_name == 'workflow_run'
+        env:
+          EXPECTED_SOURCE_SHA: ${{ github.event.workflow_run.head_sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          root = Path('site/experience/review-package')
+          proof_path, wave_path = root / 'sfx-creator-proof.json', root / 'hermit-tone-440hz.wav'
+          if not proof_path.is_file() or not wave_path.is_file(): raise SystemExit('Review package is missing proof or WAV bytes')
+          proof, wave = json.loads(proof_path.read_text(encoding='utf-8')), wave_path.read_bytes()
+          digest = 'sha-256:' + hashlib.sha256(wave).hexdigest()
+          if proof.get('schema') != 'singularitysfx.creator-project-proof/1': raise SystemExit('Unexpected evidence schema')
+          if proof.get('creatorNetworkSourceRevision') != os.environ['EXPECTED_SOURCE_SHA']: raise SystemExit('Evidence belongs to another source revision')
+          if proof.get('readBackDigest') != digest or proof.get('artifactDigest') != digest: raise SystemExit('WAV digest mismatch')
+          if proof.get('byteLength') != len(wave): raise SystemExit('WAV length mismatch')
+          if proof.get('replayStatus') != 'Replayed': raise SystemExit('Immutable revision replay evidence missing')
+          print(f'Verified {len(wave)} WAV bytes against immutable revision evidence.')
+          PY
 
       - name: Assemble static Pages site
         shell: bash
@@ -54,8 +92,8 @@ jobs:
 
       - name: Record exact Pages build provenance
         env:
-          SOURCE_SHA: ${{ github.sha }}
-          SOURCE_REF: ${{ github.ref }}
+          SOURCE_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+          SOURCE_REF: ${{ github.event.workflow_run.head_branch && format('refs/heads/{0}', github.event.workflow_run.head_branch) || github.ref }}
           RUN_ID: ${{ github.run_id }}
           RUN_ATTEMPT: ${{ github.run_attempt }}
           SERVER_URL: ${{ github.server_url }}
