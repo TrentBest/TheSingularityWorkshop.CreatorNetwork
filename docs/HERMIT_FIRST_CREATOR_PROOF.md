@@ -243,7 +243,7 @@ The desired result is not “OpenClaw runs Hermit.” It is a replaceable creati
 
 ## SingularitySFX first-principles lesson
 
-The real SFX → CreatorNetwork project-revision test is now also the source of Hermit's first Workshop teaching lesson. The test can emit a metadata-only evidence report after it has independently verified the uploaded WAV bytes, immutable project revision, and idempotent commit replay. Hermit's consumer validates the exact SingularitySFX source revision and artifact/read-back digests, then creates an evidence-linked, unpublished tutorial draft through its existing production journal and creator-draft contracts.
+The real SFX → CreatorNetwork project-revision test is now also the source of Hermit's first Workshop teaching lesson. The Hermit integration workflow pins CreatorNetwork at `934e69f364e454faf0bfba188915adca2e65db62` and SingularitySFX at `60ee8490294638ee2ebbdf1e2bc25bb1442ea85217800234c9f691a08465a75a`. The test can emit a metadata-only evidence report after it has independently verified the uploaded WAV bytes, immutable project revision, and idempotent commit replay. Hermit's consumer validates the exact SingularitySFX source revision and artifact/read-back digests, then creates an evidence-linked, unpublished tutorial draft through its existing production journal and creator-draft contracts.
 
 - [SingularitySFX integration test](../tests/CreatorNetwork.SingularitySFX.Integration.Tests/SfxToCreatorProjectRevisionTests.cs)
 - [Hermit evidence adapter](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/blob/development/src/hermit-sfx-first-principles-lesson.js)
