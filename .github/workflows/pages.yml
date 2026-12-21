@@ -54,7 +54,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: creator-network-sfx-review-package
-          path: site/experience/review-package
+          path: _review-private
           run-id: ${{ github.event.workflow_run.id }}
           github-token: ${{ github.token }}
 
@@ -68,7 +68,7 @@ jobs:
           python - <<'PY'
           import hashlib, json, os
           from pathlib import Path
-          root = Path('site/experience/review-package')
+          root = Path('_review-private')
           proof_path, wave_path = root / 'sfx-creator-proof.json', root / 'hermit-tone-440hz.wav'
           if not proof_path.is_file() or not wave_path.is_file(): raise SystemExit('Review package is missing proof or WAV bytes')
           proof, wave = json.loads(proof_path.read_text(encoding='utf-8')), wave_path.read_bytes()
@@ -89,6 +89,16 @@ jobs:
           mkdir -p _site
           cp -R site/. _site/
           touch _site/.nojekyll
+
+      - name: Add non-media review evidence to static projection
+        if: github.event_name == 'workflow_run'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p _site/review
+          cp _review-private/sfx-creator-proof.json _site/review/evidence.json
+          test ! -e _site/review/hermit-tone-440hz.wav
+          echo 'Evidence metadata staged; audio bytes remain in the private Actions artifact.'
 
       - name: Record exact Pages build provenance
         env:
