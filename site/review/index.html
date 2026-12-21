@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d16">
+<meta name="description" content="Read-only review of a source-pinned SingularitySFX WAV committed as an immutable CreatorNetwork project revision.">
+<title>Revision Listening Room — CreatorNetwork</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:dark;--bg:#080d16;--panel:#111b27;--line:#2b3d4a;--mint:#83efd0;--muted:#aab9c2;--gold:#efbd82}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#1a2937 0,transparent 45%),var(--bg);color:#edf4f4;font:16px/1.55 system-ui,sans-serif}.wrap{width:min(1040px,calc(100% - 36px));margin:0 auto}.top{padding:24px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;align-items:center}.brand{color:var(--mint);letter-spacing:.14em;font-size:.82rem;text-decoration:none}.top a:last-child,.back{color:var(--muted)}main{padding:56px 0 90px}.eyebrow{color:var(--mint);letter-spacing:.18em;font-size:.72rem;font-weight:700}h1{font-size:clamp(2.4rem,7vw,5rem);line-height:1.02;max-width:800px;margin:14px 0}h1 em{color:var(--mint);font-family:Georgia,serif;font-weight:400}.lead{max-width:760px;color:var(--muted);font-size:1.1rem}.panel{background:linear-gradient(145deg,#142331,#0e1722);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,34px);margin:28px 0}.status{display:inline-flex;padding:6px 10px;border:1px solid var(--gold);border-radius:99px;color:var(--gold);font-size:.72rem;letter-spacing:.12em;font-weight:700}.status.ok{border-color:var(--mint);color:var(--mint)}#message{color:var(--muted);margin:14px 0}audio{width:100%;margin:18px 0}audio[hidden]{display:none}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.fact{padding:14px;background:#0b131d;border:1px solid var(--line);border-radius:10px;min-width:0}.fact small{display:block;color:var(--muted);font-size:.7rem;letter-spacing:.1em;margin-bottom:5px}.fact strong{display:block;overflow-wrap:anywhere;font-size:.95rem}.gates{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:20px}.gate{border:1px solid var(--line);padding:14px;border-radius:10px}.gate b{display:block;font-size:.82rem}.gate span{color:var(--gold);font-size:.72rem;letter-spacing:.08em}.fine{color:var(--muted);font-size:.85rem}.back{display:inline-block;margin-top:20px}@media(max-width:600px){.top{align-items:flex-start;flex-direction:column}main{padding-top:36px}}
+</style>
+</head>
+<body>
+<header class="top wrap"><a class="brand" href="../../">CREATORNETWORK / THE EXCHANGE</a><a href="../">Creator's Desk ↗</a></header>
+<main class="wrap">
+<p class="eyebrow">THE RECORDING SUITE / IMMUTABLE PROJECT REVISION</p>
+<h1>A sound, <em>with its receipts.</em></h1>
+<p class="lead">This room presents the exact WAV bytes that the CreatorNetwork integration test read back from the local Creator Node after committing an immutable project revision. The browser independently checks the packaged bytes against the recorded digest and length before enabling playback.</p>
+<section class="panel" aria-labelledby="review-title">
+<span id="verification" class="status">WAITING FOR REVIEW PACKAGE</span>
+<h2 id="review-title">Hermit's 440 Hz reference tone</h2>
+<p id="message" role="status" aria-live="polite">Looking for the CI-produced, revision-bound review package…</p>
+<audio id="player" controls preload="none" hidden></audio>
+<div class="grid">
+<div class="fact"><small>PROJECT</small><strong id="project">—</strong></div><div class="fact"><small>REVISION</small><strong id="revision">—</strong></div>
+<div class="fact"><small>CREATORNETWORK SOURCE</small><strong id="creator-source">—</strong></div><div class="fact"><small>SINGULARITYSFX SOURCE</small><strong id="sfx-source">—</strong></div>
+<div class="fact"><small>MEDIA</small><strong id="media">—</strong></div><div class="fact"><small>VERIFIED LENGTH</small><strong id="length">—</strong></div>
+<div class="fact"><small>SHA-256</small><strong id="digest">—</strong></div><div class="fact"><small>REVISION REPLAY</small><strong id="replay">—</strong></div>
+</div></section>
+<section class="panel"><p class="eyebrow">REVIEW BOUNDARIES</p><h2>Evidence is not permission.</h2>
+<p class="fine">A matching digest proves that these bytes match the evidence record. It does not prove authorship, ownership, licensing, consent, or permission to publish. Those decisions remain separate and must be made by an authorized human.</p>
+<div class="gates">
+<div class="gate"><b>Draft generated</b><span>EXISTS · PRIVATE REVIEW MATERIAL</span></div>
+<div class="gate"><b>Creator review</b><span>PENDING HUMAN REVIEW</span></div>
+<div class="gate"><b>Rights / provenance review</b><span>PENDING HUMAN REVIEW</span></div>
+<div class="gate"><b>Publication authorization</b><span>NOT GRANTED · NOT PUBLISHED</span></div>
+</div></section>
+<p class="fine">Read-only static package. This page does not contact Creator Node, upload media, persist edits, authorize rights, or publish anything. If the package is absent, the latest Pages build may have preceded successful CI; a successful CI completion triggers a second validation build.</p>
+<a class="back" href="../">← Return to the Creator's Desk</a>
+</main>
+<script>
+(async()=>{
+ const el=id=>document.getElementById(id), set=(id,value)=>{el(id).textContent=value??"—"};
+ const fail=message=>{el("verification").textContent="PACKAGE NOT VERIFIED";el("message").textContent=message};
+ try{
+  const [proofResponse,waveResponse]=await Promise.all([fetch("review-package/sfx-creator-proof.json",{cache:"no-store"}),fetch("review-package/hermit-tone-440hz.wav",{cache:"no-store"})]);
+  if(!proofResponse.ok||!waveResponse.ok)throw new Error("No verified review package is attached to this Pages build yet. Wait for the successful CreatorNetwork CI follow-up build.");
+  const proof=await proofResponse.json(), bytes=await waveResponse.arrayBuffer();
+  if(proof.schema!=="singularitysfx.creator-project-proof/1")throw new Error("Unrecognized evidence schema.");
+  const hex=[...new Uint8Array(await crypto.subtle.digest("SHA-256",bytes))].map(x=>x.toString(16).padStart(2,"0")).join(""), digest="sha-256:"+hex;
+  if(bytes.byteLength!==proof.byteLength)throw new Error("WAV byte length does not match evidence.");
+  if(digest!==proof.artifactDigest||digest!==proof.readBackDigest)throw new Error("WAV SHA-256 does not match both evidence digests.");
+  if(proof.replayStatus!=="Replayed")throw new Error("Immutable revision replay was not confirmed.");
+  if(!/^[0-9a-f]{40}$/.test(proof.creatorNetworkSourceRevision)||!/^[0-9a-f]{64}$/.test(proof.sourceRevision))throw new Error("Source revision pins are incomplete.");
+  set("project",proof.projectId);set("revision",proof.projectRevision);set("creator-source",proof.creatorNetworkSourceRevision);set("sfx-source",proof.sourceRevision);
+  set("media",proof.contentType+" · "+proof.sampleRateHz+" Hz · "+proof.frequencyHz+" Hz tone");
+  set("length",bytes.byteLength.toLocaleString()+" bytes · "+proof.durationSeconds+" seconds");set("digest",digest);set("replay",proof.replayStatus);
+  el("player").src=URL.createObjectURL(new Blob([bytes],{type:proof.contentType||"audio/wav"}));el("player").hidden=false;
+  el("verification").textContent="BYTE + REVISION EVIDENCE VERIFIED";el("verification").classList.add("ok");
+  el("message").textContent="Verified in this browser. Playback is enabled for the exact packaged WAV bytes.";
+ }catch(error){fail(error.message||"Review package could not be verified.");}
+})();
+</script>
+</body></html>
