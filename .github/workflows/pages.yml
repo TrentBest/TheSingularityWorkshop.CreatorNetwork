@@ -98,7 +98,7 @@ jobs:
           mkdir -p _site/review
           cp _review-private/sfx-creator-proof.json _site/review/evidence.json
           test ! -e _site/review/hermit-tone-440hz.wav
-          echo 'Evidence metadata staged; audio bytes remain in the private Actions artifact.'
+          echo 'Evidence metadata staged; audio bytes remain in the Actions artifact and are excluded from the Pages site.'
 
       - name: Record exact Pages build provenance
         env:
