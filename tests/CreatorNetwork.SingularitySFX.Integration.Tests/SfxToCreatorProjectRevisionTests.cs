@@ -1,4 +1,7 @@
 using System.Net.Http;
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.Json;
 using CreatorNetwork.Authoring;
 using CreatorNetwork.Contracts;
 using CreatorNetwork.Node;
@@ -154,7 +157,53 @@ public sealed class SfxToCreatorProjectRevisionTests
             // of the in-memory WaveAudioArtifact returned by the specialist.
             await using var downloaded = new MemoryStream();
             await node.DownloadVerifiedAsync(stored.Assets[0], downloaded);
-            Assert.Equal(expectedBytes, downloaded.ToArray());
+            byte[] readBackBytes = downloaded.ToArray();
+            Assert.Equal(expectedBytes, readBackBytes);
+
+            // Hermit can consume this evidence only after the integration test has
+            // independently verified the stored bytes, immutable revision, and replay.
+            // The report contains metadata and digests, never the media bytes or credentials.
+            string? evidencePath = Environment.GetEnvironmentVariable("SINGULARITY_SFX_EVIDENCE_PATH");
+            if (!string.IsNullOrWhiteSpace(evidencePath))
+            {
+                const string inputDescriptor =
+                    "sampleRateHz=48000;frequencyHz=440;durationSeconds=0.125;amplitude=0.35;phaseRadians=0;" +
+                    "stages=adsr-envelope,linear-gain,tremolo,low-pass,high-pass,band-pass,notch";
+                string inputDigest = Convert.ToHexString(
+                    SHA256.HashData(Encoding.UTF8.GetBytes(inputDescriptor))).ToLowerInvariant();
+                string readBackDigest = Convert.ToHexString(SHA256.HashData(readBackBytes)).ToLowerInvariant();
+
+                var evidence = new
+                {
+                    schema = "singularitysfx.creator-project-proof/1",
+                    occurredAt = DateTimeOffset.UtcNow,
+                    sourceRevision = SingularitySfxSourceRevision,
+                    inputDescriptor,
+                    inputDigest = "sha-256:" + inputDigest,
+                    sampleRateHz = request.SampleRateHz,
+                    frequencyHz = request.FrequencyHz,
+                    durationSeconds = request.DurationSeconds,
+                    amplitude = request.Amplitude,
+                    phaseRadians = request.PhaseRadians,
+                    stageIds = pipeline.StageIds,
+                    frameCount = wave.FrameCount,
+                    contentType = wave.ContentType,
+                    byteLength = expectedBytes.Length,
+                    artifactId = assetId,
+                    artifactDigest = "sha-256:" + wave.Sha256,
+                    readBackDigest = "sha-256:" + readBackDigest,
+                    projectId = "hermit-audio-proof",
+                    projectRevision = stored.Revision,
+                    operationId = Assert.Single(stored.Operations).OperationId,
+                    replayStatus = replay.Status.ToString()
+                };
+
+                string fullEvidencePath = Path.GetFullPath(evidencePath);
+                Directory.CreateDirectory(Path.GetDirectoryName(fullEvidencePath)!);
+                await File.WriteAllTextAsync(
+                    fullEvidencePath,
+                    JsonSerializer.Serialize(evidence, new JsonSerializerOptions { WriteIndented = true }));
+            }
         }
         finally
         {
