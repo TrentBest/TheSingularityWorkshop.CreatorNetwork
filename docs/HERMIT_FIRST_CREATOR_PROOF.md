@@ -240,3 +240,14 @@ The intended authority flow is:
 - Retain the deterministic existing path as the baseline and compare the external-source path against the same creator review and publication gates.
 
 The desired result is not “OpenClaw runs Hermit.” It is a replaceable creative input that can collaborate with Hermit while the Workshop retains authority over context, tools, identity, execution, artifacts, narrative continuity, and publication. A successful experiment would validate interoperability at those boundaries; it would not by itself establish production security, a public creator network, or a complete streaming pipeline.
+
+## SingularitySFX first-principles lesson
+
+The real SFX → CreatorNetwork project-revision test is now also the source of Hermit's first Workshop teaching lesson. The test can emit a metadata-only evidence report after it has independently verified the uploaded WAV bytes, immutable project revision, and idempotent commit replay. Hermit's consumer validates the exact SingularitySFX source revision and artifact/read-back digests, then creates an evidence-linked, unpublished tutorial draft through its existing production journal and creator-draft contracts.
+
+- [SingularitySFX integration test](../tests/CreatorNetwork.SingularitySFX.Integration.Tests/SfxToCreatorProjectRevisionTests.cs)
+- [Hermit evidence adapter](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/blob/development/src/hermit-sfx-first-principles-lesson.js)
+- [Hermit cross-repository workflow](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/blob/development/.github/workflows/creatornetwork-local-publication.yml)
+- [Hermit production issue #13](https://github.com/TrentBest/TheSingularityWorkshop.Hermit/issues/13)
+
+The report is emitted only when the trusted test host supplies `SINGULARITY_SFX_EVIDENCE_PATH`. It contains no WAV bytes, credentials, or public asset URL. This remains a local CI proof and unpublished draft, not a public media-distribution service or live recording/playback integration.
