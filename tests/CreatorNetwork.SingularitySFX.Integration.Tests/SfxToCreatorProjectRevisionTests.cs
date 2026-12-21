@@ -166,6 +166,14 @@ public sealed class SfxToCreatorProjectRevisionTests
             string? evidencePath = Environment.GetEnvironmentVariable("SINGULARITY_SFX_EVIDENCE_PATH");
             if (!string.IsNullOrWhiteSpace(evidencePath))
             {
+                string? creatorNetworkSourceRevision = Environment.GetEnvironmentVariable("CREATORNETWORK_SOURCE_REVISION");
+                if (creatorNetworkSourceRevision is null || creatorNetworkSourceRevision.Length != 40 ||
+                    creatorNetworkSourceRevision.Any(character => !Uri.IsHexDigit(character)) ||
+                    creatorNetworkSourceRevision != creatorNetworkSourceRevision.ToLowerInvariant())
+                {
+                    throw new InvalidOperationException("A full lowercase CreatorNetwork source commit is required for evidence export.");
+                }
+
                 const string inputDescriptor =
                     "sampleRateHz=48000;frequencyHz=440;durationSeconds=0.125;amplitude=0.35;phaseRadians=0;" +
                     "stages=adsr-envelope,linear-gain,tremolo,low-pass,high-pass,band-pass,notch";
@@ -178,6 +186,7 @@ public sealed class SfxToCreatorProjectRevisionTests
                     schema = "singularitysfx.creator-project-proof/1",
                     occurredAt = DateTimeOffset.UtcNow,
                     sourceRevision = SingularitySfxSourceRevision,
+                    creatorNetworkSourceRevision,
                     inputDescriptor,
                     inputDigest = "sha-256:" + inputDigest,
                     sampleRateHz = request.SampleRateHz,
