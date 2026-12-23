@@ -212,6 +212,9 @@ jobs:
       - name: Validate every local Pages route and anchor
         run: python tools/validate-pages-links.py _site
 
+      - name: Test the local revision review package verifier
+        run: node --test tests/creator-review-package.test.mjs
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
 
