@@ -20,7 +20,13 @@
 <span id="verification" class="status">WAITING FOR REVIEW PACKAGE</span>
 <h2 id="review-title">Hermit's 440 Hz reference tone</h2>
 <p id="message" role="status" aria-live="polite">Looking for the CI-produced, revision-bound review package…</p>
-<p class="fine">Playback is intentionally withheld from this public Pages projection. The exact WAV bytes remain in the private CI review artifact until a separate creator publication decision.</p>
+<p class="fine">The public Pages build carries evidence metadata only. Import the exact WAV and evidence files from the authorized CI review artifact to verify and audition the bytes locally in this browser. The media is not uploaded to Pages or published.</p>
+<label for="package-files" class="eyebrow">OPEN LOCAL REVIEW PACKAGE</label>
+<input id="package-files" type="file" accept=".json,.wav,.md,audio/wav,text/markdown,application/json" multiple>
+<p class="fine">Select <code>sfx-creator-proof.json</code> and <code>hermit-tone-440hz.wav</code> from the same extracted artifact. The Markdown draft is optional.</p>
+<audio id="audio-preview" controls preload="none" hidden aria-label="Locally verified 440 Hz WAV preview"></audio>
+<p class="fine" id="verified-length" aria-live="polite"></p>
+<section id="lesson-panel" class="panel" hidden><p class="eyebrow">HERMit's SOURCE-PINNED DRAFT</p><h2 id="lesson-title"></h2><pre id="lesson-body" style="white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted);font:inherit"></pre></section>
 <div class="grid">
 <div class="fact"><small>PROJECT</small><strong id="project">—</strong></div><div class="fact"><small>REVISION</small><strong id="revision">—</strong></div>
 <div class="fact"><small>CREATORNETWORK SOURCE</small><strong id="creator-source">—</strong></div><div class="fact"><small>SINGULARITYSFX SOURCE</small><strong id="sfx-source">—</strong></div>
@@ -38,23 +44,5 @@
 <p class="fine">Read-only static package. This page does not contact Creator Node, upload media, persist edits, authorize rights, or publish anything. If the package is absent, the latest Pages build may have preceded successful CI; a successful CI completion can trigger a validation build. A manual review-run projection is also available through the workflow's dispatch inputs.</p>
 <a class="back" href="../">← Return to the Creator's Desk</a>
 </main>
-<script>
-(async()=>{
- const el=id=>document.getElementById(id), set=(id,value)=>{el(id).textContent=value??"—"};
- try{
-  const response=await fetch("evidence.json",{cache:"no-store"});
-  if(!response.ok)throw new Error("Evidence metadata is not attached to this Pages build yet. Wait for the successful CreatorNetwork CI follow-up build.");
-  const proof=await response.json();
-  if(proof.schema!=="singularitysfx.creator-project-proof/1")throw new Error("Unrecognized evidence schema.");
-  if(proof.readBackDigest!==proof.artifactDigest||proof.replayStatus!=="Replayed")throw new Error("CI evidence does not confirm the exact media digest and immutable revision replay.");
-  if(!/^[0-9a-f]{40}$/.test(proof.creatorNetworkSourceRevision)||!/^[0-9a-f]{64}$/.test(proof.sourceRevision))throw new Error("Source revision pins are incomplete.");
-  set("project",proof.projectId);set("revision",proof.projectRevision);set("creator-source",proof.creatorNetworkSourceRevision);set("sfx-source",proof.sourceRevision);
-  set("media",proof.contentType+" · "+proof.sampleRateHz+" Hz · "+proof.frequencyHz+" Hz tone");
-  set("length",Number(proof.byteLength).toLocaleString()+" bytes · "+proof.durationSeconds+" seconds");
-  set("digest",proof.readBackDigest);set("replay",proof.replayStatus);
-  el("verification").textContent="CI MEDIA + REVISION EVIDENCE VERIFIED";el("verification").classList.add("ok");
-  el("message").textContent="CI verified the exact WAV read-back bytes, SHA-256, length, and immutable revision replay. Audio bytes remain outside the Pages site, in the GitHub Actions artifact.";
- }catch(error){el("verification").textContent="EVIDENCE NOT VERIFIED";el("message").textContent=error.message||"Evidence could not be verified.";}
-})();
-</script>
+<script type="module" src="./review.js"></script>
 </body></html>
