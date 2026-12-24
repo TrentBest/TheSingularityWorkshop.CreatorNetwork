@@ -172,8 +172,7 @@ jobs:
             printf -- '- SingularitySFX (pinned): `%s`\n' "$SFX_SHA"
             printf -- '- Visualize (pinned): `%s`\n' "$VISUALIZE_SHA"
             printf -- '- FSM_API (pinned): `%s`\n' "$FSM_SHA"
-            printf -- '- MicroBundleDomain (pinned): `%s`
-' "$MICRO_BUNDLE_SHA"
+            printf -- '- MicroBundleDomain (pinned): `%s`\n' "$MICRO_BUNDLE_SHA"
             echo
             echo "Profiles is resolved at checkout time; this lock records the exact tested source revision."
             echo
