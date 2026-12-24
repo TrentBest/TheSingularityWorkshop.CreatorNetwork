@@ -18,9 +18,13 @@ The contract snapshots its frame descriptors and manifest bytes. The validator f
 
 This is an animatic/frame-sequence handoff, not an MP4, playable video, live viewport recording, microphone capture, or GPU framebuffer capture. It does not grant a creator identity, rights, review acceptance, host execution permission, upload authority, or YouTube publication permission. A structurally valid package is only verified input bytes and provenance assertions.
 
-## Current vertical-slice boundary
+## Implemented vertical slice
 
-The validator is deliberately separate from `FileMediaStore` and project persistence. The next integration step is to ingest the exact validated manifest and frame bytes through the existing immutable media store, independently read them back, and bind the resulting descriptors to a `CreatorProjectRevision`. The project repository and trusted host remain responsible for durable project identity, owner scope, authorization, review, and publication state. Do not add a parallel media store or codec to CreatorNetwork.
+`VisualizerFrameSequenceMediaIngestor` in `CreatorNetwork.Node` accepts the validated package, the exact finalized manifest bytes, and the ordered frame bytes. It verifies that the finalized manifest agrees with the package metadata and every frame descriptor, then stores the manifest and frames through the existing `FileMediaStore`. Every asset is independently reopened and checked for exact byte equality, length, media type, and SHA-256 before a `ContentReference` is returned. Deterministic namespace/sequence asset IDs make identical retries idempotent; a conflicting existing asset fails closed.
+
+The caller binds those references to the existing `CreatorProjectRevision` and commits through `FileCreatorProjectRepository` under a host-supplied owner scope. The integration test exercises this entire local path, including replay of ingestion, independent byte read-back, project commit, and project read. This local test owner scope is a fixture, not production authentication.
+
+The project repository and trusted host remain responsible for durable project identity, owner scope, authorization, review, and publication state. The media ingestor does not decide rights or publish anything. Do not add a parallel media store or codec to CreatorNetwork.
 
 ## Test
 
@@ -30,4 +34,4 @@ Run:
 dotnet test tests/CreatorNetwork.Contracts.Tests/CreatorNetwork.Contracts.Tests.csproj
 ```
 
-The validator tests cover valid ordered input, tampered frame bytes, sequence digest mismatch, overlapping intervals, non-contiguous indices, unsupported video representation, and defensive snapshots.
+The validator tests cover valid ordered input, tampered frame bytes, sequence digest mismatch, overlapping intervals, non-contiguous indices, unsupported video representation, and defensive snapshots. The integration test covers final-manifest/package agreement, immutable media-store ingestion, exact read-back, idempotent retries, tamper rejection before storage, and binding to an immutable project revision.
