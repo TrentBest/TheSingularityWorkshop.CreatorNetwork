@@ -167,12 +167,12 @@ jobs:
           {
             echo "## CreatorNetwork source dependency revisions"
             echo
-            echo "- CreatorNetwork: `$SOURCE_SHA`"
-            echo "- Profiles (`$PROFILES_REQUESTED_REF`): `$PROFILES_SHA`"
-            echo "- SingularitySFX (pinned): `$SFX_SHA`"
-            echo "- Visualize (pinned): `$VISUALIZE_SHA`"
-            echo "- FSM_API (pinned): `$FSM_SHA`"
-            echo "- MicroBundleDomain (pinned): `$MICRO_BUNDLE_SHA`"
+            printf -- '- CreatorNetwork: `%s`\\n' "$SOURCE_SHA"
+            printf -- '- Profiles (`%s`): `%s`\\n' "$PROFILES_REQUESTED_REF" "$PROFILES_SHA"
+            printf -- '- SingularitySFX (pinned): `%s`\\n' "$SFX_SHA"
+            printf -- '- Visualize (pinned): `%s`\\n' "$VISUALIZE_SHA"
+            printf -- '- FSM_API (pinned): `%s`\\n' "$FSM_SHA"
+            printf -- '- MicroBundleDomain (pinned): `%s`\\n' "$MICRO_BUNDLE_SHA""
             echo
             echo "Profiles is resolved at checkout time; this lock records the exact tested source revision."
             echo
