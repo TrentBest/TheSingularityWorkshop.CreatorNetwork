@@ -86,7 +86,7 @@ public static class VisualizerFrameSequencePackageValidator
             package.UnsignedManifestBytes.Length > 0 && IsSha256(package.SequenceSha256) &&
             package.Frames.All(frame => frame is not null && IsSha256(frame.Sha256)))
         {
-            string computed = ComputeSequenceDigest(package.UnsignedManifestBytes, frameBytes);
+            string computed = ComputeSequenceDigest(package.UnsignedManifestBytes.ToArray(), frameBytes);
             AddIf(errors, !FixedTimeEquals(computed, package.SequenceSha256),
                 "visualize.sequence.digest_mismatch", "sequenceSha256", "The sequence digest does not match the exact unsigned manifest bytes and ordered, length-framed SVG bytes.");
         }
