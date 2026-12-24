@@ -17,6 +17,7 @@ Use this index to find the right level of explanation. The README introduces the
 | Align CreatorNetwork's Creator Exchange Pages, media boundaries and evidence with StoryBuilder's shared Workshop narrative | [StoryBuilder Pages Alignment](docs/STORYBUILDER_PAGES_ALIGNMENT.md) · [Creator Exchange Experience Brief](docs/CREATOR_EXCHANGE_EXPERIENCE_BRIEF.md) · [StoryBuilder Repository Experience Brief](docs/STORYBUILDER_EXPERIENCE_BRIEF.md) |
 | Follow Hermit's first creator workflow through a reviewed local publication and independent byte-verifying consumer | [Hermit First Creator Proof](docs/HERMIT_FIRST_CREATOR_PROOF.md) |
 | Plan the creator-approved 3D asset handoff from publication/provenance to Visualize model inspection | [CreatorNetwork to Visualize 3D Asset Handoff](docs/VISUALIZE_ASSET_HANDOFF.md) |
+| Validate deterministic Visualize SVG frame-sequence/animatic packages and their exact byte digests | [Visualize Frame-Sequence Ingestion](docs/VISUALIZE_FRAME_SEQUENCE_INGESTION.md) |
 | Understand the single publication contract | [Publication contracts](docs/PUBLICATION_CONTRACTS.md) |
 | Understand provenance, source-work identity, museum reuse, approved representations, creator venues, royalties, and exploratory advertising | [Creator ecosystem model](docs/CREATOR_ECOSYSTEM_MODEL.md) · [Provenance and rights-aware representations](docs/PROVENANCE_AND_REPRESENTATIONS.md) |
 | Integrate profile identity and disclosure safely | [Profiles Integration](docs/PROFILES_INTEGRATION.md) |
