@@ -4,6 +4,8 @@ using CreatorNetwork.Authoring;
 using CreatorNetwork.Contracts;
 using CreatorNetwork.Node;
 using Xunit;
+using TheSingularityWorkshop.Visualize;
+using System.Numerics;
 
 namespace CreatorNetwork.SingularitySFX.Integration.Tests;
 
@@ -166,6 +168,148 @@ public sealed class VisualizerFrameSequenceToCreatorProjectTests
             CreatorProjectRevision storedRevision = Assert.Single(read.Revisions);
             Assert.Equal(references.Select(asset => asset.Id), storedRevision.Assets.Select(asset => asset.Id));
             Assert.Equal(sequenceDigest, storedRevision.Assets[0].Version);
+        }
+        finally
+        {
+            if (Directory.Exists(root))
+                Directory.Delete(root, recursive: true);
+        }
+    }
+
+    [Fact]
+    public async Task ActualVisualizeExporterArtifact_IsIngestedAndBoundToImmutableProjectRevision()
+    {
+        string root = Path.Combine(Path.GetTempPath(), "creator-network-real-visualize-" + Guid.NewGuid().ToString("N"));
+        string mediaDirectory = Path.Combine(root, "media");
+        string projectDirectory = Path.Combine(root, "projects");
+        Directory.CreateDirectory(root);
+
+        try
+        {
+            var resources = new VisualizerResourceCatalog();
+            var geometryId = new VisualizerResourceId(1);
+            resources.SetGeometry(geometryId, new VisualizerGeometry(1,
+            [
+                new VisualizerVertex(new Vector3(-0.5f, -0.5f, 0), Vector3.UnitZ, Vector2.Zero, Vector4.One),
+                new VisualizerVertex(new Vector3(0.5f, -0.5f, 0), Vector3.UnitZ, Vector2.UnitX, Vector4.One),
+                new VisualizerVertex(new Vector3(0.5f, 0.5f, 0), Vector3.UnitZ, Vector2.One, Vector4.One),
+                new VisualizerVertex(new Vector3(-0.5f, 0.5f, 0), Vector3.UnitZ, Vector2.UnitY, Vector4.One)
+            ], [0, 1, 2, 0, 2, 3]));
+
+            var trackMaterial = new VisualizerResourceId(10);
+            var locomotiveMaterial = new VisualizerResourceId(11);
+            resources.SetMaterial(trackMaterial, new VisualizerMaterial(1, new Vector4(0.18f, 0.20f, 0.24f, 1f)));
+            resources.SetMaterial(locomotiveMaterial, new VisualizerMaterial(1, new Vector4(0.82f, 0.25f, 0.13f, 1f)));
+
+            var inputs = new List<VisualizerFrameSequenceInput>();
+            for (int index = 0; index < 3; index++)
+            {
+                float position = -0.35f + index * 0.25f;
+                var commands = new List<VisualizerDrawCommand>
+                {
+                    new(geometryId, trackMaterial,
+                        Matrix4x4.CreateScale(1.5f, 0.08f, 1f) * Matrix4x4.CreateTranslation(0, -0.45f, 0.2f),
+                        6, 0, 0, VisualizerRepresentation.Near,
+                        entity: new VisualizerEntityId(100), partId: new VisualizerEntityPartId(1)),
+                    new(geometryId, locomotiveMaterial,
+                        Matrix4x4.CreateScale(0.32f, 0.24f, 1f) * Matrix4x4.CreateTranslation(position, -0.15f, 0.1f),
+                        6, 0, 0, VisualizerRepresentation.Near,
+                        entity: new VisualizerEntityId(200), partId: new VisualizerEntityPartId(1))
+                };
+                var frame = new VisualizerFrame(
+                    new VisualizerView(new Vector3(0, 0, 3), Matrix4x4.Identity, Matrix4x4.Identity),
+                    commands);
+                inputs.Add(new VisualizerFrameSequenceInput(
+                    index, frame, resources, "model-railway-layout",
+                    "visualize-exporter-test-session", "experience-revision-17",
+                    index * TimeSpan.TicksPerSecond, TimeSpan.TicksPerSecond,
+                    "visualize-exporter-test-revision"));
+            }
+
+            // This is the real production Visualize exporter, not a hand-authored SVG fixture.
+            VisualizerFrameSequenceArtifact artifact = VisualizerFrameSequenceExporter.Export(
+                "hermits-first-lap-real-export", inputs, width: 800, height: 450, background: "#101827");
+
+            byte[][] frameBytes = artifact.Frames.Select(frame => frame.Content.ToArray()).ToArray();
+            var descriptors = artifact.Frames.Select(frame => new VisualizerFrameSequenceFrameDescriptor(
+                frame.FrameIndex, frame.PresentationTimestampTicks, frame.DurationTicks,
+                frame.MediaType, frame.Content.Length, frame.Sha256)).ToArray();
+
+            var package = new VisualizerFrameSequencePackage(
+                VisualizerFrameSequencePackage.CurrentSchema,
+                VisualizerFrameSequencePackage.VisualizeManifestSchema,
+                artifact.SequenceId,
+                artifact.Representation,
+                artifact.Width,
+                artifact.Height,
+                artifact.SourceSceneId,
+                artifact.SourceSessionId,
+                artifact.SourceRevision,
+                artifact.RendererRevision,
+                artifact.BackendName,
+                artifact.BackendApi,
+                descriptors,
+                artifact.UnsignedManifestBytes,
+                artifact.SequenceSha256);
+
+            byte[] finalizedManifest = System.Text.Encoding.UTF8.GetBytes(artifact.ManifestJson);
+            var store = new FileMediaStore(mediaDirectory);
+            var ingestor = new VisualizerFrameSequenceMediaIngestor(store);
+            IReadOnlyList<ContentReference> references = await ingestor.IngestAsync(
+                "hermit-first-lap-real-export-rev-1", package, finalizedManifest, frameBytes);
+
+            Assert.Equal(artifact.Frames.Count + 1, references.Count);
+            Assert.Equal(artifact.SequenceSha256, references[0].Version);
+
+            var operation = new CreatorEditOperation(
+                "visualize-real-export-ingest-001",
+                "render-and-ingest-animatic",
+                "test-host:hermit-session-001",
+                DateTimeOffset.UtcNow,
+                Array.Empty<string>(),
+                references.Select(asset => asset.Id).ToArray(),
+                "TheSingularityWorkshop.Visualize.VisualizerFrameSequenceExporter",
+                artifact.RendererRevision);
+
+            var revision = new CreatorProjectRevision(
+                CreatorProjectRevision.CurrentSchema,
+                artifact.SequenceId,
+                new CreatorIdentity("creator-hermit"),
+                "Hermit's First Lap — Visualize exporter proof",
+                1,
+                null,
+                DateTimeOffset.UtcNow,
+                references,
+                new[] { operation });
+
+            var repository = new FileCreatorProjectRepository(
+                projectDirectory, new FileStoreAssetAvailability(store));
+            var request = new CreatorProjectCommitRequest(
+                "test-owner-scope:hermit-session-001",
+                "visualize-real-export-commit-001",
+                null,
+                revision);
+
+            CreatorProjectCommitResult committed = await repository.CommitAsync(request);
+            Assert.Equal(CreatorProjectCommitStatus.Committed, committed.Status);
+
+            CreatorProjectReadResult read = await repository.ReadAsync(
+                "test-owner-scope:hermit-session-001", artifact.SequenceId);
+            Assert.Equal(CreatorProjectReadStatus.Found, read.Status);
+            CreatorProjectRevision storedRevision = Assert.Single(read.Revisions);
+            Assert.Equal(references.Select(asset => asset.Id), storedRevision.Assets.Select(asset => asset.Id));
+
+            // Independent read-back proves the stored manifest and each rendered SVG are exact.
+            byte[][] expectedAssets = [finalizedManifest, .. frameBytes];
+            for (int index = 0; index < references.Count; index++)
+            {
+                await using FileStream stream = store.OpenRead(references[index].Id)!;
+                using var output = new MemoryStream();
+                await stream.CopyToAsync(output);
+                byte[] actual = output.ToArray();
+                Assert.Equal(expectedAssets[index], actual);
+                Assert.Equal(Hash(expectedAssets[index]), references[index].Sha256);
+            }
         }
         finally
         {
