@@ -97,19 +97,31 @@ jobs:
           REPOSITORY: ${{ github.repository }}
           SOURCE_SHA: ${{ github.sha }}
           PROFILES_REQUESTED_REF: refs/heads/development
-          SINGULARITY_SFX_PIN: 60ee8490294638ee2ebbdf1e2bc25bb1442ea85217800234c9f691a08465a75a
+          SINGULARITY_SFX_PIN: 60ee8490294638ee2ebbdf1e2bc25bb1442ea85217800234c9f691a08465a
+          VISUALIZE_PIN: 358b6c56719f47fc868261a5e972fed82887b379
+          FSM_API_PIN: cee81bdc095edd940334d6e229f01e145a63d905
+          MICRO_BUNDLE_DOMAIN_PIN: fdd45a1ba460b246b673c18d43534aa5aa4dabb3
           GITHUB_STEP_SUMMARY: ${{ github.step_summary }}
         shell: bash
         run: |
           set -euo pipefail
           profiles_repo="dependencies/TheSingularityWorkshop.Profiles"
           sfx_repo="dependencies/TheSingularityWorkshop.SingularitySFX"
+          visualize_repo="dependencies/TheSingularityWorkshop.Visualize"
+          fsm_repo="dependencies/FSM_API"
+          micro_bundle_repo="dependencies/TheSingularityWorkshop.MicroBundleDomain"
           profiles_sha="$(git -C "$profiles_repo" rev-parse HEAD)"
           sfx_sha="$(git -C "$sfx_repo" rev-parse HEAD)"
+          visualize_sha="$(git -C "$visualize_repo" rev-parse HEAD)"
+          fsm_sha="$(git -C "$fsm_repo" rev-parse HEAD)"
+          micro_bundle_sha="$(git -C "$micro_bundle_repo" rev-parse HEAD)"
           test "$sfx_sha" = "$SINGULARITY_SFX_PIN"
+          test "$visualize_sha" = "$VISUALIZE_PIN"
+          test "$fsm_sha" = "$FSM_API_PIN"
+          test "$micro_bundle_sha" = "$MICRO_BUNDLE_DOMAIN_PIN"
           [[ "$profiles_sha" =~ ^[0-9a-f]{40}$ ]]
           [[ "$sfx_sha" =~ ^[0-9a-f]{64}$ ]]
-          export PROFILES_SHA="$profiles_sha" SFX_SHA="$sfx_sha"
+          export PROFILES_SHA="$profiles_sha" SFX_SHA="$sfx_sha" VISUALIZE_SHA="$visualize_sha" FSM_SHA="$fsm_sha" MICRO_BUNDLE_SHA="$micro_bundle_sha"
           python - <<'PY'
           import json
           import os
@@ -129,6 +141,21 @@ jobs:
                       "repository": "TrentBest/TheSingularityWorkshop.SingularitySFX",
                       "requestedRef": os.environ["SINGULARITY_SFX_PIN"],
                       "resolvedCommit": os.environ["SFX_SHA"],
+                  },
+                  {
+                      "repository": "TrentBest/TheSingularityWorkshop.Visualize",
+                      "requestedRef": os.environ["VISUALIZE_PIN"],
+                      "resolvedCommit": os.environ["VISUALIZE_SHA"],
+                  },
+                  {
+                      "repository": "TrentBest/FSM_API",
+                      "requestedRef": os.environ["FSM_API_PIN"],
+                      "resolvedCommit": os.environ["FSM_SHA"],
+                  },
+                  {
+                      "repository": "TrentBest/TheSingularityWorkshop.MicroBundleDomain",
+                      "requestedRef": os.environ["MICRO_BUNDLE_DOMAIN_PIN"],
+                      "resolvedCommit": os.environ["MICRO_BUNDLE_SHA"],
                   },
               ],
           }
