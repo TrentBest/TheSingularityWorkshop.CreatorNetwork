@@ -56,7 +56,8 @@ public sealed class VisualizerFrameSequenceToCreatorProjectTests
                     mediaType = frame.MediaType,
                     byteLength = frame.ByteLength,
                     sha256 = frame.Sha256
-                })
+                }),
+                sequenceSha256 = string.Empty
             });
 
             string sequenceDigest = VisualizerFrameSequencePackageValidator.ComputeSequenceDigest(unsignedManifest, frameBytes);
