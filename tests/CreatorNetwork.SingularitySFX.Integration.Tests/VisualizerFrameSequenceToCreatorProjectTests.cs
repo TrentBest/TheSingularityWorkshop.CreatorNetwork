@@ -23,6 +23,18 @@ public sealed class VisualizerFrameSequenceToCreatorProjectTests
 
         try
         {
+            byte[][] frameBytes =
+            [
+                System.Text.Encoding.UTF8.GetBytes("<svg xmlns=\"http://www.w3.org/2000/svg\"><text>Opening</text></svg>"),
+                System.Text.Encoding.UTF8.GetBytes("<svg xmlns=\"http://www.w3.org/2000/svg\"><text>First lap</text></svg>")
+            ];
+
+            var frameDescriptors = frameBytes.Select((bytes, index) =>
+                new VisualizerFrameSequenceFrameDescriptor(
+                    index, index * 1_000_000L, 1_000_000L,
+                    VisualizerFrameSequencePackage.SvgMediaType,
+                    bytes.LongLength, Hash(bytes))).ToArray();
+
             byte[] unsignedManifest = JsonSerializer.SerializeToUtf8Bytes(new
             {
                 schema = VisualizerFrameSequencePackage.VisualizeManifestSchema,
@@ -35,20 +47,17 @@ public sealed class VisualizerFrameSequenceToCreatorProjectTests
                 sourceRevision = "experience-revision-17",
                 rendererRevision = "visualize-revision-23",
                 backendName = "cpu-svg",
-                backendApi = "svg"
+                backendApi = "svg",
+                frames = frameDescriptors.Select(frame => new
+                {
+                    frameIndex = frame.FrameIndex,
+                    presentationTimestampTicks = frame.PresentationTimestampTicks,
+                    durationTicks = frame.DurationTicks,
+                    mediaType = frame.MediaType,
+                    byteLength = frame.ByteLength,
+                    sha256 = frame.Sha256
+                })
             });
-
-            byte[][] frameBytes =
-            [
-                System.Text.Encoding.UTF8.GetBytes("<svg xmlns=\"http://www.w3.org/2000/svg\"><text>Opening</text></svg>"),
-                System.Text.Encoding.UTF8.GetBytes("<svg xmlns=\"http://www.w3.org/2000/svg\"><text>First lap</text></svg>")
-            ];
-
-            var frameDescriptors = frameBytes.Select((bytes, index) =>
-                new VisualizerFrameSequenceFrameDescriptor(
-                    index, index * 1_000_000L, 1_000_000L,
-                    VisualizerFrameSequencePackage.SvgMediaType,
-                    bytes.LongLength, Hash(bytes))).ToArray();
 
             string sequenceDigest = VisualizerFrameSequencePackageValidator.ComputeSequenceDigest(unsignedManifest, frameBytes);
             var package = new VisualizerFrameSequencePackage(
