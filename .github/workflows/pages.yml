@@ -292,7 +292,7 @@ jobs:
   deploy:
     # Maintainer-authorized development publishing: every validated development push is deployed.
     # Manual dispatch remains available for an explicitly selected review projection.
-    if: github.ref == 'refs/heads/development' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.deploy == true))
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/development') || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'development' && github.event.workflow_run.head_repository.full_name == github.repository) || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/development' && inputs.deploy == true)
     needs: build
     permissions:
       pages: write
