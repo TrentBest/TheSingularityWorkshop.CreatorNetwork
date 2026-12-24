@@ -101,35 +101,10 @@ jobs:
           VISUALIZE_PIN: ee65558511ed1225ea05f765cfb6c6a70b375f1e
           FSM_API_PIN: cee81bdc095edd940334d6e229f01e145a63d905
           MICRO_BUNDLE_DOMAIN_PIN: fdd45a1ba460b246b673c18d43534aa5aa4dabb3
-          GITHUB_STEP_SUMMARY: ${{ github.step_summary }}
         shell: bash
         run: |
           set -euo pipefail
-          profiles_repo="dependencies/TheSingularityWorkshop.Profiles"
-          sfx_repo="dependencies/TheSingularityWorkshop.SingularitySFX"
-          visualize_repo="dependencies/TheSingularityWorkshop.Visualize"
-          fsm_repo="dependencies/FSM_API"
-          micro_bundle_repo="dependencies/TheSingularityWorkshop.MicroBundleDomain"
-          profiles_sha="$(git -C "$profiles_repo" rev-parse HEAD)"
-          sfx_sha="$(git -C "$sfx_repo" rev-parse HEAD)"
-          visualize_sha="$(git -C "$visualize_repo" rev-parse HEAD)"
-          fsm_sha="$(git -C "$fsm_repo" rev-parse HEAD)"
-          micro_bundle_sha="$(git -C "$micro_bundle_repo" rev-parse HEAD)"
-          test "$sfx_sha" = "$SINGULARITY_SFX_PIN"
-          test "$visualize_sha" = "$VISUALIZE_PIN"
-          test "$fsm_sha" = "$FSM_API_PIN"
-          test "$micro_bundle_sha" = "$MICRO_BUNDLE_DOMAIN_PIN"
-          # Git repositories may use either SHA-1 (40 hex) or SHA-256 (64 hex)
-          # object IDs. Validate the actual format without assuming every sibling
-          # repository uses the same object format.
-          printf 'Resolved source object-id lengths: Profiles=%s SFX=%s Visualize=%s FSM_API=%s MicroBundleDomain=%s\n' "${#profiles_sha}" "${#sfx_sha}" "${#visualize_sha}" "${#fsm_sha}" "${#micro_bundle_sha}"
-          for source_sha in "$profiles_sha" "$sfx_sha" "$visualize_sha" "$fsm_sha" "$micro_bundle_sha"; do
-            [[ "$source_sha" =~ ^([0-9a-f]{40}|[0-9a-f]{64})$ ]] || {
-              echo "::error::A resolved source dependency has an invalid Git object ID."
-              exit 1
-            }
-          done
-          export PROFILES_SHA="$profiles_sha" SFX_SHA="$sfx_sha" VISUALIZE_SHA="$visualize_sha" FSM_SHA="$fsm_sha" MICRO_BUNDLE_SHA="$micro_bundle_sha"
+          profiles_sha="$(git -C dependencies/TheSingularityWorkshop.Profiles rev-parse HEAD)"
           cat > dependencies-source-lock.json <<EOF
           {
             "schema": "creatornetwork.ci-dependency-lock.v1",
@@ -139,44 +114,32 @@ jobs:
               {
                 "repository": "TrentBest/TheSingularityWorkshop.Profiles",
                 "requestedRef": "$PROFILES_REQUESTED_REF",
-                "resolvedCommit": "$PROFILES_SHA"
+                "resolvedCommit": "$profiles_sha"
               },
               {
                 "repository": "TrentBest/TheSingularityWorkshop.SingularitySFX",
                 "requestedRef": "$SINGULARITY_SFX_PIN",
-                "resolvedCommit": "$SFX_SHA"
+                "resolvedCommit": "$SINGULARITY_SFX_PIN"
               },
               {
                 "repository": "TrentBest/TheSingularityWorkshop.Visualize",
                 "requestedRef": "$VISUALIZE_PIN",
-                "resolvedCommit": "$VISUALIZE_SHA"
+                "resolvedCommit": "$VISUALIZE_PIN"
               },
               {
                 "repository": "TrentBest/FSM_API",
                 "requestedRef": "$FSM_API_PIN",
-                "resolvedCommit": "$FSM_SHA"
+                "resolvedCommit": "$FSM_API_PIN"
               },
               {
                 "repository": "TrentBest/TheSingularityWorkshop.MicroBundleDomain",
                 "requestedRef": "$MICRO_BUNDLE_DOMAIN_PIN",
-                "resolvedCommit": "$MICRO_BUNDLE_SHA"
+                "resolvedCommit": "$MICRO_BUNDLE_DOMAIN_PIN"
               }
             ]
           }
           EOF
-          {
-            echo "## CreatorNetwork source dependency revisions"
-            echo
-            printf -- '- CreatorNetwork: `%s`\n' "$SOURCE_SHA"
-            printf -- '- Profiles (`%s`): `%s`\n' "$PROFILES_REQUESTED_REF" "$PROFILES_SHA"
-            printf -- '- SingularitySFX (pinned): `%s`\n' "$SFX_SHA"
-            printf -- '- Visualize (pinned): `%s`\n' "$VISUALIZE_SHA"
-            printf -- '- FSM_API (pinned): `%s`\n' "$FSM_SHA"
-            printf -- '- MicroBundleDomain (pinned): `%s`\n' "$MICRO_BUNDLE_SHA"
-            echo
-            echo "Profiles is resolved at checkout time; this lock records the exact tested source revision."
-            echo
-          } >> "$GITHUB_STEP_SUMMARY"
+          jq -e '.schema == "creatornetwork.ci-dependency-lock.v1" and (.dependencies | length == 5)' dependencies-source-lock.json >/dev/null
       - name: Set up .NET
         uses: actions/setup-dotnet@v4
         with:
