@@ -70,7 +70,7 @@
           <a class="status-card" href="https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/workflows/pages.yml">
             <span>PAGES ARTIFACT</span>
             <img src="https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/workflows/pages.yml/badge.svg?branch=development" alt="Pages artifact workflow status">
-            <small>Validation build · deploy separate</small>
+            <small>Validation + automatic development deployment</small>
           </a>
           <a class="status-card" href="https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/workflows/ciai-evidence.yml">
             <span>CIAI OBSERVER</span>
@@ -84,8 +84,8 @@
           </a>
           <a class="status-card status-manual" href="https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/blob/development/.github/workflows/pages.yml">
             <span>DEPLOYMENT</span>
-            <b>MANUAL GATE</b>
-            <small>Owner dispatch + explicit authorization</small>
+            <b>AUTO / DEVELOPMENT</b>
+            <small>Validated development pushes publish to Pages</small>
           </a>
         </div>
         <div class="entry-actions">
@@ -282,6 +282,7 @@
         <a class="proof-point" href="experience/"><span class="proof-state prototype">PROTOTYPE</span><b>Creator space</b><small>Shape a local preview and export a JSON snapshot.</small><span class="proof-arrow">↗</span></a>
         <a class="proof-point" href="docs/"><span class="proof-state bounded">BOUNDED PROOF</span><b>Publication transport</b><small>Inspect the tested publisher/consumer loopback slice and its limits.</small><span class="proof-arrow">↗</span></a>
         <a class="proof-point" href="https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/blob/development/tests/CreatorNetwork.SingularitySFX.Integration.Tests/SfxToCreatorProjectRevisionTests.cs"><span class="proof-state bounded">INTEGRATED TEST PROOF</span><b>Specialist → project revision</b><small>Real source-pinned SingularitySFX render, ADSR envelope, linear gain, and PCM16 encode; local Creator Node upload; independent SHA-256 read-back; immutable revision commit; and idempotent replay. Host authorization remains test-only.</small><span class="proof-arrow">↗</span></a>
+        <a class="proof-point" href="https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/blob/development/tests/CreatorNetwork.SingularitySFX.Integration.Tests/VisualizerFrameSequenceToCreatorProjectTests.cs"><span class="proof-state bounded">INTEGRATED TEST PROOF</span><b>Visualize → animatic revision</b><small>The actual Visualize exporter creates ordered railway-like SVG frames; CreatorNetwork validates the manifest and sequence digest, stores exact bytes, independently reads them back, and binds them to an immutable project revision. Authored test scene—not live Experience capture or encoded video.</small><span class="proof-arrow">↗</span></a>
         <a class="proof-point" href="https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/blob/development/docs/PORTABLE_PROVIDER_MIGRATION.md"><span class="proof-state bounded">INDEPENDENT-PROVIDER TEST PROOF</span><b>Portable publication migration</b><small>A separate destination implementation imports the manifest and finalized assets using only provider-neutral contracts, then reopens the archive and independently verifies identities, rights/provenance references, byte lengths, and SHA-256. Reusable export/import tooling and production federation remain open.</small><span class="proof-arrow">↗</span></a>
         <a class="proof-point" href="https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/blob/development/docs/PROVENANCE_AND_REPRESENTATIONS.md"><span class="proof-state bounded">BOUNDED PROOF</span><b>Rights & lineage</b><small>Optional rights declarations and provenance records travel with publication revisions; structural resource and record links are validated. Assertions are not legal verification.</small><span class="proof-arrow">↗</span></a>
         <a class="proof-point" href="docs/"><span class="proof-state open">OPEN WORK</span><b>Independent operation</b><small>Review the remaining identity, authorization, moderation, discovery, interoperability, and provider questions.</small><span class="proof-arrow">↗</span></a>
