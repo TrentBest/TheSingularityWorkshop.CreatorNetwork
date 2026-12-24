@@ -9,6 +9,7 @@ namespace CreatorNetwork.Contracts;
 /// </summary>
 public sealed class VisualizerFrameSequencePackage
 {
+    private readonly byte[] _unsignedManifestBytes;
     public const string CurrentSchema = "creator-network.visualize-frame-sequence/1";
     public const string VisualizeManifestSchema = "visualize.frame-sequence.v1";
     public const string AnimaticRepresentation = "frame-sequence/animatic-not-video";
@@ -44,7 +45,7 @@ public sealed class VisualizerFrameSequencePackage
         BackendName = backendName ?? string.Empty;
         BackendApi = backendApi ?? string.Empty;
         Frames = Snapshot(frames);
-        UnsignedManifestBytes = unsignedManifestBytes is null
+        _unsignedManifestBytes = unsignedManifestBytes is null
             ? Array.Empty<byte>()
             : (byte[])unsignedManifestBytes.Clone();
         SequenceSha256 = sequenceSha256 ?? string.Empty;
@@ -74,7 +75,7 @@ public sealed class VisualizerFrameSequencePackage
     public string BackendApi { get; }
     public IReadOnlyList<VisualizerFrameSequenceFrameDescriptor> Frames { get; }
     /// <summary>Exact UTF-8 bytes of the producer's unsigned manifest used as the sequence-digest prefix.</summary>
-    public ReadOnlyMemory<byte> UnsignedManifestBytes { get; }
+    public byte[] UnsignedManifestBytes => (byte[])_unsignedManifestBytes.Clone();
     public string SequenceSha256 { get; }
 }
 
