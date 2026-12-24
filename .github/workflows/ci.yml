@@ -122,7 +122,7 @@ jobs:
           # Git repositories may use either SHA-1 (40 hex) or SHA-256 (64 hex)
           # object IDs. Validate the actual format without assuming every sibling
           # repository uses the same object format.
-          printf 'Resolved source object-id lengths: Profiles=%s SFX=%s Visualize=%s FSM_API=%s MicroBundleDomain=%s\\n' "${#profiles_sha}" "${#sfx_sha}" "${#visualize_sha}" "${#fsm_sha}" "${#micro_bundle_sha}"
+          printf 'Resolved source object-id lengths: Profiles=%s SFX=%s Visualize=%s FSM_API=%s MicroBundleDomain=%s\n' "${#profiles_sha}" "${#sfx_sha}" "${#visualize_sha}" "${#fsm_sha}" "${#micro_bundle_sha}"
           for source_sha in "$profiles_sha" "$sfx_sha" "$visualize_sha" "$fsm_sha" "$micro_bundle_sha"; do
             [[ "$source_sha" =~ ^([0-9a-f]{40}|[0-9a-f]{64})$ ]] || {
               echo "::error::A resolved source dependency has an invalid Git object ID."
@@ -167,12 +167,13 @@ jobs:
           {
             echo "## CreatorNetwork source dependency revisions"
             echo
-            printf -- '- CreatorNetwork: `%s`\\n' "$SOURCE_SHA"
-            printf -- '- Profiles (`%s`): `%s`\\n' "$PROFILES_REQUESTED_REF" "$PROFILES_SHA"
-            printf -- '- SingularitySFX (pinned): `%s`\\n' "$SFX_SHA"
-            printf -- '- Visualize (pinned): `%s`\\n' "$VISUALIZE_SHA"
-            printf -- '- FSM_API (pinned): `%s`\\n' "$FSM_SHA"
-            printf -- '- MicroBundleDomain (pinned): `%s`\\n' "$MICRO_BUNDLE_SHA""
+            printf -- '- CreatorNetwork: `%s`\n' "$SOURCE_SHA"
+            printf -- '- Profiles (`%s`): `%s`\n' "$PROFILES_REQUESTED_REF" "$PROFILES_SHA"
+            printf -- '- SingularitySFX (pinned): `%s`\n' "$SFX_SHA"
+            printf -- '- Visualize (pinned): `%s`\n' "$VISUALIZE_SHA"
+            printf -- '- FSM_API (pinned): `%s`\n' "$FSM_SHA"
+            printf -- '- MicroBundleDomain (pinned): `%s`
+' "$MICRO_BUNDLE_SHA"
             echo
             echo "Profiles is resolved at checkout time; this lock records the exact tested source revision."
             echo
