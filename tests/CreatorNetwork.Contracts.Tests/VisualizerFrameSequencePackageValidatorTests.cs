@@ -83,11 +83,13 @@ public sealed class VisualizerFrameSequencePackageValidatorTests
     private static VisualizerFrameSequencePackage CreatePackage(
         byte[] manifest, byte[][] frames, bool overlapping = false, string? representation = null)
     {
-        var descriptors = new[]
-        {
-            Descriptor(overlapping ? 2 : 0, 0, 10, frames[0]),
-            ...(frames.Length > 1 ? new[] { Descriptor(1, overlapping ? 5 : 10, 10, frames[1]) } : Array.Empty<VisualizerFrameSequenceFrameDescriptor>())
-        };
+        VisualizerFrameSequenceFrameDescriptor[] descriptors = frames.Length > 1
+            ? new[]
+            {
+                Descriptor(overlapping ? 2 : 0, 0, 10, frames[0]),
+                Descriptor(1, overlapping ? 5 : 10, 10, frames[1])
+            }
+            : new[] { Descriptor(0, 0, 10, frames[0]) };
         return new VisualizerFrameSequencePackage(
             VisualizerFrameSequencePackage.CurrentSchema,
             VisualizerFrameSequencePackage.VisualizeManifestSchema,
