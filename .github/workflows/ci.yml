@@ -130,60 +130,53 @@ jobs:
             }
           done
           export PROFILES_SHA="$profiles_sha" SFX_SHA="$sfx_sha" VISUALIZE_SHA="$visualize_sha" FSM_SHA="$fsm_sha" MICRO_BUNDLE_SHA="$micro_bundle_sha"
-          python - <<'PY'
-          import json
-          import os
-          from pathlib import Path
-
-          lock = {
-              "schema": "creatornetwork.ci-dependency-lock.v1",
-              "repository": os.environ["REPOSITORY"],
-              "sourceCommit": os.environ["SOURCE_SHA"],
-              "dependencies": [
-                  {
-                      "repository": "TrentBest/TheSingularityWorkshop.Profiles",
-                      "requestedRef": os.environ["PROFILES_REQUESTED_REF"],
-                      "resolvedCommit": os.environ["PROFILES_SHA"],
-                  },
-                  {
-                      "repository": "TrentBest/TheSingularityWorkshop.SingularitySFX",
-                      "requestedRef": os.environ["SINGULARITY_SFX_PIN"],
-                      "resolvedCommit": os.environ["SFX_SHA"],
-                  },
-                  {
-                      "repository": "TrentBest/TheSingularityWorkshop.Visualize",
-                      "requestedRef": os.environ["VISUALIZE_PIN"],
-                      "resolvedCommit": os.environ["VISUALIZE_SHA"],
-                  },
-                  {
-                      "repository": "TrentBest/FSM_API",
-                      "requestedRef": os.environ["FSM_API_PIN"],
-                      "resolvedCommit": os.environ["FSM_SHA"],
-                  },
-                  {
-                      "repository": "TrentBest/TheSingularityWorkshop.MicroBundleDomain",
-                      "requestedRef": os.environ["MICRO_BUNDLE_DOMAIN_PIN"],
-                      "resolvedCommit": os.environ["MICRO_BUNDLE_SHA"],
-                  },
-              ],
+          cat > dependencies-source-lock.json <<EOF
+          {
+            "schema": "creatornetwork.ci-dependency-lock.v1",
+            "repository": "$REPOSITORY",
+            "sourceCommit": "$SOURCE_SHA",
+            "dependencies": [
+              {
+                "repository": "TrentBest/TheSingularityWorkshop.Profiles",
+                "requestedRef": "$PROFILES_REQUESTED_REF",
+                "resolvedCommit": "$PROFILES_SHA"
+              },
+              {
+                "repository": "TrentBest/TheSingularityWorkshop.SingularitySFX",
+                "requestedRef": "$SINGULARITY_SFX_PIN",
+                "resolvedCommit": "$SFX_SHA"
+              },
+              {
+                "repository": "TrentBest/TheSingularityWorkshop.Visualize",
+                "requestedRef": "$VISUALIZE_PIN",
+                "resolvedCommit": "$VISUALIZE_SHA"
+              },
+              {
+                "repository": "TrentBest/FSM_API",
+                "requestedRef": "$FSM_API_PIN",
+                "resolvedCommit": "$FSM_SHA"
+              },
+              {
+                "repository": "TrentBest/TheSingularityWorkshop.MicroBundleDomain",
+                "requestedRef": "$MICRO_BUNDLE_DOMAIN_PIN",
+                "resolvedCommit": "$MICRO_BUNDLE_SHA"
+              }
+            ]
           }
-          Path("dependencies-source-lock.json").write_text(
-              json.dumps(lock, indent=2) + "\n",
-              encoding="utf-8",
-          )
-          summary = [
-              "## CreatorNetwork source dependency revisions",
-              "",
-              f"- CreatorNetwork: `{lock['sourceCommit']}`",
-              f"- Profiles (`{lock['dependencies'][0]['requestedRef']}`): `{lock['dependencies'][0]['resolvedCommit']}`",
-              f"- SingularitySFX (pinned): `{lock['dependencies'][1]['resolvedCommit']}`",
-              "",
-              "The Profiles branch is resolved at checkout time; this record makes the exact tested source revision auditable.",
-              "",
-          ]
-          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as output:
-              output.write("\n".join(summary))
-          PY
+          EOF
+          {
+            echo "## CreatorNetwork source dependency revisions"
+            echo
+            echo "- CreatorNetwork: `$SOURCE_SHA`"
+            echo "- Profiles (`$PROFILES_REQUESTED_REF`): `$PROFILES_SHA`"
+            echo "- SingularitySFX (pinned): `$SFX_SHA`"
+            echo "- Visualize (pinned): `$VISUALIZE_SHA`"
+            echo "- FSM_API (pinned): `$FSM_SHA`"
+            echo "- MicroBundleDomain (pinned): `$MICRO_BUNDLE_SHA`"
+            echo
+            echo "Profiles is resolved at checkout time; this lock records the exact tested source revision."
+            echo
+          } >> "$GITHUB_STEP_SUMMARY"
       - name: Set up .NET
         uses: actions/setup-dotnet@v4
         with:
