@@ -22,16 +22,18 @@ This is an animatic/frame-sequence handoff, not an MP4, playable video, live vie
 
 `VisualizerFrameSequenceMediaIngestor` in `CreatorNetwork.Node` accepts the validated package, the exact finalized manifest bytes, and the ordered frame bytes. It verifies that the finalized manifest agrees with the package metadata and every frame descriptor, then stores the manifest and frames through the existing `FileMediaStore`. Every asset is independently reopened and checked for exact byte equality, length, media type, and SHA-256 before a `ContentReference` is returned. Deterministic namespace/sequence asset IDs make identical retries idempotent; a conflicting existing asset fails closed.
 
-The caller binds those references to the existing `CreatorProjectRevision` and commits through `FileCreatorProjectRepository` under a host-supplied owner scope. The integration test exercises this entire local path, including replay of ingestion, independent byte read-back, project commit, and project read. This local test owner scope is a fixture, not production authentication.
+The caller binds those references to the existing `CreatorProjectRevision` and commits through `FileCreatorProjectRepository` under a host-supplied owner scope. The integration suite exercises this entire local path, including replay of ingestion, independent byte read-back, project commit, and project read. One test uses a deliberately small authored fixture to isolate tamper rejection; another invokes the actual `VisualizerFrameSequenceExporter`, packages its exact `ManifestJson`, `UnsignedManifestBytes`, and SVG frame bytes, then ingests and commits that real exporter artifact. This local test owner scope is a fixture, not production authentication.
 
 The project repository and trusted host remain responsible for durable project identity, owner scope, authorization, review, and publication state. The media ingestor does not decide rights or publish anything. Do not add a parallel media store or codec to CreatorNetwork.
 
 ## Test
 
-Run:
+Run the integration proof from the CreatorNetwork repository root after checking out its source dependencies into `dependencies/`:
 
 ```sh
-dotnet test tests/CreatorNetwork.Contracts.Tests/CreatorNetwork.Contracts.Tests.csproj
+dotnet test tests/CreatorNetwork.SingularitySFX.Integration.Tests/CreatorNetwork.SingularitySFX.Integration.Tests.csproj --configuration Release -p:WorkshopUseRepositorySources=true -p:GeneratePackageOnBuild=false
 ```
 
-The validator tests cover valid ordered input, tampered frame bytes, sequence digest mismatch, overlapping intervals, non-contiguous indices, unsupported video representation, and defensive snapshots. The integration test covers final-manifest/package agreement, immutable media-store ingestion, exact read-back, idempotent retries, tamper rejection before storage, and binding to an immutable project revision.
+The CI workflow pins Visualize, FSM_API, and MicroBundleDomain to exact source commits and records those revisions in `dependencies-source-lock.json`. The Visualize project is referenced as source; it is not consumed as a NuGet package. Package generation is disabled for the integration build.
+
+The validator tests cover valid ordered input, tampered frame bytes, sequence digest mismatch, overlapping intervals, non-contiguous indices, unsupported video representation, and defensive snapshots. The integration tests cover final-manifest/package agreement, immutable media-store ingestion, exact read-back, idempotent retries, tamper rejection before storage, binding to an immutable project revision, and the actual Visualize exporter-to-CreatorNetwork path.
