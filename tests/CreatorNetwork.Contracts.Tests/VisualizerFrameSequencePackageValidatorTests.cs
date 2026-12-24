@@ -77,7 +77,7 @@ public sealed class VisualizerFrameSequencePackageValidatorTests
         manifest[0] = 0;
 
         Assert.Single(package.Frames);
-        Assert.NotEqual(manifest, package.UnsignedManifestBytes);
+        Assert.NotEqual(manifest, package.UnsignedManifestBytes.ToArray());
     }
 
     private static VisualizerFrameSequencePackage CreatePackage(
