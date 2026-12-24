@@ -83,9 +83,9 @@ jobs:
       - name: Verify pinned Visualize source dependency revisions
         run: |
           set -euo pipefail
-          git -C dependencies/TheSingularityWorkshop.Visualize fetch --no-tags --depth=1 origin 358b6c56719f47fc868261a5e972fed82887b379
+          git -C dependencies/TheSingularityWorkshop.Visualize fetch --no-tags --depth=1 origin ee65558511ed1225ea05f765cfb6c6a70b375f1e
           git -C dependencies/TheSingularityWorkshop.Visualize checkout --detach FETCH_HEAD
-          test "$(git -C dependencies/TheSingularityWorkshop.Visualize rev-parse HEAD)" = "358b6c56719f47fc868261a5e972fed82887b379"
+          test "$(git -C dependencies/TheSingularityWorkshop.Visualize rev-parse HEAD)" = "ee65558511ed1225ea05f765cfb6c6a70b375f1e"
           git -C dependencies/FSM_API fetch --no-tags --depth=1 origin cee81bdc095edd940334d6e229f01e145a63d905
           git -C dependencies/FSM_API checkout --detach FETCH_HEAD
           test "$(git -C dependencies/FSM_API rev-parse HEAD)" = "cee81bdc095edd940334d6e229f01e145a63d905"
@@ -98,7 +98,7 @@ jobs:
           SOURCE_SHA: ${{ github.sha }}
           PROFILES_REQUESTED_REF: refs/heads/development
           SINGULARITY_SFX_PIN: 60ee8490294638ee2ebbdf1e2bc25bb1442ea85217800234c9f691a08465a
-          VISUALIZE_PIN: 358b6c56719f47fc868261a5e972fed82887b379
+          VISUALIZE_PIN: ee65558511ed1225ea05f765cfb6c6a70b375f1e
           FSM_API_PIN: cee81bdc095edd940334d6e229f01e145a63d905
           MICRO_BUNDLE_DOMAIN_PIN: fdd45a1ba460b246b673c18d43534aa5aa4dabb3
           GITHUB_STEP_SUMMARY: ${{ github.step_summary }}
