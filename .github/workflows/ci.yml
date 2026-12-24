@@ -154,6 +154,8 @@ jobs:
       - name: Test real SingularitySFX to CreatorNetwork project revision
         env:
           CREATORNETWORK_SOURCE_REVISION: ${{ github.sha }}
+          VISUALIZE_SOURCE_REVISION: ee65558511ed1225ea05f765cfb6c6a70b375f1e
+          CREATORNETWORK_VISUALIZE_REVIEW_PATH: ${{ runner.temp }}/creatornetwork-visualize-review
           SINGULARITY_SFX_EVIDENCE_PATH: ${{ runner.temp }}/creatornetwork-sfx-review/sfx-creator-proof.json
           SINGULARITY_SFX_WAV_PATH: ${{ runner.temp }}/creatornetwork-sfx-review/hermit-tone-440hz.wav
         run: dotnet test tests/CreatorNetwork.SingularitySFX.Integration.Tests/CreatorNetwork.SingularitySFX.Integration.Tests.csproj --configuration Release -p:EnableSourceControlManagerQueries=false -p:PublishRepositoryUrl=false -p:GeneratePackageOnBuild=false -p:WorkshopUseRepositorySources=true --logger "trx;LogFileName=sfx-creator-project-integration.trx"
@@ -163,6 +165,15 @@ jobs:
         with:
           name: creator-network-sfx-review-package
           path: ${{ runner.temp }}/creatornetwork-sfx-review/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload verified Visualize animatic review package
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: creator-network-visualize-review-package
+          path: ${{ runner.temp }}/creatornetwork-visualize-review/
           if-no-files-found: error
           retention-days: 30
       - name: Run museum representation consumer sample
