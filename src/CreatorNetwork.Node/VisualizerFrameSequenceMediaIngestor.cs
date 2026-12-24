@@ -127,7 +127,10 @@ public sealed class VisualizerFrameSequenceMediaIngestor
     private static void ValidateFinalManifest(VisualizerFrameSequencePackage package, byte[] manifestBytes)
     {
         using JsonDocument document = JsonDocument.Parse(manifestBytes);
+        using JsonDocument unsignedDocument = JsonDocument.Parse(package.UnsignedManifestBytes);
         JsonElement root = document.RootElement;
+        JsonElement unsignedRoot = unsignedDocument.RootElement;
+        ValidateSignedManifestIsExactUnsignedManifest(package, root, unsignedRoot);
         RequireString(root, "schema", VisualizerFrameSequencePackage.VisualizeManifestSchema);
         RequireString(root, "sequenceId", package.SequenceId);
         RequireString(root, "representation", VisualizerFrameSequencePackage.AnimaticRepresentation);
@@ -156,6 +159,46 @@ public sealed class VisualizerFrameSequenceMediaIngestor
             RequireNumber(frame, "byteLength", expected.ByteLength);
             RequireString(frame, "sha256", expected.Sha256);
         }
+    }
+
+    private static void ValidateSignedManifestIsExactUnsignedManifest(
+        VisualizerFrameSequencePackage package,
+        JsonElement signed,
+        JsonElement unsigned)
+    {
+        if (signed.ValueKind != JsonValueKind.Object || unsigned.ValueKind != JsonValueKind.Object)
+            throw new InvalidDataException("Visualize manifests must be JSON objects.");
+
+        JsonProperty[] signedProperties = signed.EnumerateObject().ToArray();
+        JsonProperty[] unsignedProperties = unsigned.EnumerateObject().ToArray();
+        if (signedProperties.Length != unsignedProperties.Length)
+            throw new InvalidDataException("Finalized manifest has a different property set from the exact unsigned manifest.");
+
+        bool foundDigest = false;
+        for (int i = 0; i < signedProperties.Length; i++)
+        {
+            JsonProperty finalProperty = signedProperties[i];
+            JsonProperty unsignedProperty = unsignedProperties[i];
+            if (!string.Equals(finalProperty.Name, unsignedProperty.Name, StringComparison.Ordinal))
+                throw new InvalidDataException("Finalized manifest property order or names differ from the exact unsigned manifest.");
+
+            if (string.Equals(finalProperty.Name, "sequenceSha256", StringComparison.Ordinal))
+            {
+                foundDigest = true;
+                if (unsignedProperty.Value.ValueKind != JsonValueKind.String ||
+                    !string.Equals(unsignedProperty.Value.GetString(), string.Empty, StringComparison.Ordinal) ||
+                    finalProperty.Value.ValueKind != JsonValueKind.String ||
+                    !string.Equals(finalProperty.Value.GetString(), package.SequenceSha256, StringComparison.Ordinal))
+                    throw new InvalidDataException("Finalized manifest sequence digest is not the exact digest derived from the unsigned manifest.");
+                continue;
+            }
+
+            if (!string.Equals(finalProperty.Value.GetRawText(), unsignedProperty.Value.GetRawText(), StringComparison.Ordinal))
+                throw new InvalidDataException($"Finalized manifest property '{finalProperty.Name}' differs from the exact unsigned manifest.");
+        }
+
+        if (!foundDigest)
+            throw new InvalidDataException("Finalized manifest does not contain the sequence digest property.");
     }
 
     private static void RequireString(JsonElement element, string name, string expected)
