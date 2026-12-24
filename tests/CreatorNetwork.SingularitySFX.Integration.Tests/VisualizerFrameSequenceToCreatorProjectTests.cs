@@ -372,7 +372,7 @@ public sealed class VisualizerFrameSequenceToCreatorProjectTests
         var frameRecords = new List<object>();
         for (int index = 0; index < artifact.Frames.Count; index++)
         {
-            VisualizerFrameSequenceFrame frame = artifact.Frames[index];
+            var frame = artifact.Frames[index];
             string fileName = $"frame-{frame.FrameIndex:D6}.svg";
             File.WriteAllBytes(Path.Combine(outputDirectory, fileName), frame.Content.ToArray());
             ContentReference reference = references[index + 1];
