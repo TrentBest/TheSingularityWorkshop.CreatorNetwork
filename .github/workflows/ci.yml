@@ -56,6 +56,42 @@ jobs:
           git -C "$repo" checkout --detach FETCH_HEAD
           actual="$(git -C "$repo" rev-parse HEAD)"
           test "$actual" = "$SINGULARITY_SFX_PIN"
+      - name: Checkout Visualize source dependency
+        uses: actions/checkout@v4
+        with:
+          repository: TrentBest/TheSingularityWorkshop.Visualize
+          ref: development
+          path: dependencies/TheSingularityWorkshop.Visualize
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Checkout FSM_API source dependency for Visualize
+        uses: actions/checkout@v4
+        with:
+          repository: TrentBest/FSM_API
+          ref: development
+          path: dependencies/FSM_API
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Checkout MicroBundleDomain source dependency for Visualize
+        uses: actions/checkout@v4
+        with:
+          repository: TrentBest/TheSingularityWorkshop.MicroBundleDomain
+          ref: development
+          path: dependencies/TheSingularityWorkshop.MicroBundleDomain
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Verify pinned Visualize source dependency revisions
+        run: |
+          set -euo pipefail
+          git -C dependencies/TheSingularityWorkshop.Visualize fetch --no-tags --depth=1 origin 358b6c56719f47fc868261a5e972fed82887b379
+          git -C dependencies/TheSingularityWorkshop.Visualize checkout --detach FETCH_HEAD
+          test "$(git -C dependencies/TheSingularityWorkshop.Visualize rev-parse HEAD)" = "358b6c56719f47fc868261a5e972fed82887b379"
+          git -C dependencies/FSM_API fetch --no-tags --depth=1 origin cee81bdc095edd940334d6e229f01e145a63d905
+          git -C dependencies/FSM_API checkout --detach FETCH_HEAD
+          test "$(git -C dependencies/FSM_API rev-parse HEAD)" = "cee81bdc095edd940334d6e229f01e145a63d905"
+          git -C dependencies/TheSingularityWorkshop.MicroBundleDomain fetch --no-tags --depth=1 origin fdd45a1ba460b246b673c18d43534aa5aa4dabb3
+          git -C dependencies/TheSingularityWorkshop.MicroBundleDomain checkout --detach FETCH_HEAD
+          test "$(git -C dependencies/TheSingularityWorkshop.MicroBundleDomain rev-parse HEAD)" = "fdd45a1ba460b246b673c18d43534aa5aa4dabb3"
       - name: Record exact source dependency revisions
         env:
           REPOSITORY: ${{ github.repository }}
@@ -129,7 +165,7 @@ jobs:
           CREATORNETWORK_SOURCE_REVISION: ${{ github.sha }}
           SINGULARITY_SFX_EVIDENCE_PATH: ${{ runner.temp }}/creatornetwork-sfx-review/sfx-creator-proof.json
           SINGULARITY_SFX_WAV_PATH: ${{ runner.temp }}/creatornetwork-sfx-review/hermit-tone-440hz.wav
-        run: dotnet test tests/CreatorNetwork.SingularitySFX.Integration.Tests/CreatorNetwork.SingularitySFX.Integration.Tests.csproj --configuration Release -p:EnableSourceControlManagerQueries=false -p:PublishRepositoryUrl=false --logger "trx;LogFileName=sfx-creator-project-integration.trx"
+        run: dotnet test tests/CreatorNetwork.SingularitySFX.Integration.Tests/CreatorNetwork.SingularitySFX.Integration.Tests.csproj --configuration Release -p:EnableSourceControlManagerQueries=false -p:PublishRepositoryUrl=false -p:GeneratePackageOnBuild=false -p:WorkshopUseRepositorySources=true --logger "trx;LogFileName=sfx-creator-project-integration.trx"
       - name: Upload verified SFX revision review package
         if: success()
         uses: actions/upload-artifact@v4
