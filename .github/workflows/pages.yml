@@ -224,7 +224,9 @@ jobs:
           path: _site
 
   deploy:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/development' && inputs.deploy == true
+    # Maintainer-authorized development publishing: every validated development push is deployed.
+    # Manual dispatch remains available for an explicitly selected review projection.
+    if: github.ref == 'refs/heads/development' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.deploy == true))
     needs: build
     permissions:
       pages: write
