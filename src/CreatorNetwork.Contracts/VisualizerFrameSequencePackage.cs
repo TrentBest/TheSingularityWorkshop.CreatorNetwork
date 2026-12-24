@@ -74,7 +74,7 @@ public sealed class VisualizerFrameSequencePackage
     public string BackendApi { get; }
     public IReadOnlyList<VisualizerFrameSequenceFrameDescriptor> Frames { get; }
     /// <summary>Exact UTF-8 bytes of the producer's unsigned manifest used as the sequence-digest prefix.</summary>
-    public byte[] UnsignedManifestBytes { get; }
+    public ReadOnlyMemory<byte> UnsignedManifestBytes { get; }
     public string SequenceSha256 { get; }
 }
 
