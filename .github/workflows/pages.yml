@@ -83,6 +83,15 @@ jobs:
           run-id: ${{ github.event.workflow_run.id || inputs.review_run_id }}
           github-token: ${{ github.token }}
 
+      - name: Download exact Visualize animatic package from successful CI
+        if: github.event_name == 'workflow_run' || (github.event_name == 'workflow_dispatch' && inputs.review_run_id != '')
+        uses: actions/download-artifact@v4
+        with:
+          name: creator-network-visualize-review-package
+          path: _animatic-private
+          run-id: ${{ github.event.workflow_run.id || inputs.review_run_id }}
+          github-token: ${{ github.token }}
+
       - name: Verify review package against immutable evidence
         if: github.event_name == 'workflow_run' || (github.event_name == 'workflow_dispatch' && inputs.review_run_id != '')
         env:
@@ -106,6 +115,49 @@ jobs:
           print(f'Verified {len(wave)} WAV bytes against immutable revision evidence.')
           PY
 
+      - name: Verify Visualize animatic package against exact CI revision
+        if: github.event_name == 'workflow_run' || (github.event_name == 'workflow_dispatch' && inputs.review_run_id != '')
+        env:
+          EXPECTED_SOURCE_SHA: ${{ github.event.workflow_run.head_sha || inputs.review_source_sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib, json, os, struct
+          from pathlib import Path
+          root = Path('_animatic-private')
+          review = json.loads((root / 'review.json').read_text(encoding='utf-8'))
+          manifest_bytes = (root / 'manifest.json').read_bytes()
+          unsigned = (root / 'unsigned-manifest.bin').read_bytes()
+          manifest = json.loads(manifest_bytes)
+          sha = lambda value: hashlib.sha256(value).hexdigest()
+          if review.get('schema') != 'creatornetwork.visualize-animatic-review.v1': raise SystemExit('Unexpected animatic review schema')
+          if review.get('creatorNetworkSourceRevision') != os.environ['EXPECTED_SOURCE_SHA']: raise SystemExit('Animatic belongs to another CreatorNetwork source revision')
+          if review.get('visualizeSourceRevision') != 'ee65558511ed1225ea05f765cfb6c6a70b375f1e': raise SystemExit('Animatic Visualize source pin mismatch')
+          if review.get('authoredTestScene') is not True or review.get('liveExperienceCapture') is not False or review.get('encodedVideo') is not False: raise SystemExit('Animatic maturity/capture declarations are invalid')
+          if manifest.get('sequenceSha256') != review.get('sequenceSha256'): raise SystemExit('Manifest sequence digest does not match review record')
+          if 'sequenceSha256' in json.loads(unsigned): raise SystemExit('Unsigned manifest unexpectedly contains the final digest')
+          if sha(manifest_bytes) != review.get('manifestSha256') or sha(unsigned) != review.get('unsignedManifestSha256'): raise SystemExit('Manifest byte digest mismatch')
+          frames = review.get('frames')
+          if not isinstance(frames, list) or not frames: raise SystemExit('Animatic has no frames')
+          if manifest.get('frames') is None or len(manifest['frames']) != len(frames): raise SystemExit('Manifest frame count mismatch')
+          sequence = hashlib.sha256()
+          sequence.update(unsigned)
+          for index, frame in enumerate(frames):
+              if frame.get('frameIndex') != index: raise SystemExit('Frame indices are not contiguous')
+              name = frame.get('file', '')
+              if Path(name).name != name or not name.endswith('.svg'): raise SystemExit('Unsafe or unexpected frame filename')
+              data = (root / name).read_bytes()
+              if len(data) != frame.get('byteLength') or sha(data) != frame.get('sha256'): raise SystemExit(f'Frame {index} byte/hash mismatch')
+              sequence.update(struct.pack('<i', len(data)))
+              sequence.update(data)
+              declared = manifest['frames'][index]
+              for key in ('frameIndex', 'presentationTimestampTicks', 'durationTicks', 'mediaType', 'byteLength', 'sha256'):
+                  if declared.get(key) != frame.get(key): raise SystemExit(f'Manifest/frame metadata mismatch: {key}')
+          if sequence.hexdigest() != review.get('sequenceSha256'): raise SystemExit('Sequence digest mismatch')
+          print(f'Verified {len(frames)} SVG frames and the complete Visualize sequence digest.')
+          PY
+
       - name: Assemble static Pages site
         shell: bash
         run: |
@@ -124,6 +176,18 @@ jobs:
           cp _review-private/sfx-creator-proof.json _site/review/evidence.json
           test ! -e _site/review/hermit-tone-440hz.wav
           echo 'Evidence metadata staged; audio bytes remain in the Actions artifact and are excluded from the Pages site.'
+
+      - name: Project verified animatic into the read-only review room
+        if: github.event_name == 'workflow_run' || (github.event_name == 'workflow_dispatch' && inputs.review_run_id != '')
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p _site/review/animatic
+          cp _animatic-private/review.json _animatic-private/manifest.json _animatic-private/unsigned-manifest.bin _site/review/animatic/
+          find _animatic-private -maxdepth 1 -type f -name 'frame-*.svg' -exec cp {} _site/review/animatic/ \;
+          test -s _site/review/animatic/review.json
+          test ! -e _site/review/animatic/hermit-tone-440hz.wav
+          echo 'Verified SVG frames staged as read-only review media; no encoded video or live capture is present.'
 
       - name: Record exact Pages build provenance
         env:
@@ -207,6 +271,8 @@ jobs:
           test -s _site/assets/portal.js
           test -s _site/assets/creator-network-mark.svg
           test -s _site/assets/favicon.svg
+          test -s _site/review/animatic/index.html
+          test -s _site/review/animatic/animatic.js
           echo "Static Pages entry points and required local assets validated."
 
       - name: Validate every local Pages route and anchor
