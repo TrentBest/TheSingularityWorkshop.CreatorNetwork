@@ -309,6 +309,9 @@ public sealed class VisualizerFrameSequenceToCreatorProjectTests
                 Assert.Equal(expectedAssets[index], actual);
                 Assert.Equal(Hash(expectedAssets[index]), references[index].Sha256);
             }
+
+            // CI can project this exact exporter output into a portable, read-only review package.
+            WriteReviewPackage(artifact, references);
         }
         finally
         {
@@ -351,6 +354,76 @@ public sealed class VisualizerFrameSequenceToCreatorProjectTests
             if (Directory.Exists(directory))
                 Directory.Delete(directory, recursive: true);
         }
+    }
+
+
+    private static void WriteReviewPackage(
+        VisualizerFrameSequenceArtifact artifact,
+        IReadOnlyList<ContentReference> references)
+    {
+        string? outputDirectory = Environment.GetEnvironmentVariable("CREATORNETWORK_VISUALIZE_REVIEW_PATH");
+        if (string.IsNullOrWhiteSpace(outputDirectory))
+            return;
+
+        Directory.CreateDirectory(outputDirectory);
+        File.WriteAllText(Path.Combine(outputDirectory, "manifest.json"), artifact.ManifestJson);
+        File.WriteAllBytes(Path.Combine(outputDirectory, "unsigned-manifest.bin"), artifact.UnsignedManifestBytes);
+
+        var frameRecords = new List<object>();
+        for (int index = 0; index < artifact.Frames.Count; index++)
+        {
+            VisualizerFrameSequenceFrame frame = artifact.Frames[index];
+            string fileName = $"frame-{frame.FrameIndex:D6}.svg";
+            File.WriteAllBytes(Path.Combine(outputDirectory, fileName), frame.Content.ToArray());
+            ContentReference reference = references[index + 1];
+            frameRecords.Add(new
+            {
+                frameIndex = frame.FrameIndex,
+                presentationTimestampTicks = frame.PresentationTimestampTicks,
+                durationTicks = frame.DurationTicks,
+                file = fileName,
+                mediaType = frame.MediaType,
+                byteLength = frame.Content.Length,
+                sha256 = frame.Sha256,
+                contentReference = new { reference.Id, reference.Sha256, reference.LengthBytes, reference.MediaType }
+            });
+        }
+
+        var review = new
+        {
+            schema = "creatornetwork.visualize-animatic-review.v1",
+            creatorNetworkSourceRevision = Environment.GetEnvironmentVariable("CREATORNETWORK_SOURCE_REVISION"),
+            visualizeSourceRevision = Environment.GetEnvironmentVariable("VISUALIZE_SOURCE_REVISION"),
+            projectId = artifact.SequenceId,
+            projectRevision = 1,
+            sequenceId = artifact.SequenceId,
+            representation = artifact.Representation,
+            width = artifact.Width,
+            height = artifact.Height,
+            sourceSceneId = artifact.SourceSceneId,
+            sourceSessionId = artifact.SourceSessionId,
+            sourceRevision = artifact.SourceRevision,
+            rendererRevision = artifact.RendererRevision,
+            backendName = artifact.BackendName,
+            backendApi = artifact.BackendApi,
+            sequenceSha256 = artifact.SequenceSha256,
+            manifestSha256 = Hash(System.Text.Encoding.UTF8.GetBytes(artifact.ManifestJson)),
+            unsignedManifestSha256 = Hash(artifact.UnsignedManifestBytes),
+            manifestContentReference = new
+            {
+                references[0].Id,
+                references[0].Sha256,
+                references[0].LengthBytes,
+                references[0].MediaType
+            },
+            authoredTestScene = true,
+            liveExperienceCapture = false,
+            encodedVideo = false,
+            frames = frameRecords
+        };
+        File.WriteAllText(
+            Path.Combine(outputDirectory, "review.json"),
+            JsonSerializer.Serialize(review, new JsonSerializerOptions { WriteIndented = true }) + Environment.NewLine);
     }
 
     private static string Hash(byte[] bytes) =>
