@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d16">
+<meta name="description" content="A verified, read-only Visualize animatic review room for an immutable CreatorNetwork project revision.">
+<title>Animatic Review Room — CreatorNetwork</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:dark;--bg:#080d16;--panel:#111b27;--line:#2b3d4a;--mint:#83efd0;--muted:#aab9c2;--gold:#efbd82}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% 0,#1a2937 0,transparent 48%),var(--bg);color:#edf4f4;font:16px/1.55 system-ui,sans-serif}.wrap{width:min(1120px,calc(100% - 36px));margin:auto}.top{padding:24px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px}.top a{color:var(--muted)}.brand{color:var(--mint)!important;text-decoration:none;letter-spacing:.14em;font-size:.82rem}main{padding:48px 0 80px}.eyebrow{color:var(--mint);letter-spacing:.18em;font-size:.72rem;font-weight:700}h1{font-size:clamp(2.5rem,7vw,5.5rem);line-height:1.02;margin:12px 0}h1 em{font-family:Georgia,serif;color:var(--mint);font-weight:400}.lead{max-width:780px;color:var(--muted);font-size:1.08rem}.panel{background:linear-gradient(145deg,#142331,#0e1722);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,32px);margin:24px 0}.status{display:inline-flex;padding:6px 11px;border:1px solid var(--gold);border-radius:99px;color:var(--gold);font-size:.72rem;letter-spacing:.12em;font-weight:700}.status.ok{border-color:var(--mint);color:var(--mint)}#message{color:var(--muted)}.stage{min-height:260px;display:grid;place-items:center;background:#080d16;border:1px solid var(--line);border-radius:12px;overflow:hidden}.stage img{display:block;width:100%;height:auto;max-height:62vh;object-fit:contain}.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}.controls button{background:#1a3540;color:#eaf8f4;border:1px solid #47736d;border-radius:8px;padding:10px 16px;font:inherit;cursor:pointer}.controls button:focus-visible{outline:3px solid var(--mint);outline-offset:3px}.controls input{flex:1;min-width:140px;accent-color:var(--mint)}.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.fact{padding:13px;background:#0b131d;border:1px solid var(--line);border-radius:10px;min-width:0}.fact small{display:block;color:var(--muted);font-size:.7rem;letter-spacing:.1em}.fact strong{display:block;overflow-wrap:anywhere}.fine{font-size:.85rem;color:var(--muted)}a{color:var(--mint)}@media(max-width:600px){.top{flex-direction:column}main{padding-top:32px}}
+</style>
+</head>
+<body>
+<header class="top wrap"><a class="brand" href="../../">CREATORNETWORK / THE EXCHANGE</a><a href="../">Revision Listening Room ↗</a></header>
+<main class="wrap">
+<p class="eyebrow">THE VISUALIZE BAY / REVISION-BOUND ANIMATIC</p>
+<h1>First lap.<br><em>Frame by frame.</em></h1>
+<p class="lead">A real Visualize exporter produced this ordered SVG sequence from an authored railway test scene. CreatorNetwork ingested the exact manifest and frame bytes, independently read them back, and committed their references to an immutable project revision. This is a frame-sequence animatic—not a video file, not live Experience capture, and not a claim that the scene was recorded from a running railway.</p>
+<section class="panel">
+<span id="verification" class="status">VERIFYING PACKAGE</span>
+<h2 id="sequence-title">Hermit's First Lap</h2>
+<p id="message" role="status" aria-live="polite">Checking the exact manifests, frame hashes, and sequence digest before displaying any frame…</p>
+<div class="stage"><img id="frame" alt="Verified Visualize animatic frame" hidden><p id="empty">No verified frame is being displayed.</p></div>
+<div class="controls">
+<button id="previous" type="button" disabled>← Previous</button>
+<button id="play" type="button" disabled>Play sequence</button>
+<button id="next" type="button" disabled>Next →</button>
+<input id="scrub" type="range" min="0" max="0" value="0" disabled aria-label="Animatic frame position">
+<strong id="counter">— / —</strong>
+</div>
+<p class="fine" id="frame-note">Frames remain hidden until the complete package verifies.</p>
+</section>
+<section class="panel"><p class="eyebrow">PROVENANCE / EXACT SOURCE</p><div class="facts">
+<div class="fact"><small>PROJECT</small><strong id="project">—</strong></div>
+<div class="fact"><small>REVISION</small><strong id="revision">—</strong></div>
+<div class="fact"><small>CREATORNETWORK COMMIT</small><strong id="creator-source">—</strong></div>
+<div class="fact"><small>VISUALIZE COMMIT</small><strong id="visualize-source">—</strong></div>
+<div class="fact"><small>SEQUENCE DIGEST</small><strong id="digest">—</strong></div>
+<div class="fact"><small>FRAMES / CANVAS</small><strong id="dimensions">—</strong></div>
+</div></section>
+<section class="panel"><p class="eyebrow">HONEST BOUNDARIES</p><h2>Proof, not a movie claim.</h2><p class="fine">The displayed frames are exact SVG files from the source-pinned Visualize exporter test. Every file is checked against its declared byte length and SHA-256; the full ordered sequence is checked against the digest defined by Visualize. SVG is rendered as an image Blob, never inserted as active inline markup. No audio, video encoding, viewport recording, microphone capture, creator approval, rights clearance, or publication authorization is implied.</p><p class="fine"><a href="https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/blob/development/tests/CreatorNetwork.SingularitySFX.Integration.Tests/VisualizerFrameSequenceToCreatorProjectTests.cs">Inspect the integration proof source ↗</a></p></section>
+<a href="../../">← Return to the Creator's Desk</a>
+</main>
+<script type="module" src="./animatic.js"></script>
+</body></html>
