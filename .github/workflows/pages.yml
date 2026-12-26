@@ -109,7 +109,7 @@ jobs:
           github-token: ${{ github.token }}
 
       - name: Download exact Visualize animatic package from successful CI
-        if: github.event_name == 'workflow_run' || (github.event_name == 'workflow_dispatch' && inputs.review_run_id != '')
+        if: github.event_name == 'push' || github.event_name == 'workflow_run' || (github.event_name == 'workflow_dispatch' && inputs.review_run_id != '')
         uses: actions/download-artifact@v4
         with:
           name: creator-network-visualize-review-package
@@ -118,7 +118,7 @@ jobs:
           github-token: ${{ github.token }}
 
       - name: Verify review package against immutable evidence
-        if: github.event_name == 'workflow_run' || (github.event_name == 'workflow_dispatch' && inputs.review_run_id != '')
+        if: github.event_name == 'push' || github.event_name == 'workflow_run' || (github.event_name == 'workflow_dispatch' && inputs.review_run_id != '')
         env:
           EXPECTED_SOURCE_SHA: ${{ github.event.workflow_run.head_sha || inputs.review_source_sha || github.sha }}
         shell: bash
@@ -141,9 +141,9 @@ jobs:
           PY
 
       - name: Verify Visualize animatic package against exact CI revision
-        if: github.event_name == 'workflow_run' || (github.event_name == 'workflow_dispatch' && inputs.review_run_id != '')
+        if: github.event_name == 'push' || github.event_name == 'workflow_run' || (github.event_name == 'workflow_dispatch' && inputs.review_run_id != '')
         env:
-          EXPECTED_SOURCE_SHA: ${{ github.event.workflow_run.head_sha || inputs.review_source_sha }}
+          EXPECTED_SOURCE_SHA: ${{ github.event.workflow_run.head_sha || inputs.review_source_sha || github.sha }}
         shell: bash
         run: |
           set -euo pipefail
@@ -193,7 +193,7 @@ jobs:
           touch _site/.nojekyll
 
       - name: Add non-media review evidence to static projection
-        if: github.event_name == 'workflow_run' || (github.event_name == 'workflow_dispatch' && inputs.review_run_id != '')
+        if: github.event_name == 'push' || github.event_name == 'workflow_run' || (github.event_name == 'workflow_dispatch' && inputs.review_run_id != '')
         shell: bash
         run: |
           set -euo pipefail
@@ -203,7 +203,7 @@ jobs:
           echo 'Evidence metadata staged; audio bytes remain in the Actions artifact and are excluded from the Pages site.'
 
       - name: Project verified animatic into the read-only review room
-        if: github.event_name == 'workflow_run' || (github.event_name == 'workflow_dispatch' && inputs.review_run_id != '')
+        if: github.event_name == 'push' || github.event_name == 'workflow_run' || (github.event_name == 'workflow_dispatch' && inputs.review_run_id != '')
         shell: bash
         run: |
           set -euo pipefail
