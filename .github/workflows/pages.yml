@@ -117,6 +117,15 @@ jobs:
           run-id: ${{ steps.resolve-ci.outputs.run_id || github.event.workflow_run.id || inputs.review_run_id }}
           github-token: ${{ github.token }}
 
+      - name: Download exact Creator Hall scene package from successful CI
+        if: github.event_name == 'push' || github.event_name == 'workflow_run' || (github.event_name == 'workflow_dispatch' && inputs.review_run_id != '')
+        uses: actions/download-artifact@v4
+        with:
+          name: creator-network-creator-hall-scene-package
+          path: _creator-hall-private
+          run-id: ${{ steps.resolve-ci.outputs.run_id || github.event.workflow_run.id || inputs.review_run_id }}
+          github-token: ${{ github.token }}
+
       - name: Verify review package against immutable evidence
         if: github.event_name == 'push' || github.event_name == 'workflow_run' || (github.event_name == 'workflow_dispatch' && inputs.review_run_id != '')
         env:
@@ -183,6 +192,40 @@ jobs:
           print(f'Verified {len(frames)} SVG frames and the complete Visualize sequence digest.')
           PY
 
+      - name: Verify Creator Hall scene and pinned Visualize browser modules
+        if: github.event_name == 'push' || github.event_name == 'workflow_run' || (github.event_name == 'workflow_dispatch' && inputs.review_run_id != '')
+        env:
+          EXPECTED_SOURCE_SHA: ${{ github.event.workflow_run.head_sha || inputs.review_source_sha || github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          root = Path("_creator-hall-private")
+          scene = json.loads((root / "scene.json").read_text(encoding="utf-8"))
+          submission_bytes = (root / "submission.json").read_bytes()
+          submission = json.loads(submission_bytes)
+          manifest = json.loads((root / "vendor" / "manifest.json").read_text(encoding="utf-8"))
+          sha = lambda value: hashlib.sha256(value).hexdigest()
+          if scene.get("schema") != "creatornetwork.creator-hall-scene.v1": raise SystemExit("Unexpected Creator Hall scene schema")
+          if scene.get("creatorNetworkSourceRevision") != os.environ["EXPECTED_SOURCE_SHA"]: raise SystemExit("Creator Hall scene belongs to another CreatorNetwork source revision")
+          if scene.get("visualizeSourceRevision") != "ee65558511ed1225ea05f765cfb6c6a70b375f1e": raise SystemExit("Creator Hall Visualize source pin mismatch")
+          if scene.get("authoredSceneFixture") is not True or scene.get("liveExperienceCapture") is not False or scene.get("liveRendererObserverLoop") is not False: raise SystemExit("Creator Hall maturity declarations are invalid")
+          if submission.get("schema") != "visualize.browser-submission.v1": raise SystemExit("Unexpected Visualize browser submission schema")
+          if sha(submission_bytes) != scene.get("submissionSha256"): raise SystemExit("Creator Hall scene submission digest mismatch")
+          expected = {"browser-runtime.mjs", "browser-frame-host.mjs", "browser-observer.mjs", "browser-submission.mjs", "browser-webgpu-backend.mjs"}
+          if manifest.get("schema") != "creatornetwork.creator-hall-visualize-vendor.v1" or manifest.get("visualizeSourceRevision") != scene.get("visualizeSourceRevision"): raise SystemExit("Visualize vendor manifest provenance mismatch")
+          modules = manifest.get("modules")
+          if not isinstance(modules, list) or {item.get("file") for item in modules} != expected or len(modules) != len(expected): raise SystemExit("Visualize vendor module set is incomplete or duplicated")
+          for item in modules:
+              name = item.get("file", "")
+              if Path(name).name != name or name not in expected: raise SystemExit("Unsafe or unexpected Visualize module filename")
+              data = (root / "vendor" / name).read_bytes()
+              if sha(data) != item.get("sha256"): raise SystemExit(f"Visualize module digest mismatch: {name}")
+          print(f"Verified Creator Hall scene revision {scene['sceneRevision']}, {scene['commandCount']} commands, and {len(modules)} pinned Visualize modules.")
+          PY
+
       - name: Assemble static Pages site
         shell: bash
         run: |
@@ -191,6 +234,19 @@ jobs:
           mkdir -p _site
           cp -R site/. _site/
           touch _site/.nojekyll
+
+      - name: Project verified Creator Hall scene and Visualize runtime
+        if: github.event_name == 'push' || github.event_name == 'workflow_run' || (github.event_name == 'workflow_dispatch' && inputs.review_run_id != '')
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p _site/creator-hall/vendor/visualize
+          cp _creator-hall-private/scene.json _creator-hall-private/submission.json _site/creator-hall/
+          cp _creator-hall-private/vendor/*.mjs _creator-hall-private/vendor/manifest.json _site/creator-hall/vendor/visualize/
+          test -s _site/creator-hall/scene.json
+          test -s _site/creator-hall/submission.json
+          test -s _site/creator-hall/vendor/visualize/browser-runtime.mjs
+          echo 'Pinned Visualize scene package projected into the first-person Creator Hall.'
 
       - name: Add non-media review evidence to static projection
         if: github.event_name == 'push' || github.event_name == 'workflow_run' || (github.event_name == 'workflow_dispatch' && inputs.review_run_id != '')
@@ -298,6 +354,12 @@ jobs:
           test -s _site/assets/favicon.svg
           test -s _site/review/animatic/index.html
           test -s _site/review/animatic/animatic.js
+          test -s _site/creator-hall/index.html
+          test -s _site/creator-hall/creator-hall.js
+          test -s _site/creator-hall/creator-hall.css
+          test -s _site/creator-hall/scene.json
+          test -s _site/creator-hall/submission.json
+          test -s _site/creator-hall/vendor/visualize/manifest.json
           echo "Static Pages entry points and required local assets validated."
 
       - name: Validate every local Pages route and anchor
