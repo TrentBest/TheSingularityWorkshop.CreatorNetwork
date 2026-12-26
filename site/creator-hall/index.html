@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#07101b">
+  <meta name="description" content="Enter the Creator Hall in first person. Explore five working creative destinations inside a Visualize WebGPU scene.">
+  <title>Creator Hall — Singularity City</title>
+  <link rel="stylesheet" href="creator-hall.css">
+</head>
+<body>
+  <main class="hall-shell">
+    <canvas id="world" aria-label="First-person 3D view of the Creator Hall and its arrival plaza"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+    <header class="topbar">
+      <a class="brand" href="../" aria-label="CreatorNetwork home"><span class="brand-mark">✳</span><span>THE SINGULARITY WORKSHOP<small>CREATOR HALL / SINGULARITY CITY</small></span></a>
+      <div class="live-state"><i></i><span id="runtime-state">LOADING SCENE</span></div>
+      <a class="exit" href="../">EXIT TO EXCHANGE ↗</a>
+    </header>
+
+    <section class="arrival-card" id="arrival-card" aria-labelledby="arrival-title">
+      <p class="eyebrow">YOU HAVE ARRIVED · SINGULARITY CITY</p>
+      <h1 id="arrival-title">The Creator Hall.</h1>
+      <p>A place for artists, musicians, performers, filmmakers, makers, engineers, and builders. Walk inside. Find a studio. Start with an idea.</p>
+      <div class="arrival-actions">
+        <button id="begin" class="primary" type="button">ENTER THE HALL <span>↗</span></button>
+        <span>WASD / ARROWS TO MOVE · CLICK SCENE TO LOOK</span>
+      </div>
+    </section>
+
+    <aside class="studio-rail" aria-label="Creative studios">
+      <div class="rail-head"><span>DESTINATIONS</span><small>SELECT / 1—5</small></div>
+      <button class="studio-choice" data-studio="art" type="button"><b>01</b><span><strong>Visual Arts & Design</strong><small>Paint · draw · design · compose</small></span><i>↗</i></button>
+      <button class="studio-choice" data-studio="music" type="button"><b>02</b><span><strong>Music & Performance</strong><small>Sound · voice · stage · motion</small></span><i>↗</i></button>
+      <button class="studio-choice" data-studio="film" type="button"><b>03</b><span><strong>Film & Storytelling</strong><small>Capture · edit · narrate · publish</small></span><i>↗</i></button>
+      <button class="studio-choice" data-studio="craft" type="button"><b>04</b><span><strong>Crafts & Making</strong><small>Build · engineer · model · repair</small></span><i>↗</i></button>
+      <button class="studio-choice" data-studio="games" type="button"><b>05</b><span><strong>Games & Experiences</strong><small>Simulate · play · explore · share</small></span><i>↗</i></button>
+    </aside>
+
+    <section class="focus-card" aria-live="polite">
+      <div class="focus-top"><span id="focus-number">ARRIVAL / 00</span><span class="focus-dot"></span></div>
+      <h2 id="focus-title">Look around.</h2>
+      <p id="focus-copy">The building ahead is your creative home. Cross the plaza and enter through the illuminated threshold.</p>
+      <div class="focus-meta"><span>SCENE <b id="scene-id">—</b></span><span>ENTITIES <b id="entity-count">—</b></span></div>
+    </section>
+
+    <div class="crosshair" aria-hidden="true"><span></span><i></i></div>
+    <div class="control-hint"><b>W A S D</b> MOVE <span>·</span> <b>MOUSE</b> LOOK <span>·</span> <b>E</b> ENTER NEARBY STUDIO <span>·</span> <b>SHIFT</b> RUN</div>
+    <div class="touch-pad" aria-label="Touch movement controls">
+      <button data-move="forward" aria-label="Move forward">▲</button>
+      <div><button data-move="left" aria-label="Move left">◀</button><button data-move="back" aria-label="Move backward">▼</button><button data-move="right" aria-label="Move right">▶</button></div>
+    </div>
+    <button id="mobile-look" class="mobile-look" type="button">DRAG TO LOOK</button>
+
+    <div class="provenance">
+      <span>VISUALIZE WEBGPU / BROWSER V1</span>
+      <span id="scene-revision">SOURCE REVISION —</span>
+      <span class="bounded">CAMERA LIVE · RENDERER SELECTION FIXED</span>
+    </div>
+    <div id="notice" class="notice" role="status" aria-live="polite">Preparing the Visualize scene…</div>
+    <div id="fallback" class="fallback" hidden>
+      <h2>WebGPU is not available in this browser.</h2>
+      <p>This room uses the Workshop Visualize WebGPU backend, not a substitute 3D library. Try a current WebGPU-capable browser on a supported device. The source and scene provenance remain available below.</p>
+      <a href="scene.json">Scene evidence</a> · <a href="submission.json">Browser submission</a>
+    </div>
+  </main>
+  <script type="module" src="creator-hall.js"></script>
+</body>
+</html>
