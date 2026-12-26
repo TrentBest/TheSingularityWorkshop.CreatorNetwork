@@ -156,6 +156,7 @@ jobs:
           CREATORNETWORK_SOURCE_REVISION: ${{ github.sha }}
           VISUALIZE_SOURCE_REVISION: ee65558511ed1225ea05f765cfb6c6a70b375f1e
           CREATORNETWORK_VISUALIZE_REVIEW_PATH: ${{ runner.temp }}/creatornetwork-visualize-review
+          CREATORNETWORK_CREATOR_HALL_PATH: ${{ runner.temp }}/creatornetwork-creator-hall
           SINGULARITY_SFX_EVIDENCE_PATH: ${{ runner.temp }}/creatornetwork-sfx-review/sfx-creator-proof.json
           SINGULARITY_SFX_WAV_PATH: ${{ runner.temp }}/creatornetwork-sfx-review/hermit-tone-440hz.wav
         run: dotnet test tests/CreatorNetwork.SingularitySFX.Integration.Tests/CreatorNetwork.SingularitySFX.Integration.Tests.csproj --configuration Release -p:EnableSourceControlManagerQueries=false -p:PublishRepositoryUrl=false -p:GeneratePackageOnBuild=false -p:WorkshopUseRepositorySources=true --logger "trx;LogFileName=sfx-creator-project-integration.trx"
@@ -174,6 +175,63 @@ jobs:
         with:
           name: creator-network-visualize-review-package
           path: ${{ runner.temp }}/creatornetwork-visualize-review/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Validate and package the Creator Hall Visualize scene
+        if: success()
+        env:
+          HALL_PATH: ${{ runner.temp }}/creatornetwork-creator-hall
+          SOURCE_SHA: ${{ github.sha }}
+          VISUALIZE_PIN: ee65558511ed1225ea05f765cfb6c6a70b375f1e
+        shell: bash
+        run: |
+          set -euo pipefail
+          vendor="$HALL_PATH/vendor"
+          mkdir -p "$vendor"
+          source="dependencies/TheSingularityWorkshop.Visualize/samples/ArrayFirstWorkload/WebGpuRunner"
+          for module in browser-runtime.mjs browser-frame-host.mjs browser-observer.mjs browser-submission.mjs browser-webgpu-backend.mjs; do
+            cp "$source/$module" "$vendor/$module"
+          done
+          python - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          root = Path(os.environ["HALL_PATH"])
+          scene_path = root / "scene.json"
+          submission_path = root / "submission.json"
+          scene = json.loads(scene_path.read_text(encoding="utf-8"))
+          submission_bytes = submission_path.read_bytes()
+          submission = json.loads(submission_bytes)
+          sha = lambda value: hashlib.sha256(value).hexdigest()
+          if scene.get("schema") != "creatornetwork.creator-hall-scene.v1": raise SystemExit("Unexpected Creator Hall scene schema")
+          if scene.get("creatorNetworkSourceRevision") != os.environ["SOURCE_SHA"]: raise SystemExit("Creator Hall scene belongs to another CreatorNetwork revision")
+          if scene.get("visualizeSourceRevision") != os.environ["VISUALIZE_PIN"]: raise SystemExit("Creator Hall Visualize source pin mismatch")
+          if scene.get("authoredSceneFixture") is not True or scene.get("liveExperienceCapture") is not False or scene.get("liveRendererObserverLoop") is not False: raise SystemExit("Creator Hall maturity declarations are invalid")
+          if submission.get("schema") != "visualize.browser-submission.v1": raise SystemExit("Unexpected Visualize browser submission schema")
+          if sha(submission_bytes) != scene.get("submissionSha256"): raise SystemExit("Creator Hall browser submission digest mismatch")
+          modules = []
+          for name in ("browser-runtime.mjs", "browser-frame-host.mjs", "browser-observer.mjs", "browser-submission.mjs", "browser-webgpu-backend.mjs"):
+              data = (root / "vendor" / name).read_bytes()
+              modules.append({"file": name, "sha256": sha(data), "sourcePath": "samples/ArrayFirstWorkload/WebGpuRunner/" + name})
+          manifest = {
+              "schema": "creatornetwork.creator-hall-visualize-vendor.v1",
+              "visualizeSourceRevision": os.environ["VISUALIZE_PIN"],
+              "modules": modules
+          }
+          (root / "vendor" / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+          print(f"Validated {scene['commandCount']} scene commands and pinned {len(modules)} Visualize browser modules.")
+          PY
+
+      - name: Test pinned Visualize browser runtime contracts
+        if: success()
+        run: node --test dependencies/TheSingularityWorkshop.Visualize/samples/ArrayFirstWorkload/WebGpuRunner/browser-*.test.mjs
+
+      - name: Upload Creator Hall browser scene package
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: creator-network-creator-hall-scene-package
+          path: ${{ runner.temp }}/creatornetwork-creator-hall/
           if-no-files-found: error
           retention-days: 30
       - name: Run museum representation consumer sample
