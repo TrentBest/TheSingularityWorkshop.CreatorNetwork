@@ -74,9 +74,9 @@ public sealed class CreatorHallBrowserSubmissionTests
         Box("wall", 0, 7.2f, -11, 27, 0.8f, 28, "hall roof");
         Box("wall", -13.1f, 3.6f, -11, 0.8f, 7.2f, 28, "left outer wall");
         Box("wall", 13.1f, 3.6f, -11, 0.8f, 7.2f, 28, "right outer wall");
-        Box("wall", -7.2f, 3.6f, -25.2f, 12.6f, 7.2f, 0.8f, "rear wall left");
-        Box("wall", 7.2f, 3.6f, -25.2f, 12.6f, 7.2f, 0.8f, "rear wall right");
-        Box("wall", 0, 6.65f, -25.2f, 2.4f, 1.9f, 0.8f, "rear entry lintel");
+        Box("wall", -8.1f, 3.6f, -25.2f, 10.8f, 7.2f, 0.8f, "rear wall left");
+        Box("wall", 8.1f, 3.6f, -25.2f, 10.8f, 7.2f, 0.8f, "rear wall right");
+        Box("wall", 0, 6.65f, -25.2f, 5.4f, 1.9f, 0.8f, "rear entry lintel");
         Box("trim", 0, 7.65f, 0, 28, 0.55f, 1.3f, "front crown");
         Box("trim", -12.3f, 3.6f, 0, 1.3f, 7.2f, 1.3f, "front left pier");
         Box("trim", 12.3f, 3.6f, 0, 1.3f, 7.2f, 1.3f, "front right pier");
