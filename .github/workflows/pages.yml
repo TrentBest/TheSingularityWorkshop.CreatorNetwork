@@ -51,6 +51,13 @@ jobs:
             exit 1
           fi
 
+      - name: Require exact CI review evidence for manual publication
+        if: github.event_name == 'workflow_dispatch' && inputs.deploy == true && inputs.review_run_id == ''
+        shell: bash
+        run: |
+          echo "::error::Manual publication requires review_run_id and review_source_sha for the exact successful development CI run."
+          exit 1
+
       - name: Validate manually selected CI review run
         if: github.event_name == 'workflow_dispatch' && inputs.review_run_id != ''
         env:
@@ -243,8 +250,6 @@ jobs:
           mkdir -p _site/creator-hall/vendor/visualize
           cp _creator-hall-private/scene.json _creator-hall-private/submission.json _site/creator-hall/
           cp _creator-hall-private/vendor/*.mjs _creator-hall-private/vendor/manifest.json _site/creator-hall/vendor/visualize/
-          test -s _site/creator-hall/scene.json
-          test -s _site/creator-hall/submission.json
           test -s _site/creator-hall/vendor/visualize/browser-runtime.mjs
           echo 'Pinned Visualize scene package projected into the first-person Creator Hall.'
 
@@ -359,8 +364,15 @@ jobs:
           test -s _site/creator-hall/creator-hall.css
           test -s _site/creator-hall/scene.json
           test -s _site/creator-hall/submission.json
-          test -s _site/creator-hall/vendor/visualize/manifest.json
           echo "Static Pages entry points and required local assets validated."
+
+      - name: Validate projected Creator Hall scene package
+        if: github.event_name == 'push' || github.event_name == 'workflow_run' || (github.event_name == 'workflow_dispatch' && inputs.review_run_id != '')
+        run: |
+          set -euo pipefail
+          test -s _site/creator-hall/scene.json
+          test -s _site/creator-hall/submission.json
+          test -s _site/creator-hall/vendor/visualize/manifest.json
 
       - name: Validate every local Pages route and anchor
         run: python tools/validate-pages-links.py _site
