@@ -13,10 +13,10 @@ const sceneId = document.getElementById("scene-id");
 const entityCount = document.getElementById("entity-count");
 const sceneRevision = document.getElementById("scene-revision");
 const studios = {
-  art: { number:"01 / 05", title:"Visual Arts & Design", copy:"A studio for painting, illustration, graphic design, visual composition, and image-making. Bring a sketch, a reference, or an unfinished idea.", position:[-18,1.7,-7], yaw:Math.PI/2 },
-  music: { number:"02 / 05", title:"Music & Performance", copy:"Make sound, write music, rehearse, sing, perform, capture motion, and build a stage around the work.", position:[-18,1.7,-17], yaw:Math.PI/2 },
-  film: { number:"03 / 05", title:"Film & Storytelling", copy:"Plan a story, capture moving images, arrange shots, edit a sequence, add sound, and prepare a creator-reviewed publication.", position:[18,1.7,-7], yaw:-Math.PI/2 },
-  craft: { number:"04 / 05", title:"Crafts, Trades & Making", copy:"A place for hands-on craft, engineering, model railways, workshop skills, design-for-making, and practical experimentation.", position:[18,1.7,-17], yaw:-Math.PI/2 },
+  art: { number:"01 / 05", title:"Visual Arts & Design", copy:"A studio for painting, illustration, graphic design, visual composition, and image-making. Bring a sketch, a reference, or an unfinished idea.", position:[-15.5,1.7,-7], yaw:Math.PI/2 },
+  music: { number:"02 / 05", title:"Music & Performance", copy:"Make sound, write music, rehearse, sing, perform, capture motion, and build a stage around the work.", position:[-15.5,1.7,-17], yaw:Math.PI/2 },
+  film: { number:"03 / 05", title:"Film & Storytelling", copy:"Plan a story, capture moving images, arrange shots, edit a sequence, add sound, and prepare a creator-reviewed publication.", position:[15.5,1.7,-7], yaw:-Math.PI/2 },
+  craft: { number:"04 / 05", title:"Crafts, Trades & Making", copy:"A place for hands-on craft, engineering, model railways, workshop skills, design-for-making, and practical experimentation.", position:[15.5,1.7,-17], yaw:-Math.PI/2 },
   games: { number:"05 / 05", title:"Games & Experiences", copy:"Build interactive worlds, simulations, games, and digital experiences that people can enter, explore, and share.", position:[0,1.7,-30], yaw:0 }
 };
 const keys = new Set();
@@ -204,15 +204,15 @@ async function boot(){
     const [sceneResponse,submissionResponse]=await Promise.all([fetch("./scene.json"),fetch("./submission.json")]);
     if(!sceneResponse.ok||!submissionResponse.ok) throw new Error("Creator Hall scene package is missing from this Pages build.");
     const scene=await sceneResponse.json();
-    baseSubmission=await submissionResponse.json();
+    const submissionBytes=await submissionResponse.arrayBuffer();
+    baseSubmission=JSON.parse(new TextDecoder().decode(submissionBytes));
     if(scene.schema!=="creatornetwork.creator-hall-scene.v1"||baseSubmission.schema!=="visualize.browser-submission.v1") throw new Error("Creator Hall scene package schema mismatch.");
-    const actual=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(JSON.stringify(baseSubmission)));
+    const actual=await crypto.subtle.digest("SHA-256",submissionBytes);
     const actualHex=[...new Uint8Array(actual)].map(value=>value.toString(16).padStart(2,"0")).join("");
     if(actualHex!==scene.submissionSha256) throw new Error("Scene submission digest mismatch.");
     sceneId.textContent=scene.sceneId;
     entityCount.textContent=String(scene.entityCount);
     sceneRevision.textContent="SCENE REV "+scene.sceneRevision+" · "+scene.visualizeSourceRevision.slice(0,8);
-    const moduleUrl=new URL("./vendor/visualize/browser-runtime.mjs",import.meta.url);
     runtime=createVisualizerBrowserRuntime({canvas,onStateChange:state=>{
       stateLabel.textContent=state.state.toUpperCase();
       document.querySelector(".live-state").classList.toggle("ready",state.state==="ready");
