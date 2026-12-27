@@ -80,13 +80,18 @@ public sealed class CreatorHallBrowserSubmissionTests
         Box("trim", 0, 7.65f, 0, 28, 0.55f, 1.3f, "front crown");
         Box("trim", -12.3f, 3.6f, 0, 1.3f, 7.2f, 1.3f, "front left pier");
         Box("trim", 12.3f, 3.6f, 0, 1.3f, 7.2f, 1.3f, "front right pier");
-        Box("wall", -7.1f, 3.5f, 0, 10.2f, 7f, 0.8f, "front left facade");
-        Box("wall", 7.1f, 3.5f, 0, 10.2f, 7f, 0.8f, "front right facade");
+        Box("wall", -11.1f, 3.5f, 0, 2.2f, 7f, 0.8f, "west facade pier");
+        Box("wall", -3.1f, 3.5f, 0, 2.2f, 7f, 0.8f, "west inner facade pier");
+        Box("wall", -7.1f, 6.4f, 0, 5.8f, 1.2f, 0.8f, "west facade crown");
+        Box("wall", -7.1f, 0.5f, 0, 5.8f, 1f, 0.8f, "west facade sill");
+        Box("wall", 11.1f, 3.5f, 0, 2.2f, 7f, 0.8f, "east facade pier");
+        Box("wall", 3.1f, 3.5f, 0, 2.2f, 7f, 0.8f, "east inner facade pier");
+        Box("wall", 7.1f, 6.4f, 0, 5.8f, 1.2f, 0.8f, "east facade crown");
+        Box("wall", 7.1f, 0.5f, 0, 5.8f, 1f, 0.8f, "east facade sill");
         Box("trim", 0, 6.65f, 0, 4.2f, 1.7f, 0.9f, "entry lintel");
-        Box("glass", -7.2f, 4.1f, 0.48f, 5.6f, 4.4f, 0.12f, "west display glazing");
-        Box("glass", 7.2f, 4.1f, 0.48f, 5.6f, 4.4f, 0.12f, "east display glazing");
+        Box("glass", -7.1f, 3.4f, 0.48f, 5.6f, 4.6f, 0.12f, "west display glazing");
+        Box("glass", 7.1f, 3.4f, 0.48f, 5.6f, 4.6f, 0.12f, "east display glazing");
         Box("cyan", 0, 5.7f, 0.62f, 6.4f, 0.22f, 0.16f, "Creator Hall light band");
-        Box("dark", 0, 3.1f, 0.55f, 3.5f, 5.8f, 0.14f, "entry shadow");
         Box("cyan", -2.1f, 3.4f, 0.62f, 0.12f, 6.8f, 0.2f, "entry left light");
         Box("cyan", 2.1f, 3.4f, 0.62f, 0.12f, 6.8f, 0.2f, "entry right light");
 
