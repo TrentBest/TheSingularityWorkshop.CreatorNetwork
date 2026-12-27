@@ -102,9 +102,9 @@ public sealed class CreatorHallBrowserSubmissionTests
         // Two side wings, each with two real openings in the side wall.
         foreach (float x in new[] { -13.1f, 13.1f })
         {
-            Box("wall", x, 3.6f, -2.5f, 0.8f, 7.2f, 5f, "side wall front segment");
+            Box("wall", x, 3.6f, -2.7f, 0.8f, 7.2f, 5.4f, "side wall front segment");
             Box("wall", x, 3.6f, -12f, 0.8f, 7.2f, 6.8f, "side wall middle segment");
-            Box("wall", x, 3.6f, -21.8f, 0.8f, 7.2f, 8.4f, "side wall rear segment");
+            Box("wall", x, 3.6f, -21.8f, 0.8f, 7.2f, 6.4f, "side wall rear segment");
         }
         // Studio thresholds are open: frames sit at the wall plane, not over a blocked wall.
         Portal(-12.7f, -7f, "cyan", side: true);
