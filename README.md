@@ -19,7 +19,7 @@ This repository follows the two-branch Sith policy:
 
 Keep routine changes on `development`. Promotion to `master`, package publication, and external releases are separate governed actions. Site deployment, where configured, follows this repository's explicit workflow and does not change the roles of the two branches.
 
-**Pages pipeline:** pushes and pull requests build the static showcase, stamp exact-source provenance, and validate required assets plus every local HTML route/anchor. Public deployment remains a separate owner-authorized `workflow_dispatch` on `development` with `deploy: true`; a passing artifact is not a deployment. See [Pages build and publication](docs/PAGES_DEPLOYMENT.md).
+**Pages pipeline:** every push to `development` builds the static showcase, stamps exact-source provenance, validates required assets plus every local HTML route/anchor, and deploys the validated artifact through the reusable CiAi Pages workflow. Pull requests validate the build but do not publish. Manual dispatch remains available for an explicitly selected review projection with `deploy: true`. A successful workflow is not, by itself, proof that the public route is serving the expected revision; verify live build provenance before claiming publication. See [Pages build and publication](docs/PAGES_DEPLOYMENT.md).
 
 **Creators should own their identity, publications, and audience relationships. Viewers should choose how they discover and experience them. Hosting and discovery providers should be replaceable.**
 
