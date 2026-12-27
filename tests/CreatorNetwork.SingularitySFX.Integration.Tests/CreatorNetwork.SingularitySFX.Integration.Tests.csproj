@@ -24,5 +24,6 @@
     <ProjectReference Include="../../src/CreatorNetwork.Node/CreatorNetwork.Node.csproj" />
     <ProjectReference Include="$(SingularitySfxProjectPath)" />
     <ProjectReference Include="$(VisualizeProjectPath)" />
+    <ProjectReference Include="../../dependencies/TheSingularityWorkshop.Visualize/src/GPU/TheSingularityWorkshop.Visualize.GPU.csproj" />
   </ItemGroup>
 </Project>
