@@ -6,7 +6,7 @@ The Pages site is a public-facing, evidence-labeled introduction to CreatorNetwo
 
 ## Build and validation
 
-The `.github/workflows/pages.yml` workflow runs on pushes and pull requests targeting `development`. It assembles `site/` into `_site/`, adds a `build.json` record containing the exact source ref, commit SHA, workflow, run ID, and run URL, and validates required entry points and local assets.
+The `.github/workflows/pages.yml` workflow runs on pushes to `development` and pull requests targeting `development`. It assembles `site/` into `_site/`, adds a `build.json` record containing the exact source ref, commit SHA, workflow, run ID, and run URL, and validates required entry points and local assets.
 
 The build also runs:
 
@@ -20,14 +20,15 @@ A successful build uploads a validated Pages artifact. **Artifact validation is 
 
 ## Publication gate
 
-The deploy job is intentionally separate from the build. It runs only when all of these conditions are true:
+The deploy job is separate from the build and is gated by successful validation:
 
-1. The event is `workflow_dispatch`.
-2. The selected ref is `development`.
-3. The `deploy` input is explicitly `true`.
-4. The build job succeeds and the reusable CiAi deployment workflow accepts the artifact.
+1. A push to the repository's own `development` branch may deploy after the Pages build succeeds.
+2. A successful `CreatorNetwork CI` run for the exact same development SHA is required before the Pages build can project private review packages and publish.
+3. The reusable CiAi deployment workflow receives the validated artifact and performs the Pages deployment.
+4. Pull requests build and validate but do not deploy.
+5. Manual dispatch can publish an explicitly selected review projection only from `development` with `deploy: true`.
 
-Do not remove this gate or turn ordinary pushes into public deployment. A deployment must be explicitly authorized by the repository owner. After an authorized run, verify the live route independently and compare its published build provenance with the expected source SHA before describing it as deployed.
+This is the repository owner's standing development-publishing policy: validated development pushes are intended to become the live proof site. The exact-head CI and Pages artifact checks remain mandatory; do not bypass them. A successful workflow is not, by itself, proof that the public route is serving the expected revision. After deployment, verify the live route independently and compare its published `build.json` source SHA with the expected commit before describing it as deployed.
 
 ## StoryBuilder relationship
 
