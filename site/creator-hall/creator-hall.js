@@ -68,7 +68,7 @@ function inWorld(p) {
   const [x,,z]=p, ax=Math.abs(x);
   if (z>=.5 && z<=40 && ax<=22) return true;
   if (z>=-.5 && z<=.5) return ax<=1.75;
-  if (z>=-24.5 && z<=-.5 && ax<=12.4) return true;
+  if (z>=-24.5 && z<=-.5 && ax<=12.4 && (z < -1.1 || ax<=1.75)) return true;
   const sideDoor = (z>=-8.8&&z<=-5.2)||(z>=-18.8&&z<=-15.2);
   const sideWing = (z>=-11.5&&z<=-2.5)||(z>=-21.5&&z<=-12.5);
   if (sideDoor && ax>12.4 && ax<=13.5) return true;
