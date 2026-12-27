@@ -70,8 +70,11 @@ function inWorld(p) {
   if (z>=-.5 && z<=.5) return ax<=1.75;
   if (z>=-24.5 && z<=-.5 && ax<=12.4) return true;
   const sideDoor = (z>=-8.8&&z<=-5.2)||(z>=-18.8&&z<=-15.2);
-  if (sideDoor && ax>12.4 && ax<=25) return true;
-  if (z< -24.5 && z>=-36.5 && ax<=8) return true;
+  const sideWing = (z>=-11.5&&z<=-2.5)||(z>=-21.5&&z<=-12.5);
+  if (sideDoor && ax>12.4 && ax<=13.5) return true;
+  if (sideWing && ax>13.5 && ax<=25) return true;
+  if (z< -24.5 && z>=-26 && ax<=2.7) return true;
+  if (z< -26 && z>=-36.5 && ax<=8) return true;
   return false;
 }
 function move(dt) {
