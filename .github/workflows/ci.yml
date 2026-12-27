@@ -225,6 +225,9 @@ jobs:
       - name: Test pinned Visualize browser runtime contracts
         if: success()
         run: node --test dependencies/TheSingularityWorkshop.Visualize/samples/ArrayFirstWorkload/WebGpuRunner/browser-*.test.mjs
+      - name: Test Creator Hall browser controls and telemetry
+        if: success()
+        run: node --test tests/creator-hall-runtime.test.mjs
 
       - name: Upload Creator Hall browser scene package
         if: success()
