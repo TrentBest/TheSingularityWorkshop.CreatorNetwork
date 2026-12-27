@@ -11,6 +11,9 @@ const focusCopy = document.getElementById("focus-copy");
 const focusNumber = document.getElementById("focus-number");
 const sceneId = document.getElementById("scene-id");
 const entityCount = document.getElementById("entity-count");
+const frameCount = document.getElementById("frame-count");
+const submitMs = document.getElementById("submit-ms");
+const cameraPosition = document.getElementById("camera-position");
 const sceneRevision = document.getElementById("scene-revision");
 const studios = {
   art: { number:"01 / 05", title:"Visual Arts & Design", copy:"A studio for painting, illustration, graphic design, visual composition, and image-making. Bring a sketch, a reference, or an unfinished idea.", position:[-15.5,1.7,-7], yaw:Math.PI/2 },
@@ -31,6 +34,7 @@ let dirty = true;
 let busy = false;
 let entered = false;
 let lastFrameAt = 0;
+let successfulFrames = 0;
 let lookPointer = null;
 let lastTouch = null;
 
@@ -137,8 +141,14 @@ async function renderObserver() {
   try {
     runtime.setObserverSample({...observer,observerPosition:[...position],viewMatrix:view,projectionMatrix:projection});
     const envelope={...baseSubmission,observer,view:{observerPosition:[...position],viewMatrix:view,projectionMatrix:projection}};
+    const submitStartedAt=performance.now();
     await runtime.submit(envelope);
-    notice.textContent="Camera frame updated · fixed authored scene selection · Renderer observer refresh not connected.";
+    const elapsed=Math.max(0,performance.now()-submitStartedAt);
+    successfulFrames++;
+    frameCount.textContent=String(successfulFrames);
+    submitMs.textContent=elapsed.toFixed(1)+" ms";
+    cameraPosition.textContent=position.map(value=>value.toFixed(1)).join(", ");
+    notice.textContent="Browser frame submitted · fixed authored scene selection · Renderer observer refresh not connected.";
   } catch(error) {
     notice.textContent="Frame submission failed: "+error.message;
   } finally {
@@ -164,7 +174,7 @@ document.querySelectorAll(".studio-choice").forEach(button=>button.addEventListe
 window.addEventListener("keydown",event=>{
   const key=event.key.toLowerCase();
   if (["w","a","s","d","arrowup","arrowdown","arrowleft","arrowright","shift"].includes(key)) { keys.add(key); event.preventDefault(); }
-  if (["1","2","3","4","5"].includes(key)) setStudio(Object.keys(studios)[Number(key)-1]);
+  if (["1","2","3","4","5"].includes(key)) { enterHall(); setStudio(Object.keys(studios)[Number(key)-1]); }
   if (key==="e") nearbyStudio();
   if (key==="escape" && document.pointerLockElement) document.exitPointerLock();
 });
@@ -178,7 +188,7 @@ document.addEventListener("pointerlockchange",()=>{
 });
 document.addEventListener("mousemove",event=>{
   if (document.pointerLockElement!==canvas) return;
-  yaw-=event.movementX*.0022;
+  yaw+=event.movementX*.0022;
   pitch=clamp(pitch-event.movementY*.0018,-1.15,1.15);
   markDirty();
 });
@@ -196,7 +206,7 @@ document.getElementById("mobile-look").addEventListener("pointerdown",event=>{
 document.getElementById("mobile-look").addEventListener("pointermove",event=>{
   if(event.pointerId!==lookPointer||!lastTouch)return;
   const dx=event.clientX-lastTouch[0],dy=event.clientY-lastTouch[1];
-  lastTouch=[event.clientX,event.clientY];yaw-=dx*.008;pitch=clamp(pitch-dy*.006,-1.15,1.15);markDirty();
+  lastTouch=[event.clientX,event.clientY];yaw+=dx*.008;pitch=clamp(pitch-dy*.006,-1.15,1.15);markDirty();
 });
 document.getElementById("mobile-look").addEventListener("pointerup",()=>{lookPointer=null;lastTouch=null;});
 document.getElementById("mobile-look").addEventListener("pointercancel",()=>{lookPointer=null;lastTouch=null;});
