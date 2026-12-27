@@ -2,7 +2,6 @@ using System.Numerics;
 using System.Security.Cryptography;
 using System.Text.Json;
 using TheSingularityWorkshop.Visualize;
-using TheSingularityWorkshop.Visualize.GPU;
 using Xunit;
 
 namespace CreatorNetwork.SingularitySFX.Integration.Tests;
