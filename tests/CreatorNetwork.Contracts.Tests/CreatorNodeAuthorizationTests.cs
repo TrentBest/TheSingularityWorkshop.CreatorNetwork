@@ -148,6 +148,114 @@ public sealed class CreatorNodeAuthorizationTests
     }
 
     [Fact]
+    public async Task PlacementDelivery_FailsClosedWhenAuthorityIsNotConfigured()
+    {
+        string directory = Path.Combine(Path.GetTempPath(), "creator-network-node-tests", Guid.NewGuid().ToString("N"));
+        try
+        {
+            using var factory = new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
+            {
+                builder.UseSetting("CREATORNETWORK_DATA", directory);
+                builder.ConfigureTestServices(services =>
+                {
+                    services.RemoveAll<ICreatorNetworkAccessPolicy>();
+                    services.AddSingleton<ICreatorNetworkAccessPolicy, AllowAllAccessPolicy>();
+                    services.RemoveAll<IMediaPlacementAuthority>();
+                });
+            });
+            using HttpClient client = factory.CreateClient();
+            var request = CreatePlacementRequest("asset:placement");
+            using HttpResponseMessage response = await client.PostAsJsonAsync(
+                "/v1/placements/assets/asset%3Aplacement", request);
+            Assert.Equal(HttpStatusCode.ServiceUnavailable, response.StatusCode);
+            Assert.Contains("placement.authority_unavailable", await response.Content.ReadAsStringAsync());
+        }
+        finally
+        {
+            if (Directory.Exists(directory))
+                Directory.Delete(directory, recursive: true);
+        }
+    }
+
+    [Fact]
+    public async Task PlacementDelivery_RequiresImmutablePublicationRightsAndVerifiedBytes()
+    {
+        string directory = Path.Combine(Path.GetTempPath(), "creator-network-node-tests", Guid.NewGuid().ToString("N"));
+        byte[] bytes = System.Text.Encoding.UTF8.GetBytes("creator-owned media");
+        string digest = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(bytes)).ToLowerInvariant();
+        const string assetId = "asset:placement-success";
+        try
+        {
+            using var factory = new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
+            {
+                builder.UseSetting("CREATORNETWORK_DATA", directory);
+                builder.ConfigureTestServices(services =>
+                {
+                    services.RemoveAll<ICreatorNetworkAccessPolicy>();
+                    services.AddSingleton<ICreatorNetworkAccessPolicy, AllowAllAccessPolicy>();
+                    services.RemoveAll<IMediaPlacementAuthority>();
+                    services.AddSingleton<IMediaPlacementAuthority, AllowPlacementAuthority>();
+                });
+            });
+            using HttpClient client = factory.CreateClient();
+
+            using var upload = new ByteArrayContent(bytes);
+            upload.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue("application/octet-stream");
+            using HttpResponseMessage uploaded = await client.PutAsync("/v1/assets/asset%3Aplacement-success", upload);
+            Assert.Equal(HttpStatusCode.Created, uploaded.StatusCode);
+
+            var reference = new ContentReference(
+                assetId, "application/octet-stream", bytes.Length, digest,
+                resourceKind: ContentReference.MediaResourceKind, version: "v1");
+            var rights = new RightsDeclaration(
+                "rights:placement-success", assetId, "creator:placement",
+                new[] { RightsAction.Display }, audienceScope: "public");
+            var publication = new ChannelPublication(
+                ChannelPublication.CurrentSchema, "publication:placement-success",
+                new CreatorIdentity("creator:placement"), "Placement test", null,
+                "public", 1, DateTimeOffset.UtcNow,
+                new[] { reference }, "Creator attribution", new[] { rights });
+
+            using var publicationWrite = new HttpRequestMessage(
+                HttpMethod.Put, "/v1/channels/publication%3Aplacement-success")
+            {
+                Content = JsonContent.Create(publication)
+            };
+            publicationWrite.Headers.TryAddWithoutValidation("If-None-Match", "*");
+            using HttpResponseMessage saved = await client.SendAsync(publicationWrite);
+            Assert.Equal(HttpStatusCode.NoContent, saved.StatusCode);
+
+            using HttpResponseMessage delivered = await client.PostAsJsonAsync(
+                "/v1/placements/assets/asset%3Aplacement-success",
+                CreatePlacementRequest(assetId, digest, "publication:placement-success"));
+            Assert.Equal(HttpStatusCode.OK, delivered.StatusCode);
+            Assert.Equal(bytes, await delivered.Content.ReadAsByteArrayAsync());
+            Assert.Equal("Creator attribution", delivered.Headers.GetValues("X-CreatorNetwork-Attribution").Single());
+            Assert.Equal("request:placement", delivered.Headers.GetValues("X-CreatorNetwork-Placement-Request").Single());
+        }
+        finally
+        {
+            if (Directory.Exists(directory))
+                Directory.Delete(directory, recursive: true);
+        }
+    }
+
+    private static MediaPlacementRequest CreatePlacementRequest(
+        string resourceId,
+        string digest = "0000000000000000000000000000000000000000000000000000000000000000",
+        string publicationId = "publication:placement") =>
+        new(
+            "request:placement", "actor:placement", "host:placement", "experience:placement",
+            "slot:hero", "world-media", publicationId, 1, resourceId, "v1", digest,
+            RightsAction.Display, "public", null, DateTimeOffset.UtcNow);
+
+    private sealed class AllowPlacementAuthority : IMediaPlacementAuthority
+    {
+        public bool IsAuthorizedPlacementRequester(string requesterActorId, string hostId, string experienceId) => true;
+        public bool IsAuthorizedRightsHolder(string assertedRightsHolderId, string publicationCreatorId, string publicationId) => true;
+    }
+
+    [Fact]
     public void HostComposition_RegistersIndependentAccessAndPlacementAuthorities()
     {
         var services = new ServiceCollection();
