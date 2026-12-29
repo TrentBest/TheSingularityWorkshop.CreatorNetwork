@@ -196,7 +196,9 @@ public sealed class CreatorNodeAuthorizationTests
                     services.RemoveAll<IMediaPlacementAuthority>();
                     services.AddSingleton<IMediaPlacementAuthority, AllowPlacementAuthority>();
                     services.AddSingleton<ITrustedMediaPlacementIdentityResolver, TestPlacementIdentityResolver>();
-                    services.AddSingleton<IMediaPlacementUsageEvidenceSink, RecordingEvidenceSink>();
+                    services.AddSingleton<RecordingEvidenceSink>();
+                    services.AddSingleton<IMediaPlacementUsageEvidenceSink>(provider =>
+                        provider.GetRequiredService<RecordingEvidenceSink>());
                 });
             });
             using HttpClient client = factory.CreateClient();
@@ -234,6 +236,26 @@ public sealed class CreatorNodeAuthorizationTests
             Assert.Equal(bytes, await delivered.Content.ReadAsByteArrayAsync());
             Assert.Equal("Creator attribution", delivered.Headers.GetValues("X-CreatorNetwork-Attribution").Single());
             Assert.Equal("request:placement", delivered.Headers.GetValues("X-CreatorNetwork-Placement-Request").Single());
+
+            RecordingEvidenceSink evidenceSink = factory.Services.GetRequiredService<RecordingEvidenceSink>();
+            MediaPlacementUsageEvidence[] evidence = evidenceSink.Events.ToArray();
+            Assert.Equal(
+                new[]
+                {
+                    MediaPlacementUsageEvidenceKind.AuthorizationGranted,
+                    MediaPlacementUsageEvidenceKind.ResponseStreamingStarted,
+                    MediaPlacementUsageEvidenceKind.ResponseCompleted
+                },
+                evidence.Select(item => item.Kind));
+            Assert.All(evidence, item =>
+            {
+                Assert.Equal("authenticated-host-actor", item.AuthenticatedRequesterActorId);
+                Assert.Equal("publication:placement-success", item.PublicationId);
+                Assert.Equal(1, item.PublicationRevision);
+                Assert.Equal(assetId, item.ResourceId);
+                Assert.Equal("v1", item.ResourceVersion);
+                Assert.Equal(digest, item.ContentSha256);
+            });
         }
         finally
         {
@@ -298,8 +320,14 @@ public sealed class CreatorNodeAuthorizationTests
 
     private sealed class RecordingEvidenceSink : IMediaPlacementUsageEvidenceSink
     {
-        public ValueTask RecordAsync(MediaPlacementUsageEvidence evidence, CancellationToken cancellationToken) =>
-            ValueTask.CompletedTask;
+        private readonly System.Collections.Concurrent.ConcurrentQueue<MediaPlacementUsageEvidence> _events = new();
+        public IReadOnlyCollection<MediaPlacementUsageEvidence> Events => _events.ToArray();
+
+        public ValueTask RecordAsync(MediaPlacementUsageEvidence evidence, CancellationToken cancellationToken)
+        {
+            _events.Enqueue(evidence);
+            return ValueTask.CompletedTask;
+        }
     }
 
     private sealed class TestPlacementIdentityResolver : ITrustedMediaPlacementIdentityResolver
