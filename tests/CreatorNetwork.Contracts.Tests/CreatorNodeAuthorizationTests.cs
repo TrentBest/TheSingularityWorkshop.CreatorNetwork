@@ -239,12 +239,23 @@ public sealed class CreatorNodeAuthorizationTests
             Assert.Equal("request:placement", delivered.Headers.GetValues("X-CreatorNetwork-Placement-Request").Single());
             delivered.Dispose();
 
+            using HttpResponseMessage secondPlacement = await client.PostAsJsonAsync(
+                "/v1/placements/assets/asset%3Aplacement-success",
+                CreatePlacementRequest(
+                    assetId, digest, "publication:placement-success", placementId: "slot:npc-phone"));
+            Assert.Equal(HttpStatusCode.OK, secondPlacement.StatusCode);
+            Assert.Equal(bytes, await secondPlacement.Content.ReadAsByteArrayAsync());
+            Assert.Equal("Creator attribution", secondPlacement.Headers.GetValues("X-CreatorNetwork-Attribution").Single());
+
             RecordingEvidenceSink evidenceSink = factory.Services.GetRequiredService<RecordingEvidenceSink>();
             await evidenceSink.WaitForResponseLifecycleCompletionAsync(TimeSpan.FromSeconds(5));
             MediaPlacementUsageEvidence[] evidence = evidenceSink.Events.ToArray();
             Assert.Equal(
                 new[]
                 {
+                    MediaPlacementUsageEvidenceKind.AuthorizationGranted,
+                    MediaPlacementUsageEvidenceKind.ResponseStreamingStarted,
+                    MediaPlacementUsageEvidenceKind.ResponseCompleted,
                     MediaPlacementUsageEvidenceKind.AuthorizationGranted,
                     MediaPlacementUsageEvidenceKind.ResponseStreamingStarted,
                     MediaPlacementUsageEvidenceKind.ResponseCompleted
@@ -273,7 +284,7 @@ public sealed class CreatorNodeAuthorizationTests
             Assert.Equal(HttpStatusCode.Conflict, tamperedPlacement.StatusCode);
             Assert.Contains("placement.resource_integrity_failed", await tamperedPlacement.Content.ReadAsStringAsync());
             Assert.Empty(await tamperedPlacement.Content.ReadAsByteArrayAsync());
-            Assert.Equal(3, evidenceSink.Events.Count);
+            Assert.Equal(6, evidenceSink.Events.Count);
             await File.WriteAllBytesAsync(assetPath, bytes);
 
             var withdrawnRights = new RightsDeclaration(
@@ -307,7 +318,7 @@ public sealed class CreatorNodeAuthorizationTests
                 CreatePlacementRequest(assetId, digest, "publication:placement-success", publicationRevision: 2));
             Assert.Equal(HttpStatusCode.Forbidden, withdrawnPlacement.StatusCode);
             Assert.Empty(await withdrawnPlacement.Content.ReadAsByteArrayAsync());
-            Assert.Equal(3, evidenceSink.Events.Count);
+            Assert.Equal(6, evidenceSink.Events.Count);
         }
         finally
         {
@@ -320,10 +331,11 @@ public sealed class CreatorNodeAuthorizationTests
         string resourceId,
         string digest = "0000000000000000000000000000000000000000000000000000000000000000",
         string publicationId = "publication:placement",
-        long publicationRevision = 1) =>
+        long publicationRevision = 1,
+        string placementId = "slot:hero") =>
         new(
             "request:placement", "actor:placement", "host:placement", "experience:placement",
-            "slot:hero", "world-media", publicationId, publicationRevision, resourceId, "v1", digest,
+            placementId, "world-media", publicationId, publicationRevision, resourceId, "v1", digest,
             RightsAction.Display, "public", null, DateTimeOffset.UtcNow);
 
     private sealed class AllowPlacementAuthority : IMediaPlacementAuthority
