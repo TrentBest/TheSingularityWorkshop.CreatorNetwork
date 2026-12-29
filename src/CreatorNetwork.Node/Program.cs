@@ -278,11 +278,19 @@ app.MapGet("/v1/assets/{assetId}", async Task<IResult> (
      CancellationToken cancellationToken) =>
  {
      IMediaPlacementAuthority? authority = services.GetService<IMediaPlacementAuthority>();
-     if (authority is null)
+     ITrustedMediaPlacementIdentityResolver? identityResolver =
+         services.GetService<ITrustedMediaPlacementIdentityResolver>();
+     if (authority is null || identityResolver is null)
          return Results.Problem(
              statusCode: StatusCodes.Status503ServiceUnavailable,
              title: "placement.authority_unavailable",
-             detail: "This host has not configured a trusted media placement authority.");
+             detail: "This host has not configured trusted placement authority and authenticated requester identity.");
+
+     string? authenticatedRequesterId = await identityResolver.ResolveRequesterActorIdAsync(
+         context, cancellationToken);
+     if (string.IsNullOrWhiteSpace(authenticatedRequesterId) ||
+         !string.Equals(authenticatedRequesterId, request.RequesterActorId, StringComparison.Ordinal))
+         return Results.StatusCode(StatusCodes.Status403Forbidden);
 
      if (!string.Equals(assetId, request.ResourceId, StringComparison.Ordinal))
          return Results.NotFound(new { error = "placement.resource_not_found" });
