@@ -17,7 +17,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: ciai-creator-network-evidence-${{ github.event.inputs.commit_sha || github.sha }}
+  group: ciai-creator-network-evidence-${{ github.event.workflow_run.head_sha || inputs.commit_sha || github.sha }}
   cancel-in-progress: false
 
 jobs:
@@ -25,8 +25,7 @@ jobs:
     name: Observe exact CreatorNetwork CI and Pages evidence
     if: >-
       ${{ github.event_name == 'workflow_dispatch' ||
-          (github.event.workflow_run.event == 'push' &&
-           github.event.workflow_run.path != '' &&
+          ((github.event.workflow_run.event == 'push' || github.event.workflow_run.event == 'workflow_run') &&
            github.event.workflow_run.head_branch == 'development' &&
            github.event.workflow_run.head_repository.full_name == github.repository) }}
     runs-on: ubuntu-24.04
@@ -74,7 +73,7 @@ jobs:
             response="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id")"
             jq -e --arg repo "$GITHUB_REPOSITORY" --arg sha "$TARGET_SHA" '
               (.path | split("@")[0]) == ".github/workflows/pages.yml" and
-              .event == "push" and
+              (.event == "push" or .event == "workflow_run") and
               .head_branch == "development" and
               .head_sha == $sha and
               .head_repository.full_name == $repo and
@@ -87,12 +86,12 @@ jobs:
           else
             matching="[]"
             for poll in $(seq 1 120); do
-              response="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/pages.yml/runs?head_sha=$TARGET_SHA&branch=development&event=push&per_page=100")"
+              response="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/pages.yml/runs?head_sha=$TARGET_SHA&branch=development&event=workflow_run&per_page=100")"
               matching="$(jq --arg repo "$GITHUB_REPOSITORY" --arg sha "$TARGET_SHA" '
                 [.workflow_runs[]
                   | select(.head_sha == $sha)
                   | select(.path | split("@")[0] == ".github/workflows/pages.yml")
-                  | select(.event == "push" and .head_branch == "development")
+                  | select(.event == "workflow_run" and .head_branch == "development")
                   | select(.head_repository.full_name == $repo)]
               ' <<< "$response")"
               count="$(jq 'length' <<< "$matching")"
