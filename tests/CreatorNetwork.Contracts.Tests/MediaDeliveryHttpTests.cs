@@ -1,6 +1,8 @@
 using System.Net;
 using System.Net.Http.Headers;
 using System.Security.Cryptography;
+using CreatorNetwork.Contracts;
+using System.Net.Http.Json;
 using CreatorNetwork.Node;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc.Testing;
@@ -68,6 +70,56 @@ public sealed class MediaDeliveryHttpTests
             if (Directory.Exists(directory))
                 Directory.Delete(directory, recursive: true);
         }
+    }
+
+    [Fact]
+    public async Task PlacementDeliveryRejectsRequesterIdThatDoesNotMatchAuthenticatedHostIdentity()
+    {
+        string directory = Path.Combine(
+            Path.GetTempPath(), "creator-network-placement-http-tests", Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(directory);
+
+        try
+        {
+            using var factory = new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
+            {
+                builder.UseSetting("CREATORNETWORK_DATA", directory);
+                builder.ConfigureTestServices(services =>
+                {
+                    services.AddSingleton<IMediaPlacementAuthority, AllowPlacementAuthority>();
+                    services.AddSingleton<ITrustedMediaPlacementIdentityResolver, AuthenticatedIdentityResolver>();
+                });
+            });
+            using HttpClient client = factory.CreateClient();
+
+            var request = new MediaPlacementRequest(
+                "request-1", "attacker-controlled-id", "host-1", "experience-1",
+                "placement-1", "scene", "publication-1", 1, "asset-1", "v1",
+                new string('a', 64), RightsAction.Display, "public", null, DateTimeOffset.UtcNow);
+
+            using HttpResponseMessage response = await client.PostAsJsonAsync(
+                "/v1/placements/assets/asset-1", request);
+
+            Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
+        }
+        finally
+        {
+            if (Directory.Exists(directory))
+                Directory.Delete(directory, recursive: true);
+        }
+    }
+
+    private sealed class AuthenticatedIdentityResolver : ITrustedMediaPlacementIdentityResolver
+    {
+        public ValueTask<string?> ResolveRequesterActorIdAsync(
+            HttpContext context, CancellationToken cancellationToken) =>
+            ValueTask.FromResult<string?>("authenticated-host-actor");
+    }
+
+    private sealed class AllowPlacementAuthority : IMediaPlacementAuthority
+    {
+        public bool IsAuthorizedPlacementRequester(string requesterActorId, string hostId, string experienceId) => true;
+        public bool IsAuthorizedRightsHolder(string assertedRightsHolderId, string publicationCreatorId, string publicationId) => true;
     }
 
     private sealed class AllowAllAccessPolicy : ICreatorNetworkAccessPolicy
