@@ -68,6 +68,30 @@ public sealed class MediaPlacementAuthorizationTests
     }
 
     [Fact]
+    public void MultipleDeclarationsForOneResourceAreAmbiguousAndDenied()
+    {
+        ChannelPublication singleGrant = CreatePublication();
+        var secondGrant = new RightsDeclaration(
+            "rights:video:second", "asset:creator-video", "creator:one",
+            new[] { RightsAction.Display },
+            audienceScope: "audience:private", territory: "territory:US",
+            validFrom: At.AddDays(-1), validUntil: At.AddDays(1));
+        ChannelPublication ambiguous = new(
+            singleGrant.Schema, singleGrant.PublicationId, singleGrant.Creator,
+            singleGrant.Title, singleGrant.Description, singleGrant.Visibility,
+            singleGrant.Revision, singleGrant.UpdatedAt, singleGrant.Content,
+            singleGrant.Attribution,
+            new[] { singleGrant.RightsDeclarations[0], secondGrant });
+
+        MediaPlacementAuthorizationDecision decision =
+            Evaluate(Request(), ambiguous, new AllowAuthority());
+
+        Assert.Equal(MediaPlacementDecisionStatus.RightsDeclarationMismatch, decision.Status);
+        Assert.False(decision.IsAuthorized);
+        Assert.Null(decision.Attribution);
+    }
+
+    [Fact]
     public void CallerCannotBackdateOrFutureDateTheRightsEvaluationClock()
     {
         ChannelPublication publication = CreatePublication();
