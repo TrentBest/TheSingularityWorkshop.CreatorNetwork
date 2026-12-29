@@ -147,6 +147,41 @@ public sealed class CreatorNodeAuthorizationTests
         }
     }
 
+    [Fact]
+    public void HostComposition_RegistersIndependentAccessAndPlacementAuthorities()
+    {
+        var services = new ServiceCollection();
+
+        services.AddCreatorNetworkHostAuthorization<TestHostAccessPolicy, TestPlacementAuthority>();
+
+        Assert.Contains(services, descriptor =>
+            descriptor.ServiceType == typeof(ICreatorNetworkAccessPolicy) &&
+            descriptor.ImplementationType == typeof(TestHostAccessPolicy));
+        Assert.Contains(services, descriptor =>
+            descriptor.ServiceType == typeof(IMediaPlacementAuthority) &&
+            descriptor.ImplementationType == typeof(TestPlacementAuthority));
+        Assert.DoesNotContain(services, descriptor =>
+            descriptor.ImplementationType == typeof(LoopbackDevelopmentAccessPolicy));
+    }
+
+    private sealed class TestHostAccessPolicy : ICreatorNetworkAccessPolicy
+    {
+        public ValueTask<bool> CanReadPublicationAsync(HttpContext context, string publicationId, CancellationToken cancellationToken) =>
+            ValueTask.FromResult(false);
+        public ValueTask<bool> CanWritePublicationAsync(HttpContext context, ChannelPublication publication, CancellationToken cancellationToken) =>
+            ValueTask.FromResult(false);
+        public ValueTask<bool> CanReadAssetAsync(HttpContext context, string assetId, CancellationToken cancellationToken) =>
+            ValueTask.FromResult(false);
+        public ValueTask<bool> CanWriteAssetAsync(HttpContext context, string assetId, CancellationToken cancellationToken) =>
+            ValueTask.FromResult(false);
+    }
+
+    private sealed class TestPlacementAuthority : IMediaPlacementAuthority
+    {
+        public bool IsAuthorizedPlacementRequester(string requesterActorId, string hostId, string experienceId) => false;
+        public bool IsAuthorizedRightsHolder(string assertedRightsHolderId, string publicationCreatorId, string publicationId) => false;
+    }
+
     private static ChannelPublication CreatePublication(long revision) =>
         new(
             ChannelPublication.CurrentSchema,
