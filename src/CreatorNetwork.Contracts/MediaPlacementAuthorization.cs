@@ -57,6 +57,8 @@ public sealed class MediaPlacementRequest
     public RightsAction RequestedAction { get; }
     public string AudienceScope { get; }
     public string? Territory { get; }
+
+    /// <summary>Caller-supplied request metadata; never use this as the authorization clock.</summary>
     public DateTimeOffset RequestedAt { get; }
 }
 
@@ -118,15 +120,20 @@ public sealed class MediaPlacementAuthorizationDecision
     public RightsDeclarationEvaluationResult? RightsEvaluation { get; }
 }
 
-/// <summary>Evaluates a placement request against one immutable publication and its existing rights declaration.</summary>
+/// <summary>
+/// Evaluates a placement request against one immutable publication and its existing rights declaration.
+/// evaluatedAtUtc MUST come from the trusted host's clock, never from request or model-supplied data.
+/// </summary>
 public static class MediaPlacementAuthorizationEvaluator
 {
     public static MediaPlacementAuthorizationDecision Evaluate(
         MediaPlacementRequest? request,
         ChannelPublication? publication,
-        IMediaPlacementAuthority? authority)
+        IMediaPlacementAuthority? authority,
+        DateTimeOffset evaluatedAtUtc)
     {
         if (request is null || authority is null ||
+            evaluatedAtUtc.Offset != TimeSpan.Zero ||
             string.IsNullOrWhiteSpace(request.RequestId) ||
             string.IsNullOrWhiteSpace(request.RequesterActorId) ||
             string.IsNullOrWhiteSpace(request.HostId) ||
@@ -177,7 +184,7 @@ public static class MediaPlacementAuthorizationEvaluator
 
         RightsDeclarationEvaluationResult rights = RightsDeclarationEvaluator.Evaluate(
             declaration, request.ResourceId, request.RequestedAction,
-            request.AudienceScope, request.Territory, request.RequestedAt);
+            request.AudienceScope, request.Territory, evaluatedAtUtc);
         if (rights != RightsDeclarationEvaluationResult.WithinDeclaredScope)
             return new MediaPlacementAuthorizationDecision(
                 MediaPlacementDecisionStatus.RightsScopeDenied, request.RequestId,
