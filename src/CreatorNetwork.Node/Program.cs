@@ -35,8 +35,7 @@ var jsonOptions = new JsonSerializerOptions(JsonSerializerDefaults.Web)
 };
 
 builder.Services.TryAddSingleton<ICreatorNetworkAccessPolicy, LoopbackDevelopmentAccessPolicy>();
-builder.Services.AddSingleton(new FilePublicationStore(dataDirectory, jsonOptions));
-builder.Services.AddSingleton(new FileMediaStore(Path.Combine(dataDirectory, "media")));
+builder.Services.AddCreatorNetworkNodeStorage(dataDirectory, jsonOptions);
 
 var app = builder.Build();
 
