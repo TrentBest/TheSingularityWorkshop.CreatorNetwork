@@ -196,6 +196,7 @@ public sealed class CreatorNodeAuthorizationTests
                     services.RemoveAll<IMediaPlacementAuthority>();
                     services.AddSingleton<IMediaPlacementAuthority, AllowPlacementAuthority>();
                     services.AddSingleton<ITrustedMediaPlacementIdentityResolver, TestPlacementIdentityResolver>();
+                    services.AddSingleton<IMediaPlacementUsageEvidenceSink, RecordingEvidenceSink>();
                 });
             });
             using HttpClient client = factory.CreateClient();
@@ -293,6 +294,12 @@ public sealed class CreatorNodeAuthorizationTests
     {
         public bool IsAuthorizedPlacementRequester(string requesterActorId, string hostId, string experienceId) => false;
         public bool IsAuthorizedRightsHolder(string assertedRightsHolderId, string publicationCreatorId, string publicationId) => false;
+    }
+
+    private sealed class RecordingEvidenceSink : IMediaPlacementUsageEvidenceSink
+    {
+        public ValueTask RecordAsync(MediaPlacementUsageEvidence evidence, CancellationToken cancellationToken) =>
+            ValueTask.CompletedTask;
     }
 
     private sealed class TestPlacementIdentityResolver : ITrustedMediaPlacementIdentityResolver
