@@ -302,6 +302,21 @@ app.MapGet("/v1/assets/{assetId}", async Task<IResult> (
 
      try
      {
+         StoredPublication? currentPublication = await publicationStore.GetDocumentAsync(
+             request.PublicationId, cancellationToken);
+         if (currentPublication is null)
+             return Results.NotFound(new { error = "placement.publication_not_found" });
+
+         // Rights in an older immutable snapshot must not remain usable after the creator
+         // publishes a newer revision that changes or withdraws the grant.
+         if (currentPublication.Publication.Revision != request.PublicationRevision)
+             return Results.Conflict(new
+             {
+                 error = "placement.publication_revision_stale",
+                 requestedRevision = request.PublicationRevision,
+                 currentRevision = currentPublication.Publication.Revision
+             });
+
          StoredPublication? stored = await publicationStore.GetRevisionAsync(
              request.PublicationId, request.PublicationRevision, cancellationToken);
          if (stored is null)
