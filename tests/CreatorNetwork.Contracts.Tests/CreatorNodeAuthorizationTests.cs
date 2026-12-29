@@ -228,6 +228,7 @@ public sealed class CreatorNodeAuthorizationTests
             publicationWrite.Headers.TryAddWithoutValidation("If-None-Match", "*");
             using HttpResponseMessage saved = await client.SendAsync(publicationWrite);
             Assert.Equal(HttpStatusCode.NoContent, saved.StatusCode);
+            string publicationETag = saved.Headers.ETag!.ToString();
 
             using HttpResponseMessage delivered = await client.PostAsJsonAsync(
                 "/v1/placements/assets/asset%3Aplacement-success",
@@ -258,6 +259,38 @@ public sealed class CreatorNodeAuthorizationTests
                 Assert.Equal("v1", item.ResourceVersion);
                 Assert.Equal(digest, item.ContentSha256);
             });
+
+            var withdrawnRights = new RightsDeclaration(
+                "rights:placement-success", assetId, "creator:placement",
+                new[] { RightsAction.Display }, status: RightsDeclarationStatus.Withdrawn,
+                audienceScope: "public");
+            var withdrawnPublication = new ChannelPublication(
+                ChannelPublication.CurrentSchema, "publication:placement-success",
+                new CreatorIdentity("creator:placement"), "Placement test", null,
+                "public", 2, DateTimeOffset.UtcNow,
+                new[] { reference }, "Creator attribution", new[] { withdrawnRights });
+            using var revisionUpdate = new HttpRequestMessage(
+                HttpMethod.Put, "/v1/channels/publication%3Aplacement-success")
+            {
+                Content = JsonContent.Create(withdrawnPublication)
+            };
+            revisionUpdate.Headers.TryAddWithoutValidation("If-Match", publicationETag);
+            using HttpResponseMessage updated = await client.SendAsync(revisionUpdate);
+            Assert.Equal(HttpStatusCode.NoContent, updated.StatusCode);
+
+            using HttpResponseMessage stalePlacement = await client.PostAsJsonAsync(
+                "/v1/placements/assets/asset%3Aplacement-success",
+                CreatePlacementRequest(assetId, digest, "publication:placement-success"));
+            Assert.Equal(HttpStatusCode.Conflict, stalePlacement.StatusCode);
+            Assert.Contains("placement.publication_revision_stale", await stalePlacement.Content.ReadAsStringAsync());
+            Assert.NotEqual(bytes, await stalePlacement.Content.ReadAsByteArrayAsync());
+
+            using HttpResponseMessage withdrawnPlacement = await client.PostAsJsonAsync(
+                "/v1/placements/assets/asset%3Aplacement-success",
+                CreatePlacementRequest(assetId, digest, "publication:placement-success", publicationRevision: 2));
+            Assert.Equal(HttpStatusCode.Forbidden, withdrawnPlacement.StatusCode);
+            Assert.Empty(await withdrawnPlacement.Content.ReadAsByteArrayAsync());
+            Assert.Equal(3, evidenceSink.Events.Count);
         }
         finally
         {
@@ -269,10 +302,11 @@ public sealed class CreatorNodeAuthorizationTests
     private static MediaPlacementRequest CreatePlacementRequest(
         string resourceId,
         string digest = "0000000000000000000000000000000000000000000000000000000000000000",
-        string publicationId = "publication:placement") =>
+        string publicationId = "publication:placement",
+        long publicationRevision = 1) =>
         new(
             "request:placement", "actor:placement", "host:placement", "experience:placement",
-            "slot:hero", "world-media", publicationId, 1, resourceId, "v1", digest,
+            "slot:hero", "world-media", publicationId, publicationRevision, resourceId, "v1", digest,
             RightsAction.Display, "public", null, DateTimeOffset.UtcNow);
 
     private sealed class AllowPlacementAuthority : IMediaPlacementAuthority
