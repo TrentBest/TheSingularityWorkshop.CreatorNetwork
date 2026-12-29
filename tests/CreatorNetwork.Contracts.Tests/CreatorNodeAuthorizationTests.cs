@@ -239,6 +239,7 @@ public sealed class CreatorNodeAuthorizationTests
             delivered.Dispose();
 
             RecordingEvidenceSink evidenceSink = factory.Services.GetRequiredService<RecordingEvidenceSink>();
+            await evidenceSink.WaitForResponseLifecycleCompletionAsync(TimeSpan.FromSeconds(5));
             MediaPlacementUsageEvidence[] evidence = evidenceSink.Events.ToArray();
             Assert.Equal(
                 new[]
@@ -322,11 +323,19 @@ public sealed class CreatorNodeAuthorizationTests
     private sealed class RecordingEvidenceSink : IMediaPlacementUsageEvidenceSink
     {
         private readonly System.Collections.Concurrent.ConcurrentQueue<MediaPlacementUsageEvidence> _events = new();
+        private readonly System.Threading.Tasks.TaskCompletionSource<MediaPlacementUsageEvidence> _responseLifecycleCompleted =
+            new(System.Threading.Tasks.TaskCreationOptions.RunContinuationsAsynchronously);
+
         public IReadOnlyCollection<MediaPlacementUsageEvidence> Events => _events.ToArray();
+
+        public Task<MediaPlacementUsageEvidence> WaitForResponseLifecycleCompletionAsync(TimeSpan timeout) =>
+            _responseLifecycleCompleted.Task.WaitAsync(timeout);
 
         public ValueTask RecordAsync(MediaPlacementUsageEvidence evidence, CancellationToken cancellationToken)
         {
             _events.Enqueue(evidence);
+            if (evidence.Kind is MediaPlacementUsageEvidenceKind.ResponseCompleted or MediaPlacementUsageEvidenceKind.ResponseAborted)
+                _responseLifecycleCompleted.TrySetResult(evidence);
             return ValueTask.CompletedTask;
         }
     }
