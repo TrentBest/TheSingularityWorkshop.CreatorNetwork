@@ -389,9 +389,9 @@ jobs:
           path: _site
 
   deploy:
-    # Maintainer-authorized development publishing: every validated development push is deployed.
-    # Manual dispatch remains available for an explicitly selected review projection.
-    if: (github.event_name == 'push' && github.ref == 'refs/heads/development') || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'development' && github.event.workflow_run.head_repository.full_name == github.repository) || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/development' && inputs.deploy == true)
+    # Public deployment is a separate maintainer decision; push and CI completion only build/validate.
+    # Deploy only after an explicit workflow_dispatch with deploy=true on development.
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/development' && inputs.deploy == true
     needs: build
     permissions:
       pages: write
