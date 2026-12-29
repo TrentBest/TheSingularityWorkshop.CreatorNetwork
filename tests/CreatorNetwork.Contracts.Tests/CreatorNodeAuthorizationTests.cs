@@ -283,7 +283,8 @@ public sealed class CreatorNodeAuthorizationTests
                 CreatePlacementRequest(assetId, digest, "publication:placement-success"));
             Assert.Equal(HttpStatusCode.Conflict, stalePlacement.StatusCode);
             Assert.Contains("placement.publication_revision_stale", await stalePlacement.Content.ReadAsStringAsync());
-            Assert.False(bytes.SequenceEqual(await stalePlacement.Content.ReadAsByteArrayAsync()));
+            byte[] staleResponseBody = await stalePlacement.Content.ReadAsByteArrayAsync();
+            Assert.False(bytes.SequenceEqual(staleResponseBody));
 
             using HttpResponseMessage withdrawnPlacement = await client.PostAsJsonAsync(
                 "/v1/placements/assets/asset%3Aplacement-success",
