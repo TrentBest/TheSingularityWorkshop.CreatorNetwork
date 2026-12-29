@@ -1,0 +1,45 @@
+using System.Text.Json;
+using CreatorNetwork.Contracts;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace CreatorNetwork.Node;
+
+/// <summary>
+/// Reusable service composition for a Creator Network node. Storage is deliberately
+/// independent from host identity so an embedding host can supply its own trusted policies.
+/// </summary>
+public static class CreatorNetworkNodeServiceCollectionExtensions
+{
+    /// <summary>Registers the file-backed prototype stores used by the standalone node.</summary>
+    public static IServiceCollection AddCreatorNetworkNodeStorage(
+        this IServiceCollection services,
+        string dataDirectory,
+        JsonSerializerOptions jsonOptions)
+    {
+        ArgumentNullException.ThrowIfNull(services);
+        ArgumentException.ThrowIfNullOrWhiteSpace(dataDirectory);
+        ArgumentNullException.ThrowIfNull(jsonOptions);
+
+        services.AddSingleton(new FilePublicationStore(dataDirectory, jsonOptions));
+        services.AddSingleton(new FileMediaStore(Path.Combine(dataDirectory, "media")));
+        return services;
+    }
+
+    /// <summary>
+    /// Registers host-owned authorization implementations. Both contracts are required:
+    /// ordinary resource access and placement identity/rights-holder authority are separate
+    /// decisions and neither may be inferred from the loopback development policy.
+    /// </summary>
+    public static IServiceCollection AddCreatorNetworkHostAuthorization<
+        TAccessPolicy,
+        TPlacementAuthority>(this IServiceCollection services)
+        where TAccessPolicy : class, ICreatorNetworkAccessPolicy
+        where TPlacementAuthority : class, IMediaPlacementAuthority
+    {
+        ArgumentNullException.ThrowIfNull(services);
+
+        services.AddSingleton<ICreatorNetworkAccessPolicy, TAccessPolicy>();
+        services.AddSingleton<IMediaPlacementAuthority, TPlacementAuthority>();
+        return services;
+    }
+}
