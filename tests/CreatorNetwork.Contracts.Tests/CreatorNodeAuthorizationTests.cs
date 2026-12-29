@@ -242,7 +242,8 @@ public sealed class CreatorNodeAuthorizationTests
             using HttpResponseMessage secondPlacement = await client.PostAsJsonAsync(
                 "/v1/placements/assets/asset%3Aplacement-success",
                 CreatePlacementRequest(
-                    assetId, digest, "publication:placement-success", placementId: "slot:npc-phone"));
+                    assetId, digest, "publication:placement-success",
+                    placementId: "slot:npc-phone", requestId: "request:npc-phone"));
             Assert.Equal(HttpStatusCode.OK, secondPlacement.StatusCode);
             Assert.Equal(bytes, await secondPlacement.Content.ReadAsByteArrayAsync());
             Assert.Equal("Creator attribution", secondPlacement.Headers.GetValues("X-CreatorNetwork-Attribution").Single());
@@ -250,17 +251,16 @@ public sealed class CreatorNodeAuthorizationTests
             RecordingEvidenceSink evidenceSink = factory.Services.GetRequiredService<RecordingEvidenceSink>();
             await evidenceSink.WaitForResponseLifecycleCompletionAsync(TimeSpan.FromSeconds(5));
             MediaPlacementUsageEvidence[] evidence = evidenceSink.Events.ToArray();
-            Assert.Equal(
-                new[]
-                {
-                    MediaPlacementUsageEvidenceKind.AuthorizationGranted,
-                    MediaPlacementUsageEvidenceKind.ResponseStreamingStarted,
-                    MediaPlacementUsageEvidenceKind.ResponseCompleted,
-                    MediaPlacementUsageEvidenceKind.AuthorizationGranted,
-                    MediaPlacementUsageEvidenceKind.ResponseStreamingStarted,
-                    MediaPlacementUsageEvidenceKind.ResponseCompleted
-                },
-                evidence.Select(item => item.Kind));
+            Assert.Equal(2, evidence.Select(item => item.RequestId).Distinct().Count());
+            Assert.All(evidence.GroupBy(item => item.RequestId), group =>
+                Assert.Equal(
+                    new[]
+                    {
+                        MediaPlacementUsageEvidenceKind.AuthorizationGranted,
+                        MediaPlacementUsageEvidenceKind.ResponseStreamingStarted,
+                        MediaPlacementUsageEvidenceKind.ResponseCompleted
+                    },
+                    group.Select(item => item.Kind)));
             Assert.All(evidence, item =>
             {
                 Assert.Equal("actor:placement", item.AuthenticatedRequesterActorId);
@@ -332,9 +332,10 @@ public sealed class CreatorNodeAuthorizationTests
         string digest = "0000000000000000000000000000000000000000000000000000000000000000",
         string publicationId = "publication:placement",
         long publicationRevision = 1,
-        string placementId = "slot:hero") =>
+        string placementId = "slot:hero",
+        string requestId = "request:placement") =>
         new(
-            "request:placement", "actor:placement", "host:placement", "experience:placement",
+            requestId, "actor:placement", "host:placement", "experience:placement",
             placementId, "world-media", publicationId, publicationRevision, resourceId, "v1", digest,
             RightsAction.Display, "public", null, DateTimeOffset.UtcNow);
 
