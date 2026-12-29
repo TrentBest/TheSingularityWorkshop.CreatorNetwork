@@ -283,7 +283,7 @@ public sealed class CreatorNodeAuthorizationTests
                 CreatePlacementRequest(assetId, digest, "publication:placement-success"));
             Assert.Equal(HttpStatusCode.Conflict, tamperedPlacement.StatusCode);
             Assert.Contains("placement.resource_integrity_failed", await tamperedPlacement.Content.ReadAsStringAsync());
-            Assert.Empty(await tamperedPlacement.Content.ReadAsByteArrayAsync());
+            Assert.NotEqual(bytes, await tamperedPlacement.Content.ReadAsByteArrayAsync());
             Assert.Equal(6, evidenceSink.Events.Count);
             await File.WriteAllBytesAsync(assetPath, bytes);
 
