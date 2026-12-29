@@ -25,6 +25,15 @@ public static class CreatorNetworkNodeServiceCollectionExtensions
         return services;
     }
 
+    /// <summary>Registers the host-owned durable placement usage evidence sink.</summary>
+    public static IServiceCollection AddCreatorNetworkUsageEvidence<TSink>(this IServiceCollection services)
+        where TSink : class, IMediaPlacementUsageEvidenceSink
+    {
+        ArgumentNullException.ThrowIfNull(services);
+        services.AddSingleton<IMediaPlacementUsageEvidenceSink, TSink>();
+        return services;
+    }
+
     /// <summary>
     /// Registers the three host-owned security boundaries required for placement delivery:
     /// ordinary resource access, placement requester/rights-holder authority, and authenticated
