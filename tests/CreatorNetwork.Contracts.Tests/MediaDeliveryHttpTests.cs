@@ -88,7 +88,9 @@ public sealed class MediaDeliveryHttpTests
                 {
                     services.AddSingleton<IMediaPlacementAuthority, AllowPlacementAuthority>();
                     services.AddSingleton<ITrustedMediaPlacementIdentityResolver, AuthenticatedIdentityResolver>();
-                    services.AddSingleton<IMediaPlacementUsageEvidenceSink, RecordingEvidenceSink>();
+                    services.AddSingleton<RecordingEvidenceSink>();
+                    services.AddSingleton<IMediaPlacementUsageEvidenceSink>(provider =>
+                        provider.GetRequiredService<RecordingEvidenceSink>());
                 });
             });
             using HttpClient client = factory.CreateClient();
@@ -102,6 +104,8 @@ public sealed class MediaDeliveryHttpTests
                 "/v1/placements/assets/asset-1", request);
 
             Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
+            RecordingEvidenceSink evidenceSink = factory.Services.GetRequiredService<RecordingEvidenceSink>();
+            Assert.Empty(evidenceSink.Events);
         }
         finally
         {
@@ -112,8 +116,14 @@ public sealed class MediaDeliveryHttpTests
 
     private sealed class RecordingEvidenceSink : IMediaPlacementUsageEvidenceSink
     {
-        public ValueTask RecordAsync(MediaPlacementUsageEvidence evidence, CancellationToken cancellationToken) =>
-            ValueTask.CompletedTask;
+        private readonly System.Collections.Concurrent.ConcurrentQueue<MediaPlacementUsageEvidence> _events = new();
+        public IReadOnlyCollection<MediaPlacementUsageEvidence> Events => _events.ToArray();
+
+        public ValueTask RecordAsync(MediaPlacementUsageEvidence evidence, CancellationToken cancellationToken)
+        {
+            _events.Enqueue(evidence);
+            return ValueTask.CompletedTask;
+        }
     }
 
     private sealed class AuthenticatedIdentityResolver : ITrustedMediaPlacementIdentityResolver
