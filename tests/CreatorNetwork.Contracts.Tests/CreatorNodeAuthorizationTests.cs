@@ -195,6 +195,7 @@ public sealed class CreatorNodeAuthorizationTests
                     services.AddSingleton<ICreatorNetworkAccessPolicy, AllowAllAccessPolicy>();
                     services.RemoveAll<IMediaPlacementAuthority>();
                     services.AddSingleton<IMediaPlacementAuthority, AllowPlacementAuthority>();
+                    services.AddSingleton<ITrustedMediaPlacementIdentityResolver, TestPlacementIdentityResolver>();
                 });
             });
             using HttpClient client = factory.CreateClient();
@@ -260,7 +261,8 @@ public sealed class CreatorNodeAuthorizationTests
     {
         var services = new ServiceCollection();
 
-        services.AddCreatorNetworkHostAuthorization<TestHostAccessPolicy, TestPlacementAuthority>();
+        services.AddCreatorNetworkHostAuthorization<
+            TestHostAccessPolicy, TestPlacementAuthority, TestPlacementIdentityResolver>();
 
         Assert.Contains(services, descriptor =>
             descriptor.ServiceType == typeof(ICreatorNetworkAccessPolicy) &&
@@ -268,6 +270,9 @@ public sealed class CreatorNodeAuthorizationTests
         Assert.Contains(services, descriptor =>
             descriptor.ServiceType == typeof(IMediaPlacementAuthority) &&
             descriptor.ImplementationType == typeof(TestPlacementAuthority));
+        Assert.Contains(services, descriptor =>
+            descriptor.ServiceType == typeof(ITrustedMediaPlacementIdentityResolver) &&
+            descriptor.ImplementationType == typeof(TestPlacementIdentityResolver));
         Assert.DoesNotContain(services, descriptor =>
             descriptor.ImplementationType == typeof(LoopbackDevelopmentAccessPolicy));
     }
@@ -288,6 +293,13 @@ public sealed class CreatorNodeAuthorizationTests
     {
         public bool IsAuthorizedPlacementRequester(string requesterActorId, string hostId, string experienceId) => false;
         public bool IsAuthorizedRightsHolder(string assertedRightsHolderId, string publicationCreatorId, string publicationId) => false;
+    }
+
+    private sealed class TestPlacementIdentityResolver : ITrustedMediaPlacementIdentityResolver
+    {
+        public ValueTask<string?> ResolveRequesterActorIdAsync(
+            HttpContext context, CancellationToken cancellationToken) =>
+            ValueTask.FromResult<string?>("actor:placement");
     }
 
     private static ChannelPublication CreatePublication(long revision) =>
