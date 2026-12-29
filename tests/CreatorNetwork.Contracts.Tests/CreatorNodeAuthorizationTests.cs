@@ -249,7 +249,7 @@ public sealed class CreatorNodeAuthorizationTests
                 evidence.Select(item => item.Kind));
             Assert.All(evidence, item =>
             {
-                Assert.Equal("authenticated-host-actor", item.AuthenticatedRequesterActorId);
+                Assert.Equal("actor:placement", item.AuthenticatedRequesterActorId);
                 Assert.Equal("publication:placement-success", item.PublicationId);
                 Assert.Equal(1, item.PublicationRevision);
                 Assert.Equal(assetId, item.ResourceId);
