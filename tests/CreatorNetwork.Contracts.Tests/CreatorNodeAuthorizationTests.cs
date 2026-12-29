@@ -168,7 +168,7 @@ public sealed class CreatorNodeAuthorizationTests
             using HttpResponseMessage response = await client.PostAsJsonAsync(
                 "/v1/placements/assets/asset%3Aplacement", request);
             Assert.Equal(HttpStatusCode.ServiceUnavailable, response.StatusCode);
-            Assert.Contains("placement.authority_unavailable", await response.Content.ReadAsStringAsync());
+            Assert.Contains("placement.host_services_unavailable", await response.Content.ReadAsStringAsync());
         }
         finally
         {
@@ -236,6 +236,7 @@ public sealed class CreatorNodeAuthorizationTests
             Assert.Equal(bytes, await delivered.Content.ReadAsByteArrayAsync());
             Assert.Equal("Creator attribution", delivered.Headers.GetValues("X-CreatorNetwork-Attribution").Single());
             Assert.Equal("request:placement", delivered.Headers.GetValues("X-CreatorNetwork-Placement-Request").Single());
+            delivered.Dispose();
 
             RecordingEvidenceSink evidenceSink = factory.Services.GetRequiredService<RecordingEvidenceSink>();
             MediaPlacementUsageEvidence[] evidence = evidenceSink.Events.ToArray();
