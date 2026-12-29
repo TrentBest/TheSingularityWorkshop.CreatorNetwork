@@ -26,9 +26,9 @@ public static class CreatorNetworkNodeServiceCollectionExtensions
     }
 
     /// <summary>
-    /// Registers host-owned authorization implementations. Both contracts are required:
-    /// ordinary resource access and placement identity/rights-holder authority are separate
-    /// decisions and neither may be inferred from the loopback development policy.
+    /// Registers the three host-owned security boundaries required for placement delivery:
+    /// ordinary resource access, placement requester/rights-holder authority, and authenticated
+    /// requester identity resolution. None may be inferred from the loopback development policy.
     /// </summary>
     public static IServiceCollection AddCreatorNetworkHostAuthorization<
         TAccessPolicy,
