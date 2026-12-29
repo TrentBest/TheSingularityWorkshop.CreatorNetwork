@@ -72,6 +72,40 @@ public sealed class ProfilesCreatorIdentityPublicationAdapterTests
         Assert.DoesNotContain("avatar-not-copied", json, StringComparison.OrdinalIgnoreCase);
     }
 
+    [Fact]
+    public void UsesRealProfilesObserverProjectionBeforeCreatingPublicationIdentity()
+    {
+        var observer = ProfileId.New();
+        var publisherPersona = new Profile(ProfileEntityKind.Individual, "Publisher persona")
+            .SetClaim(new ProfileClaim(
+                new ProfileAttributeDefinition("public-bio", typeof(string)),
+                "Public creator biography"))
+            .SetClaim(new ProfileClaim(
+                new ProfileAttributeDefinition("private-email", typeof(string)),
+                "private@example.test"))
+            .SetDisclosureRule(new DisclosureRule("display-name", DisclosureScope.Public))
+            .SetDisclosureRule(new DisclosureRule("public-bio", DisclosureScope.Public));
+
+        // The host resolver's responsibility is to select this intended persona and call
+        // Profiles' observer projection with the real publication audience.
+        ProfileRepresentation approved = publisherPersona.RepresentTo(observer);
+        Assert.Contains("public-bio", approved.Claims.Keys);
+        Assert.DoesNotContain("private-email", approved.Claims.Keys);
+
+        var adapter = new ProfilesCreatorIdentityPublicationAdapter(new StubResolver(approved));
+        CreatorIdentity identity = adapter.ResolveForPublication(
+            AuthenticatedPublisher(),
+            observer);
+
+        Assert.Equal(publisherPersona.Id.ToString(), identity.Id);
+        Assert.Equal("Publisher persona", identity.DisplayName);
+
+        var serialized = JsonSerializer.Serialize(identity);
+        Assert.Contains("Publisher persona", serialized, StringComparison.Ordinal);
+        Assert.DoesNotContain("Public creator biography", serialized, StringComparison.Ordinal);
+        Assert.DoesNotContain("private@example.test", serialized, StringComparison.OrdinalIgnoreCase);
+    }
+
     private static ClaimsPrincipal AuthenticatedPublisher() =>
         new(new ClaimsIdentity(
             new[] { new Claim(ClaimTypes.NameIdentifier, "host-subject-1") },
