@@ -32,14 +32,17 @@ public static class CreatorNetworkNodeServiceCollectionExtensions
     /// </summary>
     public static IServiceCollection AddCreatorNetworkHostAuthorization<
         TAccessPolicy,
-        TPlacementAuthority>(this IServiceCollection services)
+        TPlacementAuthority,
+        TPlacementIdentityResolver>(this IServiceCollection services)
         where TAccessPolicy : class, ICreatorNetworkAccessPolicy
         where TPlacementAuthority : class, IMediaPlacementAuthority
+        where TPlacementIdentityResolver : class, ITrustedMediaPlacementIdentityResolver
     {
         ArgumentNullException.ThrowIfNull(services);
 
         services.AddSingleton<ICreatorNetworkAccessPolicy, TAccessPolicy>();
         services.AddSingleton<IMediaPlacementAuthority, TPlacementAuthority>();
+        services.AddSingleton<ITrustedMediaPlacementIdentityResolver, TPlacementIdentityResolver>();
         return services;
     }
 }
