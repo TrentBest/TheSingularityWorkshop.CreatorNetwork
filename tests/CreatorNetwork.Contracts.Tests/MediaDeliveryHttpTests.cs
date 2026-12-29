@@ -88,6 +88,7 @@ public sealed class MediaDeliveryHttpTests
                 {
                     services.AddSingleton<IMediaPlacementAuthority, AllowPlacementAuthority>();
                     services.AddSingleton<ITrustedMediaPlacementIdentityResolver, AuthenticatedIdentityResolver>();
+                    services.AddSingleton<IMediaPlacementUsageEvidenceSink, RecordingEvidenceSink>();
                 });
             });
             using HttpClient client = factory.CreateClient();
@@ -107,6 +108,12 @@ public sealed class MediaDeliveryHttpTests
             if (Directory.Exists(directory))
                 Directory.Delete(directory, recursive: true);
         }
+    }
+
+    private sealed class RecordingEvidenceSink : IMediaPlacementUsageEvidenceSink
+    {
+        public ValueTask RecordAsync(MediaPlacementUsageEvidence evidence, CancellationToken cancellationToken) =>
+            ValueTask.CompletedTask;
     }
 
     private sealed class AuthenticatedIdentityResolver : ITrustedMediaPlacementIdentityResolver
