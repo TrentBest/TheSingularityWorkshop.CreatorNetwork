@@ -260,6 +260,22 @@ public sealed class CreatorNodeAuthorizationTests
                 Assert.Equal(digest, item.ContentSha256);
             });
 
+            // Tampering with the stored bytes after authorization must fail before any
+            // response body or additional usage evidence is emitted.
+            string assetStem = Convert.ToHexString(
+                System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(assetId)))
+                .ToLowerInvariant();
+            string assetPath = Path.Combine(directory, "media", assetStem + ".asset");
+            await File.WriteAllBytesAsync(assetPath, [9, 8, 7]);
+            using HttpResponseMessage tamperedPlacement = await client.PostAsJsonAsync(
+                "/v1/placements/assets/asset%3Aplacement-success",
+                CreatePlacementRequest(assetId, digest, "publication:placement-success"));
+            Assert.Equal(HttpStatusCode.Conflict, tamperedPlacement.StatusCode);
+            Assert.Contains("placement.resource_integrity_failed", await tamperedPlacement.Content.ReadAsStringAsync());
+            Assert.Empty(await tamperedPlacement.Content.ReadAsByteArrayAsync());
+            Assert.Equal(3, evidenceSink.Events.Count);
+            await File.WriteAllBytesAsync(assetPath, bytes);
+
             var withdrawnRights = new RightsDeclaration(
                 "rights:placement-success", assetId, "creator:placement",
                 new[] { RightsAction.Display }, status: RightsDeclarationStatus.Withdrawn,
