@@ -67,20 +67,33 @@ public sealed class MediaPlacementAuthorizationTests
             Evaluate(Request(), CreatePublication(includeRights: false), new AllowAuthority()).Status);
     }
 
+    [Fact]
+    public void CallerCannotBackdateOrFutureDateTheRightsEvaluationClock()
+    {
+        ChannelPublication publication = CreatePublication();
+        MediaPlacementRequest backdated = Request(requestedAt: At.AddDays(-365));
+        Assert.Equal(MediaPlacementDecisionStatus.RightsScopeDenied,
+            Evaluate(backdated, publication, new AllowAuthority(), At.AddDays(2)).Status);
+    }
+
     private static MediaPlacementAuthorizationDecision Evaluate(
-        MediaPlacementRequest request, ChannelPublication publication, IMediaPlacementAuthority authority) =>
-        MediaPlacementAuthorizationEvaluator.Evaluate(request, publication, authority);
+        MediaPlacementRequest request,
+        ChannelPublication publication,
+        IMediaPlacementAuthority authority,
+        DateTimeOffset? evaluatedAtUtc = null) =>
+        MediaPlacementAuthorizationEvaluator.Evaluate(request, publication, authority, evaluatedAtUtc ?? At);
 
     private static MediaPlacementRequest Request(
         string placementId = "placement:tv",
         RightsAction action = RightsAction.Display,
         string audience = "audience:private",
         string digest = Digest,
-        long revision = 1) =>
+        long revision = 1,
+        DateTimeOffset? requestedAt = null) =>
         new("request:" + placementId, "actor:experience", "host:local", "experience:railway",
             placementId, placementId.EndsWith("phone", StringComparison.Ordinal) ? "npc-phone" : "television",
             "publication:creator-video", revision, "asset:creator-video", "revision:7",
-            digest, action, audience, "territory:US", At);
+            digest, action, audience, "territory:US", requestedAt ?? At);
 
     private static ChannelPublication CreatePublication(
         RightsDeclarationStatus status = RightsDeclarationStatus.Asserted,
