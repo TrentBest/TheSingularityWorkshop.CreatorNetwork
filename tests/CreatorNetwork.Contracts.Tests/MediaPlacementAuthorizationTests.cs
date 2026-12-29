@@ -28,7 +28,7 @@ public sealed class MediaPlacementAuthorizationTests
     public void WrongActionAudienceOrWithdrawnGrantIsDenied()
     {
         ChannelPublication publication = CreatePublication();
-        Assert.Equal(MediaPlacementDecisionStatus.RightsScopeDenied,
+        Assert.Equal(MediaPlacementDecisionStatus.RequestInvalid,
             Evaluate(Request(action: RightsAction.Download), publication, new AllowAuthority()).Status);
         Assert.Equal(MediaPlacementDecisionStatus.RightsScopeDenied,
             Evaluate(Request(audience: "audience:public"), publication, new AllowAuthority()).Status);
