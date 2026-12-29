@@ -386,19 +386,24 @@ public sealed class CreatorNodeAuthorizationTests
     private sealed class RecordingEvidenceSink : IMediaPlacementUsageEvidenceSink
     {
         private readonly System.Collections.Concurrent.ConcurrentQueue<MediaPlacementUsageEvidence> _events = new();
-        private readonly System.Threading.Tasks.TaskCompletionSource<MediaPlacementUsageEvidence> _responseLifecycleCompleted =
+        private readonly System.Threading.Tasks.TaskCompletionSource<int> _responseLifecyclesCompleted =
             new(System.Threading.Tasks.TaskCreationOptions.RunContinuationsAsynchronously);
+        private int _completedResponses;
 
         public IReadOnlyCollection<MediaPlacementUsageEvidence> Events => _events.ToArray();
 
-        public Task<MediaPlacementUsageEvidence> WaitForResponseLifecycleCompletionAsync(TimeSpan timeout) =>
-            _responseLifecycleCompleted.Task.WaitAsync(timeout);
+        public Task<int> WaitForResponseLifecycleCompletionAsync(TimeSpan timeout) =>
+            _responseLifecyclesCompleted.Task.WaitAsync(timeout);
 
         public ValueTask RecordAsync(MediaPlacementUsageEvidence evidence, CancellationToken cancellationToken)
         {
             _events.Enqueue(evidence);
             if (evidence.Kind is MediaPlacementUsageEvidenceKind.ResponseCompleted or MediaPlacementUsageEvidenceKind.ResponseAborted)
-                _responseLifecycleCompleted.TrySetResult(evidence);
+            {
+                int completed = Interlocked.Increment(ref _completedResponses);
+                if (completed >= 2)
+                    _responseLifecyclesCompleted.TrySetResult(completed);
+            }
             return ValueTask.CompletedTask;
         }
     }
