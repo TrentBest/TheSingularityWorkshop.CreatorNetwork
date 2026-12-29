@@ -1,7 +1,9 @@
 name: CiAi CreatorNetwork Evidence
 
 on:
-  push:
+  workflow_run:
+    workflows: ["Publish CreatorNetwork Pages"]
+    types: [completed]
     branches: [development]
   workflow_dispatch:
     inputs:
@@ -21,6 +23,12 @@ concurrency:
 jobs:
   observe:
     name: Observe exact CreatorNetwork CI and Pages evidence
+    if: >-
+      ${{ github.event_name == 'workflow_dispatch' ||
+          (github.event.workflow_run.event == 'push' &&
+           github.event.workflow_run.path != '' &&
+           github.event.workflow_run.head_branch == 'development' &&
+           github.event.workflow_run.head_repository.full_name == github.repository) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -28,10 +36,11 @@ jobs:
         id: target
         env:
           INPUT_SHA: ${{ inputs.commit_sha }}
+          SOURCE_HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
         shell: bash
         run: |
           set -euo pipefail
-          target="${INPUT_SHA:-$GITHUB_SHA}"
+          target="${INPUT_SHA:-${SOURCE_HEAD_SHA:-$GITHUB_SHA}}"
           if ! [[ "$target" =~ ^[0-9a-fA-F]{40}$ ]]; then
             echo "::error::Target must be a full 40-character commit SHA."
             exit 1
@@ -51,55 +60,71 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           TARGET_SHA: ${{ steps.target.outputs.sha }}
+          TRIGGERED_RUN_ID: ${{ github.event.workflow_run.id }}
+          TRIGGERED_RUN_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+          TRIGGERED_RUN_URL: ${{ github.event.workflow_run.html_url }}
+          TRIGGERED_RUN_STATUS: ${{ github.event.workflow_run.status }}
+          TRIGGERED_RUN_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
         shell: bash
         run: |
           set -euo pipefail
-          matching="[]"
-          for poll in $(seq 1 30); do
-            response="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/pages.yml/runs?head_sha=$TARGET_SHA&branch=development&event=push&per_page=100")"
-            matching="$(jq --arg repo "$GITHUB_REPOSITORY" --arg sha "$TARGET_SHA" '
-              [.workflow_runs[]
-                | select(.head_sha == $sha)
-                | select(.path | split("@")[0] == ".github/workflows/pages.yml")
-                | select(.event == "push" and .head_branch == "development")
-                | select(.head_repository.full_name == $repo)]
-            ' <<< "$response")"
-            count="$(jq 'length' <<< "$matching")"
-            if [ "$count" -gt 1 ]; then
-              echo "::warning::Multiple matching Pages runs exist; preserving ambiguity."
-              break
-            fi
-            if [ "$count" -eq 1 ] && [ "$(jq -r '.[0].status' <<< "$matching")" = "completed" ]; then
-              break
-            fi
-            sleep 10
-          done
+          if [[ "$GITHUB_EVENT_NAME" == "workflow_run" ]]; then
+            run_id="$TRIGGERED_RUN_ID"
+            [[ "$run_id" =~ ^[1-9][0-9]*$ ]]
+            response="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id")"
+            jq -e --arg repo "$GITHUB_REPOSITORY" --arg sha "$TARGET_SHA" '
+              (.path | split("@")[0]) == ".github/workflows/pages.yml" and
+              .event == "push" and
+              .head_branch == "development" and
+              .head_sha == $sha and
+              .head_repository.full_name == $repo and
+              .status == "completed"
+            ' <<< "$response" >/dev/null
+            attempt="$(jq -r '.run_attempt' <<< "$response")"
+            status="$(jq -r '.status' <<< "$response")"
+            conclusion="$(jq -r '.conclusion // "none"' <<< "$response")"
+            url="$(jq -r '.html_url' <<< "$response")"
+          else
+            matching="[]"
+            for poll in $(seq 1 120); do
+              response="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/pages.yml/runs?head_sha=$TARGET_SHA&branch=development&event=push&per_page=100")"
+              matching="$(jq --arg repo "$GITHUB_REPOSITORY" --arg sha "$TARGET_SHA" '
+                [.workflow_runs[]
+                  | select(.head_sha == $sha)
+                  | select(.path | split("@")[0] == ".github/workflows/pages.yml")
+                  | select(.event == "push" and .head_branch == "development")
+                  | select(.head_repository.full_name == $repo)]
+              ' <<< "$response")"
+              count="$(jq 'length' <<< "$matching")"
+              if [ "$count" -gt 1 ]; then
+                echo "::warning::Multiple matching Pages runs exist; preserving ambiguity."
+                break
+              fi
+              if [ "$count" -eq 1 ] && [ "$(jq -r '.[0].status' <<< "$matching")" = "completed" ]; then
+                break
+              fi
+              sleep 10
+            done
 
-          count="$(jq 'length' <<< "$matching")"
-          if [ "$count" -eq 1 ]; then
+            count="$(jq 'length' <<< "$matching")"
+            if [ "$count" -ne 1 ]; then
+              echo "::error::No unique exact-head Pages run completed during manual observation."
+              exit 1
+            fi
             run_id="$(jq -r '.[0].id' <<< "$matching")"
             attempt="$(jq -r '.[0].run_attempt' <<< "$matching")"
             status="$(jq -r '.[0].status' <<< "$matching")"
             conclusion="$(jq -r '.[0].conclusion // "none"' <<< "$matching")"
             url="$(jq -r '.[0].html_url' <<< "$matching")"
-            [[ "$run_id" =~ ^[1-9][0-9]*$ ]]
-            [[ "$attempt" =~ ^[1-9][0-9]*$ ]]
-            echo "required_workflow=.github/workflows/pages.yml#$run_id#$attempt" >> "$GITHUB_OUTPUT"
-            echo "source_run_id=$run_id" >> "$GITHUB_OUTPUT"
-            echo "source_run_attempt=$attempt" >> "$GITHUB_OUTPUT"
-            echo "source_run_status=$status" >> "$GITHUB_OUTPUT"
-            echo "source_run_conclusion=$conclusion" >> "$GITHUB_OUTPUT"
-            echo "source_run_url=$url" >> "$GITHUB_OUTPUT"
-          else
-            if [ "$count" -gt 1 ]; then state="ambiguous"; else state="missing-or-not-yet-created"; fi
-            echo "required_workflow=.github/workflows/pages.yml" >> "$GITHUB_OUTPUT"
-            echo "source_run_id=" >> "$GITHUB_OUTPUT"
-            echo "source_run_attempt=" >> "$GITHUB_OUTPUT"
-            echo "source_run_status=$state" >> "$GITHUB_OUTPUT"
-            echo "source_run_conclusion=$state" >> "$GITHUB_OUTPUT"
-            echo "source_run_url=" >> "$GITHUB_OUTPUT"
-            echo "::warning::No unique completed Pages run was resolved; CiAi will retain missing/ambiguous workflow evidence."
           fi
+
+          [[ "$attempt" =~ ^[1-9][0-9]*$ ]]
+          echo "required_workflow=.github/workflows/pages.yml#$run_id#$attempt" >> "$GITHUB_OUTPUT"
+          echo "source_run_id=$run_id" >> "$GITHUB_OUTPUT"
+          echo "source_run_attempt=$attempt" >> "$GITHUB_OUTPUT"
+          echo "source_run_status=$status" >> "$GITHUB_OUTPUT"
+          echo "source_run_conclusion=$conclusion" >> "$GITHUB_OUTPUT"
+          echo "source_run_url=$url" >> "$GITHUB_OUTPUT"
 
       - name: Check out pinned CiAi observer source
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
