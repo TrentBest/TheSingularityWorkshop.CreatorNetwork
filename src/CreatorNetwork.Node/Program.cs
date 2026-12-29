@@ -306,7 +306,7 @@ app.MapGet("/v1/assets/{assetId}", async Task<IResult> (
          if (descriptor is null ||
              !string.Equals(descriptor.AssetId, reference.Id, StringComparison.Ordinal) ||
              !string.Equals(descriptor.MediaType, reference.MediaType, StringComparison.OrdinalIgnoreCase) ||
-             !reference.LengthBytes.HasValue || descriptor.LengthBytes != reference.LengthBytes.Value ||
+             (reference.LengthBytes.HasValue && descriptor.LengthBytes != reference.LengthBytes.Value) ||
              string.IsNullOrWhiteSpace(reference.Sha256) ||
              !string.Equals(descriptor.Sha256, reference.Sha256, StringComparison.OrdinalIgnoreCase))
              return Results.NotFound(new { error = "placement.resource_binding_mismatch" });
@@ -338,7 +338,8 @@ app.MapGet("/v1/assets/{assetId}", async Task<IResult> (
 
              stream.Position = 0;
              context.Response.Headers[HeaderNames.ETag] = "\"sha256-" + actualSha256 + "\"";
-             context.Response.Headers["X-CreatorNetwork-Placement-Request"] = decision.RequestId;
+             context.Response.Headers["Cache-Control"] = "private, no-store";
+            context.Response.Headers["X-CreatorNetwork-Placement-Request"] = decision.RequestId;
              if (!string.IsNullOrWhiteSpace(decision.Attribution))
                  context.Response.Headers["X-CreatorNetwork-Attribution"] = decision.Attribution;
 
