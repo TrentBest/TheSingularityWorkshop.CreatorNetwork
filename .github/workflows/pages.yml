@@ -1,8 +1,6 @@
 name: Publish CreatorNetwork Pages
 
 on:
-  push:
-    branches: [development]
   pull_request:
     branches: [development]
   workflow_run:
@@ -80,31 +78,6 @@ jobs:
         with:
           persist-credentials: false
           ref: ${{ github.event.workflow_run.head_sha || inputs.review_source_sha || github.sha }}
-
-      - name: Resolve exact successful CI run for this source revision
-        if: github.event_name == 'push'
-        id: resolve-ci
-        env:
-          GH_TOKEN: ${{ github.token }}
-          API_URL: ${{ github.api_url }}
-          REPOSITORY: ${{ github.repository }}
-          SOURCE_SHA: ${{ github.sha }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          for attempt in $(seq 1 20); do
-            response="$(curl --fail --silent --show-error -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$API_URL/repos/$REPOSITORY/actions/workflows/ci.yml/runs?head=$SOURCE_SHA&per_page=20")"
-            run_id="$(jq -r --arg repository "$REPOSITORY" --arg sha "$SOURCE_SHA" '.workflow_runs[] | select(.name == "CreatorNetwork CI" and .event == "push" and .head_branch == "development" and .head_sha == $sha and .conclusion == "success" and .repository.full_name == $repository and .head_repository.full_name == $repository) | .id' <<<"$response" | head -n 1)"
-            if [[ -n "$run_id" ]]; then
-              echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
-              echo "Resolved exact successful CI run $run_id for $SOURCE_SHA."
-              exit 0
-            fi
-            echo "Exact-head CI is not successful yet (attempt $attempt/20); waiting."
-            sleep 30
-          done
-          echo "::error::No successful exact-head CreatorNetwork CI run became available."
-          exit 1
 
       - name: Download exact verified SFX package from successful CI
         if: github.event_name == 'push' || github.event_name == 'workflow_run' || (github.event_name == 'workflow_dispatch' && inputs.review_run_id != '')
