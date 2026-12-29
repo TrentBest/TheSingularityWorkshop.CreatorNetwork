@@ -280,11 +280,13 @@ app.MapGet("/v1/assets/{assetId}", async Task<IResult> (
      IMediaPlacementAuthority? authority = services.GetService<IMediaPlacementAuthority>();
      ITrustedMediaPlacementIdentityResolver? identityResolver =
          services.GetService<ITrustedMediaPlacementIdentityResolver>();
-     if (authority is null || identityResolver is null)
+     IMediaPlacementUsageEvidenceSink? evidenceSink =
+         services.GetService<IMediaPlacementUsageEvidenceSink>();
+     if (authority is null || identityResolver is null || evidenceSink is null)
          return Results.Problem(
              statusCode: StatusCodes.Status503ServiceUnavailable,
-             title: "placement.authority_unavailable",
-             detail: "This host has not configured trusted placement authority and authenticated requester identity.");
+             title: "placement.host_services_unavailable",
+             detail: "This host must configure trusted placement authority, authenticated requester identity, and durable usage evidence.");
 
      string? authenticatedRequesterId = await identityResolver.ResolveRequesterActorIdAsync(
          context, cancellationToken);
@@ -345,6 +347,73 @@ app.MapGet("/v1/assets/{assetId}", async Task<IResult> (
              }
 
              stream.Position = 0;
+
+             var evidence = new MediaPlacementUsageEvidence(
+                 MediaPlacementUsageEvidenceKind.AuthorizationGranted,
+                 decision.RequestId,
+                 authenticatedRequesterId,
+                 request.HostId,
+                 request.ExperienceId,
+                 request.PlacementId,
+                 request.PlacementKind,
+                 decision.PublicationId,
+                 decision.PublicationRevision,
+                 decision.ResourceId,
+                 request.ResourceVersion,
+                 actualSha256,
+                 request.RequestedAction,
+                 request.AudienceScope,
+                 request.Territory,
+                 DateTimeOffset.UtcNow);
+
+             try
+             {
+                 await evidenceSink.RecordAsync(evidence, CancellationToken.None);
+             }
+             catch (Exception exception)
+             {
+                 await stream.DisposeAsync();
+                 app.Logger.LogError(exception,
+                     "Placement authorization evidence could not be persisted for request {RequestId}.",
+                     decision.RequestId);
+                 return Results.Problem(
+                     statusCode: StatusCodes.Status503ServiceUnavailable,
+                     title: "placement.evidence_unavailable",
+                     detail: "The host could not persist the authorization evidence; media was not streamed.");
+             }
+
+             context.Response.OnStarting(() =>
+             {
+                 var started = evidence with
+                 {
+                     Kind = MediaPlacementUsageEvidenceKind.ResponseStreamingStarted,
+                     OccurredAtUtc = DateTimeOffset.UtcNow
+                 };
+                 return evidenceSink.RecordAsync(started, CancellationToken.None).AsTask();
+             });
+
+             context.Response.OnCompleted(async () =>
+             {
+                 var completed = evidence with
+                 {
+                     Kind = context.RequestAborted.IsCancellationRequested
+                         ? MediaPlacementUsageEvidenceKind.ResponseAborted
+                         : MediaPlacementUsageEvidenceKind.ResponseCompleted,
+                     OccurredAtUtc = DateTimeOffset.UtcNow
+                 };
+
+                 try
+                 {
+                     await evidenceSink.RecordAsync(completed, CancellationToken.None);
+                 }
+                 catch (Exception exception)
+                 {
+                     app.Logger.LogError(exception,
+                         "Placement response lifecycle evidence could not be persisted for request {RequestId}.",
+                         decision.RequestId);
+                 }
+             });
+
              context.Response.Headers[HeaderNames.ETag] = "\"sha256-" + actualSha256 + "\"";
              context.Response.Headers["Cache-Control"] = "private, no-store";
             context.Response.Headers["X-CreatorNetwork-Placement-Request"] = decision.RequestId;
