@@ -263,7 +263,100 @@ app.MapGet("/v1/assets/{assetId}", async Task<IResult> (
     }
 });
 
-app.Run();
+
+ // Explicit placement-bound media delivery. The generic asset endpoint above remains a
+ // host-policy read path; this route additionally requires a trusted placement authority,
+ // an immutable publication revision, a matching resource binding, and byte-level integrity.
+ app.MapPost("/v1/placements/assets/{assetId}", async Task<IResult> (
+     string assetId,
+     MediaPlacementRequest request,
+     HttpContext context,
+     IServiceProvider services,
+     ICreatorNetworkAccessPolicy accessPolicy,
+     FilePublicationStore publicationStore,
+     FileMediaStore mediaStore,
+     CancellationToken cancellationToken) =>
+ {
+     IMediaPlacementAuthority? authority = services.GetService<IMediaPlacementAuthority>();
+     if (authority is null)
+         return Results.Problem(
+             statusCode: StatusCodes.Status503ServiceUnavailable,
+             title: "placement.authority_unavailable",
+             detail: "This host has not configured a trusted media placement authority.");
+
+     if (!string.Equals(assetId, request.ResourceId, StringComparison.Ordinal))
+         return Results.NotFound(new { error = "placement.resource_not_found" });
+
+     if (!await accessPolicy.CanReadAssetAsync(context, assetId, cancellationToken))
+         return Results.NotFound(new { error = "placement.resource_not_found" });
+
+     try
+     {
+         StoredPublication? stored = await publicationStore.GetRevisionAsync(
+             request.PublicationId, request.PublicationRevision, cancellationToken);
+         if (stored is null)
+             return Results.NotFound(new { error = "placement.publication_revision_not_found" });
+
+         ContentReference? reference = stored.Publication.Content.FirstOrDefault(item =>
+             item is not null && string.Equals(item.Id, assetId, StringComparison.Ordinal));
+         if (reference is null)
+             return Results.NotFound(new { error = "placement.resource_not_found" });
+
+         MediaAssetDescriptor? descriptor = await mediaStore.GetDescriptorAsync(assetId, cancellationToken);
+         if (descriptor is null ||
+             !string.Equals(descriptor.AssetId, reference.Id, StringComparison.Ordinal) ||
+             !string.Equals(descriptor.MediaType, reference.MediaType, StringComparison.OrdinalIgnoreCase) ||
+             !reference.LengthBytes.HasValue || descriptor.LengthBytes != reference.LengthBytes.Value ||
+             string.IsNullOrWhiteSpace(reference.Sha256) ||
+             !string.Equals(descriptor.Sha256, reference.Sha256, StringComparison.OrdinalIgnoreCase))
+             return Results.NotFound(new { error = "placement.resource_binding_mismatch" });
+
+         MediaPlacementAuthorizationDecision decision = MediaPlacementAuthorizationEvaluator.Evaluate(
+             request, stored.Publication, authority, DateTimeOffset.UtcNow);
+         if (!decision.IsAuthorized)
+             return Results.StatusCode(StatusCodes.Status403Forbidden);
+
+         FileStream? stream = mediaStore.OpenRead(assetId);
+         if (stream is null)
+             return Results.NotFound(new { error = "placement.resource_not_found" });
+
+         try
+         {
+             byte[] actualDigest = await System.Security.Cryptography.SHA256.HashDataAsync(
+                 stream, cancellationToken);
+             string actualSha256 = Convert.ToHexString(actualDigest).ToLowerInvariant();
+             if (stream.Length != descriptor.LengthBytes ||
+                 !string.Equals(actualSha256, descriptor.Sha256, StringComparison.OrdinalIgnoreCase) ||
+                 !string.Equals(actualSha256, request.ContentSha256, StringComparison.OrdinalIgnoreCase))
+             {
+                 await stream.DisposeAsync();
+                 return Results.Problem(
+                     statusCode: StatusCodes.Status409Conflict,
+                     title: "placement.resource_integrity_failed",
+                     detail: "Stored media bytes no longer match the authorized immutable resource binding.");
+             }
+
+             stream.Position = 0;
+             context.Response.Headers[HeaderNames.ETag] = "\"sha256-" + actualSha256 + "\"";
+             context.Response.Headers["X-CreatorNetwork-Placement-Request"] = decision.RequestId;
+             if (!string.IsNullOrWhiteSpace(decision.Attribution))
+                 context.Response.Headers["X-CreatorNetwork-Attribution"] = decision.Attribution;
+
+             return Results.Stream(stream, contentType: descriptor.MediaType, enableRangeProcessing: false);
+         }
+         catch
+         {
+             await stream.DisposeAsync();
+             throw;
+         }
+     }
+     catch (ArgumentException exception)
+     {
+         return Results.BadRequest(new { error = "placement.request_invalid", message = exception.Message });
+     }
+ });
+ 
+ app.Run();
 
 
 public partial class Program { }
