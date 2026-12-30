@@ -127,6 +127,51 @@ public sealed class RightsAndRepresentationTests
     }
 
     [Fact]
+    public void RepresentationOfferResolvesItsExactRightsDeclarationWithoutMergingSiblingScopes()
+    {
+        var source = new ContentReference("content:source", "application/octet-stream");
+        var alternative = new ContentReference("content:alternative", "image/svg+xml");
+        var provenance = new ProvenanceRecord(
+            "provenance:alternative", alternative.Id, "publisher:one", null,
+            "approved-representation", DateTimeOffset.UtcNow,
+            new[] { new ProvenanceReference(ProvenanceReferenceKind.ContentArtifact, source.Id) });
+        var disputed = new RightsDeclaration(
+            "rights:alternative:disputed", alternative.Id, "holder:one",
+            new[] { RightsAction.Display }, RightsDeclarationStatus.Disputed);
+        var asserted = new RightsDeclaration(
+            "rights:alternative:asserted", alternative.Id, "holder:one",
+            new[] { RightsAction.Embed }, RightsDeclarationStatus.Asserted);
+        var selectedOffer = new RepresentationOffer(
+            "offer:exact-rights", "publisher:one", "work:one",
+            source.Id, alternative.Id, "gallery.centerpiece",
+            provenance.RecordId, asserted.DeclarationId);
+        var publication = new ChannelPublication(
+            ChannelPublication.CurrentSchema, "publication:exact-rights",
+            new CreatorIdentity("creator:one"), "Exact rights selection", null,
+            "public", 1, DateTimeOffset.UtcNow,
+            new[] { source, alternative }, null,
+            new[] { disputed, asserted }, new[] { provenance },
+            new[] { selectedOffer });
+
+        Assert.Empty(PublicationEvidenceValidator.Validate(publication));
+
+        var disputedOffer = new RepresentationOffer(
+            "offer:disputed-rights", "publisher:one", "work:one",
+            source.Id, alternative.Id, "gallery.centerpiece",
+            provenance.RecordId, disputed.DeclarationId);
+        var publicationSelectingDisputed = new ChannelPublication(
+            ChannelPublication.CurrentSchema, "publication:disputed-rights",
+            new CreatorIdentity("creator:one"), "Disputed rights selection", null,
+            "public", 1, DateTimeOffset.UtcNow,
+            new[] { source, alternative }, null,
+            new[] { disputed, asserted }, new[] { provenance },
+            new[] { disputedOffer });
+
+        Assert.Contains(PublicationEvidenceValidator.Validate(publicationSelectingDisputed),
+            error => error.Code == "representation.rights.not_active");
+    }
+
+    [Fact]
     public void RightsActionsAreSnapshotted()
     {
         var actions = new List<RightsAction> { RightsAction.Display };
