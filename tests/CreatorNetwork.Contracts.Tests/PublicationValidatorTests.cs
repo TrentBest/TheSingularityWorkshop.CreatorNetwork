@@ -48,6 +48,8 @@ public sealed class PublicationValidatorTests
 
         Assert.Contains(PublicationValidator.Validate(publication),
             error => error.Code == "content.id.duplicate");
+        Assert.Contains(PublicationEvidenceValidator.Validate(publication),
+            error => error.Code == "content.id.duplicate");
     }
 
     [Fact]
