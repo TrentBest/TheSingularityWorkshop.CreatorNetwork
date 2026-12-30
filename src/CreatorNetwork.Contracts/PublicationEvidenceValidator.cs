@@ -15,9 +15,18 @@ public static class PublicationEvidenceValidator
         if (publication is null)
             throw new ArgumentNullException(nameof(publication));
         var errors = new List<PublicationValidationError>();
-        var contentIds = new HashSet<string>(
-            publication.Content.Where(x => x is not null).Select(x => x.Id),
-            StringComparer.Ordinal);
+        var contentIds = new HashSet<string>(StringComparer.Ordinal);
+        for (int i = 0; i < publication.Content.Count; i++)
+        {
+            ContentReference? item = publication.Content[i];
+            if (item is null || string.IsNullOrWhiteSpace(item.Id))
+                continue;
+
+            if (!contentIds.Add(item.Id))
+                errors.Add(new PublicationValidationError("content.id.duplicate",
+                    $"content[{i}].id",
+                    "Content identifiers must be unique within a publication."));
+        }
 
         var rightsById = new Dictionary<string, RightsDeclaration>(StringComparer.Ordinal);
         for (int i = 0; i < publication.RightsDeclarations.Count; i++)
