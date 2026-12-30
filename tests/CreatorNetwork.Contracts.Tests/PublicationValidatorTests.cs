@@ -482,6 +482,51 @@ public sealed class PublicationValidatorTests
             ContentReference.ForCreatorShopCatalog(Guid.NewGuid(), " "));
     }
 
+    [Fact]
+    public void EvidenceRecordIdentifiersMustBeUniqueWithinTheirOwnCollections()
+    {
+        var source = new ContentReference("content:source", "application/octet-stream");
+        var alternativeOne = new ContentReference("content:alternative-one", "image/svg+xml");
+        var alternativeTwo = new ContentReference("content:alternative-two", "image/svg+xml");
+        var rightsOne = new RightsDeclaration(
+            "rights:one", alternativeOne.Id, "rights-holder:creator",
+            new[] { RightsAction.Display });
+        var rightsTwo = new RightsDeclaration(
+            "rights:two", alternativeTwo.Id, "rights-holder:creator",
+            new[] { RightsAction.Display });
+        var duplicateRights = new RightsDeclaration(
+            "rights:one", alternativeTwo.Id, "rights-holder:creator",
+            new[] { RightsAction.Embed });
+        var provenanceOne = new ProvenanceRecord(
+            "provenance:duplicate", alternativeOne.Id, "creator:one", null,
+            "representation", DateTimeOffset.UtcNow,
+            new[] { new ProvenanceReference(ProvenanceReferenceKind.ContentArtifact, source.Id) });
+        var provenanceTwo = new ProvenanceRecord(
+            "provenance:duplicate", alternativeTwo.Id, "creator:one", null,
+            "representation", DateTimeOffset.UtcNow,
+            new[] { new ProvenanceReference(ProvenanceReferenceKind.ContentArtifact, source.Id) });
+        var offerOne = new RepresentationOffer(
+            "offer:duplicate", "creator:one", "work:one", source.Id, alternativeOne.Id,
+            "gallery.left", provenanceOne.RecordId, rightsOne.DeclarationId);
+        var offerTwo = new RepresentationOffer(
+            "offer:duplicate", "creator:one", "work:one", source.Id, alternativeTwo.Id,
+            "gallery.right", provenanceTwo.RecordId, rightsTwo.DeclarationId);
+        var publication = new ChannelPublication(
+            ChannelPublication.CurrentSchema, "publication:duplicate-evidence",
+            new CreatorIdentity("creator:one"), "Duplicate evidence", null, "private", 1,
+            DateTimeOffset.UtcNow,
+            new[] { source, alternativeOne, alternativeTwo },
+            rightsDeclarations: new[] { rightsOne, rightsTwo, duplicateRights },
+            provenanceRecords: new[] { provenanceOne, provenanceTwo },
+            representationOffers: new[] { offerOne, offerTwo });
+
+        IReadOnlyList<PublicationValidationError> errors = PublicationEvidenceValidator.Validate(publication);
+
+        Assert.Contains(errors, error => error.Code == "rights.id.duplicate");
+        Assert.Contains(errors, error => error.Code == "provenance.record_id.duplicate");
+        Assert.Contains(errors, error => error.Code == "representation.offer_id.duplicate");
+    }
+
     private static ChannelPublication ValidPublication(string? schema = null) =>
         new(
             schema ?? ChannelPublication.CurrentSchema,
