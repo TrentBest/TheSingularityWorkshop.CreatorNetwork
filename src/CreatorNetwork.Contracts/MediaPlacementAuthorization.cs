@@ -158,11 +158,14 @@ public static class MediaPlacementAuthorizationEvaluator
             !string.Equals(publication.Visibility, "unlisted", StringComparison.OrdinalIgnoreCase))
             return Deny(MediaPlacementDecisionStatus.PublicationMismatch, request);
 
-        ContentReference? asset = publication.Content.FirstOrDefault(item =>
-            item is not null && string.Equals(item.Id, request.ResourceId, StringComparison.Ordinal));
-        if (asset is null ||
-            !string.Equals(asset.Version, request.ResourceVersion, StringComparison.Ordinal) ||
-            !string.Equals(asset.Sha256, request.ContentSha256, StringComparison.OrdinalIgnoreCase))
+        ContentReference[] matchingAssets = publication.Content.Where(item =>
+            item is not null && string.Equals(item.Id, request.ResourceId, StringComparison.Ordinal))
+            .ToArray();
+        // Resource IDs are publication-local identities. Never let list order choose
+        // between conflicting references that claim the same identity.
+        if (matchingAssets.Length != 1 ||
+            !string.Equals(matchingAssets[0].Version, request.ResourceVersion, StringComparison.Ordinal) ||
+            !string.Equals(matchingAssets[0].Sha256, request.ContentSha256, StringComparison.OrdinalIgnoreCase))
             return Deny(MediaPlacementDecisionStatus.AssetMismatch, request);
 
         RightsDeclaration[] declarations = publication.RightsDeclarations
