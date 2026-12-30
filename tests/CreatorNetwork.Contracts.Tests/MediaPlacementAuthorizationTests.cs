@@ -68,6 +68,28 @@ public sealed class MediaPlacementAuthorizationTests
     }
 
     [Fact]
+    public void DuplicateResourceReferencesCannotBeSelectedByListOrder()
+    {
+        ChannelPublication single = CreatePublication();
+        var duplicate = new ContentReference(
+            "asset:creator-video", "video/mp4", 1200,
+            new string('f', 64), version: "revision:8");
+        ChannelPublication ambiguous = new(
+            single.Schema, single.PublicationId, single.Creator,
+            single.Title, single.Description, single.Visibility,
+            single.Revision, single.UpdatedAt,
+            new[] { single.Content[0], duplicate },
+            single.Attribution, single.RightsDeclarations);
+
+        MediaPlacementAuthorizationDecision decision =
+            Evaluate(Request(), ambiguous, new AllowAuthority());
+
+        Assert.Equal(MediaPlacementDecisionStatus.AssetMismatch, decision.Status);
+        Assert.False(decision.IsAuthorized);
+        Assert.Null(decision.Attribution);
+    }
+
+    [Fact]
     public void MultipleDeclarationsForOneResourceAreAmbiguousAndDenied()
     {
         ChannelPublication singleGrant = CreatePublication();
