@@ -83,6 +83,11 @@ public sealed class MediaPlacementAuthorizationTests
             singleGrant.Attribution,
             new[] { singleGrant.RightsDeclarations[0], secondGrant });
 
+        // Publication structure permits distinct declarations for one resource because
+        // each declaration has its own stable identity and may support a separate offer.
+        // Media placement deliberately applies the stricter fail-closed selection rule.
+        Assert.Empty(PublicationValidator.Validate(ambiguous));
+
         MediaPlacementAuthorizationDecision decision =
             Evaluate(Request(), ambiguous, new AllowAuthority());
 
