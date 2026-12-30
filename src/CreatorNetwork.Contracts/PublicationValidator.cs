@@ -14,7 +14,6 @@ public static class PublicationValidator
             return new[] { new PublicationValidationError("publication.required", "$", "A publication is required.") };
 
         List<PublicationValidationError>? errors = null;
-        var contentIds = new HashSet<string>(StringComparer.Ordinal);
         if (!string.Equals(publication.Schema, ChannelPublication.CurrentSchema, StringComparison.Ordinal))
             Add(ref errors, "schema.unsupported", "schema", $"Unsupported schema '{publication.Schema}'. Expected '{ChannelPublication.CurrentSchema}'.");
         if (string.IsNullOrWhiteSpace(publication.PublicationId))
@@ -42,9 +41,6 @@ public static class PublicationValidator
             }
             if (string.IsNullOrWhiteSpace(item.Id))
                 Add(ref errors, "content.id.required", field + ".id", "Provide a stable content identifier.");
-            else if (!contentIds.Add(item.Id))
-                Add(ref errors, "content.id.duplicate", field + ".id",
-                    "Content identifiers must be unique within a publication.");
             if (string.IsNullOrWhiteSpace(item.MediaType))
                 Add(ref errors, "content.media_type.required", field + ".mediaType", "Provide a media type.");
             if (!IsResourceKind(item.ResourceKind))
