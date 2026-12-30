@@ -29,6 +29,28 @@ public sealed class PublicationValidatorTests
     }
 
     [Fact]
+    public void DuplicateContentIdentitiesAreRejected()
+    {
+        var publication = new ChannelPublication(
+            ChannelPublication.CurrentSchema,
+            "publication:duplicate-content",
+            new CreatorIdentity("creator:duplicate-content"),
+            "Duplicate content",
+            null,
+            "public",
+            1,
+            DateTimeOffset.UtcNow,
+            new[]
+            {
+                new ContentReference("content:same", "video/mp4", 10, new string('a', 64)),
+                new ContentReference("content:same", "video/mp4", 20, new string('b', 64))
+            });
+
+        Assert.Contains(PublicationValidator.Validate(publication),
+            error => error.Code == "content.id.duplicate");
+    }
+
+    [Fact]
     public void UnsupportedSchemaIsActionable()
     {
         var publication = ValidPublication(schema: "creator-network.channel/99");
