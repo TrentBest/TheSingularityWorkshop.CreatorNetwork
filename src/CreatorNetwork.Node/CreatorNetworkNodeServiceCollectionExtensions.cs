@@ -34,6 +34,15 @@ public static class CreatorNetworkNodeServiceCollectionExtensions
         return services;
     }
 
+    /// <summary>Registers a host-owned placement usage history reader.</summary>
+    public static IServiceCollection AddCreatorNetworkUsageEvidenceReader<TReader>(this IServiceCollection services)
+        where TReader : class, IMediaPlacementUsageEvidenceReader
+    {
+        ArgumentNullException.ThrowIfNull(services);
+        services.AddSingleton<IMediaPlacementUsageEvidenceReader, TReader>();
+        return services;
+    }
+
     /// <summary>
     /// Registers the local append-only placement evidence journal. The host must still authorize
     /// creator-facing reads and define retention, backup, and export policy.
@@ -47,6 +56,8 @@ public static class CreatorNetworkNodeServiceCollectionExtensions
 
         services.AddSingleton(new FileMediaPlacementUsageEvidenceSink(dataDirectory));
         services.AddSingleton<IMediaPlacementUsageEvidenceSink>(provider =>
+            provider.GetRequiredService<FileMediaPlacementUsageEvidenceSink>());
+        services.AddSingleton<IMediaPlacementUsageEvidenceReader>(provider =>
             provider.GetRequiredService<FileMediaPlacementUsageEvidenceSink>());
         return services;
     }
