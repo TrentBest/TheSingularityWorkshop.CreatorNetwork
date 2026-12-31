@@ -43,3 +43,13 @@ public interface IMediaPlacementUsageEvidenceSink
         MediaPlacementUsageEvidence evidence,
         CancellationToken cancellationToken);
 }
+
+/// <summary>
+/// Read boundary for creator-authorized usage history. Hosts must authorize the publication
+/// before invoking this reader; callers must filter to that publication before paging.
+/// </summary>
+public interface IMediaPlacementUsageEvidenceReader
+{
+    Task<IReadOnlyList<MediaPlacementUsageEvidence>> ReadAllAsync(
+        CancellationToken cancellationToken);
+}
