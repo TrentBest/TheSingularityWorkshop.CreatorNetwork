@@ -327,6 +327,102 @@ public sealed class CreatorNodeAuthorizationTests
         }
     }
 
+    [Fact]
+    public async Task UsageHistory_IsPublicationScopedAuthorizedAndPagedBeforeReturningRecords()
+    {
+        string directory = Path.Combine(Path.GetTempPath(), "creator-network-node-tests", Guid.NewGuid().ToString("N"));
+        var reader = new TestUsageEvidenceReader(new[]
+        {
+            CreateUsageEvidence("publication:history-a", "request:a1", MediaPlacementUsageEvidenceKind.AuthorizationGranted),
+            CreateUsageEvidence("publication:history-a", "request:a2", MediaPlacementUsageEvidenceKind.ResponseCompleted),
+            CreateUsageEvidence("publication:history-b", "request:b1", MediaPlacementUsageEvidenceKind.AuthorizationGranted)
+        });
+
+        try
+        {
+            using var factory = new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
+            {
+                builder.UseSetting("CREATORNETWORK_DATA", directory);
+                builder.ConfigureTestServices(services =>
+                {
+                    services.RemoveAll<ICreatorNetworkAccessPolicy>();
+                    services.AddSingleton<ICreatorNetworkAccessPolicy, PublicationScopedAccessPolicy>();
+                    services.AddSingleton<IMediaPlacementUsageEvidenceReader>(reader);
+                });
+            });
+            using HttpClient client = factory.CreateClient();
+
+            using var publicationWrite = new HttpRequestMessage(
+                HttpMethod.Put, "/v1/channels/publication%3Ahistory-a")
+            {
+                Content = JsonContent.Create(new ChannelPublication(
+                    ChannelPublication.CurrentSchema, "publication:history-a",
+                    new CreatorIdentity("creator:history-a"), "History A", null,
+                    "private", 1, DateTimeOffset.UtcNow))
+            };
+            publicationWrite.Headers.TryAddWithoutValidation("If-None-Match", "*");
+            using HttpResponseMessage saved = await client.SendAsync(publicationWrite);
+            Assert.Equal(HttpStatusCode.NoContent, saved.StatusCode);
+
+            using HttpResponseMessage page = await client.GetAsync(
+                "/v1/channels/publication%3Ahistory-a/usage?page=1&pageSize=1");
+            Assert.Equal(HttpStatusCode.OK, page.StatusCode);
+            Assert.Equal("private, no-store", page.Headers.CacheControl!.ToString());
+            using System.Text.Json.JsonDocument document = System.Text.Json.JsonDocument.Parse(
+                await page.Content.ReadAsStringAsync());
+            Assert.Equal(2, document.RootElement.GetProperty("totalCount").GetInt32());
+            Assert.Equal(1, document.RootElement.GetProperty("records").GetArrayLength());
+            Assert.All(document.RootElement.GetProperty("records").EnumerateArray(), record =>
+                Assert.Equal("publication:history-a", record.GetProperty("publicationId").GetString()));
+
+            using HttpResponseMessage denied = await client.GetAsync(
+                "/v1/channels/publication%3Ahistory-b/usage");
+            Assert.Equal(HttpStatusCode.NotFound, denied.StatusCode);
+            Assert.Equal(1, reader.ReadCount);
+
+            using HttpResponseMessage invalidPage = await client.GetAsync(
+                "/v1/channels/publication%3Ahistory-a/usage?page=0&pageSize=201");
+            Assert.Equal(HttpStatusCode.BadRequest, invalidPage.StatusCode);
+        }
+        finally
+        {
+            if (Directory.Exists(directory))
+                Directory.Delete(directory, recursive: true);
+        }
+    }
+
+    private static MediaPlacementUsageEvidence CreateUsageEvidence(
+        string publicationId, string requestId, MediaPlacementUsageEvidenceKind kind) =>
+        new(kind, requestId, "actor:requester", "host:history", "experience:history",
+            "slot:hero", "world-media", publicationId, 1, "asset:history", "v1",
+            new string('a', 64), RightsAction.Display, "public", null,
+            DateTimeOffset.UtcNow);
+
+    private sealed class TestUsageEvidenceReader(
+        IReadOnlyList<MediaPlacementUsageEvidence> records) : IMediaPlacementUsageEvidenceReader
+    {
+        private int _readCount;
+        public int ReadCount => Volatile.Read(ref _readCount);
+
+        public Task<IReadOnlyList<MediaPlacementUsageEvidence>> ReadAllAsync(CancellationToken cancellationToken)
+        {
+            Interlocked.Increment(ref _readCount);
+            return Task.FromResult(records);
+        }
+    }
+
+    private sealed class PublicationScopedAccessPolicy : ICreatorNetworkAccessPolicy
+    {
+        public ValueTask<bool> CanReadPublicationAsync(HttpContext context, string publicationId, CancellationToken cancellationToken) =>
+            ValueTask.FromResult(string.Equals(publicationId, "publication:history-a", StringComparison.Ordinal));
+        public ValueTask<bool> CanWritePublicationAsync(HttpContext context, ChannelPublication publication, CancellationToken cancellationToken) =>
+            ValueTask.FromResult(true);
+        public ValueTask<bool> CanReadAssetAsync(HttpContext context, string assetId, CancellationToken cancellationToken) =>
+            ValueTask.FromResult(true);
+        public ValueTask<bool> CanWriteAssetAsync(HttpContext context, string assetId, CancellationToken cancellationToken) =>
+            ValueTask.FromResult(true);
+    }
+
     private static MediaPlacementRequest CreatePlacementRequest(
         string resourceId,
         string digest = "0000000000000000000000000000000000000000000000000000000000000000",
