@@ -477,13 +477,23 @@ app.MapGet("/v1/channels/{publicationId}/usage", async Task<IResult> (
     if (await publicationStore.GetDocumentAsync(publicationId, cancellationToken) is null)
         return Results.NotFound(new { error = "publication.not_found", publicationId });
 
+    StoredPublication? publication = await publicationStore.GetDocumentAsync(publicationId, cancellationToken);
+    if (publication is null)
+        return Results.NotFound(new { error = "publication.not_found", publicationId });
+
+    ICreatorMediaPlacementUsageHistoryAuthority? historyAuthority =
+        services.GetService<ICreatorMediaPlacementUsageHistoryAuthority>();
     IMediaPlacementUsageEvidenceReader? reader =
         services.GetService<IMediaPlacementUsageEvidenceReader>();
-    if (reader is null)
+    if (historyAuthority is null || reader is null)
         return Results.Problem(
             statusCode: StatusCodes.Status503ServiceUnavailable,
             title: "placement_usage.host_services_unavailable",
-            detail: "This host must configure a durable placement usage history reader.");
+            detail: "This host must configure creator ownership authorization and a durable usage history reader.");
+
+    if (!await historyAuthority.CanReadCreatorUsageHistoryAsync(
+            context, publication.Publication.Creator.Id, publicationId, cancellationToken))
+        return Results.NotFound(new { error = "publication.not_found", publicationId });
 
     IReadOnlyList<MediaPlacementUsageEvidence> allRecords =
         await reader.ReadAllAsync(cancellationToken);
