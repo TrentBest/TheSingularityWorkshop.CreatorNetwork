@@ -449,6 +449,64 @@ app.MapGet("/v1/assets/{assetId}", async Task<IResult> (
      }
  });
  
+
+// Creator-authorized usage history is scoped to one publication. The host policy must
+// authorize the caller for that publication before the journal is read or paged.
+app.MapGet("/v1/channels/{publicationId}/usage", async Task<IResult> (
+    string publicationId,
+    int? page,
+    int? pageSize,
+    HttpContext context,
+    IServiceProvider services,
+    ICreatorNetworkAccessPolicy accessPolicy,
+    CancellationToken cancellationToken) =>
+{
+    int requestedPage = page ?? 1;
+    int requestedPageSize = pageSize ?? 50;
+    if (requestedPage < 1 || requestedPageSize is < 1 or > 200)
+        return Results.BadRequest(new
+        {
+            error = "placement_usage.invalid_pagination",
+            message = "page must be positive and pageSize must be between 1 and 200."
+        });
+
+    if (!await accessPolicy.CanReadPublicationAsync(context, publicationId, cancellationToken))
+        return Results.NotFound(new { error = "publication.not_found", publicationId });
+
+    IMediaPlacementUsageEvidenceReader? reader =
+        services.GetService<IMediaPlacementUsageEvidenceReader>();
+    if (reader is null)
+        return Results.Problem(
+            statusCode: StatusCodes.Status503ServiceUnavailable,
+            title: "placement_usage.host_services_unavailable",
+            detail: "This host must configure a durable placement usage history reader.");
+
+    IReadOnlyList<MediaPlacementUsageEvidence> allRecords =
+        await reader.ReadAllAsync(cancellationToken);
+    MediaPlacementUsageEvidence[] records = allRecords
+        .Where(item => string.Equals(item.PublicationId, publicationId, StringComparison.Ordinal))
+        .OrderByDescending(item => item.OccurredAtUtc)
+        .ThenBy(item => item.RequestId, StringComparer.Ordinal)
+        .ThenBy(item => item.Kind)
+        .ToArray();
+
+    int totalCount = records.Length;
+    MediaPlacementUsageEvidence[] pageRecords = records
+        .Skip((requestedPage - 1) * requestedPageSize)
+        .Take(requestedPageSize)
+        .ToArray();
+
+    context.Response.Headers[HeaderNames.CacheControl] = "private, no-store";
+    return Results.Ok(new
+    {
+        publicationId,
+        page = requestedPage,
+        pageSize = requestedPageSize,
+        totalCount,
+        records = pageRecords
+    });
+});
+
  app.Run();
 
 
