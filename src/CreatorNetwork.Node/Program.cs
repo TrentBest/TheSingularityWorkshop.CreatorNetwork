@@ -459,6 +459,7 @@ app.MapGet("/v1/channels/{publicationId}/usage", async Task<IResult> (
     HttpContext context,
     IServiceProvider services,
     ICreatorNetworkAccessPolicy accessPolicy,
+    FilePublicationStore publicationStore,
     CancellationToken cancellationToken) =>
 {
     int requestedPage = page ?? 1;
@@ -471,6 +472,9 @@ app.MapGet("/v1/channels/{publicationId}/usage", async Task<IResult> (
         });
 
     if (!await accessPolicy.CanReadPublicationAsync(context, publicationId, cancellationToken))
+        return Results.NotFound(new { error = "publication.not_found", publicationId });
+
+    if (await publicationStore.GetDocumentAsync(publicationId, cancellationToken) is null)
         return Results.NotFound(new { error = "publication.not_found", publicationId });
 
     IMediaPlacementUsageEvidenceReader? reader =
