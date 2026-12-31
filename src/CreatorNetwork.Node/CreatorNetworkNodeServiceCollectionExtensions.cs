@@ -35,6 +35,23 @@ public static class CreatorNetworkNodeServiceCollectionExtensions
     }
 
     /// <summary>
+    /// Registers the local append-only placement evidence journal. The host must still authorize
+    /// creator-facing reads and define retention, backup, and export policy.
+    /// </summary>
+    public static IServiceCollection AddCreatorNetworkFileUsageEvidence(
+        this IServiceCollection services,
+        string dataDirectory)
+    {
+        ArgumentNullException.ThrowIfNull(services);
+        ArgumentException.ThrowIfNullOrWhiteSpace(dataDirectory);
+
+        services.AddSingleton(new FileMediaPlacementUsageEvidenceSink(dataDirectory));
+        services.AddSingleton<IMediaPlacementUsageEvidenceSink>(provider =>
+            provider.GetRequiredService<FileMediaPlacementUsageEvidenceSink>());
+        return services;
+    }
+
+    /// <summary>
     /// Registers the three host-owned security boundaries required for placement delivery:
     /// ordinary resource access, placement requester/rights-holder authority, and authenticated
     /// requester identity resolution. None may be inferred from the loopback development policy.
