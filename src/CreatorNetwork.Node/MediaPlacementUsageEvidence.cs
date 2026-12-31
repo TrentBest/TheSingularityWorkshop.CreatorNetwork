@@ -53,3 +53,16 @@ public interface IMediaPlacementUsageEvidenceReader
     Task<IReadOnlyList<MediaPlacementUsageEvidence>> ReadAllAsync(
         CancellationToken cancellationToken);
 }
+
+/// <summary>
+/// Host-owned creator identity and ownership check for usage-history disclosure. Implementations
+/// must resolve the caller from trusted authentication and verify ownership of the requested creator.
+/// </summary>
+public interface ICreatorMediaPlacementUsageHistoryAuthority
+{
+    ValueTask<bool> CanReadCreatorUsageHistoryAsync(
+        HttpContext context,
+        string creatorActorId,
+        string publicationId,
+        CancellationToken cancellationToken);
+}
