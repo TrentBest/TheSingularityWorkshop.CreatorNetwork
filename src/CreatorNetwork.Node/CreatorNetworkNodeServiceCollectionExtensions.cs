@@ -34,6 +34,15 @@ public static class CreatorNetworkNodeServiceCollectionExtensions
         return services;
     }
 
+    /// <summary>Registers the host-owned creator identity and publication ownership check for usage history.</summary>
+    public static IServiceCollection AddCreatorNetworkUsageHistoryAuthorization<TAuthority>(this IServiceCollection services)
+        where TAuthority : class, ICreatorMediaPlacementUsageHistoryAuthority
+    {
+        ArgumentNullException.ThrowIfNull(services);
+        services.AddSingleton<ICreatorMediaPlacementUsageHistoryAuthority, TAuthority>();
+        return services;
+    }
+
     /// <summary>Registers a host-owned placement usage history reader.</summary>
     public static IServiceCollection AddCreatorNetworkUsageEvidenceReader<TReader>(this IServiceCollection services)
         where TReader : class, IMediaPlacementUsageEvidenceReader
