@@ -39,7 +39,7 @@ public sealed class FileMediaPlacementUsageEvidenceSink : IMediaPlacementUsageEv
                 bufferSize: 16 * 1024,
                 FileOptions.Asynchronous | FileOptions.SequentialScan);
             await stream.WriteAsync(payload, cancellationToken);
-            await stream.WriteAsync(new byte[] { (byte)'\\n' }, cancellationToken);
+            await stream.WriteAsync(new byte[] { 0x0A }, cancellationToken);
             await stream.FlushAsync(cancellationToken);
         }
         finally
