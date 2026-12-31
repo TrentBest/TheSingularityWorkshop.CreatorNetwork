@@ -8,7 +8,7 @@ namespace CreatorNetwork.Node;
 /// authenticating creator access before exposing records and for retention, backup, and export.
 /// This journal is durable across process restarts, but is not tamper-evident or a distributed log.
 /// </summary>
-public sealed class FileMediaPlacementUsageEvidenceSink : IMediaPlacementUsageEvidenceSink
+public sealed class FileMediaPlacementUsageEvidenceSink : IMediaPlacementUsageEvidenceSink, IMediaPlacementUsageEvidenceReader
 {
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
     private readonly string _journalPath;
