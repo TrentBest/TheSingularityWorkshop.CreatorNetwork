@@ -346,7 +346,8 @@ public sealed class CreatorNodeAuthorizationTests
                 builder.ConfigureTestServices(services =>
                 {
                     services.RemoveAll<ICreatorNetworkAccessPolicy>();
-                    services.AddSingleton<ICreatorNetworkAccessPolicy, PublicationScopedAccessPolicy>();
+                    services.AddSingleton<ICreatorNetworkAccessPolicy, AllowAllAccessPolicy>();
+                    services.AddSingleton<ICreatorMediaPlacementUsageHistoryAuthority, PublicationUsageHistoryAuthority>();
                     services.AddSingleton<IMediaPlacementUsageEvidenceReader>(reader);
                 });
             });
@@ -411,16 +412,13 @@ public sealed class CreatorNodeAuthorizationTests
         }
     }
 
-    private sealed class PublicationScopedAccessPolicy : ICreatorNetworkAccessPolicy
+    private sealed class PublicationUsageHistoryAuthority : ICreatorMediaPlacementUsageHistoryAuthority
     {
-        public ValueTask<bool> CanReadPublicationAsync(HttpContext context, string publicationId, CancellationToken cancellationToken) =>
-            ValueTask.FromResult(string.Equals(publicationId, "publication:history-a", StringComparison.Ordinal));
-        public ValueTask<bool> CanWritePublicationAsync(HttpContext context, ChannelPublication publication, CancellationToken cancellationToken) =>
-            ValueTask.FromResult(true);
-        public ValueTask<bool> CanReadAssetAsync(HttpContext context, string assetId, CancellationToken cancellationToken) =>
-            ValueTask.FromResult(true);
-        public ValueTask<bool> CanWriteAssetAsync(HttpContext context, string assetId, CancellationToken cancellationToken) =>
-            ValueTask.FromResult(true);
+        public ValueTask<bool> CanReadCreatorUsageHistoryAsync(
+            HttpContext context, string creatorActorId, string publicationId, CancellationToken cancellationToken) =>
+            ValueTask.FromResult(
+                string.Equals(creatorActorId, "creator:history-a", StringComparison.Ordinal) &&
+                string.Equals(publicationId, "publication:history-a", StringComparison.Ordinal));
     }
 
     private static MediaPlacementRequest CreatePlacementRequest(
