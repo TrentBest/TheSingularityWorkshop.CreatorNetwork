@@ -474,9 +474,6 @@ app.MapGet("/v1/channels/{publicationId}/usage", async Task<IResult> (
     if (!await accessPolicy.CanReadPublicationAsync(context, publicationId, cancellationToken))
         return Results.NotFound(new { error = "publication.not_found", publicationId });
 
-    if (await publicationStore.GetDocumentAsync(publicationId, cancellationToken) is null)
-        return Results.NotFound(new { error = "publication.not_found", publicationId });
-
     StoredPublication? publication = await publicationStore.GetDocumentAsync(publicationId, cancellationToken);
     if (publication is null)
         return Results.NotFound(new { error = "publication.not_found", publicationId });
@@ -505,10 +502,10 @@ app.MapGet("/v1/channels/{publicationId}/usage", async Task<IResult> (
         .ToArray();
 
     int totalCount = records.Length;
-    MediaPlacementUsageEvidence[] pageRecords = records
-        .Skip((requestedPage - 1) * requestedPageSize)
-        .Take(requestedPageSize)
-        .ToArray();
+    long offset = (long)(requestedPage - 1) * requestedPageSize;
+    MediaPlacementUsageEvidence[] pageRecords = offset >= totalCount
+        ? Array.Empty<MediaPlacementUsageEvidence>()
+        : records.Skip((int)offset).Take(requestedPageSize).ToArray();
 
     context.Response.Headers[HeaderNames.CacheControl] = "private, no-store";
     return Results.Ok(new
