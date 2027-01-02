@@ -123,3 +123,21 @@ Exact-head source [`737359e`](https://github.com/TrentBest/TheSingularityWorksho
 CiAi observation [#49218279532](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/runs/49218279532) failed during report production because the pinned observer encountered GitHub's known inverted start/completion timestamps for the intentionally skipped Pages deploy job (tracked in [CiAi #126](https://github.com/TrentBest/TheSingularityWorkshop.CiAi/issues/126)). The exact-commit onboarding admission was eligible and the pinned observer built successfully; the observer could not serialize its report, so the report schema check failed. This is not a CreatorNetwork CI, Pages artifact, or Sith Policy failure. No public Pages deployment is claimed.
 
 The evaluator does not close the remaining second-provider/export-import, rights-change invalidation, cryptographic evidence, production identity/authorization, or legal adjudication work.
+
+## Creator-declared media placement allowlists — 2027-01-02
+
+A resource-scoped `RightsDeclaration` may optionally carry three creator-declared allowlists:
+
+| Field | Meaning |
+|---|---|
+| `AllowedHostIds` | Host identities permitted by the declaration |
+| `AllowedExperienceIds` | Experience identities permitted by the declaration |
+| `AllowedPlacementKinds` | Placement-kind tokens permitted by the declaration |
+
+Each non-empty list is an additional restriction on the grant. Identifiers are compared exactly and ordinally; blank and duplicate identifiers make the declaration structurally invalid. An empty list adds no restriction for that dimension, preserving compatibility with earlier declarations.
+
+These fields express the creator's asserted scope. They do not authenticate a host, requester, Experience, or rights holder. `MediaPlacementAuthorizationEvaluator` independently asks the trusted host authority to validate the requester/host/Experience relationship and rights-holder authority, then checks the creator's allowlists and the ordinary resource/action/audience/territory/time scope. A match in one layer never substitutes for a decision in another.
+
+Consumers should treat these values as evidence to evaluate, not as a UI filter or a self-authorizing capability. Presentation surfaces such as Creator Hall may explain the declared scope and show a host's decision, but must not create, broaden, or override that decision. The evaluator remains the deterministic contract-level decision component; a production host remains responsible for authenticated identity, legal assessment, and policy enforcement at the serving boundary.
+
+The focused regression coverage is in `tests/CreatorNetwork.Contracts.Tests/RightsDeclarationScopeValidationTests.cs` and `MediaPlacementAuthorizationTests.cs`. The former covers identifier validity; the latter covers denied host, Experience, and placement-kind mismatches plus the authorized matching case. The latest scope-validation test commit is `62c7806`; its workflow run has not yet been observed, so this documentation does not claim that commit is CI-verified.
