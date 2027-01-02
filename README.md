@@ -2,6 +2,8 @@
 
 # CreatorNetwork — The Content Creator platform
 
+**Creator-facing presentation:** [Independent Creator Network pitch and visual ideation boards](site/independent-creator-network.html) · [Tracked work](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/issues/16)
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Repository](https://img.shields.io/badge/GitHub-CreatorNetwork-181717?logo=github)](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork)
 [![Pages artifact](https://img.shields.io/badge/Pages-artifact%20validated-64748b)](https://github.com/TrentBest/TheSingularityWorkshop.CreatorNetwork/actions/workflows/pages.yml)
