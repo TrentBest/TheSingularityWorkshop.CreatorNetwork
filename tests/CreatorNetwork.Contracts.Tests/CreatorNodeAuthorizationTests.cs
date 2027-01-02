@@ -475,6 +475,50 @@ public sealed class CreatorNodeAuthorizationTests
         }
     }
 
+    [Fact]
+    public async Task UsageHistory_ReturnsUnavailableWhenUsageReaderIsMissing()
+    {
+        string directory = Path.Combine(Path.GetTempPath(), "creator-network-node-tests", Guid.NewGuid().ToString("N"));
+
+        try
+        {
+            using var factory = new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
+            {
+                builder.UseSetting("CREATORNETWORK_DATA", directory);
+                builder.ConfigureTestServices(services =>
+                {
+                    services.RemoveAll<ICreatorNetworkAccessPolicy>();
+                    services.AddSingleton<ICreatorNetworkAccessPolicy, AllowAllAccessPolicy>();
+                    services.AddSingleton<ICreatorMediaPlacementUsageHistoryAuthority, PublicationUsageHistoryAuthority>();
+                    services.RemoveAll<IMediaPlacementUsageEvidenceReader>();
+                });
+            });
+            using HttpClient client = factory.CreateClient();
+
+            using var publicationWrite = new HttpRequestMessage(
+                HttpMethod.Put, "/v1/channels/publication%3Ahistory-reader-unconfigured")
+            {
+                Content = JsonContent.Create(new ChannelPublication(
+                    ChannelPublication.CurrentSchema, "publication:history-reader-unconfigured",
+                    new CreatorIdentity("creator:history-reader-unconfigured"), "Reader Unconfigured", null,
+                    "private", 1, DateTimeOffset.UtcNow))
+            };
+            publicationWrite.Headers.TryAddWithoutValidation("If-None-Match", "*");
+            using HttpResponseMessage saved = await client.SendAsync(publicationWrite);
+            Assert.Equal(HttpStatusCode.NoContent, saved.StatusCode);
+
+            using HttpResponseMessage response = await client.GetAsync(
+                "/v1/channels/publication%3Ahistory-reader-unconfigured/usage");
+            Assert.Equal(HttpStatusCode.ServiceUnavailable, response.StatusCode);
+            Assert.Contains("placement_usage.host_services_unavailable", await response.Content.ReadAsStringAsync());
+        }
+        finally
+        {
+            if (Directory.Exists(directory))
+                Directory.Delete(directory, recursive: true);
+        }
+    }
+
     private static MediaPlacementUsageEvidence CreateUsageEvidence(
         string publicationId, string requestId, MediaPlacementUsageEvidenceKind kind) =>
         new(kind, requestId, "actor:requester", "host:history", "experience:history",
