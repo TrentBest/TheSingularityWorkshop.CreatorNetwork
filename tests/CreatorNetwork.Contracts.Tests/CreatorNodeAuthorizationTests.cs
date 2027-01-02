@@ -337,6 +337,7 @@ public sealed class CreatorNodeAuthorizationTests
             CreateUsageEvidence("publication:history-a", "request:a2", MediaPlacementUsageEvidenceKind.ResponseCompleted),
             CreateUsageEvidence("publication:history-b", "request:b1", MediaPlacementUsageEvidenceKind.AuthorizationGranted)
         });
+        var historyAuthority = new PublicationUsageHistoryAuthority();
 
         try
         {
@@ -347,7 +348,7 @@ public sealed class CreatorNodeAuthorizationTests
                 {
                     services.RemoveAll<ICreatorNetworkAccessPolicy>();
                     services.AddSingleton<ICreatorNetworkAccessPolicy, AllowAllAccessPolicy>();
-                    services.AddSingleton<ICreatorMediaPlacementUsageHistoryAuthority, PublicationUsageHistoryAuthority>();
+                    services.AddSingleton<ICreatorMediaPlacementUsageHistoryAuthority>(historyAuthority);
                     services.AddSingleton<IMediaPlacementUsageEvidenceReader>(reader);
                 });
             });
@@ -397,6 +398,18 @@ public sealed class CreatorNodeAuthorizationTests
             // Only the successful owner read reaches the journal; the cross-creator
             // denial happens before any usage evidence is loaded.
             Assert.Equal(1, reader.ReadCount);
+            Assert.Collection(
+                historyAuthority.Calls,
+                call =>
+                {
+                    Assert.Equal("creator:history-a", call.CreatorActorId);
+                    Assert.Equal("publication:history-a", call.PublicationId);
+                },
+                call =>
+                {
+                    Assert.Equal("creator:history-b", call.CreatorActorId);
+                    Assert.Equal("publication:history-b", call.PublicationId);
+                });
 
             using HttpResponseMessage invalidPage = await client.GetAsync(
                 "/v1/channels/publication%3Ahistory-a/usage?page=0&pageSize=201");
@@ -484,11 +497,16 @@ public sealed class CreatorNodeAuthorizationTests
 
     private sealed class PublicationUsageHistoryAuthority : ICreatorMediaPlacementUsageHistoryAuthority
     {
+        public List<(string CreatorActorId, string PublicationId)> Calls { get; } = new();
+
         public ValueTask<bool> CanReadCreatorUsageHistoryAsync(
-            HttpContext context, string creatorActorId, string publicationId, CancellationToken cancellationToken) =>
-            ValueTask.FromResult(
+            HttpContext context, string creatorActorId, string publicationId, CancellationToken cancellationToken)
+        {
+            Calls.Add((creatorActorId, publicationId));
+            return ValueTask.FromResult(
                 string.Equals(creatorActorId, "creator:history-a", StringComparison.Ordinal) &&
                 string.Equals(publicationId, "publication:history-a", StringComparison.Ordinal));
+        }
     }
 
     private static MediaPlacementRequest CreatePlacementRequest(
