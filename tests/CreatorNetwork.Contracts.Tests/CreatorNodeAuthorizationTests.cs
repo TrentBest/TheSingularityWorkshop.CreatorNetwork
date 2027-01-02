@@ -608,10 +608,26 @@ public sealed class CreatorNodeAuthorizationTests
         private int _readCount;
         public int ReadCount => Volatile.Read(ref _readCount);
 
-        public Task<IReadOnlyList<MediaPlacementUsageEvidence>> ReadAllAsync(CancellationToken cancellationToken)
+        public Task<MediaPlacementUsageEvidencePage> ReadPageAsync(
+            string publicationId, int page, int pageSize, CancellationToken cancellationToken)
         {
             Interlocked.Increment(ref _readCount);
-            return Task.FromResult(records);
+            ArgumentException.ThrowIfNullOrWhiteSpace(publicationId);
+            if (page < 1 || pageSize is < 1 or > 200)
+                throw new ArgumentOutOfRangeException(nameof(page));
+
+            MediaPlacementUsageEvidence[] matching = records
+                .Where(item => string.Equals(item.PublicationId, publicationId, StringComparison.Ordinal))
+                .OrderByDescending(item => item.OccurredAtUtc)
+                .ThenBy(item => item.RequestId, StringComparer.Ordinal)
+                .ThenBy(item => item.Kind)
+                .ToArray();
+            long offset = ((long)page - 1) * pageSize;
+            IReadOnlyList<MediaPlacementUsageEvidence> selected = offset >= matching.Length
+                ? Array.Empty<MediaPlacementUsageEvidence>()
+                : matching.Skip((int)offset).Take(pageSize).ToArray();
+
+            return Task.FromResult(new MediaPlacementUsageEvidencePage(matching.Length, selected));
         }
     }
 
