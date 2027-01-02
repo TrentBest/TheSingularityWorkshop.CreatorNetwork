@@ -178,6 +178,42 @@ public sealed class CreatorNodeAuthorizationTests
     }
 
     [Fact]
+    public async Task PlacementDelivery_RejectsRequesterIdentityThatDoesNotMatchAuthenticatedHostIdentity()
+    {
+        string directory = Path.Combine(Path.GetTempPath(), "creator-network-node-tests", Guid.NewGuid().ToString("N"));
+        var evidenceSink = new RecordingEvidenceSink();
+
+        try
+        {
+            using var factory = new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
+            {
+                builder.UseSetting("CREATORNETWORK_DATA", directory);
+                builder.ConfigureTestServices(services =>
+                {
+                    services.RemoveAll<ICreatorNetworkAccessPolicy>();
+                    services.AddSingleton<ICreatorNetworkAccessPolicy, AllowAllAccessPolicy>();
+                    services.AddSingleton<IMediaPlacementAuthority, AllowPlacementAuthority>();
+                    services.AddSingleton<ITrustedMediaPlacementIdentityResolver, MismatchedPlacementIdentityResolver>();
+                    services.AddSingleton<IMediaPlacementUsageEvidenceSink>(evidenceSink);
+                });
+            });
+            using HttpClient client = factory.CreateClient();
+
+            using HttpResponseMessage response = await client.PostAsJsonAsync(
+                "/v1/placements/assets/asset%3Aidentity-mismatch",
+                CreatePlacementRequest("asset:identity-mismatch"));
+
+            Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
+            Assert.Empty(evidenceSink.Events);
+        }
+        finally
+        {
+            if (Directory.Exists(directory))
+                Directory.Delete(directory, recursive: true);
+        }
+    }
+
+    [Fact]
     public async Task PlacementDelivery_RequiresImmutablePublicationRightsAndVerifiedBytes()
     {
         string directory = Path.Combine(Path.GetTempPath(), "creator-network-node-tests", Guid.NewGuid().ToString("N"));
@@ -644,6 +680,14 @@ public sealed class CreatorNodeAuthorizationTests
             HttpContext context, CancellationToken cancellationToken) =>
             ValueTask.FromResult<string?>("actor:placement");
     }
+
+    private sealed class MismatchedPlacementIdentityResolver : ITrustedMediaPlacementIdentityResolver
+    {
+        public ValueTask<string?> ResolveRequesterActorIdAsync(
+            HttpContext context, CancellationToken cancellationToken) =>
+            ValueTask.FromResult<string?>("actor:authenticated-host");
+    }
+
 
     private static ChannelPublication CreatePublication(long revision) =>
         new(
