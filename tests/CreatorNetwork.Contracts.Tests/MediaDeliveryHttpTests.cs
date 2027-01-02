@@ -277,7 +277,8 @@ public sealed class MediaDeliveryHttpTests
             using HttpResponseMessage authorized = await client.SendAsync(authorizedRequest);
 
             Assert.Equal(HttpStatusCode.OK, authorized.StatusCode);
-            Assert.Equal("private, no-store", authorized.Headers.CacheControl?.ToString());
+            Assert.True(authorized.Headers.CacheControl?.Private);
+            Assert.True(authorized.Headers.CacheControl?.NoStore);
             using System.Text.Json.JsonDocument document =
                 System.Text.Json.JsonDocument.Parse(await authorized.Content.ReadAsStringAsync());
             var root = document.RootElement;
