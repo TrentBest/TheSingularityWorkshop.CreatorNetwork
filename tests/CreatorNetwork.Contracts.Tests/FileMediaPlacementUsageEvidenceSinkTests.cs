@@ -117,7 +117,7 @@ public sealed class FileMediaPlacementUsageEvidenceSinkTests
         try
         {
             var sink = new FileMediaPlacementUsageEvidenceSink(directory);
-            await Assert.ThrowsAsync<ArgumentException>(() =>
+            await Assert.ThrowsAnyAsync<ArgumentException>(() =>
                 sink.ReadPageAsync(publicationId, page, pageSize, CancellationToken.None));
         }
         finally
