@@ -120,3 +120,12 @@ See [Creator Studio, Capture, and Streaming Boundaries](CREATOR_STUDIO_AND_STREA
 
 <!-- THE SINGULARITY WORKSHOP FOOTER -->
 <p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/Avatar.jpg" alt="The Singularity Workshop avatar" width="180" /></p>
+
+
+## Placement usage evidence and creator history
+
+Authorized placement delivery records authorization, stream start, and completion/abort evidence against the immutable publication/media revision and placement request. The local Node exposes publication-scoped history at `GET /v1/channels/{publicationId}/usage?page=1&pageSize=50`.
+
+This route is deliberately not enabled by generic publication-read permission alone. A host must register both an `IMediaPlacementUsageEvidenceReader` and an `ICreatorMediaPlacementUsageHistoryAuthority`; the latter must resolve the authenticated caller and verify ownership of the creator identity persisted in the publication. Missing services fail closed with `503`; an ownership denial returns `404` without reading the journal. Results are publication-filtered before pagination and use `Cache-Control: private, no-store`.
+
+The file-backed journal registered by `AddCreatorNetworkFileUsageEvidence(dataDirectory)` is durable across restarts but remains a local, single-process JSONL journal. It is not tamper-evident or distributed, and the host must provide backup, retention, export, and operational protection. The browser Studio does not yet provide an authenticated creator session, and this repository does not supply a production ownership authority or creator-facing history UI.
