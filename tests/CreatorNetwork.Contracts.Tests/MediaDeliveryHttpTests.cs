@@ -225,6 +225,120 @@ public sealed class MediaDeliveryHttpTests
         }
     }
 
+    [Fact]
+    public async Task CreatorUsageHistoryRequiresOwnershipAndReturnsOnlyRequestedPublication()
+    {
+        string directory = Path.Combine(
+            Path.GetTempPath(), "creator-network-usage-history-tests", Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(directory);
+
+        try
+        {
+            using var factory = new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
+            {
+                builder.UseSetting("CREATORNETWORK_DATA", directory);
+                builder.ConfigureTestServices(services =>
+                {
+                    services.RemoveAll<ICreatorNetworkAccessPolicy>();
+                    services.AddSingleton<ICreatorNetworkAccessPolicy, AllowAllAccessPolicy>();
+                    services.AddSingleton<ICreatorMediaPlacementUsageHistoryAuthority, HeaderCreatorHistoryAuthority>();
+                    services.AddSingleton<IMediaPlacementUsageEvidenceReader, SeededUsageEvidenceReader>();
+                });
+            });
+            using HttpClient client = factory.CreateClient();
+
+            var publication = new ChannelPublication(
+                ChannelPublication.CurrentSchema,
+                "publication-history",
+                new CreatorIdentity("creator-history"),
+                "Usage history fixture",
+                null,
+                "public",
+                1,
+                DateTimeOffset.UtcNow,
+                Array.Empty<ContentReference>(),
+                null,
+                Array.Empty<RightsDeclaration>());
+            using var publish = new HttpRequestMessage(HttpMethod.Put, "/v1/channels/publication-history")
+            {
+                Content = JsonContent.Create(publication)
+            };
+            publish.Headers.IfNoneMatch.Add(EntityTagHeaderValue.Any);
+            using HttpResponseMessage published = await client.SendAsync(publish);
+            Assert.Equal(HttpStatusCode.NoContent, published.StatusCode);
+
+            using HttpResponseMessage denied = await client.GetAsync(
+                "/v1/channels/publication-history/usage");
+            Assert.Equal(HttpStatusCode.NotFound, denied.StatusCode);
+
+            using var authorizedRequest = new HttpRequestMessage(
+                HttpMethod.Get, "/v1/channels/publication-history/usage?page=1&pageSize=1");
+            authorizedRequest.Headers.Add("X-Creator-Access", "allow");
+            using HttpResponseMessage authorized = await client.SendAsync(authorizedRequest);
+
+            Assert.Equal(HttpStatusCode.OK, authorized.StatusCode);
+            Assert.Equal("private, no-store", authorized.Headers.CacheControl?.ToString());
+            using System.Text.Json.JsonDocument document =
+                System.Text.Json.JsonDocument.Parse(await authorized.Content.ReadAsStringAsync());
+            var root = document.RootElement;
+            Assert.Equal("publication-history", root.GetProperty("publicationId").GetString());
+            Assert.Equal(2, root.GetProperty("totalCount").GetInt32());
+            var records = root.GetProperty("records");
+            Assert.Equal(1, records.GetArrayLength());
+            Assert.Equal("publication-history", records[0].GetProperty("publicationId").GetString());
+            Assert.Equal("history-request-new", records[0].GetProperty("requestId").GetString());
+
+            using var invalidPage = new HttpRequestMessage(
+                HttpMethod.Get, "/v1/channels/publication-history/usage?page=0");
+            invalidPage.Headers.Add("X-Creator-Access", "allow");
+            using HttpResponseMessage invalid = await client.SendAsync(invalidPage);
+            Assert.Equal(HttpStatusCode.BadRequest, invalid.StatusCode);
+        }
+        finally
+        {
+            if (Directory.Exists(directory))
+                Directory.Delete(directory, recursive: true);
+        }
+    }
+
+    private sealed class HeaderCreatorHistoryAuthority : ICreatorMediaPlacementUsageHistoryAuthority
+    {
+        public ValueTask<bool> CanReadCreatorUsageHistoryAsync(
+            HttpContext context,
+            string creatorActorId,
+            string publicationId,
+            CancellationToken cancellationToken) =>
+            ValueTask.FromResult(
+                creatorActorId == "creator-history" &&
+                publicationId == "publication-history" &&
+                context.Request.Headers["X-Creator-Access"] == "allow");
+    }
+
+    private sealed class SeededUsageEvidenceReader : IMediaPlacementUsageEvidenceReader
+    {
+        private static readonly IReadOnlyList<MediaPlacementUsageEvidence> Records = new[]
+        {
+            new MediaPlacementUsageEvidence(
+                MediaPlacementUsageEvidenceKind.ResponseCompleted, "history-request-old",
+                "authenticated-actor", "host-1", "experience-1", "placement-1", "scene",
+                "publication-history", 1, "asset-1", "v1", new string('a', 64),
+                RightsAction.Display, "public", null, DateTimeOffset.UtcNow.AddMinutes(-1)),
+            new MediaPlacementUsageEvidence(
+                MediaPlacementUsageEvidenceKind.ResponseCompleted, "history-request-new",
+                "authenticated-actor", "host-1", "experience-1", "placement-2", "scene",
+                "publication-history", 1, "asset-2", "v1", new string('b', 64),
+                RightsAction.Display, "public", null, DateTimeOffset.UtcNow),
+            new MediaPlacementUsageEvidence(
+                MediaPlacementUsageEvidenceKind.ResponseCompleted, "other-publication-request",
+                "other-actor", "host-2", "experience-2", "placement-3", "scene",
+                "publication-other", 1, "asset-3", "v1", new string('c', 64),
+                RightsAction.Display, "public", null, DateTimeOffset.UtcNow)
+        };
+
+        public Task<IReadOnlyList<MediaPlacementUsageEvidence>> ReadAllAsync(
+            CancellationToken cancellationToken) => Task.FromResult(Records);
+    }
+
     private static MediaPlacementRequest CreatePlacementRequest(
         string requestId,
         string hostId,
