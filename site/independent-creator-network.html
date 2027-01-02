@@ -18,7 +18,7 @@
   <div class="wrap">
     <header class="top">
       <a class="brand" href="./"><span class="brand-mark">✳</span><span>CREATORNETWORK / THE SINGULARITY WORKSHOP</span></a>
-      <nav class="top-links" aria-label="Page navigation"><a href="#network">NETWORK</a><a href="#boards">IDEATION BOARDS</a><a href="#status">WHERE WE ARE</a><a href="creator-hall/">CREATOR HALL ↗</a></nav>
+      <nav class="top-links" aria-label="Page navigation"><a href="#network">NETWORK</a><a href="#boards">STRING BOARDS</a><a href="#status">WHERE WE ARE</a><a href="creator-hall/">CREATOR HALL ↗</a></nav>
     </header>
 
     <main>
@@ -56,6 +56,17 @@
         </div>
       </section>
 
+      <section class="section" id="source-intake">
+        <div class="section-head"><p class="eyebrow">02 / URL-first source intake</p><h2>Start with a URL. Preserve what actually happened.</h2><p>A creator or researcher should not need to know whether a source is a polished API, a PDF, a data file, or an ordinary web page before beginning. Submit a URL; inspect the response; preserve the source and its retrieval context; then build a reusable, reviewable import recipe.</p></div>
+        <div class="flow">
+          <div class="step"><b>01 / LOCATE</b><strong>Paste a source URL</strong><p>Public endpoint, HTML page, JSON, CSV, XML, PDF, or other explicitly accessible resource.</p></div>
+          <div class="step"><b>02 / INSPECT</b><strong>Understand the response</strong><p>Record status, content type, headers, pagination hints, redirects, and errors—not just successful bodies.</p></div>
+          <div class="step"><b>03 / PRESERVE</b><strong>Keep source identity</strong><p>Capture exact bytes where permitted, digest, retrieval time, issuing authority, URI, and format-specific locators.</p></div>
+          <div class="step"><b>04 / REVIEW</b><strong>Build typed records</strong><p>Extract candidate passages and relationships, retain provenance, and require human review before acceptance or publication.</p></div>
+        </div>
+        <div class="boundary"><strong>Important boundary:</strong> URL-first does not mean bypassing authentication, access controls, rate limits, copyright, or source terms. Use the Workshop's existing FSM_REST contract for REST/API semantics; use appropriate bounded streaming transport for PDF and other binary media. Parameterized request recipes must keep credentials outside public manifests. An HTTP error or changed response is part of the evidence trail, not something to silently discard.</div>
+      </section>
+
       <section class="section">
         <div class="section-head"><p class="eyebrow">02 / One work, many manifestations</p><h2>Content should go where it makes sense.</h2><p>The same creator-approved source can be presented in different ways. A viewer might discover a short explanation without ever downloading the long-form material, then choose to explore the original work.</p></div>
         <div class="flow">
@@ -75,29 +86,33 @@
         <div class="board-shell">
           <div class="board-tabs" role="group" aria-label="Choose an ideation board">
             <button class="tab" type="button" data-board="records" aria-pressed="true">PUBLIC-RECORD INVESTIGATION</button>
-            <button class="tab" type="button" data-board="theory" aria-pressed="false">STRING THEORY</button>
+            <button class="tab" type="button" data-board="model" aria-pressed="false">STRING BOARD MODEL</button>
           </div>
           <section class="board" id="board-records" aria-labelledby="records-title">
             <div class="board-title"><div><h3 id="records-title">Epstein-related public-record research</h3><p class="board-note">A careful investigation board separates the underlying record from what a source says, what an analyst infers, and what remains unknown.</p></div><span class="tag">ILLUSTRATIVE STRUCTURE · NO CASE CLAIMS</span></div>
             <div class="nodes">
-              <article class="node"><span>01 / PRIMARY MATERIAL</span><strong>Source record</strong><p>Document identity, issuing body, date, exact page or passage, and original link.</p></article>
-              <article class="node"><span>02 / EXTRACTED STATEMENT</span><strong>Attributed claim</strong><p>Who made the statement, in what context, and whether it is direct or second-hand.</p></article>
-              <article class="node"><span>03 / CROSS-CHECK</span><strong>Corroboration / dispute</strong><p>Independent sources, conflicting records, missing context, and provenance of each link.</p></article>
-              <article class="node"><span>04 / OPEN QUESTION</span><strong>Unknown is unknown</strong><p>Unverified, disputed, or absent evidence stays visibly unresolved—not promoted to fact.</p></article>
+              <article class="node"><span>01 / RELEASED SOURCE</span><strong>Original record</strong><p>Public court or agency document, issuing authority, retrieval time, exact file digest, and original URL.</p></article>
+              <article class="node"><span>02 / VISIBLE CONTENT</span><strong>Passage + redaction</strong><p>Page, paragraph, or line locator; quoted visible text; exact visible withheld span. Hidden text stays unknown.</p></article>
+              <article class="node"><span>03 / PEOPLE + INSTITUTIONS</span><strong>Attributed entities</strong><p>Witnesses, officials, departments, organizations, interviews, and cases—with aliases and identity uncertainty preserved.</p></article>
+              <article class="node"><span>04 / REVIEWED MODEL</span><strong>Claims + relationships</strong><p>Typed, time-bounded links; corroborating and conflicting sources; review decisions; explicit unknowns.</p></article>
             </div>
-            <div class="board-legend"><span class="legend record">PRIMARY RECORD</span><span class="legend claim">ATTRIBUTED CLAIM</span><span class="legend">ANALYST INTERPRETATION</span><span class="legend unknown">UNRESOLVED / DISPUTED</span></div>
-            <p class="caveat">A person's appearance in a document, contact list, photograph, or travel record is not by itself proof of criminal conduct. The board must preserve context, distinguish allegation from finding, and never turn association into guilt.</p>
+            <div class="board-legend"><span class="legend record">SOURCE ARTIFACT</span><span class="legend claim">SOURCE ASSERTION</span><span class="legend">INVESTIGATIVE CLAIM</span><span class="legend unknown">REDACTED / UNKNOWN</span></div>
+            <p class="caveat">This is a structural pilot concept, not an imported or verified Epstein corpus. A name in a record, an association, or an uncorroborated statement is not proof of misconduct. Real-person identity matching requires review; victim and witness privacy must be protected.</p>
           </section>
-          <section class="board" id="board-theory" aria-labelledby="theory-title" hidden>
-            <div class="board-title"><div><h3 id="theory-title">String theory: from mathematics to open questions</h3><p class="board-note">A scientific concept board can show how a theoretical framework connects ideas and predictions while keeping empirical status visible.</p></div><span class="tag">EXPLANATORY MODEL · NOT PROOF</span></div>
+          <section class="board" id="board-model" aria-labelledby="model-title" hidden>
+            <div class="board-title"><div><h3 id="model-title">The String Board: inspectable evidence, not a conspiracy wall</h3><p class="board-note">Every card and connector is a typed, attributed relationship that opens its source and review history. The graph is a projection of canonical records—not a free-form drawing that silently turns proximity into proof.</p></div><span class="tag">RENDERER-NEUTRAL MODEL</span></div>
             <div class="nodes">
-              <article class="node"><span>01 / FRAMEWORK</span><strong>Mathematical objects</strong><p>Strings, modes, symmetries, and the mathematical structures used to describe them.</p></article>
-              <article class="node"><span>02 / RELATIONSHIPS</span><strong>Model connections</strong><p>How dimensions, interactions, and dualities fit within particular formulations.</p></article>
-              <article class="node"><span>03 / CONSEQUENCES</span><strong>Predictions / constraints</strong><p>What a formulation implies, which assumptions it needs, and how alternatives compare.</p></article>
-              <article class="node"><span>04 / EMPIRICAL STATUS</span><strong>Open questions</strong><p>What observations could distinguish models, what is constrained, and what remains unverified.</p></article>
+              <article class="node"><span>01 / SOURCE ARTIFACT</span><strong>What was published?</strong><p>Exact revision, issuing authority, retrieval time, media type, digest, and source URI.</p></article>
+              <article class="node"><span>02 / SOURCE ASSERTION</span><strong>What does it say?</strong><p>Exact page, paragraph, line, or timestamp; speaker/author attribution and visible passage.</p></article>
+              <article class="node"><span>03 / INVESTIGATIVE CLAIM</span><strong>What is being assessed?</strong><p>A separate proposition with supporting and contradicting sources, attribution, and review state.</p></article>
+              <article class="node"><span>04 / ENTITY + RELATION</span><strong>Who / what connects?</strong><p>Distinct people, offices, departments, organizations, interviews, events, and time-bounded typed links.</p></article>
+              <article class="node"><span>05 / REDACTION SPAN</span><strong>What is visibly withheld?</strong><p>Exact observed extent and locator; no guessing, reconstruction, or inferred hidden identity.</p></article>
+              <article class="node"><span>06 / REVIEW HISTORY</span><strong>Who reviewed it?</strong><p>Append-only acceptance, dispute, correction, rejection, and supersession decisions.</p></article>
+              <article class="node"><span>07 / CONFLICT GRAPH</span><strong>What disagrees?</strong><p>Coexisting assertions, provenance, contradictions, source dependencies, and missing context.</p></article>
+              <article class="node"><span>08 / OPEN GAP</span><strong>What remains unknown?</strong><p>Unverified submissions, ambiguous identity matches, absent evidence, and unresolved dates.</p></article>
             </div>
-            <div class="board-legend"><span class="legend record">MATHEMATICAL RESULT</span><span class="legend claim">MODEL ASSUMPTION</span><span class="legend">DERIVED IMPLICATION</span><span class="legend unknown">EMPIRICALLY OPEN</span></div>
-            <p class="caveat">The visualization is an explanatory map of a theoretical framework. It must not imply that string theory has been experimentally confirmed or that a diagram is itself evidence.</p>
+            <div class="board-legend"><span class="legend record">SOURCED</span><span class="legend claim">CORROBORATED</span><span class="legend">INFERRED / ATTRIBUTED</span><span class="legend unknown">DISPUTED / UNVERIFIED / UNKNOWN</span></div>
+            <p class="caveat">AI may extract candidate passages and suggest links, but it cannot approve claims or merge real-person identities. User-submitted material stays unverified until reviewed. StoryBuilder's fictional CharacterProfile is not a real-person identity model.</p>
           </section>
         </div>
       </section>
@@ -161,7 +176,7 @@
   <script>
     (() => {
       const tabs = [...document.querySelectorAll("[data-board]")];
-      const panels = {records: document.getElementById("board-records"), theory: document.getElementById("board-theory")};
+      const panels = {records: document.getElementById("board-records"), model: document.getElementById("board-model")};
       for (const tab of tabs) {
         tab.addEventListener("click", () => {
           const selected = tab.dataset.board;
