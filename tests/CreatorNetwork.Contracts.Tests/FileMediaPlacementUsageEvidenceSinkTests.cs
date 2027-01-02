@@ -25,15 +25,19 @@ public sealed class FileMediaPlacementUsageEvidenceSinkTests
             await first.RecordAsync(completion, CancellationToken.None);
 
             var reopened = new FileMediaPlacementUsageEvidenceSink(directory);
-            IReadOnlyList<MediaPlacementUsageEvidence> records =
-                await reopened.ReadAllAsync(CancellationToken.None);
+            MediaPlacementUsageEvidencePage firstPage =
+                await reopened.ReadPageAsync("publication:episode-1", 1, 1, CancellationToken.None);
+            MediaPlacementUsageEvidencePage secondPage =
+                await reopened.ReadPageAsync("publication:episode-1", 2, 1, CancellationToken.None);
 
-            Assert.Equal(2, records.Count);
-            Assert.Equal(MediaPlacementUsageEvidenceKind.AuthorizationGranted, records[0].Kind);
-            Assert.Equal(MediaPlacementUsageEvidenceKind.ResponseCompleted, records[1].Kind);
-            Assert.Equal("request:tv", records[0].RequestId);
-            Assert.Equal("publication:episode-1", records[1].PublicationId);
-            Assert.Equal("asset:episode-1", records[1].ResourceId);
+            Assert.Equal(2, firstPage.TotalCount);
+            Assert.Single(firstPage.Records);
+            Assert.Single(secondPage.Records);
+            Assert.Equal(MediaPlacementUsageEvidenceKind.ResponseCompleted, firstPage.Records[0].Kind);
+            Assert.Equal(MediaPlacementUsageEvidenceKind.AuthorizationGranted, secondPage.Records[0].Kind);
+            Assert.Equal("request:tv", firstPage.Records[0].RequestId);
+            Assert.Equal("publication:episode-1", firstPage.Records[0].PublicationId);
+            Assert.Equal("asset:episode-1", firstPage.Records[0].ResourceId);
         }
         finally
         {
@@ -48,7 +52,10 @@ public sealed class FileMediaPlacementUsageEvidenceSinkTests
         try
         {
             var sink = new FileMediaPlacementUsageEvidenceSink(directory);
-            Assert.Empty(await sink.ReadAllAsync(CancellationToken.None));
+            MediaPlacementUsageEvidencePage page = await sink.ReadPageAsync(
+                "publication:missing", 1, 25, CancellationToken.None);
+            Assert.Equal(0, page.TotalCount);
+            Assert.Empty(page.Records);
         }
         finally
         {
