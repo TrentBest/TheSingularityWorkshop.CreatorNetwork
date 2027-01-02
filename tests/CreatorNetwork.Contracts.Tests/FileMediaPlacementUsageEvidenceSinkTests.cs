@@ -64,10 +64,74 @@ public sealed class FileMediaPlacementUsageEvidenceSinkTests
         }
     }
 
+
+    [Fact]
+    public async Task PagesArePublicationScopedAndUseStableTieBreakers()
+    {
+        string directory = Path.Combine(Path.GetTempPath(), "creator-network-usage-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(directory);
+        try
+        {
+            var sink = new FileMediaPlacementUsageEvidenceSink(directory);
+            DateTimeOffset timestamp = DateTimeOffset.Parse("2026-12-30T12:00:00Z");
+            await sink.RecordAsync(CreateEvidence(
+                MediaPlacementUsageEvidenceKind.ResponseCompleted, "request:z", timestamp), CancellationToken.None);
+            await sink.RecordAsync(CreateEvidence(
+                MediaPlacementUsageEvidenceKind.ResponseCompleted, "request:a", timestamp), CancellationToken.None);
+            await sink.RecordAsync(CreateEvidence(
+                MediaPlacementUsageEvidenceKind.AuthorizationGranted, "request:a", timestamp), CancellationToken.None);
+            await sink.RecordAsync(CreateEvidence(
+                MediaPlacementUsageEvidenceKind.AuthorizationGranted, "request:other",
+                timestamp.AddMinutes(1), "publication:another"), CancellationToken.None);
+
+            MediaPlacementUsageEvidencePage first = await sink.ReadPageAsync(
+                "publication:episode-1", 1, 2, CancellationToken.None);
+            MediaPlacementUsageEvidencePage second = await sink.ReadPageAsync(
+                "publication:episode-1", 2, 2, CancellationToken.None);
+
+            Assert.Equal(3, first.TotalCount);
+            Assert.Equal(3, second.TotalCount);
+            Assert.Equal(
+                new[] { MediaPlacementUsageEvidenceKind.AuthorizationGranted, MediaPlacementUsageEvidenceKind.ResponseCompleted },
+                first.Records.Select(record => record.Kind));
+            Assert.All(first.Records, record => Assert.Equal("request:a", record.RequestId));
+            Assert.Single(second.Records);
+            Assert.Equal("request:z", second.Records[0].RequestId);
+            Assert.All(first.Records.Concat(second.Records),
+                record => Assert.Equal("publication:episode-1", record.PublicationId));
+        }
+        finally
+        {
+            Directory.Delete(directory, recursive: true);
+        }
+    }
+
+    [Theory]
+    [InlineData("", 1, 10)]
+    [InlineData("publication:valid", 0, 10)]
+    [InlineData("publication:valid", 1, 0)]
+    [InlineData("publication:valid", 1, 201)]
+    public async Task ReadPageRejectsInvalidArguments(string publicationId, int page, int pageSize)
+    {
+        string directory = Path.Combine(Path.GetTempPath(), "creator-network-usage-" + Guid.NewGuid().ToString("N"));
+        try
+        {
+            var sink = new FileMediaPlacementUsageEvidenceSink(directory);
+            await Assert.ThrowsAsync<ArgumentException>(() =>
+                sink.ReadPageAsync(publicationId, page, pageSize, CancellationToken.None));
+        }
+        finally
+        {
+            if (Directory.Exists(directory))
+                Directory.Delete(directory, recursive: true);
+        }
+    }
+
     private static MediaPlacementUsageEvidence CreateEvidence(
         MediaPlacementUsageEvidenceKind kind,
         string requestId,
-        DateTimeOffset occurredAtUtc) =>
+        DateTimeOffset occurredAtUtc,
+        string publicationId = "publication:episode-1") =>
         new(
             kind,
             requestId,
@@ -76,7 +140,7 @@ public sealed class FileMediaPlacementUsageEvidenceSinkTests
             "experience:gallery",
             "placement:wall-screen",
             "placement:screen",
-            "publication:episode-1",
+            publicationId,
             3,
             "asset:episode-1",
             "version:3",
