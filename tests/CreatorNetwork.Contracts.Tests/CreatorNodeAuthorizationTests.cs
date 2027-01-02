@@ -213,7 +213,10 @@ public sealed class CreatorNodeAuthorizationTests
                 resourceKind: ContentReference.MediaResourceKind, version: "v1");
             var rights = new RightsDeclaration(
                 "rights:placement-success", assetId, "creator:placement",
-                new[] { RightsAction.Display }, audienceScope: "public");
+                new[] { RightsAction.Display }, audienceScope: "public",
+                allowedHostIds: new[] { "host:placement" },
+                allowedExperienceIds: new[] { "experience:placement" },
+                allowedPlacementKinds: new[] { "world-media" });
             var publication = new ChannelPublication(
                 ChannelPublication.CurrentSchema, "publication:placement-success",
                 new CreatorIdentity("creator:placement"), "Placement test", null,

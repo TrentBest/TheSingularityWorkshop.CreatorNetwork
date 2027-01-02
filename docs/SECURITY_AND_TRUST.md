@@ -142,3 +142,14 @@ The Node exposes a publication-scoped usage-history read at `GET /v1/channels/{p
 - `AddCreatorNetworkFileUsageEvidence(dataDirectory)` registers the local append-only JSONL journal as both writer and reader. It persists across process restarts, but it is a single-process local journal—not tamper-evident, distributed, backed up, or a retention/legal-hold system. The host remains responsible for protecting, backing up, exporting, and retaining records.
 
 The endpoint and authority seam are implemented and covered by integration tests. The repository still has no production host authentication/ownership implementation and no authenticated creator session in the browser Studio. Do not describe the endpoint as a production-ready creator dashboard or claim that creator ownership is verified until a real host supplies and tests the authority implementation.
+
+
+## Creator-declared placement allowlists
+
+A resource-scoped `RightsDeclaration` can optionally narrow in-world placement to exact host IDs, experience IDs, and placement kinds. These are creator-declared allowlists, compared as opaque ordinal identifiers by `MediaPlacementAuthorizationEvaluator`; they do not replace the trusted host's independent requester and rights-holder authority checks.
+
+- A non-empty allowlist permits only the exact listed identifiers.
+- An empty allowlist adds no restriction for that dimension; it is not evidence that the host or experience is trusted.
+- A placement request still pins the publication revision, resource version, and content digest. The Node rejects a stale revision after the creator publishes a replacement or withdrawn grant.
+- The creator can demonstrate withdrawal by publishing a new immutable publication revision with the declaration marked `Withdrawn`; the prior revision remains historical but cannot be used for new placement delivery.
+- The local proof covers deterministic contract evaluation and loopback Node delivery only. It does not establish production identity, legal rights, remote-host authorization, or guaranteed erasure of cached/exported copies.

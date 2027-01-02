@@ -39,6 +39,25 @@ public sealed class MediaPlacementAuthorizationTests
     }
 
     [Fact]
+    public void CreatorGrantRestrictsHostExperienceAndPlacementKind()
+    {
+        ChannelPublication publication = CreatePublication(
+            allowedHostIds: new[] { "host:trusted" },
+            allowedExperienceIds: new[] { "experience:gallery" },
+            allowedPlacementKinds: new[] { "television" });
+
+        Assert.Equal(MediaPlacementDecisionStatus.HostNotGranted,
+            Evaluate(Request(hostId: "host:other", experienceId: "experience:gallery"), publication, new AllowAuthority()).Status);
+        Assert.Equal(MediaPlacementDecisionStatus.ExperienceNotGranted,
+            Evaluate(Request(hostId: "host:trusted", experienceId: "experience:railway"), publication, new AllowAuthority()).Status);
+        Assert.Equal(MediaPlacementDecisionStatus.PlacementKindNotGranted,
+            Evaluate(Request(hostId: "host:trusted", experienceId: "experience:gallery", placementKind: "npc-phone"), publication, new AllowAuthority()).Status);
+        Assert.True(Evaluate(
+            Request(hostId: "host:trusted", experienceId: "experience:gallery", placementKind: "television"),
+            publication, new AllowAuthority()).IsAuthorized);
+    }
+
+    [Fact]
     public void AlteredDigestOrRevisionIsDenied()
     {
         ChannelPublication publication = CreatePublication();
@@ -140,16 +159,22 @@ public sealed class MediaPlacementAuthorizationTests
         string audience = "audience:private",
         string digest = Digest,
         long revision = 1,
-        DateTimeOffset? requestedAt = null) =>
-        new("request:" + placementId, "actor:experience", "host:local", "experience:railway",
-            placementId, placementId.EndsWith("phone", StringComparison.Ordinal) ? "npc-phone" : "television",
+        DateTimeOffset? requestedAt = null,
+        string hostId = "host:local",
+        string experienceId = "experience:railway",
+        string? placementKind = null) =>
+        new("request:" + placementId, "actor:experience", hostId, experienceId,
+            placementId, placementKind ?? (placementId.EndsWith("phone", StringComparison.Ordinal) ? "npc-phone" : "television"),
             "publication:creator-video", revision, "asset:creator-video", "revision:7",
             digest, action, audience, "territory:US", requestedAt ?? At);
 
     private static ChannelPublication CreatePublication(
         RightsDeclarationStatus status = RightsDeclarationStatus.Asserted,
         string visibility = "public",
-        bool includeRights = true) =>
+        bool includeRights = true,
+        string[]? allowedHostIds = null,
+        string[]? allowedExperienceIds = null,
+        string[]? allowedPlacementKinds = null) =>
         new(ChannelPublication.CurrentSchema, "publication:creator-video",
             new CreatorIdentity("creator:one"), "Creator video", null, visibility, 1, At,
             new[] { new ContentReference("asset:creator-video", "video/mp4", 1200, Digest, version: "revision:7") },
@@ -158,7 +183,10 @@ public sealed class MediaPlacementAuthorizationTests
                 ? new[] { new RightsDeclaration("rights:video", "asset:creator-video", "creator:one",
                     new[] { RightsAction.Display, RightsAction.Embed }, status,
                     audienceScope: "audience:private", territory: "territory:US",
-                    validFrom: At.AddDays(-1), validUntil: At.AddDays(1)) }
+                    validFrom: At.AddDays(-1), validUntil: At.AddDays(1),
+                    allowedHostIds: allowedHostIds ?? new[] { "host:local" },
+                    allowedExperienceIds: allowedExperienceIds ?? new[] { "experience:railway" },
+                    allowedPlacementKinds: allowedPlacementKinds ?? new[] { "television", "npc-phone" }) }
                 : Array.Empty<RightsDeclaration>());
 
     private class AllowAuthority : IMediaPlacementAuthority

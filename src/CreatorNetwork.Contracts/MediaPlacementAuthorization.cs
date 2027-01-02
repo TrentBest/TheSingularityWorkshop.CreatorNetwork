@@ -78,6 +78,9 @@ public enum MediaPlacementDecisionStatus
     AssetMismatch,
     RightsDeclarationRequired,
     RightsDeclarationMismatch,
+    HostNotGranted,
+    ExperienceNotGranted,
+    PlacementKindNotGranted,
     RightsScopeDenied,
     RequesterNotAuthorized,
     RightsHolderNotAuthorized
@@ -184,6 +187,18 @@ public static class MediaPlacementAuthorizationEvaluator
         if (!authority.IsAuthorizedRightsHolder(
             declaration.RightsHolderId, publication.Creator.Id, publication.PublicationId))
             return Deny(MediaPlacementDecisionStatus.RightsHolderNotAuthorized, request);
+
+        // Creator-declared placement scopes are independent from the trusted host's
+        // authority to authenticate the requester and approve the host/experience.
+        if (declaration.AllowedHostIds.Count > 0 &&
+            !declaration.AllowedHostIds.Contains(request.HostId, StringComparer.Ordinal))
+            return Deny(MediaPlacementDecisionStatus.HostNotGranted, request);
+        if (declaration.AllowedExperienceIds.Count > 0 &&
+            !declaration.AllowedExperienceIds.Contains(request.ExperienceId, StringComparer.Ordinal))
+            return Deny(MediaPlacementDecisionStatus.ExperienceNotGranted, request);
+        if (declaration.AllowedPlacementKinds.Count > 0 &&
+            !declaration.AllowedPlacementKinds.Contains(request.PlacementKind, StringComparer.Ordinal))
+            return Deny(MediaPlacementDecisionStatus.PlacementKindNotGranted, request);
 
         RightsDeclarationEvaluationResult rights = RightsDeclarationEvaluator.Evaluate(
             declaration, request.ResourceId, request.RequestedAction,

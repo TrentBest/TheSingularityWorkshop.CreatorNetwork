@@ -60,7 +60,10 @@ public sealed class RightsDeclaration
         string? audienceScope = null,
         string? territory = null,
         DateTimeOffset? validFrom = null,
-        DateTimeOffset? validUntil = null)
+        DateTimeOffset? validUntil = null,
+        IReadOnlyList<string>? allowedHostIds = null,
+        IReadOnlyList<string>? allowedExperienceIds = null,
+        IReadOnlyList<string>? allowedPlacementKinds = null)
     {
         DeclarationId = declarationId ?? string.Empty;
         ResourceId = resourceId ?? string.Empty;
@@ -72,6 +75,9 @@ public sealed class RightsDeclaration
         Territory = territory;
         ValidFrom = validFrom;
         ValidUntil = validUntil;
+        AllowedHostIds = Snapshot(allowedHostIds);
+        AllowedExperienceIds = Snapshot(allowedExperienceIds);
+        AllowedPlacementKinds = Snapshot(allowedPlacementKinds);
     }
 
     private static IReadOnlyList<T> Snapshot<T>(IReadOnlyList<T>? source)
@@ -103,6 +109,12 @@ public sealed class RightsDeclaration
     public string? Territory { get; }
     /// <summary>Optional inclusive start instant, expressed in UTC.</summary>
     public DateTimeOffset? ValidFrom { get; }
+    /// <summary>Optional creator-declared host allowlist; an empty list adds no grant-level host restriction.</summary>
+    public IReadOnlyList<string> AllowedHostIds { get; }
+    /// <summary>Optional creator-declared experience allowlist; an empty list adds no grant-level experience restriction.</summary>
+    public IReadOnlyList<string> AllowedExperienceIds { get; }
+    /// <summary>Optional creator-declared placement-kind allowlist; an empty list adds no grant-level placement-kind restriction.</summary>
+    public IReadOnlyList<string> AllowedPlacementKinds { get; }
     /// <summary>Optional exclusive end instant, expressed in UTC.</summary>
     public DateTimeOffset? ValidUntil { get; }
 }
@@ -146,7 +158,28 @@ public static class RightsDeclarationValidator
             declaration.ValidUntil.Value <= declaration.ValidFrom.Value)
             Add(ref errors, "rights.validity.invalid", "validUntil", "validUntil must be later than validFrom.");
 
+        ValidateIdentifierSet(declaration.AllowedHostIds, "allowedHostIds", ref errors);
+        ValidateIdentifierSet(declaration.AllowedExperienceIds, "allowedExperienceIds", ref errors);
+        ValidateIdentifierSet(declaration.AllowedPlacementKinds, "allowedPlacementKinds", ref errors);
+
         return errors is null ? Array.Empty<PublicationValidationError>() : errors;
+    }
+
+    private static void ValidateIdentifierSet(
+        IReadOnlyList<string> values,
+        string field,
+        ref List<PublicationValidationError>? errors)
+    {
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+        for (int i = 0; i < values.Count; i++)
+        {
+            string? value = values[i];
+            string itemField = field + "[" + i.ToString(System.Globalization.CultureInfo.InvariantCulture) + "]";
+            if (string.IsNullOrWhiteSpace(value))
+                Add(ref errors, "rights.scope_identifier.required", itemField, "Scope identifiers must be non-empty.");
+            else if (!seen.Add(value))
+                Add(ref errors, "rights.scope_identifier.duplicate", itemField, "Scope identifiers must be unique.");
+        }
     }
 
     private static void Add(ref List<PublicationValidationError>? errors, string code, string field, string message)
