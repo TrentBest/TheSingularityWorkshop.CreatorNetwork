@@ -384,6 +384,14 @@ public sealed class CreatorNodeAuthorizationTests
             using HttpResponseMessage invalidPage = await client.GetAsync(
                 "/v1/channels/publication%3Ahistory-a/usage?page=0&pageSize=201");
             Assert.Equal(HttpStatusCode.BadRequest, invalidPage.StatusCode);
+
+            using HttpResponseMessage veryLargePage = await client.GetAsync(
+                "/v1/channels/publication%3Ahistory-a/usage?page=2147483647&pageSize=200");
+            Assert.Equal(HttpStatusCode.OK, veryLargePage.StatusCode);
+            using System.Text.Json.JsonDocument emptyPage = System.Text.Json.JsonDocument.Parse(
+                await veryLargePage.Content.ReadAsStringAsync());
+            Assert.Equal(2, emptyPage.RootElement.GetProperty("totalCount").GetInt32());
+            Assert.Empty(emptyPage.RootElement.GetProperty("records").EnumerateArray());
         }
         finally
         {
