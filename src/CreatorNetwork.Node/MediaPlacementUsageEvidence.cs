@@ -48,10 +48,15 @@ public interface IMediaPlacementUsageEvidenceSink
 /// Read boundary for creator-authorized usage history. Hosts must authorize the publication
 /// before invoking this reader; callers must filter to that publication before paging.
 /// </summary>
+public sealed record MediaPlacementUsageEvidencePage(
+    int TotalCount,
+    IReadOnlyList<MediaPlacementUsageEvidence> Records);
+
 public interface IMediaPlacementUsageEvidenceReader
 {
-    Task<IReadOnlyList<MediaPlacementUsageEvidence>> ReadAllAsync(
-        CancellationToken cancellationToken);
+    /// <summary>Returns a deterministic page scoped to one authorized publication.</summary>
+    Task<MediaPlacementUsageEvidencePage> ReadPageAsync(
+        string publicationId, int page, int pageSize, CancellationToken cancellationToken);
 }
 
 /// <summary>

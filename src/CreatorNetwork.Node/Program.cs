@@ -492,20 +492,8 @@ app.MapGet("/v1/channels/{publicationId}/usage", async Task<IResult> (
             context, publication.Publication.Creator.Id, publicationId, cancellationToken))
         return Results.NotFound(new { error = "publication.not_found", publicationId });
 
-    IReadOnlyList<MediaPlacementUsageEvidence> allRecords =
-        await reader.ReadAllAsync(cancellationToken);
-    MediaPlacementUsageEvidence[] records = allRecords
-        .Where(item => string.Equals(item.PublicationId, publicationId, StringComparison.Ordinal))
-        .OrderByDescending(item => item.OccurredAtUtc)
-        .ThenBy(item => item.RequestId, StringComparer.Ordinal)
-        .ThenBy(item => item.Kind)
-        .ToArray();
-
-    int totalCount = records.Length;
-    long offset = (long)(requestedPage - 1) * requestedPageSize;
-    MediaPlacementUsageEvidence[] pageRecords = offset >= totalCount
-        ? Array.Empty<MediaPlacementUsageEvidence>()
-        : records.Skip((int)offset).Take(requestedPageSize).ToArray();
+    MediaPlacementUsageEvidencePage usagePage =
+        await reader.ReadPageAsync(publicationId, requestedPage, requestedPageSize, cancellationToken);
 
     context.Response.Headers[HeaderNames.CacheControl] = "private, no-store";
     return Results.Ok(new
@@ -513,8 +501,8 @@ app.MapGet("/v1/channels/{publicationId}/usage", async Task<IResult> (
         publicationId,
         page = requestedPage,
         pageSize = requestedPageSize,
-        totalCount,
-        records = pageRecords
+        totalCount = usagePage.TotalCount,
+        records = usagePage.Records
     });
 });
 

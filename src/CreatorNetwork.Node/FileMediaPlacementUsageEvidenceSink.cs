@@ -49,38 +49,52 @@ public sealed class FileMediaPlacementUsageEvidenceSink : IMediaPlacementUsageEv
     }
 
     /// <summary>
-    /// Reads the journal for a host that has already authorized the caller to inspect it.
-    /// Malformed or truncated records fail the read rather than silently disappearing.
+    /// Publication-scoped page adapter. This JSONL implementation still scans and sorts
+    /// matching records in memory; indexed host stores can push paging into their backend.
+    /// Malformed records fail the read rather than silently disappearing.
     /// </summary>
-    public async Task<IReadOnlyList<MediaPlacementUsageEvidence>> ReadAllAsync(
-        CancellationToken cancellationToken)
+    public async Task<MediaPlacementUsageEvidencePage> ReadPageAsync(
+        string publicationId, int page, int pageSize, CancellationToken cancellationToken)
     {
+        ArgumentException.ThrowIfNullOrWhiteSpace(publicationId);
+        if (page < 1) throw new ArgumentOutOfRangeException(nameof(page));
+        if (pageSize is < 1 or > 200) throw new ArgumentOutOfRangeException(nameof(pageSize));
+
+        long offset = ((long)page - 1) * pageSize;
         await _gate.WaitAsync(cancellationToken);
         try
         {
             if (!File.Exists(_journalPath))
-                return Array.Empty<MediaPlacementUsageEvidence>();
+                return new MediaPlacementUsageEvidencePage(0, Array.Empty<MediaPlacementUsageEvidence>());
 
             string[] lines = await File.ReadAllLinesAsync(_journalPath, cancellationToken);
-            var records = new List<MediaPlacementUsageEvidence>(lines.Length);
+            var records = new List<MediaPlacementUsageEvidence>();
             foreach (string line in lines)
             {
+                cancellationToken.ThrowIfCancellationRequested();
                 if (string.IsNullOrWhiteSpace(line))
                     throw new InvalidDataException("Placement usage journal contains an empty record.");
-
                 MediaPlacementUsageEvidence? evidence =
                     JsonSerializer.Deserialize<MediaPlacementUsageEvidence>(line, JsonOptions);
                 if (evidence is null)
                     throw new InvalidDataException("Placement usage journal contains an invalid record.");
-
-                records.Add(evidence);
+                if (string.Equals(evidence.PublicationId, publicationId, StringComparison.Ordinal))
+                    records.Add(evidence);
             }
 
-            return records.AsReadOnly();
+            records.Sort(static (left, right) =>
+            {
+                int occurred = right.OccurredAtUtc.CompareTo(left.OccurredAtUtc);
+                if (occurred != 0) return occurred;
+                int request = StringComparer.Ordinal.Compare(left.RequestId, right.RequestId);
+                return request != 0 ? request : left.Kind.CompareTo(right.Kind);
+            });
+            int totalCount = records.Count;
+            IReadOnlyList<MediaPlacementUsageEvidence> selected = offset >= totalCount
+                ? Array.Empty<MediaPlacementUsageEvidence>()
+                : records.Skip((int)offset).Take(pageSize).ToArray();
+            return new MediaPlacementUsageEvidencePage(totalCount, selected);
         }
-        finally
-        {
-            _gate.Release();
-        }
+        finally { _gate.Release(); }
     }
 }
