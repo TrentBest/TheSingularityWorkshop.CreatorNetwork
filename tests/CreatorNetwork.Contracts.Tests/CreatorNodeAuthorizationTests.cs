@@ -178,6 +178,43 @@ public sealed class CreatorNodeAuthorizationTests
     }
 
     [Fact]
+    public async Task PlacementDelivery_FailsClosedWhenTrustedRequesterIdentityResolverIsMissing()
+    {
+        string directory = Path.Combine(Path.GetTempPath(), "creator-network-node-tests", Guid.NewGuid().ToString("N"));
+        var evidenceSink = new RecordingEvidenceSink();
+
+        try
+        {
+            using var factory = new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
+            {
+                builder.UseSetting("CREATORNETWORK_DATA", directory);
+                builder.ConfigureTestServices(services =>
+                {
+                    services.RemoveAll<ICreatorNetworkAccessPolicy>();
+                    services.AddSingleton<ICreatorNetworkAccessPolicy, AllowAllAccessPolicy>();
+                    services.AddSingleton<IMediaPlacementAuthority, AllowPlacementAuthority>();
+                    services.RemoveAll<ITrustedMediaPlacementIdentityResolver>();
+                    services.AddSingleton<IMediaPlacementUsageEvidenceSink>(evidenceSink);
+                });
+            });
+            using HttpClient client = factory.CreateClient();
+
+            using HttpResponseMessage response = await client.PostAsJsonAsync(
+                "/v1/placements/assets/asset%3Aidentity-unconfigured",
+                CreatePlacementRequest("asset:identity-unconfigured"));
+
+            Assert.Equal(HttpStatusCode.ServiceUnavailable, response.StatusCode);
+            Assert.Contains("placement.host_services_unavailable", await response.Content.ReadAsStringAsync());
+            Assert.Empty(evidenceSink.Events);
+        }
+        finally
+        {
+            if (Directory.Exists(directory))
+                Directory.Delete(directory, recursive: true);
+        }
+    }
+
+    [Fact]
     public async Task PlacementDelivery_RejectsRequesterIdentityThatDoesNotMatchAuthenticatedHostIdentity()
     {
         string directory = Path.Combine(Path.GetTempPath(), "creator-network-node-tests", Guid.NewGuid().ToString("N"));
