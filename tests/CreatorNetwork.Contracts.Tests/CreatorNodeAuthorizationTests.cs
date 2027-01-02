@@ -368,7 +368,7 @@ public sealed class CreatorNodeAuthorizationTests
             using HttpResponseMessage page = await client.GetAsync(
                 "/v1/channels/publication%3Ahistory-a/usage?page=1&pageSize=1");
             Assert.Equal(HttpStatusCode.OK, page.StatusCode);
-            Assert.Equal("private, no-store", page.Headers.CacheControl!.ToString());
+            Assert.Equal("no-store, private", page.Headers.CacheControl!.ToString());
             using System.Text.Json.JsonDocument document = System.Text.Json.JsonDocument.Parse(
                 await page.Content.ReadAsStringAsync());
             Assert.Equal(2, document.RootElement.GetProperty("totalCount").GetInt32());
