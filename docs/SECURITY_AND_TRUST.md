@@ -129,3 +129,16 @@ This matrix is a domain boundary and implementation inventory, not a security ce
 - Client-supplied `X-Forwarded-For` and `Forwarded` headers cannot turn a remote transport peer into a loopback peer.
 
 These tests protect the current development-only boundary; they do not make the policy suitable for network exposure. A production reverse-proxy/host integration must explicitly establish trusted proxy handling, authenticate the principal, and authorize the resource and owner scope. Do not enable forwarded-header trust by simply broadening this policy.
+
+
+## Creator-authorized placement usage history
+
+The Node exposes a publication-scoped usage-history read at `GET /v1/channels/{publicationId}/usage`. It is not a general analytics endpoint and must not be treated as public publication metadata.
+
+- The route first applies the host's publication-read policy, resolves the current stored publication, and then requires both an `IMediaPlacementUsageEvidenceReader` and a separately registered `ICreatorMediaPlacementUsageHistoryAuthority`.
+- The dedicated authority receives the current `HttpContext`, the creator actor ID persisted in the publication, and the publication ID. A production host must resolve the authenticated caller from trusted authentication state and prove that the caller controls the publication's creator identity. A creator ID supplied by the caller, publication visibility, or generic permission to read a publication is not sufficient.
+- If the reader or creator-ownership authority is not registered, the route fails closed with `503`. If the dedicated authority denies access, the route returns `404` and does not read the usage journal.
+- Evidence is filtered to the requested publication before pagination, ordered newest-first, and returned with bounded page/page-size inputs. The response is marked `Cache-Control: private, no-store`.
+- `AddCreatorNetworkFileUsageEvidence(dataDirectory)` registers the local append-only JSONL journal as both writer and reader. It persists across process restarts, but it is a single-process local journal—not tamper-evident, distributed, backed up, or a retention/legal-hold system. The host remains responsible for protecting, backing up, exporting, and retaining records.
+
+The endpoint and authority seam are implemented and covered by integration tests. The repository still has no production host authentication/ownership implementation and no authenticated creator session in the browser Studio. Do not describe the endpoint as a production-ready creator dashboard or claim that creator ownership is verified until a real host supplies and tests the authority implementation.
