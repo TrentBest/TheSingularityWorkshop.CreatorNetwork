@@ -376,9 +376,26 @@ public sealed class CreatorNodeAuthorizationTests
             Assert.All(document.RootElement.GetProperty("records").EnumerateArray(), record =>
                 Assert.Equal("publication:history-a", record.GetProperty("publicationId").GetString()));
 
+            // Create a second, real publication owned by another creator. The generic
+            // publication policy allows the request, but the dedicated creator-ownership
+            // authority must deny this creator's attempt to inspect another creator's history.
+            using var otherPublicationWrite = new HttpRequestMessage(
+                HttpMethod.Put, "/v1/channels/publication%3Ahistory-b")
+            {
+                Content = JsonContent.Create(new ChannelPublication(
+                    ChannelPublication.CurrentSchema, "publication:history-b",
+                    new CreatorIdentity("creator:history-b"), "History B", null,
+                    "private", 1, DateTimeOffset.UtcNow))
+            };
+            otherPublicationWrite.Headers.TryAddWithoutValidation("If-None-Match", "*");
+            using HttpResponseMessage otherSaved = await client.SendAsync(otherPublicationWrite);
+            Assert.Equal(HttpStatusCode.NoContent, otherSaved.StatusCode);
+
             using HttpResponseMessage denied = await client.GetAsync(
                 "/v1/channels/publication%3Ahistory-b/usage");
             Assert.Equal(HttpStatusCode.NotFound, denied.StatusCode);
+            // Only the successful owner read reaches the journal; the cross-creator
+            // denial happens before any usage evidence is loaded.
             Assert.Equal(1, reader.ReadCount);
 
             using HttpResponseMessage invalidPage = await client.GetAsync(
